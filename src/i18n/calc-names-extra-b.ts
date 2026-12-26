@@ -12,6 +12,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Возраст кошки и собаки", "Перевод возраста питомца в человеческие годы с учётом породы."],
     hi: ["कुत्ते और बिल्ली की मानव आयु", "नस्ल आकार के अनुसार पालतू उम्र को मानव वर्षों में बदलें।"],
     ja: ["犬・猫の人間年齢換算", "犬種サイズを考慮してペット年齢を人間年齢に換算します。"],
+    ko: ["강아지·고양이 나이 환산", "견종 크기와 연령을 고려해 반려동물 나이를 사람 나이로 환산합니다."],
   },
   "golf-handicap": {
     es: ["Hándicap y diferencial de golf", "Calcula el diferencial WHS según puntuación ajustada, rating y slope."],
@@ -24,6 +25,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Гандикап в гольфе", "Расчёт дифференциала WHS по счёту, рейтингу и слоупу поля."],
     hi: ["गोल्फ हैंडीकैप व डिफरेंशियल", "स्कोर, कोर्स रेटिंग और स्लोप से WHS डिफरेंशियल निकालें।"],
     ja: ["ゴルフハンディキャップ計算", "スコア・コースレート・スロープからWHSディファレンシャルを算出。"],
+    ko: ["골프 핸디캡·디퍼렌셜", "조정 스코어, 코스 레이팅, 슬로프로 WHS 디퍼렌셜을 계산합니다."],
   },
   "vehicle-depreciation": {
     es: ["Depreciación y reventa de coche", "Proyecta el valor futuro de reventa y pérdida anual de 1 a 10 años."],
@@ -36,6 +38,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Амортизация автомобиля", "Прогноз рыночной стоимости и годовой потери цены на 1–10 лет."],
     hi: ["वाहन मूल्यह्रास व रीसेल वैल्यू", "1 से 10 वर्षों में कार की बिक्री कीमत और वार्षिक नुकसान जानें।"],
     ja: ["車の減価償却・リセール予想", "1〜10年後の予想売却価格と年間値落ち額を試算します。"],
+    ko: ["자동차 감가상각·중고 시세", "1~10년 후 예상 잔존 가치와 연간 감가액을 추정합니다."],
   },
   "wedding-budget": {
     es: ["Presupuesto de boda por invitado", "Planifica salón, catering, traje, foto y fondo de imprevistos."],
@@ -48,6 +51,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Бюджет свадьбы на гостя", "Планирование зала, кейтеринга, фото и резерва с расчётом на гостя."],
     hi: ["शादी बजट व प्रति अतिथि खर्च", "स्थल, खानपान, फोटोग्राफी व आकस्मिक खर्च की योजना बनाएँ।"],
     ja: ["結婚式予算・ゲスト単価", "会場・料理・衣装・撮影・予備費と1人あたり費用を算出します。"],
+    ko: ["결혼식 예산·하객 단가", "예식장, 식대, 드레스, 촬영, 예비비와 1인당 비용을 산출합니다."],
   },
   "wedding-guest-count": {
     es: ["Asistencia de boda y mesas", "Estima confirmaciones RSVP, mesas necesarias y costo de catering."],
@@ -60,6 +64,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Гости свадьбы и столы", "Оценка подтверждений RSVP, числа столов и стоимости банкета."],
     hi: ["शादी मेहमान संख्या व टेबल", "निमंत्रण से RSVP उपस्थिति, टेबल संख्या और कैटरिंग खर्च जानें।"],
     ja: ["結婚式出席人数・テーブル数", "招待数からRSVP出席見込み・必要卓数・飲食費を推定します。"],
+    ko: ["하객 참석 인원·테이블 수", "초대 인원으로 예상 참석 수, 필요 테이블, 식음료 비용을 계산합니다."],
   },
   "event-budget": {
     es: ["Presupuesto de conferencias y eventos", "Calcula recinto, AV, personal, permisos y precio de equilibrio."],
@@ -72,6 +77,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Бюджет мероприятий", "Расчёт площадки, звука, персонала и цены билета для окупаемости."],
     hi: ["इवेंट व कॉन्फ्रेंस बजट", "स्थान, AV उपकरण, स्टाफ और टिकट ब्रेक-ईवन मूल्य की गणना।"],
     ja: ["イベント・会議予算計算", "会場・音響映像・人員・損益分岐チケット価格を算出します。"],
+    ko: ["행사·컨퍼런스 예산 계산", "장소, 음향·영상, 인력 비용과 손익분기 티켓 가격을 구합니다."],
   },
   "moving-cost": {
     es: ["Costo de mudanza", "Estima camión, embalaje, cargadores, seguro, limpieza y guardamuebles."],
@@ -84,6 +90,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Стоимость переезда", "Оценка грузовика, упаковки, грузчиков, страховки и хранения."],
     hi: ["घर शिफ्टिंग / मूविंग खर्च", "ट्रक, पैकिंग, मजदूर, बीमा, सफाई और स्टोरेज शुल्क जोड़ें।"],
     ja: ["引っ越し費用見積もり", "トラック・梱包材・作業費・保険・清掃・保管料を試算します。"],
+    ko: ["이사 비용 견적 계산", "트럭, 포장재, 인건비, 보험, 청소, 보관 비용을 추정합니다."],
   },
   "renovation-budget": {
     es: ["Presupuesto de reforma del hogar", "Estima materiales, mano de obra, permisos, diseño y contingencia."],
@@ -96,6 +103,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Бюджет ремонта квартиры", "Оценка материалов, работ, разрешений и резерва по площади."],
     hi: ["घर नवीनीकरण बजट", "क्षेत्रफल के आधार पर सामग्री, श्रम, परमिट और रिज़र्व खर्च।"],
     ja: ["リフォーム費用見積もり", "床面積別に資材・施工費・設計費・予備費を計算します。"],
+    ko: ["인테리어·리모델링 예산", "면적별 자재비, 시공비, 설계비, 예비비를 계산합니다."],
   },
   "rent-affordability": {
     es: ["Capacidad de pago de alquiler", "Calcula un alquiler sostenible según ingresos netos, gastos y deudas."],
@@ -108,6 +116,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Доступная аренда жилья", "Расчёт комфортной аренды по чистому доходу, коммуналке и долгам."],
     hi: ["मासिक किराया क्षमता", "शुद्ध आय, बिल और ऋण के अनुसार टिकाऊ किराया सीमा जानें।"],
     ja: ["家賃上限プランナー", "手取り収入・光熱費・負債から無理のない家賃を計算します。"],
+    ko: ["적정 월세·주거비 플래너", "실수령 소득, 공과금, 부채로 무리 없는 주거비를 계산합니다."],
   },
   "childcare-cost": {
     es: ["Costo de guardería infantil", "Calcula cuotas semanales, mensuales y anuales tras subsidios."],
@@ -120,6 +129,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Расходы на детский сад", "Недельные, месячные и годовые затраты после субсидий."],
     hi: ["चाइल्डकेयर और नर्सरी खर्च", "सब्सिडी के बाद साप्ताहिक, मासिक और वार्षिक शुल्क निकालें।"],
     ja: ["保育・託児費用計算", "補助金や控除を差し引いた週次・月次・年間費用を算出。"],
+    ko: ["보육·어린이집 비용 계산", "지원금과 공제를 반영한 주간·월간·연간 보육비를 산출합니다."],
   },
   "grocery-budget": {
     es: ["Presupuesto familiar de supermercado", "Controla el gasto semanal, mensual y anual por persona."],
@@ -132,6 +142,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Бюджет на продукты", "Учёт недельных, месячных и годовых трат на еду на человека."],
     hi: ["घरेलू राशन बजट ट्रैकर", "प्रति सदस्य साप्ताहिक, मासिक और वार्षिक किराना खर्च देखें।"],
     ja: ["食費・日用品予算計算", "家族人数別の週間・月間・年間食費を管理します。"],
+    ko: ["식비·생필품 예산 계산", "가구원 수별 주간·월간·연간 식비 예산을 관리합니다."],
   },
   "bill-splitter": {
     es: ["Dividir cuenta y propina", "Divide facturas de restaurante incluyendo impuesto, servicio y propina."],
@@ -144,6 +155,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Разделить счёт и чаевые", "Деление общего счёта с налогом, обслуживанием и чаевыми."],
     hi: ["बिल और टिप स्प्लिटर", "टैक्स, सर्विस चार्ज और टिप सहित ग्रुप बिल बराबर बाँटें।"],
     ja: ["割り勘・チップ計算機", "税金・サービス料・チップ込みの飲食代を人数で割ります。"],
+    ko: ["더치페이·팁 계산기", "세금, 봉사료, 팁이 포함된 금액을 인원수대로 나눕니다."],
   },
   "freelance-rate": {
     es: ["Tarifa por hora freelance", "Calcula tarifas mínimas por hora y día según ingreso, impuestos y horas."],
@@ -156,6 +168,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Ставка фрилансера", "Минимальная почасовая и дневная ставка с учётом налогов и расходов."],
     hi: ["फ्रीलांस प्रति घंटा दर", "लक्षित आय, टैक्स, खर्च और बिलिंग घंटों से न्यूनतम दर निकालें।"],
     ja: ["フリーランス単価計算", "目標手取り・税金・経費・稼働時間から最低時給と日単価を算出。"],
+    ko: ["프리랜서 적정 단가 계산", "목표 순수입, 세금, 경비, 가동 시간으로 최소 시급·일당을 구합니다."],
   },
   "college-cost": {
     es: ["Costo total universitario", "Proyecta matrículas con inflación, alojamiento, vida y becas."],
@@ -168,6 +181,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Полная стоимость обучения", "Прогноз платы за учёбу, жилья, расходов и стипендий."],
     hi: ["कॉलेज और विश्वविद्यालय खर्च", "ट्यूशन महंगाई, आवास, जीवन व्यय और छात्रवृत्ति का कुल अनुमान।"],
     ja: ["大学進学総費用シミュレータ", "授業料上昇率・住まい・生活費・奨学金を合算して試算します。"],
+    ko: ["대학 등록금·학비 총비용", "등록금 인상률, 기숙사, 생활비, 장학금을 합산해 추정합니다."],
   },
   "car-ownership-cost": {
     es: ["Costo real de tener coche", "Suma cuota, combustible, seguro, mantenimiento y estacionamiento."],
@@ -180,6 +194,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Реальная стоимость владения авто", "Кредит, топливо, страховка, ТО и парковка в месяц и за км."],
     hi: ["कार रखने का वास्तविक खर्च", "लोन, ईंधन, बीमा, रखरखाव व पार्किंग सहित मासिक और प्रति किमी लागत।"],
     ja: ["車の維持費・年間総コスト", "ローン・燃料・保険・整備・駐車場を含む月額とkm単価を算出。"],
+    ko: ["자동차 유지비·연간 총비용", "할부, 연료, 보험, 정비, 주차를 포함한 월 비용과 km당 단가를 구합니다."],
   },
   "subscription-budget": {
     es: ["Auditoría de suscripciones", "Revela el gasto anual y a 5 años en streaming, apps y gimnasio."],
@@ -192,6 +207,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Аудит подписок", "Скрытые годовые и 5-летние траты на стриминг, облако и спортзал."],
     hi: ["सब्सक्रिप्शन खर्च ऑडिट", "स्ट्रीमिंग, क्लाउड, ऐप व जिम सब्सक्रिप्शन का वार्षिक और 5-वर्षीय खर्च।"],
     ja: ["サブスク支出・年間監査", "動画・クラウド・ジム等の年間および5年間の隠れ支出を可視化。"],
+    ko: ["구독료 지출·연간 감사", "영상, 클라우드, 헬스장 등 연간 및 5년간 누적 구독 지출을 분석합니다."],
   },
   "recipe-scaler": {
     es: ["Escalador de recetas de cocina", "Ajusta ingredientes proporcionalmente según las raciones deseadas."],
@@ -204,6 +220,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Масштабирование рецептов", "Пропорциональный пересчёт ингредиентов на нужное число порций."],
     hi: ["रेसिपी व किचन बैच स्केलर", "लक्षित सर्विंग के अनुसार सामग्री की मात्रा समानुपातिक रूप से बदलें।"],
     ja: ["レシピ分量スケーラー", "元の人数から目標人数へ材料分量を比例換算します。"],
+    ko: ["레시피 재료 비율 조절", "기준 인분에서 목표 인분으로 재료 분량을 정확히 비례 변환합니다."],
   },
   "dimensional-shipping": {
     es: ["Peso volumétrico de envío", "Compara peso real frente a peso dimensional (L×A×H ÷ divisor)."],
@@ -216,6 +233,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Объёмный вес доставки", "Сравнение реального и объёмного веса (Д×Ш×В ÷ делитель)."],
     hi: ["वॉल्यूमेट्रिक शिपिंग वजन", "असली वजन व वॉल्यूमेट्रिक वजन (L×W×H ÷ विभाजक) की तुलना।"],
     ja: ["宅配・航空容積重量計算", "実重量と容積重量(縦×横×高÷係数)から請求重量を判定します。"],
+    ko: ["택배·항공 부피무게 계산", "실중량과 부피무게(가로×세로×높이÷계수)로 청구 중량을 판정합니다."],
   },
   "website-earnings": {
     es: ["Ingresos netos de sitio web", "Combina anuncios, afiliados, patrocinios y productos menos gastos."],
@@ -228,6 +246,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Чистый доход сайта", "Реклама, партнёрки, спонсоры и продукты за вычетом расходов."],
     hi: ["वेबसाइट व ब्लॉग शुद्ध आय", "विज्ञापन, एफिलिएट, स्पॉन्सरशिप और डिजिटल उत्पादों का शुद्ध लाभ।"],
     ja: ["ウェブサイト純収益計算", "広告・アフィリエイト・スポンサー・商品売上から経費を控除。"],
+    ko: ["웹사이트 순수익 계산", "광고, 제휴, 스폰서, 상품 매출에서 운영비를 공제한 수익을 구합니다."],
   },
   "page-rpm": {
     es: ["Estimador de Page RPM", "Calcula el RPM de página y proyecta ingresos mensuales y anuales."],
@@ -240,6 +259,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Расчёт Page RPM", "Определение дохода на 1000 просмотров и прогноз прибыли."],
     hi: ["पेज RPM व आय अनुमानक", "रेवेन्यू और पेजव्यू से RPM तथा मासिक-वार्षिक आय निकालें।"],
     ja: ["ページRPM・収益推定", "収益とPVからPage RPMと月間・年間見込み収益を計算します。"],
+    ko: ["페이지 RPM·수익 추정", "총수익과 페이지뷰로 Page RPM 및 월간·연간 예상 수익을 계산합니다."],
   },
   "adsense-revenue": {
     es: ["Pronóstico de AdSense y anuncios", "Proyecta clics, ingresos mensuales y RPM según tráfico, CTR y CPC."],
@@ -252,6 +272,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Прогноз дохода AdSense", "Расчёт кликов, месячной выручки и RPM по трафику, CTR и CPC."],
     hi: ["AdSense व विज्ञापन आय अनुमान", "ट्रैफ़िक, CTR और CPC से क्लिक, मासिक आय व पेज RPM जानें।"],
     ja: ["AdSense収益予測", "PV・CTR・CPCからクリック数・月間収益・RPMを試算します。"],
+    ko: ["애드센스 수익 예측", "페이지뷰, CTR, CPC로 클릭 수, 월 수익, RPM을 추정합니다."],
   },
   "ad-ctr-cpm-cpc": {
     es: ["Métricas: CTR, CPM, CPC y eCPM", "Calcula tasa de clics, costo por mil, por clic y eCPM juntos."],
@@ -264,6 +285,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Метрики рекламы: CTR, CPM, CPC", "Единый расчёт кликабельности, стоимости показов, клика и eCPM."],
     hi: ["विज्ञापन मेट्रिक्स: CTR, CPM, CPC", "एक ही जगह CTR, CPM, CPC और eCPM की सटीक गणना करें।"],
     ja: ["広告指標計算 (CTR/CPM/CPC/eCPM)", "クリック率・CPM・CPC・eCPMを一括で算出します。"],
+    ko: ["광고 지표 계산 (CTR/CPM/CPC/eCPM)", "클릭률, CPM, CPC, eCPM 핵심 광고 지표를 한 번에 계산합니다."],
   },
   "ad-fill-rate": {
     es: ["Tasa de relleno publicitario", "Evalúa eficiencia de inventario, solicitudes vacías y potencial extra."],
@@ -276,6 +298,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Заполняемость рекламы (Fill Rate)", "Оценка невыкупленных запросов и потенциала роста дохода."],
     hi: ["विज्ञापन फिल रेट व अवसर", "खाली रिक्वेस्ट और हेडर बिडिंग सुधार से संभावित अतिरिक्त आय जानें।"],
     ja: ["広告フィルレート分析", "未充足リクエスト数と入札最適化による増収余地を試算します。"],
+    ko: ["광고 필레이트 분석", "미충족 요청 수와 입찰 최적화 시 추가 수익 잠재력을 계산합니다."],
   },
   "affiliate-epc": {
     es: ["Afiliados, conversiones y EPC", "Calcula ganancias por clic (EPC), ventas netas tras reembolsos y ROI."],
@@ -288,6 +311,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Партнёрский маркетинг и EPC", "Доход с клика (EPC), конверсии после возвратов и ROI кампании."],
     hi: ["एफिलिएट रूपांतरण और EPC", "प्रति क्लिक कमाई (EPC), रिफंड बाद बिक्री और अभियान ROI।"],
     ja: ["アフィリエイトEPC・ROI", "クリック単価収益(EPC)・返金後成約数・広告ROIを計算します。"],
+    ko: ["제휴 마케팅 EPC·ROI", "클릭당 수익(EPC), 환불 후 순전환 수, 광고 투자수익률을 구합니다."],
   },
   "sponsored-post-pricing": {
     es: ["Tarifa de publicaciones patrocinadas", "Fija precios según CPM de alcance, producción, exclusividad y uso."],
@@ -300,6 +324,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Цена спонсорского поста", "Оценка рекламы по CPM охвата, производству, эксклюзивности и правам."],
     hi: ["स्पॉन्सर्ड पोस्ट प्राइसिंग", "रीच CPM, निर्माण श्रम और एक्सक्लूसिविटी के आधार पर मूल्य तय करें।"],
     ja: ["タイアップ・PR投稿料金設定", "リーチCPM・制作費・独占権・二次利用費から適正価格を算出。"],
+    ko: ["협찬·브랜디드 콘텐츠 단가", "도달 CPM, 제작비, 독점권, 2차 활용비로 적정 단가를 산정합니다."],
   },
   "media-kit-pricing": {
     es: ["Paquete media kit para creadores", "Agrupa artículos, reels y newsletters con descuento por paquete."],
@@ -312,6 +337,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Цена медиакита блогера", "Пакет из статей, рилс и рассылки с расчётом скидки за комплект."],
     hi: ["क्रिएटर मीडिया किट बंडल", "ब्लॉग, रील और न्यूज़लेटर को बंडल छूट सहित मूल्य दें।"],
     ja: ["クリエイター向けセット料金", "記事・リール・メルマガを組み合わせた割引パック料金を算出。"],
+    ko: ["크리에이터 패키지 단가", "블로그, 릴스, 뉴스레터를 묶은 할인 패키지 요금을 계산합니다."],
   },
   "newsletter-revenue": {
     es: ["Ingresos de newsletter y patrocinios", "Estima ganancias por edición y mes según suscriptores, apertura y CPM."],
@@ -324,6 +350,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Доход от рассылки", "Оценка выручки за выпуск и месяц по базе, открываемости и CPM."],
     hi: ["न्यूज़लेटर स्पॉन्सरशिप आय", "लिस्ट साइज़, ओपन रेट और CPM से प्रति अंक व मासिक आय जानें।"],
     ja: ["メルマガ広告・収益試算", "読者数・開封率・CPM・クリックから配信ごとの収益を算出。"],
+    ko: ["뉴스레터 광고·수익 추정", "구독자 수, 오픈율, CPM, 클릭으로 회당 수익을 계산합니다."],
   },
   "digital-product-profit": {
     es: ["Ganancia de producto digital", "Calcula beneficio neto tras comisiones, costos fijos y punto de equilibrio."],
@@ -336,6 +363,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Прибыль цифрового продукта", "Чистая прибыль после комиссий, постоянных затрат и точка окупаемости."],
     hi: ["डिजिटल उत्पाद लाभ व ब्रेक-ईवन", "गेटवे शुल्क और निश्चित लागत के बाद शुद्ध मुनाफा व ब्रेक-ईवन यूनिट।"],
     ja: ["デジタル商品利益・損益分岐", "決済手数料・制作固定費を差し引いた純利益と必要販売数を算出。"],
+    ko: ["디지털 상품 이익·손익분기", "결제 수수료와 고정 제작비를 반영한 순이익과 목표 판매량을 구합니다."],
   },
   "content-roi": {
     es: ["ROI de marketing de contenidos SEO", "Mide ingresos atribuidos, margen, visitas de equilibrio y retorno."],
@@ -348,6 +376,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["ROI контент-маркетинга SEO", "Атрибутированная выручка, маржа, порог трафика и окупаемость статей."],
     hi: ["SEO कंटेंट मार्केटिंग ROI", "अर्जित राजस्व, मार्जिन, ब्रेक-ईवन विज़िट और लेखों का ROI।"],
     ja: ["SEOコンテンツROI分析", "帰属売上・粗利・損益分岐PV・記事投資利益率を算出します。"],
+    ko: ["SEO 콘텐츠 ROI 분석", "기여 매출, 매출총이익, 손익분기 PV, 콘텐츠 투자수익률을 계산합니다."],
   },
   "traffic-revenue-goal": {
     es: ["Planificador de tráfico y meta", "Calcula visitas mensuales y meses para llegar a tu objetivo de ingresos."],
@@ -360,6 +389,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["План роста трафика и дохода", "Расчёт нужных просмотров и месяцев до финансовой цели."],
     hi: ["ट्रैफ़िक व आय लक्ष्य योजनाकार", "आय लक्ष्य तक पहुँचने हेतु आवश्यक पेजव्यू और महीने निकालें।"],
     ja: ["PV・収益目標プランナー", "目標収益に必要な月間PV数と複利成長での到達月数を算出。"],
+    ko: ["트래픽·수익 목표 플래너", "목표 수익에 필요한 월간 PV와 복리 성장 기준 도달 개월을 계산합니다."],
   },
   "crypto-converter": {
     es: ["Conversor y valoración cripto", "Convierte criptomonedas a fiat ajustando comisiones de red y spread."],
@@ -372,6 +402,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Конвертер и оценка крипто", "Перевод криптовалюты в фиат с учётом комиссии сети и спреда."],
     hi: ["क्रिप्टो मूल्यांकन व स्वैप", "नेटवर्क शुल्क व स्प्रेड घटाकर क्रिप्टो का फिएट मूल्य जानें।"],
     ja: ["仮想通貨レート換算・試算", "送金手数料とスプレッド反映後の法定通貨額を算出します。"],
+    ko: ["암호화폐 환율 변환기", "송금 수수료와 스프레드를 반영한 법정화폐 수령액을 계산합니다."],
   },
   "multi-currency-converter": {
     es: ["Matriz multidivisa simultánea", "Convierte una cantidad a EUR, GBP, SAR, AED, JPY y CNY al instante."],
@@ -384,6 +415,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Мультивалютная матрица", "Мгновенный пересчёт суммы сразу в EUR, GBP, SAR, AED, JPY и CNY."],
     hi: ["बहु-मुद्रा मैट्रिक्स कनवर्टर", "एक साथ EUR, GBP, SAR, AED, JPY और CNY में राशि बदलें।"],
     ja: ["多通貨同時換算マトリクス", "基準額をEUR・GBP・SAR・AED・JPY・CNYへ一括換算します。"],
+    ko: ["다중 통화 동시 환산", "기준 금액을 EUR, GBP, SAR, AED, JPY, CNY로 한꺼번에 변환합니다."],
   },
   "currency-exchange-fee": {
     es: ["Comisión y margen de cambio", "Mide el costo porcentual real de recargos y comisiones de ventanilla."],
@@ -396,6 +428,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Комиссия обменного пункта", "Реальная процентная стоимость наценки курса и фиксированной комиссии."],
     hi: ["मुद्रा विनिमय शुल्क व मार्कअप", "एक्सचेंज डेस्क मार्कअप और फिक्स कमीशन की वास्तविक लागत।"],
     ja: ["両替手数料・スプレッド計算", "両替所の為替上乗せと固定手数料の実質コスト率を算出します。"],
+    ko: ["환전 수수료·스프레드 계산", "환율 우대 차이와 고정 수수료가 반영된 실질 비용률을 구합니다."],
   },
   "international-money-transfer": {
     es: ["Costo de transferencia internacional", "Calcula el neto recibido tras comisiones bancarias y margen cambiario."],
@@ -408,6 +441,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Стоимость международного перевода", "Чистая сумма получателю после комиссий банков и маржи FX."],
     hi: ["अंतर्राष्ट्रीय धन हस्तांतरण लागत", "वायर शुल्क, मध्यस्थ बैंक कटौती और FX मार्जिन बाद शुद्ध राशि।"],
     ja: ["海外送金コスト・受取額", "送金手数料・中継銀行費・為替マージン後の純受取額を算出。"],
+    ko: ["해외 송금 비용·실수령액", "송금 수수료, 중계은행 수수료, 환율 마진 후 순수령액을 계산합니다."],
   },
   "forex-margin": {
     es: ["Margen requerido y equidad Forex", "Calcula margen inicial, margen libre y nivel de margen con apalancamiento."],
@@ -420,6 +454,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Маржа Forex и свободные средства", "Расчёт начальной, свободной маржи и уровня маржи при плече."],
     hi: ["फ़ॉरेक्स मार्जिन व फ्री इक्विटी", "लीवरेज FX पोज़िशन हेतु आवश्यक मार्जिन और मार्जिन स्तर निकालें।"],
     ja: ["FX必要証拠金・余力計算", "レバレッジ取引の必要証拠金・余剰証拠金・維持率を計算します。"],
+    ko: ["외환(FX) 필요 증거금 계산", "레버리지 거래의 필요 증거금, 여유 증거금, 유지율을 산출합니다."],
   },
   "forex-spread-cost": {
     es: ["Costo de spread en Forex", "Mide el costo inicial de entrada según tamaño de lote y operaciones."],
@@ -432,6 +467,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Стоимость спреда Forex", "Оценка издержек входа по размеру лота и числу сделок в месяц."],
     hi: ["फ़ॉरेक्स स्प्रेड लागत", "लॉट आकार और मासिक ट्रेड संख्या से प्रवेश स्प्रेड खर्च निकालें।"],
     ja: ["FXスプレッドコスト計算", "ロット数と月間取引回数からエントリー時のスプレッド総額を算出。"],
+    ko: ["외환(FX) 스프레드 비용", "랏 수와 월간 거래 횟수로 진입 시 총 스프레드 비용을 계산합니다."],
   },
   "travel-budget": {
     es: ["Presupuesto completo de viaje", "Planifica vuelos, hotel, comida, transporte local y fondo de emergencia."],
@@ -444,6 +480,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Полный бюджет поездки", "Перелёты, отели, питание, транспорт и резерв для соло или группы."],
     hi: ["पूर्ण यात्रा व अवकाश बजट", "उड़ान, होटल, भोजन, परिवहन और आपातकालीन बजट की योजना।"],
     ja: ["旅行・休暇総合予算", "航空券・ホテル・食費・現地交通・予備費をまとめて計算します。"],
+    ko: ["여행·휴가 종합 예산", "항공권, 숙박, 식비, 현지 교통, 예비비를 한눈에 계산합니다."],
   },
   "flight-duration": {
     es: ["Duración real de vuelo", "Calcula horas reales y desfase horario entre zonas UTC de salida y llegada."],
@@ -456,6 +493,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Время полёта по часовым поясам", "Точная длительность перелёта и разница UTC между вылетом и прилётом."],
     hi: ["उड़ान समय व टाइम ज़ोन अंतर", "प्रस्थान व आगमन UTC ज़ोन से वास्तविक उड़ान घंटे निकालें।"],
     ja: ["時差対応フライト時間計算", "出発・到着UTC時差を考慮した実飛行時間と時差ボケ幅を算出。"],
+    ko: ["시차 반영 비행시간 계산", "출발·도착 UTC 시차를 고려한 실제 비행시간과 시차 폭을 구합니다."],
   },
   "flight-layover": {
     es: ["Margen de escala de vuelo", "Comprueba si tu conexión deja tiempo tras aduana, seguridad y puerta."],
@@ -468,6 +506,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Запас времени на пересадке", "Проверка, хватит ли времени после таможни, досмотра и пути к гейту."],
     hi: ["फ़्लाइट लेओवर व कनेक्शन मार्जिन", "कस्टम, सुरक्षा और गेट ट्रांज़िट के बाद पर्याप्त समय जाँचें।"],
     ja: ["乗り継ぎ時間・余裕チェック", "入国審査・保安検査・移動後の乗り継ぎ余裕を確認します。"],
+    ko: ["경유 시간·환승 여유 체크", "입국 심사, 보안 검색, 이동 시간을 반영해 환승 여유를 확인합니다."],
   },
   "passport-validity": {
     es: ["Validez de pasaporte (6 meses)", "Comprueba los días restantes al regreso frente a reglas de 3 o 6 meses."],
@@ -480,6 +519,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Срок действия паспорта (6 мес.)", "Проверка остатка дней на дату возврата по правилам 3 и 6 месяцев."],
     hi: ["पासपोर्ट 6-माह वैधता जाँच", "वापसी तिथि पर 3 या 6 माह प्रवेश नियम के अनुसार शेष दिन देखें।"],
     ja: ["パスポート6ヶ月残存チェック", "帰国日時点の残存日数が3・6ヶ月規定を満たすか確認します。"],
+    ko: ["여권 6개월 유효기간 확인", "귀국일 기준 잔여 기간이 3·6개월 규정을 충족하는지 확인합니다."],
   },
   "visa-stay-days": {
     es: ["Días de estancia y visado Schengen", "Cuenta días inclusivos y estancias previas frente al límite de 90 días."],
@@ -492,6 +532,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Дни пребывания по визе / Шенген", "Подсчёт дней поездки и прошлых визитов в лимите 90 дней."],
     hi: ["वीज़ा ठहराव अवधि व सीमा", "शेंगेन 90-दिन या वीज़ा सीमा के मुकाबले कुल दिन गिनें।"],
     ja: ["ビザ・シェンゲン滞在日数", "過去滞在を含めて90日上限に対する残り滞在日数を計算。"],
+    ko: ["비자·솅겐 체류 일수 계산", "과거 체류 기록을 포함해 90일 한도 대비 남은 일수를 계산합니다."],
   },
   "hotel-comparison": {
     es: ["Comparador de hoteles y tasas", "Compara dos estancias tras tarifa nocturna, impuestos y tasas de resort."],
@@ -504,6 +545,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Сравнение отелей и сборов", "Сравнение двух вариантов с учётом налога, курортного сбора и уборки."],
     hi: ["होटल मूल्य व रिसॉर्ट शुल्क तुलना", "रात का किराया, सिटी टैक्स और अतिरिक्त शुल्क सहित दो होटल तुलना।"],
     ja: ["ホテル総額・リゾート税比較", "宿泊料・宿泊税・固定清掃費を含めて2軒を横並び比較します。"],
+    ko: ["호텔 총요금·리조트세 비교", "객실료, 숙박세, 청소비까지 포함해 두 숙소를 나란히 비교합니다."],
   },
   "car-rental-cost": {
     es: ["Costo total de alquiler de coche", "Calcula tarifa diaria, seguro CDW, conductor extra y tasa de aeropuerto."],
@@ -516,6 +558,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Полная цена аренды авто", "Суточная ставка, страховка CDW, доп. водитель и сбор аэропорта."],
     hi: ["कार किराया कुल लागत", "दैनिक दर, CDW बीमा, अतिरिक्त ड्राइवर व एयरपोर्ट शुल्क जोड़ें।"],
     ja: ["レンタカー総額計算", "日額料金・CDW保険・追加運転手・空港使用料を合算します。"],
+    ko: ["렌터카 총비용 계산", "일일 요금, CDW 보험, 추가 운전자, 공항 이용료를 합산합니다."],
   },
   "baggage-allowance": {
     es: ["Equipaje y exceso de peso", "Comprueba peso total de maleta y cabina y estima cargos por sobrepeso."],
@@ -528,6 +571,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Норма багажа и перевес", "Сравнение веса чемоданов с лимитом авиакомпании и цена перевеса."],
     hi: ["एयरलाइन बैगेज व ओवरवेट शुल्क", "चेक-इन व केबिन वजन की सीमा जाँचें और अतिरिक्त शुल्क जानें।"],
     ja: ["手荷物重量・超過料金計算", "預け入れと機内持込の合計重量・超過料金を判定します。"],
+    ko: ["수하물 무게·초과 요금 계산", "위탁 및 기내 수하물 총 무게와 초과 수수료를 판정합니다."],
   },
   "esim-data-planner": {
     es: ["Planificador de datos eSIM de viaje", "Estima los GB necesarios para mapas, redes, mensajes y video."],
@@ -540,6 +584,7 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Планировщик трафика eSIM", "Оценка нужных ГБ для карт, соцсетей, мессенджеров и видео."],
     hi: ["यात्रा eSIM डेटा प्लानर", "मैप्स, सोशल मीडिया, संदेश और वीडियो हेतु आवश्यक GB जानें।"],
     ja: ["旅行eSIMデータ容量計算", "地図・SNS・連絡・動画利用に必要なGB数を試算します。"],
+    ko: ["해외 여행 eSIM 데이터 계산", "지도, SNS, 메신저, 영상 사용량으로 필요한 GB 용량을 추정합니다."],
   },
   "customs-duty": {
     es: ["Aranceles de aduana e IVA importación", "Calcula saldo sujeto a impuestos sobre franquicia, arancel e IVA."],
@@ -552,5 +597,6 @@ export const CALC_EXTRA_B: Record<string, CalcTuple> = {
     ru: ["Таможенная пошлина и НДС", "Расчёт облагаемой суммы сверх лимита, пошлины и ввозного НДС."],
     hi: ["सीमा शुल्क व आयात VAT", "व्यक्तिगत छूट के ऊपर कर योग्य राशि, टैरिफ और VAT निकालें।"],
     ja: ["関税・輸入消費税計算", "免税枠超過額に対する関税と輸入消費税を算出します。"],
+    ko: ["관세·수입 부가세 계산", "면세 한도 초과 금액에 대한 관세와 수입 부가세를 산출합니다."],
   },
 };

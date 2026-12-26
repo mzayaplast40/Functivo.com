@@ -46,6 +46,10 @@ export const TOP_DEMAND_BATCH2_CALC: Record<string, CalcTuple> = {
       "最大公約数・最小公倍数・素因数分解",
       "任意の正の整数セットから最大公約数（GCD）、最小公倍数（LCM）、素因数分解、約数の個数と総和を算出します。",
     ],
+    ko: [
+      "최대공약수·최소공배수·소인수분해",
+      "임의의 양의 정수 집합에서 최대공약수(GCD), 최소공배수(LCM), 소인수분해, 약수의 개수와 총합을 계산합니다.",
+    ],
   },
   "calories-burned-met": {
     es: [
@@ -87,6 +91,10 @@ export const TOP_DEMAND_BATCH2_CALC: Record<string, CalcTuple> = {
     ja: [
       "運動消費カロリー計算（METs法）",
       "公式METs値を用いてウォーキング、ランニング、サイクリング、水泳、筋トレ、HIITの総・正味消費カロリーを算出します。",
+    ],
+    ko: [
+      "운동 소모 칼로리 계산(METs법)",
+      "공식 METs 수치를 이용해 걷기, 달리기, 자전거, 수영, 근력 운동, HIIT의 총/순 소모 칼로리를 계산합니다.",
     ],
   },
   "roof-pitch-shingles": {
@@ -130,6 +138,10 @@ export const TOP_DEMAND_BATCH2_CALC: Record<string, CalcTuple> = {
       "屋根勾配・垂木長・屋根材計算",
       "建物寸法から屋根角度、勾配係数、垂木長さ、実面積、屋根材バンドル数、下葺き材ロール数と概算費用を算出します。",
     ],
+    ko: [
+      "지붕 경사·서까래 길이·지붕재 계산",
+      "건물 치수로 지붕 각도, 경사 계수, 서까래 길이, 실면적, 슁글 번들 수, 방수 시트 롤 수와 예상 비용을 계산합니다.",
+    ],
   },
   "auto-lease-vs-buy": {
     es: [
@@ -171,6 +183,10 @@ export const TOP_DEMAND_BATCH2_CALC: Record<string, CalcTuple> = {
     ja: [
       "カーリース vs 購入 比較計算",
       "頭金・税金・残価率・金利・期末資産価値を考慮し、同一期間でのカーリースとローン購入の実質コストを比較します。",
+    ],
+    ko: [
+      "자동차 리스 vs 구매 비교 계산",
+      "선수금·세금·잔존가치율·금리·만기 자산 가치를 반영해 동일 기간 리스와 할부 구매의 실질 비용을 비교합니다.",
     ],
   },
 };
@@ -406,6 +422,29 @@ export const TOP_DEMAND_BATCH2_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     lbLoanApr: "ローン年利 (%)",
     lbLoanTerm: "ローン期間（か月）",
   },
+  ko: {
+    glNumbers: "정수 (쉼표 구분)",
+    cbActivity: "운동 종류",
+    cbWeightKg: "체중 (kg)",
+    cbDurationMin: "운동 시간 (분)",
+    cbDistanceKm: "거리 (km · 0=시간 기준)",
+    cbSpeedKmh: "속도 (km/h · 0=자동)",
+    cbSessionsWeek: "주간 횟수",
+    rpLength: "건물 길이 (m)",
+    rpWidth: "건물 폭·스팬 (m)",
+    rpRise: "경사 상승 (12당)",
+    rpOverhang: "한쪽 처마 길이 (m)",
+    rpWaste: "여유율 (%)",
+    rpCostPerSqm: "1m²당 단가",
+    lbPrice: "차량 가격",
+    lbDown: "선수금",
+    lbTaxPct: "세금 (%)",
+    lbLeaseTerm: "비교 기간 (개월)",
+    lbResidualPct: "만기 잔가율 (%)",
+    lbLeaseApr: "리스 환산 연리 (%)",
+    lbLoanApr: "할부 연리 (%)",
+    lbLoanTerm: "할부 기간 (개월)",
+  },
 };
 
 export const TOP_DEMAND_BATCH2_SCHEDULE_AR: Record<string, string> = {
@@ -430,24 +469,24 @@ export const TOP_DEMAND_BATCH2_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH2_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Integer: { es: "Entero", fr: "Entier", de: "Zahl", pt: "Inteiro", "pt-pt": "Inteiro", tr: "Tam Sayı", zh: "整数", ru: "Число", hi: "पूर्णांक", ja: "整数" },
-  "Prime Factorization": { es: "Factores primos", fr: "Facteurs premiers", de: "Primfaktoren", pt: "Fatores primos", "pt-pt": "Fatores primos", tr: "Asal Çarpanlar", zh: "质因数分解", ru: "Множители", hi: "अभाज्य गुणनखंड", ja: "素因数分解" },
-  "Divisors Count": { es: "N.º divisores", fr: "Nb diviseurs", de: "Teileranzahl", pt: "Qtd. divisores", "pt-pt": "N.º divisores", tr: "Bölen Sayısı", zh: "因数个数", ru: "Кол-во делит.", hi: "भाजक संख्या", ja: "約数個数" },
-  "Sum of Divisors": { es: "Suma divisores", fr: "Somme diviseurs", de: "Teilersumme", pt: "Soma divisores", "pt-pt": "Soma divisores", tr: "Bölen Toplamı", zh: "因数之和", ru: "Сумма делит.", hi: "भाजक योग", ja: "約数総和" },
-  Type: { es: "Tipo", fr: "Type", de: "Typ", pt: "Tipo", "pt-pt": "Tipo", tr: "Tür", zh: "类型", ru: "Тип", hi: "प्रकार", ja: "種別" },
-  Activity: { es: "Actividad", fr: "Activité", de: "Aktivität", pt: "Atividade", "pt-pt": "Atividade", tr: "Aktivite", zh: "项目", ru: "Активность", hi: "गतिविधि", ja: "運動" },
-  MET: { es: "MET", fr: "MET", de: "MET", pt: "MET", "pt-pt": "MET", tr: "MET", zh: "MET", ru: "MET", hi: "MET", ja: "METs" },
-  "Per Session": { es: "Por sesión", fr: "Par séance", de: "Pro Einheit", pt: "Por sessão", "pt-pt": "Por sessão", tr: "Seans Başı", zh: "单次消耗", ru: "За сеанс", hi: "प्रति सत्र", ja: "1回あたり" },
-  "Per Week": { es: "Por semana", fr: "Par semaine", de: "Pro Woche", pt: "Por semana", "pt-pt": "Por semana", tr: "Haftalık", zh: "每周总耗", ru: "В неделю", hi: "साप्ताहिक", ja: "週合計" },
-  "Pitch Ratio": { es: "Pendiente", fr: "Pente", de: "Steigung", pt: "Inclinação", "pt-pt": "Inclinação", tr: "Eğim Oranı", zh: "坡比", ru: "Уклон", hi: "ढलान अनुपात", ja: "勾配比" },
-  Angle: { es: "Ángulo", fr: "Angle", de: "Winkel", pt: "Ângulo", "pt-pt": "Ângulo", tr: "Açı", zh: "角度", ru: "Угол", hi: "कोण", ja: "角度" },
-  Multiplier: { es: "Factor", fr: "Coefficient", de: "Faktor", pt: "Fator", "pt-pt": "Fator", tr: "Çarpan", zh: "系数", ru: "Коэф.", hi: "गुणक", ja: "係数" },
-  "Total Area": { es: "Área total", fr: "Surface totale", de: "Gesamtfläche", pt: "Área total", "pt-pt": "Área total", tr: "Toplam Alan", zh: "总面积", ru: "Площадь", hi: "कुल क्षेत्र", ja: "総面積" },
-  Bundles: { es: "Paquetes", fr: "Paquets", de: "Pakete", pt: "Pacotes", "pt-pt": "Embalagens", tr: "Paket", zh: "捆数", ru: "Упаковки", hi: "बंडल", ja: "バンドル" },
-  "Comparison Item": { es: "Concepto", fr: "Élément", de: "Position", pt: "Item", "pt-pt": "Item", tr: "Kalem", zh: "对比项", ru: "Показатель", hi: "तुलना मद", ja: "比較項目" },
-  "Lease Option": { es: "Leasing", fr: "Leasing", de: "Leasing", pt: "Leasing", "pt-pt": "Leasing", tr: "Leasing", zh: "租赁方案", ru: "Лизинг", hi: "लीज़ विकल्प", ja: "リース" },
-  "Buy Option": { es: "Compra", fr: "Achat", de: "Kauf", pt: "Compra", "pt-pt": "Compra", tr: "Satın Alma", zh: "购买方案", ru: "Покупка", hi: "ख़रीद विकल्प", ja: "購入" },
-  Difference: { es: "Diferencia", fr: "Écart", de: "Differenz", pt: "Diferença", "pt-pt": "Diferença", tr: "Fark", zh: "差额", ru: "Разница", hi: "अंतर", ja: "差額" },
+  Integer: { es: "Entero", fr: "Entier", de: "Zahl", pt: "Inteiro", "pt-pt": "Inteiro", tr: "Tam Sayı", zh: "整数", ru: "Число", hi: "पूर्णांक", ja: "整数", ko: "정수" },
+  "Prime Factorization": { es: "Factores primos", fr: "Facteurs premiers", de: "Primfaktoren", pt: "Fatores primos", "pt-pt": "Fatores primos", tr: "Asal Çarpanlar", zh: "质因数分解", ru: "Множители", hi: "अभाज्य गुणनखंड", ja: "素因数分解", ko: "소인수분해" },
+  "Divisors Count": { es: "N.º divisores", fr: "Nb diviseurs", de: "Teileranzahl", pt: "Qtd. divisores", "pt-pt": "N.º divisores", tr: "Bölen Sayısı", zh: "因数个数", ru: "Кол-во делит.", hi: "भाजक संख्या", ja: "約数個数", ko: "약수 개수" },
+  "Sum of Divisors": { es: "Suma divisores", fr: "Somme diviseurs", de: "Teilersumme", pt: "Soma divisores", "pt-pt": "Soma divisores", tr: "Bölen Toplamı", zh: "因数之和", ru: "Сумма делит.", hi: "भाजक योग", ja: "約数総和", ko: "약수 총합" },
+  Type: { es: "Tipo", fr: "Type", de: "Typ", pt: "Tipo", "pt-pt": "Tipo", tr: "Tür", zh: "类型", ru: "Тип", hi: "प्रकार", ja: "種別", ko: "유형" },
+  Activity: { es: "Actividad", fr: "Activité", de: "Aktivität", pt: "Atividade", "pt-pt": "Atividade", tr: "Aktivite", zh: "项目", ru: "Активность", hi: "गतिविधि", ja: "運動", ko: "운동" },
+  MET: { es: "MET", fr: "MET", de: "MET", pt: "MET", "pt-pt": "MET", tr: "MET", zh: "MET", ru: "MET", hi: "MET", ja: "METs", ko: "METs" },
+  "Per Session": { es: "Por sesión", fr: "Par séance", de: "Pro Einheit", pt: "Por sessão", "pt-pt": "Por sessão", tr: "Seans Başı", zh: "单次消耗", ru: "За сеанс", hi: "प्रति सत्र", ja: "1回あたり", ko: "1회당" },
+  "Per Week": { es: "Por semana", fr: "Par semaine", de: "Pro Woche", pt: "Por semana", "pt-pt": "Por semana", tr: "Haftalık", zh: "每周总耗", ru: "В неделю", hi: "साप्ताहिक", ja: "週合計", ko: "주간 합계" },
+  "Pitch Ratio": { es: "Pendiente", fr: "Pente", de: "Steigung", pt: "Inclinação", "pt-pt": "Inclinação", tr: "Eğim Oranı", zh: "坡比", ru: "Уклон", hi: "ढलान अनुपात", ja: "勾配比", ko: "경사비" },
+  Angle: { es: "Ángulo", fr: "Angle", de: "Winkel", pt: "Ângulo", "pt-pt": "Ângulo", tr: "Açı", zh: "角度", ru: "Угол", hi: "कोण", ja: "角度", ko: "각도" },
+  Multiplier: { es: "Factor", fr: "Coefficient", de: "Faktor", pt: "Fator", "pt-pt": "Fator", tr: "Çarpan", zh: "系数", ru: "Коэф.", hi: "गुणक", ja: "係数", ko: "계수" },
+  "Total Area": { es: "Área total", fr: "Surface totale", de: "Gesamtfläche", pt: "Área total", "pt-pt": "Área total", tr: "Toplam Alan", zh: "总面积", ru: "Площадь", hi: "कुल क्षेत्र", ja: "総面積", ko: "총 면적" },
+  Bundles: { es: "Paquetes", fr: "Paquets", de: "Pakete", pt: "Pacotes", "pt-pt": "Embalagens", tr: "Paket", zh: "捆数", ru: "Упаковки", hi: "बंडल", ja: "バンドル", ko: "번들" },
+  "Comparison Item": { es: "Concepto", fr: "Élément", de: "Position", pt: "Item", "pt-pt": "Item", tr: "Kalem", zh: "对比项", ru: "Показатель", hi: "तुलना मद", ja: "比較項目", ko: "비교 항목" },
+  "Lease Option": { es: "Leasing", fr: "Leasing", de: "Leasing", pt: "Leasing", "pt-pt": "Leasing", tr: "Leasing", zh: "租赁方案", ru: "Лизинг", hi: "लीज़ विकल्प", ja: "リース", ko: "리스" },
+  "Buy Option": { es: "Compra", fr: "Achat", de: "Kauf", pt: "Compra", "pt-pt": "Compra", tr: "Satın Alma", zh: "购买方案", ru: "Покупка", hi: "ख़रीद विकल्प", ja: "購入", ko: "구매" },
+  Difference: { es: "Diferencia", fr: "Écart", de: "Differenz", pt: "Diferença", "pt-pt": "Diferença", tr: "Fark", zh: "差额", ru: "Разница", hi: "अंतर", ja: "差額", ko: "차액" },
 };
 
 export const TOP_DEMAND_BATCH2_BREAKDOWN_AR: Record<string, string> = {
@@ -464,14 +503,14 @@ export const TOP_DEMAND_BATCH2_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH2_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Total Divisor Slots": { es: "Total divisores", fr: "Total diviseurs", de: "Teiler gesamt", pt: "Total divisores", "pt-pt": "Total divisores", tr: "Toplam Bölen", zh: "因数总数", ru: "Всего делителей", hi: "कुल भाजक", ja: "約数合計" },
-  "Distinct Primes": { es: "Primos distintos", fr: "Premiers distincts", de: "Versch. Primz.", pt: "Primos distintos", "pt-pt": "Primos distintos", tr: "Farklı Asal", zh: "不同质因数", ru: "Уник. простые", hi: "विशिष्ट अभाज्य", ja: "異なる素因数" },
-  "GCD Value": { es: "Valor MCD", fr: "Valeur PGCD", de: "ggT-Wert", pt: "Valor MDC", "pt-pt": "Valor MDC", tr: "EBOB Değeri", zh: "GCD 值", ru: "Знач. НОД", hi: "GCD मान", ja: "GCD 値" },
-  "Active Exercise kcal": { es: "Ejercicio activo", fr: "Exercice actif", de: "Aktive Kalorien", pt: "Exercício ativo", "pt-pt": "Exercício ativo", tr: "Aktif Egzersiz", zh: "运动净耗热量", ru: "Активные ккал", hi: "सक्रिय कैलोरी", ja: "運動正味カロリー" },
-  "Resting Basal kcal": { es: "Metabolismo basal", fr: "Repos basal", de: "Ruheumsatz", pt: "Basal em repouso", "pt-pt": "Basal em repouso", tr: "Dinlenme Kalori", zh: "基础静息热量", ru: "Базовые ккал", hi: "विश्राम कैलोरी", ja: "安静時カロリー" },
-  "Main Roof Area (m²)": { es: "Área base (m²)", fr: "Surface base (m²)", de: "Hauptfläche (m²)", pt: "Área base (m²)", "pt-pt": "Área base (m²)", tr: "Ana Çatı (m²)", zh: "主屋面 (m²)", ru: "Основ. кровля (м²)", hi: "मुख्य छत (m²)", ja: "主屋根面積 (m²)" },
-  "Overhang Area (m²)": { es: "Aleros (m²)", fr: "Débords (m²)", de: "Überstand (m²)", pt: "Beirais (m²)", "pt-pt": "Beirais (m²)", tr: "Saçak (m²)", zh: "挑檐面积 (m²)", ru: "Свесы (м²)", hi: "छज्जा क्षेत्र (m²)", ja: "軒面積 (m²)" },
-  "Waste Allowance (m²)": { es: "Desperdicio (m²)", fr: "Chutes (m²)", de: "Verschnitt (m²)", pt: "Perda (m²)", "pt-pt": "Desperdício (m²)", tr: "Fire (m²)", zh: "损耗面积 (m²)", ru: "Запас (м²)", hi: "वेस्टेज (m²)", ja: "ロス面積 (m²)" },
-  "Lease Net Cost": { es: "Costo neto leasing", fr: "Coût net leasing", de: "Leasing-Netto", pt: "Custo líq. leasing", "pt-pt": "Custo líq. leasing", tr: "Leasing Net Maliyet", zh: "租赁净成本", ru: "Лизинг (нетто)", hi: "लीज़ शुद्ध लागत", ja: "リース実質費用" },
-  "Buy Net Cost": { es: "Costo neto compra", fr: "Coût net achat", de: "Kauf-Netto", pt: "Custo líq. compra", "pt-pt": "Custo líq. compra", tr: "Satın Alma Net", zh: "购买净成本", ru: "Покупка (нетто)", hi: "ख़रीद शुद्ध लागत", ja: "購入実質費用" },
+  "Total Divisor Slots": { es: "Total divisores", fr: "Total diviseurs", de: "Teiler gesamt", pt: "Total divisores", "pt-pt": "Total divisores", tr: "Toplam Bölen", zh: "因数总数", ru: "Всего делителей", hi: "कुल भाजक", ja: "約数合計", ko: "약수 합계" },
+  "Distinct Primes": { es: "Primos distintos", fr: "Premiers distincts", de: "Versch. Primz.", pt: "Primos distintos", "pt-pt": "Primos distintos", tr: "Farklı Asal", zh: "不同质因数", ru: "Уник. простые", hi: "विशिष्ट अभाज्य", ja: "異なる素因数", ko: "서로 다른 소인수" },
+  "GCD Value": { es: "Valor MCD", fr: "Valeur PGCD", de: "ggT-Wert", pt: "Valor MDC", "pt-pt": "Valor MDC", tr: "EBOB Değeri", zh: "GCD 值", ru: "Знач. НОД", hi: "GCD मान", ja: "GCD 値", ko: "GCD 값" },
+  "Active Exercise kcal": { es: "Ejercicio activo", fr: "Exercice actif", de: "Aktive Kalorien", pt: "Exercício ativo", "pt-pt": "Exercício ativo", tr: "Aktif Egzersiz", zh: "运动净耗热量", ru: "Активные ккал", hi: "सक्रिय कैलोरी", ja: "運動正味カロリー", ko: "운동 순 칼로리" },
+  "Resting Basal kcal": { es: "Metabolismo basal", fr: "Repos basal", de: "Ruheumsatz", pt: "Basal em repouso", "pt-pt": "Basal em repouso", tr: "Dinlenme Kalori", zh: "基础静息热量", ru: "Базовые ккал", hi: "विश्राम कैलोरी", ja: "安静時カロリー", ko: "안정 기초 칼로리" },
+  "Main Roof Area (m²)": { es: "Área base (m²)", fr: "Surface base (m²)", de: "Hauptfläche (m²)", pt: "Área base (m²)", "pt-pt": "Área base (m²)", tr: "Ana Çatı (m²)", zh: "主屋面 (m²)", ru: "Основ. кровля (м²)", hi: "मुख्य छत (m²)", ja: "主屋根面積 (m²)", ko: "주 지붕 면적 (m²)" },
+  "Overhang Area (m²)": { es: "Aleros (m²)", fr: "Débords (m²)", de: "Überstand (m²)", pt: "Beirais (m²)", "pt-pt": "Beirais (m²)", tr: "Saçak (m²)", zh: "挑檐面积 (m²)", ru: "Свесы (м²)", hi: "छज्जा क्षेत्र (m²)", ja: "軒面積 (m²)", ko: "처마 면적 (m²)" },
+  "Waste Allowance (m²)": { es: "Desperdicio (m²)", fr: "Chutes (m²)", de: "Verschnitt (m²)", pt: "Perda (m²)", "pt-pt": "Desperdício (m²)", tr: "Fire (m²)", zh: "损耗面积 (m²)", ru: "Запас (м²)", hi: "वेस्टेज (m²)", ja: "ロス面積 (m²)", ko: "여유 면적 (m²)" },
+  "Lease Net Cost": { es: "Costo neto leasing", fr: "Coût net leasing", de: "Leasing-Netto", pt: "Custo líq. leasing", "pt-pt": "Custo líq. leasing", tr: "Leasing Net Maliyet", zh: "租赁净成本", ru: "Лизинг (нетто)", hi: "लीज़ शुद्ध लागत", ja: "リース実質費用", ko: "리스 실질 비용" },
+  "Buy Net Cost": { es: "Costo neto compra", fr: "Coût net achat", de: "Kauf-Netto", pt: "Custo líq. compra", "pt-pt": "Custo líq. compra", tr: "Satın Alma Net", zh: "购买净成本", ru: "Покупка (нетто)", hi: "ख़रीद शुद्ध लागत", ja: "購入実質費用", ko: "구매 실질 비용" },
 };

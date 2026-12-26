@@ -110,6 +110,13 @@ export const MATH_GAMES_STAGE11_META: Partial<Record<LocaleCode, Record<string, 
     "inequalities-number-line": { title: "数直線の不等式", category: "算数ゲーム", description: "白丸・黒丸と矢印の向きから不等式を選ぼう。" },
     "coordinate-plane-slope-finder": { title: "座標平面と傾きハンター", category: "算数ゲーム", description: "4つの象限の座標と直線の傾きを求めよう。" },
   },
+  ko: {
+    "combining-like-terms": { title: "동류항 정리하기", category: "수학 게임", description: "같은 문자의 항을 모아 식을 간단히 정리하세요." },
+    "one-step-equations-balance": { title: "1단계 방정식 저울", category: "수학 게임", description: "저울의 평형을 이용해 x의 값을 구하세요." },
+    "multi-step-equations-solver": { title: "다단계 방정식 챌린지", category: "수학 게임", description: "힌트를 활용해 단계적으로 x를 풀어내세요." },
+    "inequalities-number-line": { title: "수직선 부등식", category: "수학 게임", description: "빈 동그라미·색칠한 점과 화살표 방향으로 부등식을 고르세요." },
+    "coordinate-plane-slope-finder": { title: "좌표평면과 기울기 헌터", category: "수학 게임", description: "4개 사분면의 좌표와 직선의 기울기를 구하세요." },
+  },
 };
 
 export interface MathGamesStage11Ui {
@@ -308,5 +315,20 @@ export const MATH_GAMES_STAGE11_UI: Record<LocaleCode, MathGamesStage11Ui> = {
     coordPromptSlope: "2点を通る直線の傾き (m = rise / run) は？",
     correctMsg: "ぴったり正解！すごい！",
     tryAgainMsg: "符号や逆算をもう一度見直そう。",
+  },
+  ko: {
+    stage11BannerTitle: "수학 게임 — 단계 1–11 (55종 공개)",
+    stage11BannerSub: "단계 11 신규: 동류항, 방정식, 부등식, 좌표와 기울기 헌터.",
+    cltPrompt: "동류항을 모아 간단히 하세요:",
+    eq1Prompt: "저울을 맞춰 x를 구하세요:",
+    eqMPrompt: "방정식을 풀어 x를 구하세요:",
+    eqHintBtn: "힌트 보기",
+    ineqPrompt: "수직선이 나타내는 부등식은?",
+    ineqOpen: "빈 점 (<, >)",
+    ineqClosed: "색칠한 점 (≤, ≥)",
+    coordPromptPoint: "점의 좌표를 읽으세요:",
+    coordPromptSlope: "두 점을 지나는 직선의 기울기 (m = rise / run)는?",
+    correctMsg: "딱 맞았어요! 최고예요!",
+    tryAgainMsg: "부호나 역연산을 다시 확인해 보세요.",
   },
 };

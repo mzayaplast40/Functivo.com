@@ -423,6 +423,23 @@ const COMPACT_PACKS: Partial<Record<LocaleCode, {
       "percent-change-discounts-shop": { conceptHeading: "ポイント：割引と値上げ", conceptBody: "割引は引き、値上げは元の価格に足します。", ex1L: "$80 - 25% = $60", ex1D: "$20引き。", ex2L: "$50 + 20% = $60", ex2D: "$10アップ。" },
     },
   },
+  ko: {
+    howToHeading: "게임 방법",
+    examplesHeading: "예제",
+    faqHeading: "자주 묻는 질문",
+    howToSteps: ["위의 목표를 읽으세요.", "격자·막대·선택지를 조작하세요.", "정답을 확인하세요.", "5문제를 풀어 별 3개에 도전하세요."],
+    faq1Q: "오프라인에서도 되나요?",
+    faq1A: "네, 브라우저 안에서 로컬로 작동합니다.",
+    faq2Q: "난이도를 고를 수 있나요?",
+    faq2A: "네, 쉬움·보통·어려움 3단계입니다.",
+    games: {
+      "decimals-grid-rounding": { conceptHeading: "포인트: 소수와 반올림", conceptBody: "100칸 격자에서 한 줄은 0.1, 한 칸은 0.01입니다.", ex1L: "0.45 ≈ 0.5", ex1D: "5 이상은 올림.", ex2L: "0.32 ≈ 0.3", ex2D: "4 이하는 버림." },
+      "fractions-decimals-percents-match": { conceptHeading: "포인트: 3가지 변환", conceptBody: "분수·소수·백분율은 같은 값을 나타냅니다.", ex1L: "3/4 = 0.75 = 75%", ex1D: "3÷4=0.75.", ex2L: "1/5 = 0.2 = 20%", ex2D: "100분의 20." },
+      "ratios-proportions-balance": { conceptHeading: "포인트: 같은 비율", conceptBody: "양쪽에 같은 배수를 적용하면 저울이 평형을 이룹니다.", ex1L: "2:3 = 6:9", ex1D: "3배.", ex2L: "4:5 = 16:20", ex2D: "4배." },
+      "percent-of-a-number-hunt": { conceptHeading: "포인트: 비율 계산", conceptBody: "10%·25%·50% 기준 막대로 쉽게 계산하세요.", ex1L: "80의 25% = 20", ex1D: "4분의 1.", ex2L: "250의 10% = 25", ex2D: "10으로 나누기." },
+      "percent-change-discounts-shop": { conceptHeading: "포인트: 할인과 인상", conceptBody: "할인은 빼고 인상은 원래 가격에 더합니다.", ex1L: "$80 - 25% = $60", ex1D: "$20 할인.", ex2L: "$50 + 20% = $60", ex2D: "$10 인상." },
+    },
+  },
 };
 
 export function getMathGameStage6Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {

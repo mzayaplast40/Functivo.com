@@ -46,6 +46,10 @@ export const CONSTRUCTION_EXTRA_CALC: Record<string, CalcTuple> = {
       "ペンキ・壁紙必要量＆費用計算",
       "部屋寸法・塗り回数・天井・開口部控除から塗料L・缶数・壁紙ロール数と費用を算出。",
     ],
+    ko: [
+      "페인트·벽지 소요량 및 비용 계산기",
+      "방 치수, 도장 횟수, 천장 및 개구부 공제를 반영해 페인트 리터·통 수·벽지 롤 수·비용을 계산합니다.",
+    ],
   },
   "rebar-steel-weight": {
     es: [
@@ -87,6 +91,10 @@ export const CONSTRUCTION_EXTRA_CALC: Record<string, CalcTuple> = {
     ja: [
       "鉄筋・鋼板重量＆コスト計算",
       "径/板厚・長さ・本数・ロス率から鉄筋や鋼板の重量(kg/トン)と材料費を算出。",
+    ],
+    ko: [
+      "철근·강판 중량 및 비용 계산기",
+      "직경/두께, 길이, 수량, 로스율을 기준으로 철근과 강판 중량(kg/톤) 및 총 재료비를 계산합니다.",
     ],
   },
 };
@@ -272,6 +280,24 @@ export const CONSTRUCTION_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string,
     plateThicknessMm: "板厚 (mm)",
     steelPricePerTon: "1トン単価",
   },
+  ko: {
+    roomLength: "방 길이 (m)",
+    roomWidth: "방 너비 (m)",
+    wallHeight: "벽 높이 (m)",
+    includeCeiling: "천장 포함",
+    doorsCount: "문 개수 (개당 1.9 m²)",
+    windowsCount: "창문 개수 (개당 1.5 m²)",
+    coverageM2PerL: "도포 면적 (m² / L)",
+    wastePct: "로스 / 여유율 (%)",
+    paintPricePerL: "리터당 단가",
+    steelMode: "강재 유형",
+    barDiameterMm: "철근 직경 (mm)",
+    barLengthM: "단위 길이 (m)",
+    barCount: "수량 (본 / 매)",
+    plateWidthM: "강판 너비 (m)",
+    plateThicknessMm: "강판 두께 (mm)",
+    steelPricePerTon: "톤당 단가",
+  },
 };
 
 export const CONSTRUCTION_EXTRA_SCHEDULE_AR: Record<string, string> = {
@@ -290,18 +316,18 @@ export const CONSTRUCTION_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const CONSTRUCTION_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Coats: { es: "Manos", fr: "Couches", de: "Anstriche", pt: "Demãos", "pt-pt": "Demãos", tr: "Kat", zh: "遍数", ru: "Слои", hi: "कोट", ja: "回数" },
-  Liters: { es: "Litros", fr: "Litres", de: "Liter", pt: "Litros", "pt-pt": "Litros", tr: "Litre", zh: "升", ru: "Литры", hi: "लीटर", ja: "L" },
-  "US Gallons": { es: "Galones EE. UU.", fr: "Gallons US", de: "US-Gallonen", pt: "Galões EUA", "pt-pt": "Galões EUA", tr: "ABD Galonu", zh: "美制加仑", ru: "Галлоны США", hi: "US गैलन", ja: "USガロン" },
-  "4L Cans": { es: "Botes 4 L", fr: "Pots 4 L", de: "4-L-Eimer", pt: "Latas 4 L", "pt-pt": "Latas 4 L", tr: "4 L Kutu", zh: "4L 桶", ru: "Банки 4 л", hi: "4L डिब्बे", ja: "4L缶" },
-  "Total Cost": { es: "Costo total", fr: "Coût total", de: "Gesamtkosten", pt: "Custo total", "pt-pt": "Custo total", tr: "Toplam Tutar", zh: "总成本", ru: "Итого цена", hi: "कुल लागत", ja: "総額" },
-  Diameter: { es: "Diámetro", fr: "Diamètre", de: "Durchmesser", pt: "Diâmetro", "pt-pt": "Diâmetro", tr: "Çap", zh: "直径", ru: "Диаметр", hi: "व्यास", ja: "径" },
-  Thickness: { es: "Espesor", fr: "Épaisseur", de: "Dicke", pt: "Espessura", "pt-pt": "Espessura", tr: "Kalınlık", zh: "厚度", ru: "Толщина", hi: "मोटाई", ja: "板厚" },
-  "kg / m": { es: "kg / m", fr: "kg / m", de: "kg / m", pt: "kg / m", "pt-pt": "kg / m", tr: "kg / m", zh: "kg / m", ru: "кг / м", hi: "kg / m", ja: "kg / m" },
-  "kg / m²": { es: "kg / m²", fr: "kg / m²", de: "kg / m²", pt: "kg / m²", "pt-pt": "kg / m²", tr: "kg / m²", zh: "kg / m²", ru: "кг / м²", hi: "kg / m²", ja: "kg / m²" },
-  "Unit (kg)": { es: "Unidad (kg)", fr: "Pièce (kg)", de: "Stück (kg)", pt: "Peça (kg)", "pt-pt": "Unid. (kg)", tr: "Birim (kg)", zh: "单重 (kg)", ru: "Ед. (кг)", hi: "इकाई (kg)", ja: "単重 (kg)" },
-  "Total (kg)": { es: "Total (kg)", fr: "Total (kg)", de: "Gesamt (kg)", pt: "Total (kg)", "pt-pt": "Total (kg)", tr: "Toplam (kg)", zh: "总重 (kg)", ru: "Всего (кг)", hi: "कुल (kg)", ja: "合計 (kg)" },
-  Tons: { es: "Toneladas", fr: "Tonnes", de: "Tonnen", pt: "Toneladas", "pt-pt": "Toneladas", tr: "Ton", zh: "吨", ru: "Тонны", hi: "टन", ja: "トン" },
+  Coats: { es: "Manos", fr: "Couches", de: "Anstriche", pt: "Demãos", "pt-pt": "Demãos", tr: "Kat", zh: "遍数", ru: "Слои", hi: "कोट", ja: "回数", ko: "도장 횟수" },
+  Liters: { es: "Litros", fr: "Litres", de: "Liter", pt: "Litros", "pt-pt": "Litros", tr: "Litre", zh: "升", ru: "Литры", hi: "लीटर", ja: "L", ko: "리터" },
+  "US Gallons": { es: "Galones EE. UU.", fr: "Gallons US", de: "US-Gallonen", pt: "Galões EUA", "pt-pt": "Galões EUA", tr: "ABD Galonu", zh: "美制加仑", ru: "Галлоны США", hi: "US गैलन", ja: "USガロン", ko: "US 갤런" },
+  "4L Cans": { es: "Botes 4 L", fr: "Pots 4 L", de: "4-L-Eimer", pt: "Latas 4 L", "pt-pt": "Latas 4 L", tr: "4 L Kutu", zh: "4L 桶", ru: "Банки 4 л", hi: "4L डिब्बे", ja: "4L缶", ko: "4L 캔" },
+  "Total Cost": { es: "Costo total", fr: "Coût total", de: "Gesamtkosten", pt: "Custo total", "pt-pt": "Custo total", tr: "Toplam Tutar", zh: "总成本", ru: "Итого цена", hi: "कुल लागत", ja: "総額", ko: "총 비용" },
+  Diameter: { es: "Diámetro", fr: "Diamètre", de: "Durchmesser", pt: "Diâmetro", "pt-pt": "Diâmetro", tr: "Çap", zh: "直径", ru: "Диаметр", hi: "व्यास", ja: "径", ko: "직경" },
+  Thickness: { es: "Espesor", fr: "Épaisseur", de: "Dicke", pt: "Espessura", "pt-pt": "Espessura", tr: "Kalınlık", zh: "厚度", ru: "Толщина", hi: "मोटाई", ja: "板厚", ko: "두께" },
+  "kg / m": { es: "kg / m", fr: "kg / m", de: "kg / m", pt: "kg / m", "pt-pt": "kg / m", tr: "kg / m", zh: "kg / m", ru: "кг / м", hi: "kg / m", ja: "kg / m", ko: "kg / m" },
+  "kg / m²": { es: "kg / m²", fr: "kg / m²", de: "kg / m²", pt: "kg / m²", "pt-pt": "kg / m²", tr: "kg / m²", zh: "kg / m²", ru: "кг / м²", hi: "kg / m²", ja: "kg / m²", ko: "kg / m²" },
+  "Unit (kg)": { es: "Unidad (kg)", fr: "Pièce (kg)", de: "Stück (kg)", pt: "Peça (kg)", "pt-pt": "Unid. (kg)", tr: "Birim (kg)", zh: "单重 (kg)", ru: "Ед. (кг)", hi: "इकाई (kg)", ja: "単重 (kg)", ko: "단위 중량 (kg)" },
+  "Total (kg)": { es: "Total (kg)", fr: "Total (kg)", de: "Gesamt (kg)", pt: "Total (kg)", "pt-pt": "Total (kg)", tr: "Toplam (kg)", zh: "总重 (kg)", ru: "Всего (кг)", hi: "कुल (kg)", ja: "合計 (kg)", ko: "총 중량 (kg)" },
+  Tons: { es: "Toneladas", fr: "Tonnes", de: "Tonnen", pt: "Toneladas", "pt-pt": "Toneladas", tr: "Ton", zh: "吨", ru: "Тонны", hi: "टन", ja: "トン", ko: "톤" },
 };
 
 export const CONSTRUCTION_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -313,9 +339,9 @@ export const CONSTRUCTION_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const CONSTRUCTION_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Net Wall Area": { es: "Pared neta", fr: "Murs nets", de: "Netto-Wandfläche", pt: "Parede líquida", "pt-pt": "Parede líquida", tr: "Net Duvar Alanı", zh: "净墙面面积", ru: "Чистая стена", hi: "शुद्ध दीवार क्षेत्र", ja: "正味壁面積" },
-  "Ceiling Area": { es: "Techo", fr: "Plafond", de: "Deckenfläche", pt: "Teto", "pt-pt": "Teto", tr: "Tavan Alanı", zh: "吊顶面积", ru: "Потолок", hi: "छत क्षेत्र", ja: "天井面積" },
-  "Waste Allowance": { es: "Reserva / merma", fr: "Marge de perte", de: "Verschnitt", pt: "Perda / reserva", "pt-pt": "Desperdício", tr: "Fire Payı", zh: "损耗余量", ru: "Запас", hi: "अपव्यय भत्ता", ja: "ロス予備" },
-  "Openings Deducted": { es: "Huecos descontados", fr: "Ouvertures déduites", de: "Abzüge (Türen/Fenster)", pt: "Vãos descontados", "pt-pt": "Vãos deduzidos", tr: "Düşülen Açıklıklar", zh: "扣除门窗面积", ru: "Вычет проёмов", hi: "घटाए गए खुलें हिस्से", ja: "控除開口部" },
-  "Net Steel Weight": { es: "Peso neto acero", fr: "Poids net acier", de: "Netto-Stahlgewicht", pt: "Peso líquido aço", "pt-pt": "Peso líquido aço", tr: "Net Çelik Ağırlığı", zh: "净钢材重量", ru: "Чистый вес стали", hi: "शुद्ध स्टील वज़न", ja: "正味鋼材重量" },
+  "Net Wall Area": { es: "Pared neta", fr: "Murs nets", de: "Netto-Wandfläche", pt: "Parede líquida", "pt-pt": "Parede líquida", tr: "Net Duvar Alanı", zh: "净墙面面积", ru: "Чистая стена", hi: "शुद्ध दीवार क्षेत्र", ja: "正味壁面積", ko: "순 벽면 면적" },
+  "Ceiling Area": { es: "Techo", fr: "Plafond", de: "Deckenfläche", pt: "Teto", "pt-pt": "Teto", tr: "Tavan Alanı", zh: "吊顶面积", ru: "Потолок", hi: "छत क्षेत्र", ja: "天井面積", ko: "천장 면적" },
+  "Waste Allowance": { es: "Reserva / merma", fr: "Marge de perte", de: "Verschnitt", pt: "Perda / reserva", "pt-pt": "Desperdício", tr: "Fire Payı", zh: "损耗余量", ru: "Запас", hi: "अपव्यय भत्ता", ja: "ロス予備", ko: "로스 여유분" },
+  "Openings Deducted": { es: "Huecos descontados", fr: "Ouvertures déduites", de: "Abzüge (Türen/Fenster)", pt: "Vãos descontados", "pt-pt": "Vãos deduzidos", tr: "Düşülen Açıklıklar", zh: "扣除门窗面积", ru: "Вычет проёмов", hi: "घटाए गए खुलें हिस्से", ja: "控除開口部", ko: "공제 개구부" },
+  "Net Steel Weight": { es: "Peso neto acero", fr: "Poids net acier", de: "Netto-Stahlgewicht", pt: "Peso líquido aço", "pt-pt": "Peso líquido aço", tr: "Net Çelik Ağırlığı", zh: "净钢材重量", ru: "Чистый вес стали", hi: "शुद्ध स्टील वज़न", ja: "正味鋼材重量", ko: "순 강재 중량" },
 };

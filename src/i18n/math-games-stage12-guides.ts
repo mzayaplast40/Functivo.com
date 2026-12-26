@@ -361,6 +361,16 @@ const JA = makePack(
   }
 );
 
+const KO = makePack(
+  { c: "수학 개념", h: "게임 방법", e: "예시", f: "자주 묻는 질문" },
+  {
+    "bar-graphs-line-plots-explorer": { cb: "막대그래프는 크기 비교, 꺾은선그래프는 변화를 보여줍니다.", hs: ["막대 높이를 맞추거나 읽으세요.", "5문제 완료."], ex: [{ label: "A=3, B=7", detail: "차이 4, 합계 10" }], fq: [{ q: "3단계 난이도인가요?", a: "네." }, { q: "범위란?", a: "최댓값 − 최솟값." }] },
+    "mean-median-mode-lab": { cb: "평균·중앙값·최빈값의 특징을 직접 체험하세요.", hs: ["점을 좌우로 이동.", "목표값에 맞추세요."], ex: [{ label: "[2,4,4,6,9]", detail: "평균 5, 중앙값 4, 최빈값 4" }], fq: [{ q: "이상치 영향이 큰 값은?", a: "평균입니다." }, { q: "최빈값이 없을 수도?", a: "네." }] },
+    "probability-spinner-dice": { cb: "확률 = 해당 경우의 수 ÷ 전체 경우의 수.", hs: ["돌림판/주사위 실행.", "기약분수 선택."], ex: [{ label: "3/8", detail: "37.5%" }], fq: [{ q: "약분하나요?", a: "네." }, { q: "실제 시뮬레이션?", a: "네." }] },
+    "permutations-combinations-vault": { cb: "순서가 중요하면 nPr, 중요하지 않으면 nCr.", hs: ["차이를 구분해 계산.", "금고 5개 열기."], ex: [{ label: "4P3", detail: "24" }, { label: "5C2", detail: "10" }], fq: [{ q: "0!은?", a: "1입니다." }, { q: "문제 수는?", a: "5문제." }] },
+    "unit-circle-trigonometry-explorer": { cb: "단위원 위의 점은 (cos θ, sin θ)입니다.", hs: ["각도를 이동.", "정확한 값 선택."], ex: [{ label: "45°", detail: "sin=cos=√2/2" }], fq: [{ q: "sin²+cos²=?", a: "1입니다." }, { q: "tan 90°는?", a: "정의되지 않습니다." }] },
+  });
+
 const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
   en: EN,
   ar: AR,
@@ -374,6 +384,7 @@ const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
   ru: RU,
   hi: HI,
   ja: JA,
+  ko: KO,
 };
 
 export function getMathGameStage12Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {

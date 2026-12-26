@@ -16,6 +16,7 @@ export const HEALTH_STAGE10_CALC: Record<string, CalcTuple> = {
     ru: ["Конвертер HbA1c и сахара крови (мг/дл ↔ ммоль/л)", "Перевод между гликированным гемоглобином HbA1c (%), IFCC (ммоль/моль) и средней глюкозой eAG (мг/дл и ммоль/л) по формуле ADAG."],
     hi: ["HbA1c और ब्लड शुगर कन्वर्टर (mg/dL ↔ mmol/L)", "ADA ADAG फ़ॉर्मूले से HbA1c (%), IFCC (mmol/mol) और औसत ग्लूकोज़ (mg/dL व mmol/L) के बीच सटीक रूपांतरण करें।"],
     ja: ["HbA1c・血糖値換算ツール（mg/dL ↔ mmol/L）", "ADAのADAG計算式を用いて、HbA1c（%）・IFCC（mmol/mol）と推定平均血糖（mg/dL・mmol/L）を相互換算します。"],
+    ko: ["HbA1c·혈당 수치 변환기(mg/dL ↔ mmol/L)", "ADA ADAG 공식을 사용해 당화혈색소(HbA1c %), IFCC(mmol/mol)와 추정 평균 혈당(mg/dL·mmol/L)을 상호 변환합니다."],
   },
   "diabetes-risk-basal-insulin": {
     es: ["Riesgo de Diabetes Tipo 2 e Insulina Basal", "Evalúa el riesgo de diabetes tipo 2 con factores clínicos ADA/FINDRISC y muestra un rango educativo de insulina basal (0,1–0,2 U/kg/día) con aviso médico estricto."],
@@ -28,6 +29,7 @@ export const HEALTH_STAGE10_CALC: Record<string, CalcTuple> = {
     ru: ["Риск диабета 2 типа и базальный инсулин", "Оценка риска диабета 2 типа по факторам ADA/FINDRISC и справочный диапазон стартовой дозы базального инсулина (0,1–0,2 Ед/кг/сут) с медпредупреждением."],
     hi: ["टाइप 2 मधुमेह जोखिम व बेसल इंसुलिन अनुमान", "नैदानिक कारकों से टाइप 2 मधुमेह जोखिम का आकलन करें और सख्त चिकित्सा चेतावनी के साथ बेसल इंसुलिन संदर्भ सीमा (0.1–0.2 U/kg/दिन) देखें।"],
     ja: ["2型糖尿病リスク評価・基礎インスリン参考量", "年齢・腹囲・BMI等から2型糖尿病リスクを評価し、医療免責事項付きで体重ベースの基礎インスリン参考範囲（0.1–0.2単位/kg/日）を表示します。"],
+    ko: ["제2형 당뇨 위험도·기초 인슐린 참고량", "연령·허리둘레·BMI 등으로 제2형 당뇨 위험을 평가하고 의료 주의와 함께 체중 기반 기초 인슐린 참고 범위(0.1–0.2 U/kg/일)를 제공합니다."],
   },
   "egfr-kidney-function": {
     es: ["Función Renal eGFR (CKD-EPI 2021)", "Calcula el filtrado glomerular estimado (eGFR) con la ecuación CKD-EPI 2021 (mg/dL o µmol/L), clasifica estadios KDIGO G1–G5 y analiza uACR opcional."],
@@ -40,6 +42,7 @@ export const HEALTH_STAGE10_CALC: Record<string, CalcTuple> = {
     ru: ["Функция почек eGFR (CKD-EPI 2021)", "Расчёт скорости клубочковой фильтрации (СКФ) по формуле CKD-EPI 2021 (мг/дл или мкмоль/л) со стадиями ХБП KDIGO G1–G5 и оценкой uACR."],
     hi: ["किडनी कार्यक्षमता eGFR (CKD-EPI 2021)", "आधिकारिक CKD-EPI 2021 समीकरण (mg/dL या µmol/L) से eGFR निकालें और KDIGO चरण G1–G5 व वैकल्पिक uACR का मूल्यांकन करें।"],
     ja: ["腎機能 eGFR 計算ツール（CKD-EPI 2021）", "CKD-EPI 2021 クレアチニン式（mg/dL・µmol/L対応）でeGFRを算出し、KDIGO病期G1〜G5と任意のuACRを判定します。"],
+    ko: ["신장 기능 eGFR 계산기(CKD-EPI 2021)", "CKD-EPI 2021 크레아티닌 공식(mg/dL·µmol/L)으로 eGFR을 산출하고 KDIGO G1~G5 병기와 선택적 uACR을 판정합니다."],
   },
   "homa-ir-insulin-resistance": {
     es: ["Resistencia a la Insulina (HOMA-IR y QUICKI)", "Evalúa la sensibilidad a la insulina en ayunas mediante HOMA-IR, QUICKI y HOMA-β desde glucosa (mg/dL o mmol/L) e insulina (µU/mL)."],
@@ -52,6 +55,7 @@ export const HEALTH_STAGE10_CALC: Record<string, CalcTuple> = {
     ru: ["Инсулинорезистентность (HOMA-IR и QUICKI)", "Оценка чувствительности к инсулину по индексам HOMA-IR, QUICKI и HOMA-β на основе глюкозы натощак и инсулина (µU/mL)."],
     hi: ["इंसुलिन रेजिस्टेंस (HOMA-IR व QUICKI)", "फास्टिंग ग्लूकोज़ (mg/dL या mmol/L) और इंसुलिन (µU/mL) से HOMA-IR, QUICKI और HOMA-β का आकलन करें।"],
     ja: ["インスリン抵抗性（HOMA-IR・QUICKI）計算", "空腹時血糖（mg/dL・mmol/L）と空腹時インスリン（µU/mL）からHOMA-IR・QUICKI・HOMA-βを算出します。"],
+    ko: ["인슐린 저항성(HOMA-IR·QUICKI) 계산기", "공복 혈당(mg/dL·mmol/L)과 공복 인슐린(µU/mL)으로 HOMA-IR, QUICKI, HOMA-β를 계산합니다."],
   },
 };
 
@@ -186,6 +190,19 @@ export const HEALTH_STAGE10_FIELD_LABELS: Record<ExtraLocale, Record<string, str
     fastingGlucose: "空腹時血糖値",
     fastingInsulin: "空腹時インスリン (µU/mL)",
   },
+  ko: {
+    convMode: "변환 방향",
+    inputVal: "검사 수치",
+    familyHistory: "당뇨병 가족력",
+    highBp: "고혈압 병력",
+    physicalActivity: "매일 30분 이상 운동",
+    scrUnit: "크레아티닌 단위",
+    serumCreatinine: "혈청 크레아티닌 (Scr)",
+    uacrMgG: "요중 ACR (mg/g · 0=생략)",
+    gluUnit: "공복 혈당 단위",
+    fastingGlucose: "공복 혈당 수치",
+    fastingInsulin: "공복 인슐린 (µU/mL)",
+  },
 };
 
 export const HEALTH_STAGE10_METRICS_AR: Record<string, string> = {
@@ -228,18 +245,18 @@ export const HEALTH_STAGE10_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE10_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "HbA1c (%)": { es: "HbA1c (%)", fr: "HbA1c (%)", de: "HbA1c (%)", pt: "HbA1c (%)", "pt-pt": "HbA1c (%)", tr: "HbA1c (%)", zh: "HbA1c (%)", ru: "HbA1c (%)", hi: "HbA1c (%)", ja: "HbA1c (%)" },
-  "eAG (mg/dL)": { es: "eAG (mg/dL)", fr: "eAG (mg/dL)", de: "eAG (mg/dL)", pt: "eAG (mg/dL)", "pt-pt": "eAG (mg/dL)", tr: "eAG (mg/dL)", zh: "平均血糖 (mg/dL)", ru: "eAG (мг/дл)", hi: "eAG (mg/dL)", ja: "eAG (mg/dL)" },
-  "eAG (mmol/L)": { es: "eAG (mmol/L)", fr: "eAG (mmol/L)", de: "eAG (mmol/L)", pt: "eAG (mmol/L)", "pt-pt": "eAG (mmol/L)", tr: "eAG (mmol/L)", zh: "平均血糖 (mmol/L)", ru: "eAG (ммоль/л)", hi: "eAG (mmol/L)", ja: "eAG (mmol/L)" },
-  "IFCC (mmol/mol)": { es: "IFCC (mmol/mol)", fr: "IFCC (mmol/mol)", de: "IFCC (mmol/mol)", pt: "IFCC (mmol/mol)", "pt-pt": "IFCC (mmol/mol)", tr: "IFCC (mmol/mol)", zh: "IFCC (mmol/mol)", ru: "IFCC (ммоль/моль)", hi: "IFCC (mmol/mol)", ja: "IFCC (mmol/mol)" },
-  "Insulin Reference Tier": { es: "Nivel de referencia", fr: "Palier de référence", de: "Referenzstufe", pt: "Nível de referência", "pt-pt": "Nível de referência", tr: "Referans düzeyi", zh: "参考剂量档位", ru: "Справочный уровень", hi: "संदर्भ स्तर", ja: "参考区分" },
-  "Formula (U/kg/day)": { es: "Fórmula (U/kg/día)", fr: "Formule (U/kg/j)", de: "Formel (IE/kg/Tag)", pt: "Fórmula (U/kg/dia)", "pt-pt": "Fórmula (U/kg/dia)", tr: "Formül (Ü/kg/gün)", zh: "公式 (U/kg/天)", ru: "Формула (Ед/кг/сут)", hi: "सूत्र (U/kg/दिन)", ja: "計算式 (単位/kg/日)" },
-  "Est. Daily Dose (Units)": { es: "Dosis diaria est.", fr: "Dose journalière est.", de: "Gesch. Tagesdosis", pt: "Dose diária est.", "pt-pt": "Dose diária est.", tr: "Tahmini günlük doz", zh: "估算日剂量 (U)", ru: "Расч. доза (Ед)", hi: "अनुमानित दैनिक खुराक", ja: "推定1日量 (単位)" },
-  "KDIGO Stage": { es: "Estadio KDIGO", fr: "Stade KDIGO", de: "KDIGO-Stadium", pt: "Estágio KDIGO", "pt-pt": "Estadio KDIGO", tr: "KDIGO Evresi", zh: "KDIGO 分期", ru: "Стадия KDIGO", hi: "KDIGO चरण", ja: "KDIGO 病期" },
-  "eGFR Range": { es: "Rango eGFR", fr: "Plage eGFR", de: "eGFR-Bereich", pt: "Faixa eGFR", "pt-pt": "Intervalo eGFR", tr: "eGFR Aralığı", zh: "eGFR 范围", ru: "Диапазон eGFR", hi: "eGFR सीमा", ja: "eGFR 範囲" },
-  "Clinical Interpretation": { es: "Interpretación clínica", fr: "Interprétation clinique", de: "Klinische Einordnung", pt: "Interpretação clínica", "pt-pt": "Interpretação clínica", tr: "Klinik yorum", zh: "临床说明", ru: "Клиническая оценка", hi: "नैदानिक व्याख्या", ja: "臨床評価" },
-  "Metabolic Index": { es: "Índice metabólico", fr: "Indice métabolique", de: "Stoffwechsel-Index", pt: "Índice metabólico", "pt-pt": "Índice metabólico", tr: "Metabolik indeks", zh: "代谢指标", ru: "Метаболический индекс", hi: "मेटाबोलिक सूचकांक", ja: "代謝指標" },
-  "Reference Band": { es: "Rango de referencia", fr: "Plage de référence", de: "Referenzbereich", pt: "Faixa de referência", "pt-pt": "Intervalo de referência", tr: "Referans aralığı", zh: "参考区间", ru: "Норма", hi: "संदर्भ सीमा", ja: "基準範囲" },
+  "HbA1c (%)": { es: "HbA1c (%)", fr: "HbA1c (%)", de: "HbA1c (%)", pt: "HbA1c (%)", "pt-pt": "HbA1c (%)", tr: "HbA1c (%)", zh: "HbA1c (%)", ru: "HbA1c (%)", hi: "HbA1c (%)", ja: "HbA1c (%)", ko: "HbA1c (%)" },
+  "eAG (mg/dL)": { es: "eAG (mg/dL)", fr: "eAG (mg/dL)", de: "eAG (mg/dL)", pt: "eAG (mg/dL)", "pt-pt": "eAG (mg/dL)", tr: "eAG (mg/dL)", zh: "平均血糖 (mg/dL)", ru: "eAG (мг/дл)", hi: "eAG (mg/dL)", ja: "eAG (mg/dL)", ko: "eAG (mg/dL)" },
+  "eAG (mmol/L)": { es: "eAG (mmol/L)", fr: "eAG (mmol/L)", de: "eAG (mmol/L)", pt: "eAG (mmol/L)", "pt-pt": "eAG (mmol/L)", tr: "eAG (mmol/L)", zh: "平均血糖 (mmol/L)", ru: "eAG (ммоль/л)", hi: "eAG (mmol/L)", ja: "eAG (mmol/L)", ko: "eAG (mmol/L)" },
+  "IFCC (mmol/mol)": { es: "IFCC (mmol/mol)", fr: "IFCC (mmol/mol)", de: "IFCC (mmol/mol)", pt: "IFCC (mmol/mol)", "pt-pt": "IFCC (mmol/mol)", tr: "IFCC (mmol/mol)", zh: "IFCC (mmol/mol)", ru: "IFCC (ммоль/моль)", hi: "IFCC (mmol/mol)", ja: "IFCC (mmol/mol)", ko: "IFCC (mmol/mol)" },
+  "Insulin Reference Tier": { es: "Nivel de referencia", fr: "Palier de référence", de: "Referenzstufe", pt: "Nível de referência", "pt-pt": "Nível de referência", tr: "Referans düzeyi", zh: "参考剂量档位", ru: "Справочный уровень", hi: "संदर्भ स्तर", ja: "参考区分", ko: "인슐린 참고 구분" },
+  "Formula (U/kg/day)": { es: "Fórmula (U/kg/día)", fr: "Formule (U/kg/j)", de: "Formel (IE/kg/Tag)", pt: "Fórmula (U/kg/dia)", "pt-pt": "Fórmula (U/kg/dia)", tr: "Formül (Ü/kg/gün)", zh: "公式 (U/kg/天)", ru: "Формула (Ед/кг/сут)", hi: "सूत्र (U/kg/दिन)", ja: "計算式 (単位/kg/日)", ko: "계산식 (U/kg/일)" },
+  "Est. Daily Dose (Units)": { es: "Dosis diaria est.", fr: "Dose journalière est.", de: "Gesch. Tagesdosis", pt: "Dose diária est.", "pt-pt": "Dose diária est.", tr: "Tahmini günlük doz", zh: "估算日剂量 (U)", ru: "Расч. доза (Ед)", hi: "अनुमानित दैनिक खुराक", ja: "推定1日量 (単位)", ko: "추정 일일 용량 (단위)" },
+  "KDIGO Stage": { es: "Estadio KDIGO", fr: "Stade KDIGO", de: "KDIGO-Stadium", pt: "Estágio KDIGO", "pt-pt": "Estadio KDIGO", tr: "KDIGO Evresi", zh: "KDIGO 分期", ru: "Стадия KDIGO", hi: "KDIGO चरण", ja: "KDIGO 病期", ko: "KDIGO 병기" },
+  "eGFR Range": { es: "Rango eGFR", fr: "Plage eGFR", de: "eGFR-Bereich", pt: "Faixa eGFR", "pt-pt": "Intervalo eGFR", tr: "eGFR Aralığı", zh: "eGFR 范围", ru: "Диапазон eGFR", hi: "eGFR सीमा", ja: "eGFR 範囲", ko: "eGFR 범위" },
+  "Clinical Interpretation": { es: "Interpretación clínica", fr: "Interprétation clinique", de: "Klinische Einordnung", pt: "Interpretação clínica", "pt-pt": "Interpretação clínica", tr: "Klinik yorum", zh: "临床说明", ru: "Клиническая оценка", hi: "नैदानिक व्याख्या", ja: "臨床評価", ko: "임상 해석" },
+  "Metabolic Index": { es: "Índice metabólico", fr: "Indice métabolique", de: "Stoffwechsel-Index", pt: "Índice metabólico", "pt-pt": "Índice metabólico", tr: "Metabolik indeks", zh: "代谢指标", ru: "Метаболический индекс", hi: "मेटाबोलिक सूचकांक", ja: "代謝指標", ko: "대사 지표" },
+  "Reference Band": { es: "Rango de referencia", fr: "Plage de référence", de: "Referenzbereich", pt: "Faixa de referência", "pt-pt": "Intervalo de referência", tr: "Referans aralığı", zh: "参考区间", ru: "Норма", hi: "संदर्भ सीमा", ja: "基準範囲", ko: "기준 범위" },
 };
 
 export const HEALTH_STAGE10_BREAKDOWN_AR: Record<string, string> = {
@@ -251,9 +268,9 @@ export const HEALTH_STAGE10_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE10_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Age & BMI Points": { es: "Edad e IMC", fr: "Âge et IMC", de: "Alter & BMI", pt: "Idade e IMC", "pt-pt": "Idade e IMC", tr: "Yaş ve VKİ", zh: "年龄与BMI分", ru: "Возраст и ИМТ", hi: "आयु और BMI", ja: "年齢・BMI点" },
-  "Waist Risk Points": { es: "Cintura", fr: "Tour de taille", de: "Taillenumfang", pt: "Cintura", "pt-pt": "Cintura", tr: "Bel çevresi", zh: "腰围风险分", ru: "Обхват талии", hi: "कमर माप", ja: "腹囲点" },
-  "Family, BP & Activity": { es: "Familia, PA y actividad", fr: "Famille, TA et activité", de: "Familie, RR & Bewegung", pt: "Família, PA e atividade", "pt-pt": "Família, PA e atividade", tr: "Aile, tansiyon, aktivite", zh: "家族史/血压/运动", ru: "Наслед., АД, активность", hi: "परिवार, बीपी व गतिविधि", ja: "家族歴・血圧・運動" },
-  "LDL (Bad)": { es: "LDL (Malo)", fr: "LDL (Mauvais)", de: "LDL (Schlecht)", pt: "LDL (Ruim)", "pt-pt": "LDL (Mau)", tr: "LDL (Kötü)", zh: "LDL (坏胆固醇)", ru: "ЛПНП (Плохой)", hi: "LDL (खराब)", ja: "LDL (悪玉)" },
-  "Remnant (TG-Rich)": { es: "Remanente (TG)", fr: "Résiduel (TG)", de: "Remnant (TG)", pt: "Remanescente (TG)", "pt-pt": "Remanescente (TG)", tr: "Artık (TG)", zh: "残余胆固醇 (TG)", ru: "Ремнантный (ТГ)", hi: "रेमनेंट (TG)", ja: "レムナント (TG)" },
+  "Age & BMI Points": { es: "Edad e IMC", fr: "Âge et IMC", de: "Alter & BMI", pt: "Idade e IMC", "pt-pt": "Idade e IMC", tr: "Yaş ve VKİ", zh: "年龄与BMI分", ru: "Возраст и ИМТ", hi: "आयु और BMI", ja: "年齢・BMI点", ko: "연령·BMI 점수" },
+  "Waist Risk Points": { es: "Cintura", fr: "Tour de taille", de: "Taillenumfang", pt: "Cintura", "pt-pt": "Cintura", tr: "Bel çevresi", zh: "腰围风险分", ru: "Обхват талии", hi: "कमर माप", ja: "腹囲点", ko: "허리둘레 점수" },
+  "Family, BP & Activity": { es: "Familia, PA y actividad", fr: "Famille, TA et activité", de: "Familie, RR & Bewegung", pt: "Família, PA e atividade", "pt-pt": "Família, PA e atividade", tr: "Aile, tansiyon, aktivite", zh: "家族史/血压/运动", ru: "Наслед., АД, активность", hi: "परिवार, बीपी व गतिविधि", ja: "家族歴・血圧・運動", ko: "가족력·혈압·활동" },
+  "LDL (Bad)": { es: "LDL (Malo)", fr: "LDL (Mauvais)", de: "LDL (Schlecht)", pt: "LDL (Ruim)", "pt-pt": "LDL (Mau)", tr: "LDL (Kötü)", zh: "LDL (坏胆固醇)", ru: "ЛПНП (Плохой)", hi: "LDL (खराब)", ja: "LDL (悪玉)", ko: "LDL (나쁜 콜레스테롤)" },
+  "Remnant (TG-Rich)": { es: "Remanente (TG)", fr: "Résiduel (TG)", de: "Remnant (TG)", pt: "Remanescente (TG)", "pt-pt": "Remanescente (TG)", tr: "Artık (TG)", zh: "残余胆固醇 (TG)", ru: "Ремнантный (ТГ)", hi: "रेमनेंट (TG)", ja: "レムナント (TG)", ko: "렘넌트 (TG)" },
 };

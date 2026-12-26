@@ -16,6 +16,7 @@ export const HEALTH_STAGE12_CALC: Record<string, CalcTuple> = {
     ru: ["Сколько жать и разминочные подходы", "Расчёт рабочего веса, нормативов силы по весу тела и 5-ступенчатой пирамиды разминки по упражнению и уровню."],
     hi: ["मुझे कितना वजन उठाना चाहिए? व वार्म-अप लैडर", "शरीर के वजन, व्यायाम और स्तर के अनुसार सही वर्किंग वेट, 1RM मानक और 5-चरणीय वार्म-अप सेट तालिका जानें।"],
     ja: ["適正ベンチ・スクワット重量＆ウォームアップ計算", "体重・種目・経験レベルから目標メイン重量、1RM基準、バーのみから段階的に上げる5段階ウォームアップ表を算出します。"],
+    ko: ["적정 벤치·스쿼트 중량 및 웜업 계산기", "체중·종목·경력 수준으로 목표 본세트 중량, 1RM 기준 및 빈 바부터 시작하는 5단계 웜업 표를 계산합니다."],
   },
   "dumbbell-weight-calculator": {
     es: ["¿Qué peso de mancuerna usar?", "Encuentra el peso exacto por mancuerna, series y repeticiones según tu peso corporal, ejercicio, nivel y objetivo (fuerza, hipertrofia o resistencia)."],
@@ -28,6 +29,7 @@ export const HEALTH_STAGE12_CALC: Record<string, CalcTuple> = {
     ru: ["Какой вес гантелей выбрать?", "Подбор точного веса на одну гантель, подходов и повторений по весу тела, упражнению, уровню и цели тренировок."],
     hi: ["सही डंबल वजन कैलकुलेटर", "शरीर के वजन, व्यायाम, स्तर और लक्ष्य (ताकत, मसल ग्रोथ या सहनशक्ति) के अनुसार प्रति हाथ सटीक डंबल वजन जानें।"],
     ja: ["適正ダンベル重量・レップ数計算ツール", "体重・種目・経験・目的（筋力・筋肥大・筋持久力）から片手ごとの正確なダンベル重量とセット数を算出します。"],
+    ko: ["적정 덤벨 무게·반복 횟수 계산기", "체중·종목·경력·목적(근력·근비대·근지구력)에 맞춘 한 손 덤벨 무게와 세트 수를 계산합니다."],
   },
   "body-measurements-tracker": {
     es: ["Rastreador Interactivo de Medidas Corporales", "Registra y compara pecho, cintura, cadera, brazo y muslo (cm o pulgadas), calcula % de cambio y evalúa la relación cintura-estatura (WHtR)."],
@@ -40,6 +42,7 @@ export const HEALTH_STAGE12_CALC: Record<string, CalcTuple> = {
     ru: ["Интерактивный трекер замеров тела", "Сравнивайте грудь, талию, бёдра, бицепс и бедро (см или дюймы), отслеживайте % изменений и индекс талия/рост (WHtR)."],
     hi: ["इंटरएक्टिव शरीर माप (Measurements) ट्रैकर", "छाती, कमर, कूल्हे, बांह और जांघ के शुरुआती व वर्तमान माप की तुलना करें, % बदलाव और कमर-ऊंचाई अनुपात (WHtR) जानें।"],
     ja: ["ボディサイズ測定・変化トラッカー", "胸囲・ウエスト・ヒップ・腕囲・太もも周囲の初期値と現在値を比較し、増減率（%）と身長ウエスト比（WHtR）を評価します。"],
+    ko: ["체격 측정·변화 트래커", "가슴·허리·엉덩이·팔·허벅지 초기치와 현재치를 비교해 증감률(%)과 허리-신장 비율(WHtR)을 평가합니다."],
   },
   "training-volume-progressive-overload": {
     es: ["Volumen de Entrenamiento y Sobrecarga Progresiva", "Calcula el volumen por sesión y semanal, compara tus series semanales con el rango óptimo de hipertrofia (10–20) y planifica 6 semanas."],
@@ -52,6 +55,7 @@ export const HEALTH_STAGE12_CALC: Record<string, CalcTuple> = {
     ru: ["Объём тренировок и прогрессивная перегрузка", "Рассчитайте тоннаж за тренировку и неделю, сравните подходы с оптимумом гипертрофии (10–20) и составьте план на 6 недель."],
     hi: ["ट्रेनिंग वॉल्यूम व प्रोग्रेसिव ओवरलोड प्लानर", "सत्र व साप्ताहिक वॉल्यूम लोड निकालें, 10–20 साप्ताहिक सेट के वैज्ञानिक हाइपरट्रॉफी मानक से तुलना करें और 6-सप्ताह का प्लान देखें।"],
     ja: ["トレーニングボリューム＆漸進性過負荷プラン", "1回・週間総負荷量（重量×回数×セット）を算出し、筋肥大最適セット数（週10〜20セット）の判定と6週間計画を作成します。"],
+    ko: ["운동 볼륨 및 점진적 과부하 플랜", "1회·주간 총 볼륨(중량×횟수×세트)을 산출하고 근비대 적정 세트(주 10~20세트) 판정과 6주 계획을 만듭니다."],
   },
 };
 
@@ -326,6 +330,33 @@ export const HEALTH_STAGE12_FIELD_LABELS: Record<ExtraLocale, Record<string, str
     sessionsPerWk: "週あたり頻度",
     targetSetsWk: "週間合計セット数",
   },
+  ko: {
+    weightUnit: "무게 단위",
+    bioSex: "성별",
+    weight: "중량 (kg / lb)",
+    reps: "반복 횟수 (1–12)",
+    bodyWeightVal: "체중",
+    liftType: "복합 운동 종목",
+    expLevel: "운동 경력",
+    dbExercise: "덤벨 종목",
+    dbGoal: "운동 목적",
+    measureUnit: "길이 단위",
+    chestStart: "시작 가슴둘레",
+    chestNow: "현재 가슴둘레",
+    waistStart: "시작 허리둘레",
+    waistNow: "현재 허리둘레",
+    hipsStart: "시작 엉덩이둘레",
+    hipsNow: "현재 엉덩이둘레",
+    armStart: "시작 팔둘레",
+    armNow: "현재 팔둘레",
+    thighStart: "시작 허벅지둘레",
+    thighNow: "현재 허벅지둘레",
+    workingWeightKg: "사용 중량",
+    repsPerSet: "세트당 반복",
+    setsPerWorkout: "1회 세트 수",
+    sessionsPerWk: "주간 운동 횟수",
+    targetSetsWk: "주간 총 세트 수",
+  },
 };
 
 export const HEALTH_STAGE12_METRICS_AR: Record<string, string> = {
@@ -374,24 +405,24 @@ export const HEALTH_STAGE12_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE12_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "% of 1RM": { es: "% de 1RM", fr: "% du 1RM", de: "% des 1RM", pt: "% de 1RM", "pt-pt": "% de 1RM", tr: "% 1RM", zh: "1RM 百分比", ru: "% от 1RM", hi: "1RM का %", ja: "1RM比" },
-  "Target Weight": { es: "Peso objetivo", fr: "Charge cible", de: "Zielgewicht", pt: "Peso alvo", "pt-pt": "Peso alvo", tr: "Hedef ağırlık", zh: "目标重量", ru: "Целевой вес", hi: "लक्ष्य वजन", ja: "目標重量" },
-  "Rep Range": { es: "Repeticiones", fr: "Répétitions", de: "Wiederholungen", pt: "Repetições", "pt-pt": "Repetições", tr: "Tekrar", zh: "次数范围", ru: "Повторы", hi: "रेप्स", ja: "回数" },
-  "Training Purpose": { es: "Objetivo", fr: "Objectif", de: "Trainingsziel", pt: "Objetivo", "pt-pt": "Objetivo", tr: "Amaç", zh: "训练目的", ru: "Цель", hi: "उद्देश्य", ja: "目的" },
-  "Warm-up Stage": { es: "Etapa calentamiento", fr: "Étape échauffement", de: "Aufwärm-Stufe", pt: "Etapa aquecimento", "pt-pt": "Etapa aquecimento", tr: "Isınma aşaması", zh: "热身阶段", ru: "Этап разминки", hi: "वार्म-अप चरण", ja: "ウォームアップ段階" },
-  "Load (% Working)": { es: "Carga (% trabajo)", fr: "Charge (% travail)", de: "Last (% Arbeit)", pt: "Carga (% trabalho)", "pt-pt": "Carga (% trabalho)", tr: "Yük (% çalışma)", zh: "负荷百分比", ru: "Нагрузка (%)", hi: "लोड (%)", ja: "負荷比" },
-  "Sets × Reps": { es: "Series × Reps", fr: "Séries × Réps", de: "Sätze × Wdh", pt: "Séries × Reps", "pt-pt": "Séries × Reps", tr: "Set × Tekrar", zh: "组数 × 次数", ru: "Подх. × Повт.", hi: "सेट × रेप्स", ja: "セット × 回数" },
-  "Rest Time": { es: "Descanso", fr: "Repos", de: "Pause", pt: "Descanso", "pt-pt": "Descanso", tr: "Dinlenme", zh: "组间休息", ru: "Отдых", hi: "आराम", ja: "休憩" },
-  Exercise: { es: "Ejercicio", fr: "Exercice", de: "Übung", pt: "Exercício", "pt-pt": "Exercício", tr: "Egzersiz", zh: "动作", ru: "Упражнение", hi: "व्यायाम", ja: "種目" },
-  "Per Dumbbell": { es: "Por mancuerna", fr: "Par haltère", de: "Pro Hantel", pt: "Por halter", "pt-pt": "Por haltere", tr: "Dambıl başı", zh: "单只重量", ru: "На гантель", hi: "प्रति डंबल", ja: "片手重量" },
-  Focus: { es: "Enfoque", fr: "Cible", de: "Fokus", pt: "Foco", "pt-pt": "Foco", tr: "Odak", zh: "侧重点", ru: "Фокус", hi: "फ़ोकस", ja: "重点" },
-  "Body Site": { es: "Zona corporal", fr: "Zone", de: "Körperstelle", pt: "Medida", "pt-pt": "Zona", tr: "Bölge", zh: "测量部位", ru: "Зона тела", hi: "शरीर हिस्सा", ja: "測定部位" },
-  Baseline: { es: "Inicial", fr: "Initial", de: "Start", pt: "Inicial", "pt-pt": "Inicial", tr: "Başlangıç", zh: "初始值", ru: "Было", hi: "शुरुआती", ja: "初期値" },
-  Current: { es: "Actual", fr: "Actuel", de: "Aktuell", pt: "Atual", "pt-pt": "Atual", tr: "Güncel", zh: "当前值", ru: "Сейчас", hi: "वर्तमान", ja: "現在値" },
-  Change: { es: "Cambio", fr: "Écart", de: "Differenz", pt: "Variação", "pt-pt": "Variação", tr: "Değişim", zh: "变化量", ru: "Изменение", hi: "बदलाव", ja: "変化" },
-  "% Change": { es: "% Cambio", fr: "% Écart", de: "% Diff.", pt: "% Variação", "pt-pt": "% Variação", tr: "% Değişim", zh: "变化率", ru: "% Изм.", hi: "% बदलाव", ja: "変化率" },
-  Week: { es: "Semana", fr: "Semaine", de: "Woche", pt: "Semana", "pt-pt": "Semana", tr: "Hafta", zh: "周次", ru: "Неделя", hi: "सप्ताह", ja: "週" },
-  "Weekly Tonnage": { es: "Tonelaje semanal", fr: "Tonnage hebdo", de: "Wochenvolumen", pt: "Tonelagem semanal", "pt-pt": "Volume semanal", tr: "Haftalık hacim", zh: "每周总容量", ru: "Нед. тоннаж", hi: "साप्ताहिक लोड", ja: "週間総負荷" },
+  "% of 1RM": { es: "% de 1RM", fr: "% du 1RM", de: "% des 1RM", pt: "% de 1RM", "pt-pt": "% de 1RM", tr: "% 1RM", zh: "1RM 百分比", ru: "% от 1RM", hi: "1RM का %", ja: "1RM比", ko: "1RM 비율" },
+  "Target Weight": { es: "Peso objetivo", fr: "Charge cible", de: "Zielgewicht", pt: "Peso alvo", "pt-pt": "Peso alvo", tr: "Hedef ağırlık", zh: "目标重量", ru: "Целевой вес", hi: "लक्ष्य वजन", ja: "目標重量", ko: "목표 중량" },
+  "Rep Range": { es: "Repeticiones", fr: "Répétitions", de: "Wiederholungen", pt: "Repetições", "pt-pt": "Repetições", tr: "Tekrar", zh: "次数范围", ru: "Повторы", hi: "रेप्स", ja: "回数", ko: "반복 범위" },
+  "Training Purpose": { es: "Objetivo", fr: "Objectif", de: "Trainingsziel", pt: "Objetivo", "pt-pt": "Objetivo", tr: "Amaç", zh: "训练目的", ru: "Цель", hi: "उद्देश्य", ja: "目的", ko: "훈련 목적" },
+  "Warm-up Stage": { es: "Etapa calentamiento", fr: "Étape échauffement", de: "Aufwärm-Stufe", pt: "Etapa aquecimento", "pt-pt": "Etapa aquecimento", tr: "Isınma aşaması", zh: "热身阶段", ru: "Этап разминки", hi: "वार्म-अप चरण", ja: "ウォームアップ段階", ko: "웜업 단계" },
+  "Load (% Working)": { es: "Carga (% trabajo)", fr: "Charge (% travail)", de: "Last (% Arbeit)", pt: "Carga (% trabalho)", "pt-pt": "Carga (% trabalho)", tr: "Yük (% çalışma)", zh: "负荷百分比", ru: "Нагрузка (%)", hi: "लोड (%)", ja: "負荷比", ko: "부하 비율" },
+  "Sets × Reps": { es: "Series × Reps", fr: "Séries × Réps", de: "Sätze × Wdh", pt: "Séries × Reps", "pt-pt": "Séries × Reps", tr: "Set × Tekrar", zh: "组数 × 次数", ru: "Подх. × Повт.", hi: "सेट × रेप्स", ja: "セット × 回数", ko: "세트 × 횟수" },
+  "Rest Time": { es: "Descanso", fr: "Repos", de: "Pause", pt: "Descanso", "pt-pt": "Descanso", tr: "Dinlenme", zh: "组间休息", ru: "Отдых", hi: "आराम", ja: "休憩", ko: "휴식 시간" },
+  Exercise: { es: "Ejercicio", fr: "Exercice", de: "Übung", pt: "Exercício", "pt-pt": "Exercício", tr: "Egzersiz", zh: "动作", ru: "Упражнение", hi: "व्यायाम", ja: "種目", ko: "종목" },
+  "Per Dumbbell": { es: "Por mancuerna", fr: "Par haltère", de: "Pro Hantel", pt: "Por halter", "pt-pt": "Por haltere", tr: "Dambıl başı", zh: "单只重量", ru: "На гантель", hi: "प्रति डंबल", ja: "片手重量", ko: "한 손 중량" },
+  Focus: { es: "Enfoque", fr: "Cible", de: "Fokus", pt: "Foco", "pt-pt": "Foco", tr: "Odak", zh: "侧重点", ru: "Фокус", hi: "फ़ोकस", ja: "重点", ko: "집중 부위" },
+  "Body Site": { es: "Zona corporal", fr: "Zone", de: "Körperstelle", pt: "Medida", "pt-pt": "Zona", tr: "Bölge", zh: "测量部位", ru: "Зона тела", hi: "शरीर हिस्सा", ja: "測定部位", ko: "측정 부위" },
+  Baseline: { es: "Inicial", fr: "Initial", de: "Start", pt: "Inicial", "pt-pt": "Inicial", tr: "Başlangıç", zh: "初始值", ru: "Было", hi: "शुरुआती", ja: "初期値", ko: "초기치" },
+  Current: { es: "Actual", fr: "Actuel", de: "Aktuell", pt: "Atual", "pt-pt": "Atual", tr: "Güncel", zh: "当前值", ru: "Сейчас", hi: "वर्तमान", ja: "現在値", ko: "현재치" },
+  Change: { es: "Cambio", fr: "Écart", de: "Differenz", pt: "Variação", "pt-pt": "Variação", tr: "Değişim", zh: "变化量", ru: "Изменение", hi: "बदलाव", ja: "変化", ko: "변화량" },
+  "% Change": { es: "% Cambio", fr: "% Écart", de: "% Diff.", pt: "% Variação", "pt-pt": "% Variação", tr: "% Değişim", zh: "变化率", ru: "% Изм.", hi: "% बदलाव", ja: "変化率", ko: "변화율" },
+  Week: { es: "Semana", fr: "Semaine", de: "Woche", pt: "Semana", "pt-pt": "Semana", tr: "Hafta", zh: "周次", ru: "Неделя", hi: "सप्ताह", ja: "週", ko: "주차" },
+  "Weekly Tonnage": { es: "Tonelaje semanal", fr: "Tonnage hebdo", de: "Wochenvolumen", pt: "Tonelagem semanal", "pt-pt": "Volume semanal", tr: "Haftalık hacim", zh: "每周总容量", ru: "Нед. тоннаж", hi: "साप्ताहिक लोड", ja: "週間総負荷", ko: "주간 총 볼륨" },
 };
 
 export const HEALTH_STAGE12_BREAKDOWN_AR: Record<string, string> = {
@@ -405,11 +436,11 @@ export const HEALTH_STAGE12_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE12_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Olympic Barbell": { es: "Barra olímpica", fr: "Barre olympique", de: "Langhantel", pt: "Barra olímpica", "pt-pt": "Barra olímpica", tr: "Olimpik bar", zh: "奥林匹克杠铃", ru: "Гриф штанги", hi: "ओलंपिक बार", ja: "バーベル本体" },
-  "Left Side Plates": { es: "Discos izquierda", fr: "Disques gauche", de: "Scheiben links", pt: "Anilhas esquerda", "pt-pt": "Discos esquerda", tr: "Sol plakalar", zh: "左侧杠铃片", ru: "Блины слева", hi: "बाएं प्लेट्स", ja: "左プレート" },
-  "Right Side Plates": { es: "Discos derecha", fr: "Disques droite", de: "Scheiben rechts", pt: "Anilhas direita", "pt-pt": "Discos direita", tr: "Sağ plakalar", zh: "右侧杠铃片", ru: "Блины справа", hi: "दाएं प्लेट्स", ja: "右プレート" },
-  Chest: { es: "Pecho", fr: "Poitrine", de: "Brust", pt: "Peito", "pt-pt": "Peito", tr: "Göğüs", zh: "胸围", ru: "Грудь", hi: "छाती", ja: "胸囲" },
-  Waist: { es: "Cintura", fr: "Taille", de: "Taille", pt: "Cintura", "pt-pt": "Cintura", tr: "Bel", zh: "腰围", ru: "Талия", hi: "कमर", ja: "ウエスト" },
-  Hips: { es: "Cadera", fr: "Hanches", de: "Hüfte", pt: "Quadril", "pt-pt": "Anca", tr: "Kalça", zh: "臀围", ru: "Бёдра", hi: "कूल्हे", ja: "ヒップ" },
-  Thigh: { es: "Muslo", fr: "Cuisse", de: "Oberschenkel", pt: "Coxa", "pt-pt": "Coxa", tr: "Bacak", zh: "大腿围", ru: "Бедро", hi: "जांघ", ja: "太もも" },
+  "Olympic Barbell": { es: "Barra olímpica", fr: "Barre olympique", de: "Langhantel", pt: "Barra olímpica", "pt-pt": "Barra olímpica", tr: "Olimpik bar", zh: "奥林匹克杠铃", ru: "Гриф штанги", hi: "ओलंपिक बार", ja: "バーベル本体", ko: "바벨 본체" },
+  "Left Side Plates": { es: "Discos izquierda", fr: "Disques gauche", de: "Scheiben links", pt: "Anilhas esquerda", "pt-pt": "Discos esquerda", tr: "Sol plakalar", zh: "左侧杠铃片", ru: "Блины слева", hi: "बाएं प्लेट्स", ja: "左プレート", ko: "좌측 원판" },
+  "Right Side Plates": { es: "Discos derecha", fr: "Disques droite", de: "Scheiben rechts", pt: "Anilhas direita", "pt-pt": "Discos direita", tr: "Sağ plakalar", zh: "右侧杠铃片", ru: "Блины справа", hi: "दाएं प्लेट्स", ja: "右プレート", ko: "우측 원판" },
+  Chest: { es: "Pecho", fr: "Poitrine", de: "Brust", pt: "Peito", "pt-pt": "Peito", tr: "Göğüs", zh: "胸围", ru: "Грудь", hi: "छाती", ja: "胸囲", ko: "가슴둘레" },
+  Waist: { es: "Cintura", fr: "Taille", de: "Taille", pt: "Cintura", "pt-pt": "Cintura", tr: "Bel", zh: "腰围", ru: "Талия", hi: "कमर", ja: "ウエスト", ko: "허리둘레" },
+  Hips: { es: "Cadera", fr: "Hanches", de: "Hüfte", pt: "Quadril", "pt-pt": "Anca", tr: "Kalça", zh: "臀围", ru: "Бёдра", hi: "कूल्हे", ja: "ヒップ", ko: "엉덩이둘레" },
+  Thigh: { es: "Muslo", fr: "Cuisse", de: "Oberschenkel", pt: "Coxa", "pt-pt": "Coxa", tr: "Bacak", zh: "大腿围", ru: "Бедро", hi: "जांघ", ja: "太もも", ko: "허벅지둘레" },
 };

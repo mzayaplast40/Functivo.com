@@ -9,4 +9,3 @@ node_modules/
 .dev.vars*
 *.tsbuildinfo
 .DS_Store
-/.aistudio

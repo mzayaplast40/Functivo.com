@@ -16,6 +16,7 @@ export const HEALTH_STAGE5_CALC: Record<string, CalcTuple> = {
     ru: ["Совместимость групп крови (ABO + Rh)", "Интерактивная проверка доноров и реципиентов для эритроцитов и плазмы с полной матрицей 8×8 и редкостью в мире."],
     hi: ["रक्त समूह अनुकूलता कैलकुलेटर (ABO + Rh)", "लाल रक्त कोशिकाओं व प्लाज़्मा के लिए दाता व प्राप्तकर्ता अनुकूलता, वैश्विक दुर्लभता और 8×8 तालिका जानें।"],
     ja: ["血液型適合性チェック（ABO・Rh）", "全8血液型について赤血球・血漿それぞれの適合ドナー・レシピエント、希少度、8×8一覧表を表示します。"],
+    ko: ["혈액형 적합성 확인(ABO·Rh)", "8가지 혈액형 모두의 적혈구·혈장 수혈 가능 공여자/수혜자, 희귀도 및 8×8 교차표를 확인합니다."],
   },
   "electrolyte-sweat-calculator": {
     es: ["Calculadora de Equilibrio de Electrolitos (Na/K/Mg/Ca)", "Evalúa sodio, potasio, magnesio y calcio diarios frente a guías OMS/NIH y sudoración por ejercicio con puntuación global."],
@@ -28,6 +29,7 @@ export const HEALTH_STAGE5_CALC: Record<string, CalcTuple> = {
     ru: ["Баланс электролитов (Na, K, Mg и Ca)", "Оценка суточного потребления натрия, калия, магния и кальция по нормам ВОЗ/NIH с учётом потерь при тренировках."],
     hi: ["इलेक्ट्रोलाइट संतुलन कैलकुलेटर (Na/K/Mg/Ca)", "WHO/NIH मानकों और व्यायाम पसीने के अनुसार सोडियम, पोटैशियम, मैग्नीशियम और कैल्शियम का समग्र संतुलन स्कोर जानें।"],
     ja: ["電解質バランス計算機（Na・K・Mg・Ca）", "ナトリウム・カリウム・マグネシウム・カルシウムの摂取量をWHO/NIH基準と運動発汗量で総合評価します。"],
+    ko: ["전해질 균형 계산기(Na·K·Mg·Ca)", "나트륨·칼륨·마그네슘·칼슘 섭취량을 WHO/NIH 기준과 운동 발한량에 맞춰 종합 평가합니다."],
   },
   "sweat-rate-calculator": {
     es: ["Calculadora de Tasa de Sudoración y Reposición", "Calcula tu pérdida de sudor por hora (L/h), % de deshidratación, sodio perdido y plan de reposición del 125–150% tras entrenar."],
@@ -40,6 +42,7 @@ export const HEALTH_STAGE5_CALC: Record<string, CalcTuple> = {
     ru: ["Калькулятор скорости потоотделения", "Расчёт потери пота (л/ч), % обезвоживания, потери натрия и плана восстановления жидкости (125–150%) после нагрузки."],
     hi: ["पसीना दर और द्रव प्रतिस्थापन कैलकुलेटर", "प्रति घंटे पसीना दर (L/hr), निर्जलीकरण %, सोडियम हानि और व्यायाम के बाद 125–150% पुनर्जलीकरण योजना निकालें।"],
     ja: ["発汗量・水分補給計算機", "運動前後の体重差から発汗率 (L/h)・脱水率・ナトリウム損失量・回復に必要な補給量（125〜150%）を算出します。"],
+    ko: ["발한량·수분 보충 계산기", "운동 전후 체중 차이로 발한율(L/h), 탈수율, 나트륨 손실량 및 회복 권장 보충량(125~150%)을 계산합니다."],
   },
   "fluid-maintenance-calculator": {
     es: ["Mantenimiento de Líquidos (Holliday-Segar 4-2-1)", "Calcula el requerimiento basal de líquidos para niños y adultos según la regla clínica 4-2-1, con ajuste por fiebre y deshidratación."],
@@ -52,6 +55,7 @@ export const HEALTH_STAGE5_CALC: Record<string, CalcTuple> = {
     ru: ["Поддерживающая жидкость (Holliday-Segar 4-2-1)", "Клинический расчёт суточной нормы жидкости по правилу 4-2-1 с поправкой на температуру (+12%/°C) и степень обезвоживания."],
     hi: ["दैनिक द्रव रखरखाव (Holliday-Segar 4-2-1 नियम)", "बच्चों व वयस्कों हेतु 4-2-1 क्लिनिकल नियम, बुखार (+12%/°C) और निर्जलीकरण कमी के साथ 24-घंटे की द्रव आवश्यकता जानें।"],
     ja: ["維持輸液・必要水分量（Holliday-Segar 4-2-1法）", "小児・成人の基礎水分量を臨床4-2-1ルールで算出し、発熱（+12%/℃）と脱水補正を加えた24時間目標を出します。"],
+    ko: ["유지 수액·필요 수분량(Holliday-Segar 4-2-1법)", "소아·성인의 기초 수분량을 임상 4-2-1 규칙으로 계산하고 발열(+12%/°C)과 탈수 보정을 반영한 24시간 목표를 제시합니다."],
   },
 };
 
@@ -206,6 +210,21 @@ export const HEALTH_STAGE5_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
     bodyTempC: "体温 (°C)",
     dehydrationLevel: "脱水の程度",
   },
+  ko: {
+    hydrationFactor: "기본 계수 (ml/kg)",
+    bottleSizeMl: "물병 용량",
+    specialNeed: "특수 필요 사항",
+    bloodType: "혈액형",
+    transfusionMode: "수혈 성분",
+    magnesiumMg: "일일 마그네슘 (mg)",
+    calciumMg: "일일 칼슘 (mg)",
+    preWeightKg: "운동 전 체중 (kg)",
+    postWeightKg: "운동 후 체중 (kg)",
+    fluidDrunkMl: "운동 중 수분 섭취 (ml)",
+    sweatSaltiness: "땀 염분 유형",
+    bodyTempC: "체온 (°C)",
+    dehydrationLevel: "탈수 정도",
+  },
 };
 
 export const HEALTH_STAGE5_METRICS_AR: Record<string, string> = {
@@ -270,32 +289,32 @@ export const HEALTH_STAGE5_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE5_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Cumulative (L)": { es: "Acumulado (L)", fr: "Cumulé (L)", de: "Kumuliert (L)", pt: "Acumulado (L)", "pt-pt": "Acumulado (L)", tr: "Birikimli (L)", zh: "累计 (L)", ru: "Итого (л)", hi: "संचयी (L)", ja: "累計 (L)" },
-  "Blood Type": { es: "Grupo", fr: "Groupe", de: "Blutgruppe", pt: "Tipo", "pt-pt": "Grupo", tr: "Kan Grubu", zh: "血型", ru: "Группа", hi: "रक्त समूह", ja: "血液型" },
-  "Receive From": { es: "Recibe de", fr: "Reçoit de", de: "Empfängt von", pt: "Recebe de", "pt-pt": "Recebe de", tr: "Kimden Alır", zh: "可接受", ru: "Принимает от", hi: "प्राप्त करता है", ja: "受血可能" },
-  "Donate To": { es: "Dona a", fr: "Donne à", de: "Spendet an", pt: "Doa para", "pt-pt": "Doa para", tr: "Kime Verir", zh: "可献给", ru: "Отдаёт", hi: "दान करता है", ja: "供血可能" },
-  "Population %": { es: "Población %", fr: "Population %", de: "Anteil %", pt: "População %", "pt-pt": "População %", tr: "Oran %", zh: "人群占比", ru: "Доля %", hi: "आबादी %", ja: "割合 %" },
-  "Electrolyte": { es: "Electrolito", fr: "Électrolyte", de: "Elektrolyt", pt: "Eletrólito", "pt-pt": "Eletrólito", tr: "Elektrolit", zh: "电解质", ru: "Электролит", hi: "इलेक्ट्रोलाइट", ja: "電解質" },
-  "Your Intake": { es: "Tu ingesta", fr: "Votre apport", de: "Ihre Zufuhr", pt: "Seu consumo", "pt-pt": "Seu consumo", tr: "Alımınız", zh: "当前摄入", ru: "Потребление", hi: "आपका सेवन", ja: "摂取量" },
-  "Target": { es: "Meta", fr: "Objectif", de: "Ziel", pt: "Meta", "pt-pt": "Meta", tr: "Hedef", zh: "目标", ru: "Цель", hi: "लक्ष्य", ja: "目標" },
-  "Top Food Sources": { es: "Fuentes clave", fr: "Sources clés", de: "Quellen", pt: "Fontes", "pt-pt": "Fontes", tr: "Başlıca Kaynaklar", zh: "优质来源", ru: "Источники", hi: "प्रमुख स्रोत", ja: "主な食品" },
-  "Dehydration %": { es: "Deshidratación %", fr: "Déshydratation %", de: "Dehydrierung %", pt: "Desidratação %", "pt-pt": "Desidratação %", tr: "Dehidrasyon %", zh: "脱水率 %", ru: "Обезвож. %", hi: "निर्जलीकरण %", ja: "脱水率 %" },
-  "Performance Effect": { es: "Efecto", fr: "Effet", de: "Wirkung", pt: "Efeito", "pt-pt": "Efeito", tr: "Etki", zh: "表现影响", ru: "Влияние", hi: "प्रभाव", ja: "影響" },
-  "Recovery Target": { es: "Recuperación", fr: "Récupération", de: "Erholung", pt: "Recuperação", "pt-pt": "Recuperação", tr: "Telafi hedefi", zh: "补液目标", ru: "Восполнение", hi: "पुनर्प्राप्ति", ja: "補給目標" },
-  "Weight Tier": { es: "Tramo de peso", fr: "Tranche de poids", de: "Gewichtsstufe", pt: "Faixa de peso", "pt-pt": "Escalão de peso", tr: "Kilo dilimi", zh: "体重分段", ru: "Категория веса", hi: "वज़न चरण", ja: "体重区分" },
-  "Hourly Rule": { es: "Regla horaria", fr: "Règle horaire", de: "Stundenregel", pt: "Regra horária", "pt-pt": "Regra horária", tr: "Saatlik kural", zh: "每小时规则", ru: "Норма в час", hi: "प्रति घंटा नियम", ja: "時間あたり" },
-  "Daily Volume": { es: "Volumen diario", fr: "Volume journalier", de: "Tagesvolumen", pt: "Volume diário", "pt-pt": "Volume diário", tr: "Günlük hacim", zh: "日总量", ru: "Суточный объём", hi: "दैनिक मात्रा", ja: "1日量" },
+  "Cumulative (L)": { es: "Acumulado (L)", fr: "Cumulé (L)", de: "Kumuliert (L)", pt: "Acumulado (L)", "pt-pt": "Acumulado (L)", tr: "Birikimli (L)", zh: "累计 (L)", ru: "Итого (л)", hi: "संचयी (L)", ja: "累計 (L)", ko: "누적 (L)" },
+  "Blood Type": { es: "Grupo", fr: "Groupe", de: "Blutgruppe", pt: "Tipo", "pt-pt": "Grupo", tr: "Kan Grubu", zh: "血型", ru: "Группа", hi: "रक्त समूह", ja: "血液型", ko: "혈액형" },
+  "Receive From": { es: "Recibe de", fr: "Reçoit de", de: "Empfängt von", pt: "Recebe de", "pt-pt": "Recebe de", tr: "Kimden Alır", zh: "可接受", ru: "Принимает от", hi: "प्राप्त करता है", ja: "受血可能", ko: "수혈 가능" },
+  "Donate To": { es: "Dona a", fr: "Donne à", de: "Spendet an", pt: "Doa para", "pt-pt": "Doa para", tr: "Kime Verir", zh: "可献给", ru: "Отдаёт", hi: "दान करता है", ja: "供血可能", ko: "공혈 가능" },
+  "Population %": { es: "Población %", fr: "Population %", de: "Anteil %", pt: "População %", "pt-pt": "População %", tr: "Oran %", zh: "人群占比", ru: "Доля %", hi: "आबादी %", ja: "割合 %", ko: "비율 %" },
+  "Electrolyte": { es: "Electrolito", fr: "Électrolyte", de: "Elektrolyt", pt: "Eletrólito", "pt-pt": "Eletrólito", tr: "Elektrolit", zh: "电解质", ru: "Электролит", hi: "इलेक्ट्रोलाइट", ja: "電解質", ko: "전해질" },
+  "Your Intake": { es: "Tu ingesta", fr: "Votre apport", de: "Ihre Zufuhr", pt: "Seu consumo", "pt-pt": "Seu consumo", tr: "Alımınız", zh: "当前摄入", ru: "Потребление", hi: "आपका सेवन", ja: "摂取量", ko: "섭취량" },
+  "Target": { es: "Meta", fr: "Objectif", de: "Ziel", pt: "Meta", "pt-pt": "Meta", tr: "Hedef", zh: "目标", ru: "Цель", hi: "लक्ष्य", ja: "目標", ko: "목표" },
+  "Top Food Sources": { es: "Fuentes clave", fr: "Sources clés", de: "Quellen", pt: "Fontes", "pt-pt": "Fontes", tr: "Başlıca Kaynaklar", zh: "优质来源", ru: "Источники", hi: "प्रमुख स्रोत", ja: "主な食品", ko: "주요 식품" },
+  "Dehydration %": { es: "Deshidratación %", fr: "Déshydratation %", de: "Dehydrierung %", pt: "Desidratação %", "pt-pt": "Desidratação %", tr: "Dehidrasyon %", zh: "脱水率 %", ru: "Обезвож. %", hi: "निर्जलीकरण %", ja: "脱水率 %", ko: "탈수율 %" },
+  "Performance Effect": { es: "Efecto", fr: "Effet", de: "Wirkung", pt: "Efeito", "pt-pt": "Efeito", tr: "Etki", zh: "表现影响", ru: "Влияние", hi: "प्रभाव", ja: "影響", ko: "수행력 영향" },
+  "Recovery Target": { es: "Recuperación", fr: "Récupération", de: "Erholung", pt: "Recuperação", "pt-pt": "Recuperação", tr: "Telafi hedefi", zh: "补液目标", ru: "Восполнение", hi: "पुनर्प्राप्ति", ja: "補給目標", ko: "회복 목표" },
+  "Weight Tier": { es: "Tramo de peso", fr: "Tranche de poids", de: "Gewichtsstufe", pt: "Faixa de peso", "pt-pt": "Escalão de peso", tr: "Kilo dilimi", zh: "体重分段", ru: "Категория веса", hi: "वज़न चरण", ja: "体重区分", ko: "체중 구간" },
+  "Hourly Rule": { es: "Regla horaria", fr: "Règle horaire", de: "Stundenregel", pt: "Regra horária", "pt-pt": "Regra horária", tr: "Saatlik kural", zh: "每小时规则", ru: "Норма в час", hi: "प्रति घंटा नियम", ja: "時間あたり", ko: "시간당 규칙" },
+  "Daily Volume": { es: "Volumen diario", fr: "Volume journalier", de: "Tagesvolumen", pt: "Volume diário", "pt-pt": "Volume diário", tr: "Günlük hacim", zh: "日总量", ru: "Суточный объём", hi: "दैनिक मात्रा", ja: "1日量", ko: "일일 수분량" },
 };
 
 export const HEALTH_STAGE5_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Caffeine & Special": { es: "Cafeína y especial", fr: "Caféine & spécial", de: "Koffein & Spezial", pt: "Cafeína e especial", "pt-pt": "Cafeína e especial", tr: "Kafein ve özel", zh: "咖啡因与特殊", ru: "Кофеин и особ.", hi: "कैफीन व विशेष", ja: "カフェイン・特別" },
-  "Compatible Donor Types": { es: "Donantes compatibles", fr: "Donneurs compatibles", de: "Kompatible Spender", pt: "Doadores compatíveis", "pt-pt": "Dadores compatíveis", tr: "Uyumlu vericiler", zh: "兼容血型", ru: "Совместимые", hi: "अनुकूल दाता", ja: "適合型" },
-  "Incompatible Types": { es: "No compatibles", fr: "Incompatibles", de: "Inkompatibel", pt: "Incompatíveis", "pt-pt": "Incompatíveis", tr: "Uyumsuz", zh: "不兼容血型", ru: "Несовместимые", hi: "असंगत", ja: "不適合型" },
-  "Magnesium (mg)": { es: "Magnesio (mg)", fr: "Magnésium (mg)", de: "Magnesium (mg)", pt: "Magnésio (mg)", "pt-pt": "Magnésio (mg)", tr: "Magnezyum (mg)", zh: "镁 (mg)", ru: "Магний (мг)", hi: "मैग्नीशियम (मिग्रा)", ja: "マグネシウム (mg)" },
-  "Calcium (mg)": { es: "Calcio (mg)", fr: "Calcium (mg)", de: "Calcium (mg)", pt: "Cálcio (mg)", "pt-pt": "Cálcio (mg)", tr: "Kalsiyum (mg)", zh: "钙 (mg)", ru: "Кальций (мг)", hi: "कैल्शियम (मिग्रा)", ja: "カルシウム (mg)" },
-  "Fluid Replaced During": { es: "Bebido en sesión", fr: "Bu pendant", de: "Während getrunken", pt: "Ingerido no treino", "pt-pt": "Ingerido", tr: "Seans içi sıvı", zh: "运动中补充", ru: "Выпито за сессию", hi: "सत्र में लिया", ja: "運動中補給" },
-  "Remaining Fluid Deficit": { es: "Déficit restante", fr: "Déficit restant", de: "Restdefizit", pt: "Déficit restante", "pt-pt": "Défice restante", tr: "Kalan sıvı açığı", zh: "剩余缺口", ru: "Остаточный дефицит", hi: "शेष कमी", ja: "残存不足" },
-  "Base Maintenance (ml)": { es: "Base mantenimiento (ml)", fr: "Entretien base (ml)", de: "Grundbedarf (ml)", pt: "Manutenção base (ml)", "pt-pt": "Manutenção base (ml)", tr: "Temel idame (ml)", zh: "基础维持 (ml)", ru: "База (мл)", hi: "मूल रखरखाव (ml)", ja: "基礎維持 (ml)" },
-  "Fever Adjustment (ml)": { es: "Ajuste fiebre (ml)", fr: "Ajustement fièvre (ml)", de: "Fieberzuschlag (ml)", pt: "Ajuste febre (ml)", "pt-pt": "Ajuste febre (ml)", tr: "Ateş eklemesi (ml)", zh: "发热追加 (ml)", ru: "Поправка на жар (мл)", hi: "बुखार वृद्धि (ml)", ja: "発熱補正 (ml)" },
-  "Dehydration Deficit (ml)": { es: "Déficit deshidratación", fr: "Déficit hydratation", de: "Dehydrierungsdefizit", pt: "Déficit desidratação", "pt-pt": "Défice hídrico", tr: "Dehidrasyon açığı", zh: "脱水补缺 (ml)", ru: "Дефицит (мл)", hi: "निर्जलीकरण कमी (ml)", ja: "脱水不足分 (ml)" },
+  "Caffeine & Special": { es: "Cafeína y especial", fr: "Caféine & spécial", de: "Koffein & Spezial", pt: "Cafeína e especial", "pt-pt": "Cafeína e especial", tr: "Kafein ve özel", zh: "咖啡因与特殊", ru: "Кофеин и особ.", hi: "कैफीन व विशेष", ja: "カフェイン・特別", ko: "카페인·특수" },
+  "Compatible Donor Types": { es: "Donantes compatibles", fr: "Donneurs compatibles", de: "Kompatible Spender", pt: "Doadores compatíveis", "pt-pt": "Dadores compatíveis", tr: "Uyumlu vericiler", zh: "兼容血型", ru: "Совместимые", hi: "अनुकूल दाता", ja: "適合型", ko: "적합 공여형" },
+  "Incompatible Types": { es: "No compatibles", fr: "Incompatibles", de: "Inkompatibel", pt: "Incompatíveis", "pt-pt": "Incompatíveis", tr: "Uyumsuz", zh: "不兼容血型", ru: "Несовместимые", hi: "असंगत", ja: "不適合型", ko: "부적합형" },
+  "Magnesium (mg)": { es: "Magnesio (mg)", fr: "Magnésium (mg)", de: "Magnesium (mg)", pt: "Magnésio (mg)", "pt-pt": "Magnésio (mg)", tr: "Magnezyum (mg)", zh: "镁 (mg)", ru: "Магний (мг)", hi: "मैग्नीशियम (मिग्रा)", ja: "マグネシウム (mg)", ko: "마그네슘 (mg)" },
+  "Calcium (mg)": { es: "Calcio (mg)", fr: "Calcium (mg)", de: "Calcium (mg)", pt: "Cálcio (mg)", "pt-pt": "Cálcio (mg)", tr: "Kalsiyum (mg)", zh: "钙 (mg)", ru: "Кальций (мг)", hi: "कैल्शियम (मिग्रा)", ja: "カルシウム (mg)", ko: "칼슘 (mg)" },
+  "Fluid Replaced During": { es: "Bebido en sesión", fr: "Bu pendant", de: "Während getrunken", pt: "Ingerido no treino", "pt-pt": "Ingerido", tr: "Seans içi sıvı", zh: "运动中补充", ru: "Выпито за сессию", hi: "सत्र में लिया", ja: "運動中補給", ko: "운동 중 보충" },
+  "Remaining Fluid Deficit": { es: "Déficit restante", fr: "Déficit restant", de: "Restdefizit", pt: "Déficit restante", "pt-pt": "Défice restante", tr: "Kalan sıvı açığı", zh: "剩余缺口", ru: "Остаточный дефицит", hi: "शेष कमी", ja: "残存不足", ko: "잔여 부족분" },
+  "Base Maintenance (ml)": { es: "Base mantenimiento (ml)", fr: "Entretien base (ml)", de: "Grundbedarf (ml)", pt: "Manutenção base (ml)", "pt-pt": "Manutenção base (ml)", tr: "Temel idame (ml)", zh: "基础维持 (ml)", ru: "База (мл)", hi: "मूल रखरखाव (ml)", ja: "基礎維持 (ml)", ko: "기초 유지량 (ml)" },
+  "Fever Adjustment (ml)": { es: "Ajuste fiebre (ml)", fr: "Ajustement fièvre (ml)", de: "Fieberzuschlag (ml)", pt: "Ajuste febre (ml)", "pt-pt": "Ajuste febre (ml)", tr: "Ateş eklemesi (ml)", zh: "发热追加 (ml)", ru: "Поправка на жар (мл)", hi: "बुखार वृद्धि (ml)", ja: "発熱補正 (ml)", ko: "발열 보정 (ml)" },
+  "Dehydration Deficit (ml)": { es: "Déficit deshidratación", fr: "Déficit hydratation", de: "Dehydrierungsdefizit", pt: "Déficit desidratação", "pt-pt": "Défice hídrico", tr: "Dehidrasyon açığı", zh: "脱水补缺 (ml)", ru: "Дефицит (мл)", hi: "निर्जलीकरण कमी (ml)", ja: "脱水不足分 (ml)", ko: "탈수 부족분 (ml)" },
 };

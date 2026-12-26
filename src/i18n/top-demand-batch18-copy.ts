@@ -46,6 +46,10 @@ export const TOP_DEMAND_BATCH18_CALC: Record<string, CalcTuple> = {
       "ライフパスナンバー・数秘術計算機",
       "生年月日からピタゴラス式ライフパスナンバー（マスター数11・22・33対応）、パーソナルイヤー、意味一覧を算出します。",
     ],
+    ko: [
+      "인생 경로 수·수비학 계산기",
+      "생년월일로 피타고라스식 라이프 패스 넘버(마스터 수 11·22·33 포함), 개인의 해, 의미표를 계산합니다.",
+    ],
   },
   "deck-board-joist": {
     es: [
@@ -87,6 +91,10 @@ export const TOP_DEMAND_BATCH18_CALC: Record<string, CalcTuple> = {
     ja: [
       "ウッドデッキ材・根太・ビス本数計算機",
       "天然木/人工木デッキの板列数、ロス込み総延長(m)、根太本数、ビス目安、概算材料費を算出します。",
+    ],
+    ko: [
+      "데크재·장선·피스 수량 계산기",
+      "천연목/합성목 데크의 판재 열 수, 여유 포함 총 길이(m), 장선 수, 나사 수량, 예상 자재비를 계산합니다.",
     ],
   },
   "wavelength-frequency-photon": {
@@ -130,6 +138,10 @@ export const TOP_DEMAND_BATCH18_CALC: Record<string, CalcTuple> = {
       "波長・周波数・光子エネルギー計算機（c = λf）",
       "波長(λ)・周波数(f)・光子エネルギー(eV/J)・波数を相互変換し、電磁波スペクトル帯域を即座に判定します。",
     ],
+    ko: [
+      "파장·주파수·광자 에너지 계산기(c = λf)",
+      "파장(λ), 주파수(f), 광자 에너지(eV/J), 파수를 상호 변환하고 전자기파 스펙트럼 대역을 판정합니다.",
+    ],
   },
   "isbn-check-digit": {
     es: [
@@ -171,6 +183,10 @@ export const TOP_DEMAND_BATCH18_CALC: Record<string, CalcTuple> = {
     ja: [
       "ISBN-10 / ISBN-13 チェックデジット検証・変換機",
       "ISBN-10・ISBN-13のチェックサム検証、相互変換、重み付け計算表を即座に表示します。",
+    ],
+    ko: [
+      "ISBN-10 / ISBN-13 체크디지트 검증·변환기",
+      "ISBN-10/ISBN-13 체크섬 검증, 상호 변환, 가중치 계산표를 즉시 표시합니다.",
     ],
   },
 };
@@ -326,6 +342,21 @@ export const TOP_DEMAND_BATCH18_FIELD_LABELS: Record<ExtraLocale, Record<string,
     wlInput: "数値",
     isbnInput: "ISBN-10 / ISBN-13",
   },
+  ko: {
+    lpYear: "출생 연도",
+    lpMonth: "출생 월",
+    lpDay: "일 (1–31)",
+    dkLengthM: "길이 (m)",
+    dkWidthM: "폭 (m)",
+    dkBoardWidthMm: "판재 폭 (mm)",
+    dkGapMm: "줄눈 간격 (mm)",
+    dkJoistSpacingCm: "장선 간격 (cm)",
+    dkWastePct: "여유율 (%)",
+    dkCostPerM: "1m 단가",
+    wlMode: "입력 항목",
+    wlInput: "수치",
+    isbnInput: "ISBN-10 / ISBN-13",
+  },
 };
 
 export const TOP_DEMAND_BATCH18_SCHEDULE_AR: Record<string, string> = {
@@ -347,21 +378,21 @@ export const TOP_DEMAND_BATCH18_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH18_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Number: { es: "Núm.", fr: "Nb.", de: "Zahl", pt: "Núm.", "pt-pt": "Núm.", tr: "Sayı", zh: "数字", ru: "Число", hi: "अंक", ja: "数字" },
-  Archetype: { es: "Arquetipo", fr: "Archétype", de: "Archetyp", pt: "Arquétipo", "pt-pt": "Arquétipo", tr: "Arketip", zh: "原型", ru: "Архетип", hi: "प्रकार", ja: "タイプ" },
-  "Core Traits": { es: "Rasgos", fr: "Traits", de: "Merkmale", pt: "Traços", "pt-pt": "Traços", tr: "Özellikler", zh: "特质", ru: "Черты", hi: "गुण", ja: "特性" },
-  "Board Width": { es: "Ancho", fr: "Largeur", de: "Breite", pt: "Largura", "pt-pt": "Largura", tr: "Genişlik", zh: "板宽", ru: "Ширина", hi: "चौड़ाई", ja: "板幅" },
-  Rows: { es: "Filas", fr: "Rangées", de: "Reihen", pt: "Fileiras", "pt-pt": "Filas", tr: "Sıra", zh: "排数", ru: "Ряды", hi: "पंक्ति", ja: "列数" },
-  "Linear m": { es: "m lin.", fr: "m lin.", de: "Lfm", pt: "m lin.", "pt-pt": "m lin.", tr: "Metretül", zh: "米数", ru: "п. м", hi: "मीटर", ja: "総m" },
-  "Est. Cost": { es: "Costo", fr: "Coût", de: "Kosten", pt: "Custo", "pt-pt": "Custo", tr: "Maliyet", zh: "成本", ru: "Цена", hi: "लागत", ja: "費用" },
-  Band: { es: "Banda", fr: "Bande", de: "Bereich", pt: "Faixa", "pt-pt": "Faixa", tr: "Bant", zh: "波段", ru: "Диапазон", hi: "बैंड", ja: "帯域" },
-  Wavelength: { es: "Longitud", fr: "Long. onde", de: "Wellenl.", pt: "Compr.", "pt-pt": "Compr.", tr: "Dalga Boyu", zh: "波长", ru: "Длина", hi: "तरंगदैर्ध्य", ja: "波長" },
-  Frequency: { es: "Frec.", fr: "Fréq.", de: "Frequenz", pt: "Freq.", "pt-pt": "Freq.", tr: "Frekans", zh: "频率", ru: "Частота", hi: "आवृत्ति", ja: "周波数" },
-  Energy: { es: "Energía", fr: "Énergie", de: "Energie", pt: "Energia", "pt-pt": "Energia", tr: "Enerji", zh: "能量", ru: "Энергия", hi: "ऊर्जा", ja: "エネルギー" },
-  Pos: { es: "Pos.", fr: "Pos.", de: "Pos.", pt: "Pos.", "pt-pt": "Pos.", tr: "Sıra", zh: "位序", ru: "Поз.", hi: "क्रम", ja: "位置" },
-  Digit: { es: "Dígito", fr: "Chiffre", de: "Ziffer", pt: "Dígito", "pt-pt": "Dígito", tr: "Rakam", zh: "数字", ru: "Цифра", hi: "अंक", ja: "桁" },
-  Weight: { es: "Peso", fr: "Poids", de: "Gewicht", pt: "Peso", "pt-pt": "Peso", tr: "Ağırlık", zh: "权重", ru: "Вес", hi: "भार", ja: "重み" },
-  Product: { es: "Prod.", fr: "Prod.", de: "Produkt", pt: "Prod.", "pt-pt": "Prod.", tr: "Çarpım", zh: "乘积", ru: "Произв.", hi: "गुणन", ja: "積" },
+  Number: { es: "Núm.", fr: "Nb.", de: "Zahl", pt: "Núm.", "pt-pt": "Núm.", tr: "Sayı", zh: "数字", ru: "Число", hi: "अंक", ja: "数字", ko: "숫자" },
+  Archetype: { es: "Arquetipo", fr: "Archétype", de: "Archetyp", pt: "Arquétipo", "pt-pt": "Arquétipo", tr: "Arketip", zh: "原型", ru: "Архетип", hi: "प्रकार", ja: "タイプ", ko: "유형" },
+  "Core Traits": { es: "Rasgos", fr: "Traits", de: "Merkmale", pt: "Traços", "pt-pt": "Traços", tr: "Özellikler", zh: "特质", ru: "Черты", hi: "गुण", ja: "特性", ko: "특성" },
+  "Board Width": { es: "Ancho", fr: "Largeur", de: "Breite", pt: "Largura", "pt-pt": "Largura", tr: "Genişlik", zh: "板宽", ru: "Ширина", hi: "चौड़ाई", ja: "板幅", ko: "판재 폭" },
+  Rows: { es: "Filas", fr: "Rangées", de: "Reihen", pt: "Fileiras", "pt-pt": "Filas", tr: "Sıra", zh: "排数", ru: "Ряды", hi: "पंक्ति", ja: "列数", ko: "열 수" },
+  "Linear m": { es: "m lin.", fr: "m lin.", de: "Lfm", pt: "m lin.", "pt-pt": "m lin.", tr: "Metretül", zh: "米数", ru: "п. м", hi: "मीटर", ja: "総m", ko: "총 m" },
+  "Est. Cost": { es: "Costo", fr: "Coût", de: "Kosten", pt: "Custo", "pt-pt": "Custo", tr: "Maliyet", zh: "成本", ru: "Цена", hi: "लागत", ja: "費用", ko: "비용" },
+  Band: { es: "Banda", fr: "Bande", de: "Bereich", pt: "Faixa", "pt-pt": "Faixa", tr: "Bant", zh: "波段", ru: "Диапазон", hi: "बैंड", ja: "帯域", ko: "대역" },
+  Wavelength: { es: "Longitud", fr: "Long. onde", de: "Wellenl.", pt: "Compr.", "pt-pt": "Compr.", tr: "Dalga Boyu", zh: "波长", ru: "Длина", hi: "तरंगदैर्ध्य", ja: "波長", ko: "파장" },
+  Frequency: { es: "Frec.", fr: "Fréq.", de: "Frequenz", pt: "Freq.", "pt-pt": "Freq.", tr: "Frekans", zh: "频率", ru: "Частота", hi: "आवृत्ति", ja: "周波数", ko: "주파수" },
+  Energy: { es: "Energía", fr: "Énergie", de: "Energie", pt: "Energia", "pt-pt": "Energia", tr: "Enerji", zh: "能量", ru: "Энергия", hi: "ऊर्जा", ja: "エネルギー", ko: "에너지" },
+  Pos: { es: "Pos.", fr: "Pos.", de: "Pos.", pt: "Pos.", "pt-pt": "Pos.", tr: "Sıra", zh: "位序", ru: "Поз.", hi: "क्रम", ja: "位置", ko: "위치" },
+  Digit: { es: "Dígito", fr: "Chiffre", de: "Ziffer", pt: "Dígito", "pt-pt": "Dígito", tr: "Rakam", zh: "数字", ru: "Цифра", hi: "अंक", ja: "桁", ko: "자릿수" },
+  Weight: { es: "Peso", fr: "Poids", de: "Gewicht", pt: "Peso", "pt-pt": "Peso", tr: "Ağırlık", zh: "权重", ru: "Вес", hi: "भार", ja: "重み", ko: "가중치" },
+  Product: { es: "Prod.", fr: "Prod.", de: "Produkt", pt: "Prod.", "pt-pt": "Prod.", tr: "Çarpım", zh: "乘积", ru: "Произв.", hi: "गुणन", ja: "積", ko: "곱" },
 };
 
 export const TOP_DEMAND_BATCH18_BREAKDOWN_AR: Record<string, string> = {
@@ -377,13 +408,13 @@ export const TOP_DEMAND_BATCH18_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH18_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Month Component": { es: "Mes", fr: "Mois", de: "Monat", pt: "Mês", "pt-pt": "Mês", tr: "Ay", zh: "月数", ru: "Месяц", hi: "माह", ja: "月" },
-  "Day Component": { es: "Día", fr: "Jour", de: "Tag", pt: "Dia", "pt-pt": "Dia", tr: "Gün", zh: "日数", ru: "День", hi: "दिन", ja: "日" },
-  "Year Component": { es: "Año", fr: "Année", de: "Jahr", pt: "Ano", "pt-pt": "Ano", tr: "Yıl", zh: "年数", ru: "Год", hi: "वर्ष", ja: "年" },
-  "Net Decking (m)": { es: "Neto (m)", fr: "Net (m)", de: "Netto (m)", pt: "Líq. (m)", "pt-pt": "Líq. (m)", tr: "Net (m)", zh: "净米数", ru: "Нетто", hi: "शुद्ध (m)", ja: "正味" },
-  "Waste Allowance (m)": { es: "Merma (m)", fr: "Chute (m)", de: "Verschnitt", pt: "Perda (m)", "pt-pt": "Perda (m)", tr: "Fire (m)", zh: "损耗米", ru: "Запас", hi: "वेस्टेज", ja: "ロス" },
-  "Log Wavelength (nm)": { es: "log λ (nm)", fr: "log λ (nm)", de: "log λ", pt: "log λ", "pt-pt": "log λ", tr: "log λ", zh: "log波长", ru: "log λ", hi: "log λ", ja: "log波長" },
-  "Log Frequency (GHz)": { es: "log f (GHz)", fr: "log f", de: "log f", pt: "log f", "pt-pt": "log f", tr: "log f", zh: "log频率", ru: "log f", hi: "log f", ja: "log周波" },
-  "Weighted Sum": { es: "Suma pond.", fr: "Somme", de: "Summe", pt: "Soma", "pt-pt": "Soma", tr: "Toplam", zh: "加权和", ru: "Сумма", hi: "योग", ja: "合計" },
-  "Check Value": { es: "Control", fr: "Clé", de: "Prüfz.", pt: "Dígito", "pt-pt": "Controlo", tr: "Kontrol", zh: "校验值", ru: "Ключ", hi: "चेक", ja: "検査値" },
+  "Month Component": { es: "Mes", fr: "Mois", de: "Monat", pt: "Mês", "pt-pt": "Mês", tr: "Ay", zh: "月数", ru: "Месяц", hi: "माह", ja: "月", ko: "월" },
+  "Day Component": { es: "Día", fr: "Jour", de: "Tag", pt: "Dia", "pt-pt": "Dia", tr: "Gün", zh: "日数", ru: "День", hi: "दिन", ja: "日", ko: "일" },
+  "Year Component": { es: "Año", fr: "Année", de: "Jahr", pt: "Ano", "pt-pt": "Ano", tr: "Yıl", zh: "年数", ru: "Год", hi: "वर्ष", ja: "年", ko: "년" },
+  "Net Decking (m)": { es: "Neto (m)", fr: "Net (m)", de: "Netto (m)", pt: "Líq. (m)", "pt-pt": "Líq. (m)", tr: "Net (m)", zh: "净米数", ru: "Нетто", hi: "शुद्ध (m)", ja: "正味", ko: "순 길이" },
+  "Waste Allowance (m)": { es: "Merma (m)", fr: "Chute (m)", de: "Verschnitt", pt: "Perda (m)", "pt-pt": "Perda (m)", tr: "Fire (m)", zh: "损耗米", ru: "Запас", hi: "वेस्टेज", ja: "ロス", ko: "여유분" },
+  "Log Wavelength (nm)": { es: "log λ (nm)", fr: "log λ (nm)", de: "log λ", pt: "log λ", "pt-pt": "log λ", tr: "log λ", zh: "log波长", ru: "log λ", hi: "log λ", ja: "log波長", ko: "log 파장" },
+  "Log Frequency (GHz)": { es: "log f (GHz)", fr: "log f", de: "log f", pt: "log f", "pt-pt": "log f", tr: "log f", zh: "log频率", ru: "log f", hi: "log f", ja: "log周波", ko: "log 주파수" },
+  "Weighted Sum": { es: "Suma pond.", fr: "Somme", de: "Summe", pt: "Soma", "pt-pt": "Soma", tr: "Toplam", zh: "加权和", ru: "Сумма", hi: "योग", ja: "合計", ko: "합계" },
+  "Check Value": { es: "Control", fr: "Clé", de: "Prüfz.", pt: "Dígito", "pt-pt": "Controlo", tr: "Kontrol", zh: "校验值", ru: "Ключ", hi: "चेक", ja: "検査値", ko: "검증값" },
 };

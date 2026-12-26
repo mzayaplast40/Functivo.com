@@ -14,6 +14,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор стоимости токенов и API ИИ",
     hi: "AI टोकन और API लागत कैलकुलेटर",
     ja: "AIトークン・API料金計算機",
+    ko: "AI 토큰·API 비용 계산기",
   },
   "llm-vram-estimator": {
     en: "LLM GPU VRAM & Quantization Estimator",
@@ -28,6 +29,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Расчёт VRAM GPU для LLM и квантования",
     hi: "LLM GPU VRAM और क्वांटाइज़ेशन अनुमानक",
     ja: "LLM GPU VRAM・量子化シミュレーター",
+    ko: "LLM GPU VRAM·양자화 계산기",
   },
   "cloud-server-cost": {
     en: "Cloud Server & Egress Cost Estimator",
@@ -42,6 +44,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор стоимости облачных серверов",
     hi: "क्लाउड सर्वर और डेटा ट्रांसफर लागत",
     ja: "クラウドサーバー・転送量コスト計算",
+    ko: "클라우드 서버·트래픽 비용 계산기",
   },
   "data-storage-converter": {
     en: "Data Storage SI ↔ Binary Converter",
@@ -56,6 +59,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Конвертер объёма данных (SI ↔ Бинарный)",
     hi: "डेटा स्टोरेज SI ↔ बाइनरी परिवर्तक",
     ja: "データ容量単位変換 (SI ↔ 2進数IEC)",
+    ko: "데이터 저장 용량 변환기 (SI ↔ 이진)",
   },
   "password-entropy": {
     en: "Password Entropy & Crack Time Calculator",
@@ -70,6 +74,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Энтропия пароля и время взлома",
     hi: "पासवर्ड एन्ट्रॉपी और क्रैक समय कैलकुलेटर",
     ja: "パスワード強度・解読時間計算機",
+    ko: "비밀번호 엔트로피·해독 시간 계산기",
   },
   "cidr-subnet-calculator": {
     en: "IPv4 CIDR & Subnet Calculator",
@@ -84,6 +89,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор подсетей IPv4 CIDR",
     hi: "IPv4 CIDR और सबनेट कैलकुलेटर",
     ja: "IPv4 CIDR・サブネット計算機",
+    ko: "IPv4 CIDR·서브넷 계산기",
   },
   "bandwidth-throughput": {
     en: "Streaming Bandwidth & Video Storage",
@@ -98,6 +104,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Пропускная способность и архив видео",
     hi: "स्ट्रीमिंग बैंडविड्थ और वीडियो स्टोरेज",
     ja: "動画配信帯域・録画容量計算機",
+    ko: "스트리밍 대역폭·영상 저장 용량",
   },
   "raid-storage-capacity": {
     en: "RAID Storage & Fault Tolerance",
@@ -112,6 +119,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор RAID и отказоустойчивости",
     hi: "RAID स्टोरेज और फॉल्ट टॉलरेंस कैलकुलेटर",
     ja: "RAID容量・耐障害性計算機",
+    ko: "RAID 용량·장애 허용 계산기",
   },
   "base-number-converter": {
     en: "Binary / Octal / Decimal / Hex Converter",
@@ -126,6 +134,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Конвертер систем счисления (2/8/10/16)",
     hi: "बाइनरी / ऑक्टल / दशमलव / हेक्स परिवर्तक",
     ja: "2進・8進・10進・16進数変換機",
+    ko: "2진·8진·10진·16진수 변환기",
   },
   "uptime-sla-downtime": {
     en: "SLA Uptime & Downtime Budget Calculator",
@@ -140,6 +149,7 @@ export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор SLA и бюджета простоя",
     hi: "SLA अपटाइम और डाउनटाइम बजट कैलकुलेटर",
     ja: "SLA稼働率・許容停止時間計算機",
+    ko: "SLA 가동률·허용 장애 시간 계산기",
   },
 };
 
@@ -157,6 +167,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Оцените дневные, месячные и годовые расходы на API ИИ с учётом кэширования.",
     hi: "इनपुट/आउटपुट टोकन, अनुरोध और कैश हिट दर से दैनिक व मासिक AI API लागत जानें।",
     ja: "入力・出力トークン数、リクエスト数、キャッシュ率からAPI費用を試算します。",
+    ko: "입출력 토큰, 일일 요청 수, 요금, 프롬프트 캐시 적중률로 일/월/연 LLM API 비용을 추정합니다.",
   },
   "llm-vram-estimator": {
     en: "Calculate total GPU memory required to run open-weight LLMs locally across FP16, Q8, Q6, Q4, and INT4 quantization plus KV cache.",
@@ -171,6 +182,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Рассчитайте объём видеопамяти VRAM для локального запуска LLM с учётом KV-кэша.",
     hi: "FP16, Q8, Q4 क्वांटाइज़ेशन और KV कैश के साथ स्थानीय LLM हेतु आवश्यक GPU VRAM जानें।",
     ja: "量子化精度とコンテキスト長からローカルLLM実行に必要なVRAM容量を試算します。",
+    ko: "FP16, Q8, Q6, Q4, INT4 양자화 및 KV 캐시를 반영해 로컬 LLM 실행에 필요한 GPU VRAM을 계산합니다.",
   },
   "cloud-server-cost": {
     en: "Project monthly and annual cloud hosting expenses from vCPU, RAM, SSD storage, outbound bandwidth egress, backups, and monthly growth.",
@@ -185,6 +197,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Спрогнозируйте расходы на облачный хостинг по CPU, RAM, SSD и исходящему трафику.",
     hi: "vCPU, RAM, SSD और आउटबाउंड बैंडविड्थ से मासिक व वार्षिक क्लाउड खर्च अनुमानित करें।",
     ja: "vCPU・メモリ・SSD・転送量・成長率からクラウド費用を12か月予測します。",
+    ko: "vCPU, RAM, SSD, 아웃바운드 트래픽, 백업, 월간 성장률로 12개월 클라우드 비용을 예측합니다.",
   },
   "data-storage-converter": {
     en: "Convert accurately between decimal storage units (KB, MB, GB, TB, PB) and OS binary units (KiB, MiB, GiB, TiB) with transfer times.",
@@ -199,6 +212,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Переводите между десятичными (ГБ/ТБ) и двоичными единицами (ГиБ/ТиБ).",
     hi: "दशमलव (GB/TB) और बाइनरी (GiB/TiB) स्टोरेज इकाइयों में सटीक रूपांतरण करें।",
     ja: "十進法（GB/TB）と2進法（GiB/TiB）の容量および転送時間を正確に変換します。",
+    ko: "십진 저장 단위(KB/MB/GB/TB)와 OS 이진 단위(KiB/MiB/GiB/TiB)를 정밀 변환합니다.",
   },
   "password-entropy": {
     en: "Measure Shannon entropy bits, keyspace combinations, and estimated brute-force crack times across online and GPU attack speeds.",
@@ -213,6 +227,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Оцените энтропию пароля в битах и время подбора на GPU или онлайн.",
     hi: "पासवर्ड की एन्ट्रॉपी बिट्स और GPU/ऑनलाइन हमलों के विरुद्ध क्रैक समय मापें।",
     ja: "パスワードのエントロピーと総当たり攻撃での推定解読時間を算出します。",
+    ko: "섀넌 엔트로피 비트, 경우의 수, 온라인 및 GPU 공격 환경에서의 예상 크랙 시간을 측정합니다.",
   },
   "cidr-subnet-calculator": {
     en: "Compute network address, broadcast address, subnet mask, wildcard mask, usable host range, private/public class, and subnet splits.",
@@ -227,6 +242,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Вычислите адрес сети, broadcast, маску подсети и диапазон доступных хостов.",
     hi: "नेटवर्क, ब्रॉडकास्ट, सबनेट मास्क, होस्ट रेंज और सबनेट विभाजन की गणना करें।",
     ja: "ネットワークアドレス、ブロードキャスト、マスク、利用可能ホスト範囲を計算します。",
+    ko: "네트워크/브로드캐스트 주소, 서브넷 마스크, 와일드카드, 사용 가능 호스트 범위와 분할표를 계산합니다.",
   },
   "bandwidth-throughput": {
     en: "Calculate peak Gbps bandwidth, daily/monthly data transfer, and CCTV/streaming retention storage across multiple cameras or viewers.",
@@ -241,6 +257,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Рассчитайте пиковую скорость канала и объём архива для камер и трансляций.",
     hi: "मल्टी-कैमरा CCTV या स्ट्रीमिंग हेतु पीक बैंडविड्थ और स्टोरेज आवश्यकता जानें।",
     ja: "複数カメラ・動画配信の最大帯域と保存期間ごとの録画容量を計算します。",
+    ko: "다중 카메라 CCTV 또는 스트리밍의 최대 대역폭(Gbps)과 보관 기간별 저장 용량을 계산합니다.",
   },
   "raid-storage-capacity": {
     en: "Compare usable storage, parity overhead, efficiency, and drive failure tolerance across RAID 0, 1, 5, 6, and 10 arrays.",
@@ -255,6 +272,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Сравните полезный объём, избыточность и отказоустойчивость RAID 0/1/5/6/10.",
     hi: "RAID 0, 1, 5, 6 और 10 में उपयोगी स्टोरेज और डिस्क फेलियर टॉलरेंस की तुलना करें।",
     ja: "RAID 0/1/5/6/10 の実効容量・パリティ容量・耐障害台数を比較します。",
+    ko: "RAID 0, 1, 5, 6, 10의 실사용 용량, 패리티 오버헤드, 효율, 디스크 장애 허용 수를 비교합니다.",
   },
   "base-number-converter": {
     en: "Convert integer values seamlessly between Binary (base 2), Octal (base 8), Decimal (base 10), and Hexadecimal (base 16) with bit breakdowns.",
@@ -269,6 +287,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Переводите целые числа между двоичной, восьмеричной, десятичной и шестнадцатеричной системами.",
     hi: "पूर्णांकों को बाइनरी, ऑक्टल, दशमलव और हेक्साडेसिमल के बीच तुरंत बदलें।",
     ja: "整数を2進・8進・10進・16進数間で相互変換しビット長を表示します。",
+    ko: "정수를 2진수, 8진수, 10진수, 16진수 사이에서 즉시 변환하고 비트 폭을 표시합니다.",
   },
   "uptime-sla-downtime": {
     en: "Convert SLA availability targets (99.9%, 99.95%, 99.99%, 99.999%) into allowed downtime per day, week, month, and year with outage cost.",
@@ -283,6 +302,7 @@ export const TECH_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, s
     ru: "Переведите целевой SLA в допустимые минуты простоя и стоимость инцидентов.",
     hi: "SLA उपलब्धता लक्ष्यों को दैनिक, मासिक व वार्षिक अनुमत डाउनटाइम और लागत में बदलें।",
     ja: "SLA目標値から日・週・月・年の許容停止時間と障害損失コストを算出します。",
+    ko: "SLA 목표(99.9%~99.999%)를 일/주/월/연 허용 장애 시간과 예상 손실액으로 환산합니다.",
   },
 };
 
@@ -686,6 +706,46 @@ export const TECH_FIELD_LABELS_EXTRA: Partial<Record<LocaleCode, Record<string, 
     slaPercent: "SLA alvo (%)",
     actualOutageMin: "Paragem real (min/mês)",
     hourlyOutageCost: "Perda por hora",
+  },
+  ko: {
+    inputTokens: "요청당 입력 토큰",
+    outputTokens: "요청당 출력 토큰",
+    dailyRequests: "일일 요청 수",
+    inputPrice: "입력 단가 ($ / 1M)",
+    outputPrice: "출력 단가 ($ / 1M)",
+    cacheHitPct: "캐시 적중률 (%)",
+    paramsB: "모델 파라미터 (B)",
+    quant: "양자화 정밀도",
+    contextLen: "컨텍스트 창 길이",
+    batchSize: "배치 크기",
+    gpuCount: "GPU 수량",
+    vcpus: "vCPU 코어 수",
+    ramGb: "메모리 RAM (GB)",
+    storageGb: "SSD 용량 (GB)",
+    egressTb: "아웃바운드 트래픽 (TB/월)",
+    instances: "서버 인스턴스 수",
+    monthlyGrowth: "월간 성장률 (%)",
+    storageValue: "용량 값",
+    storageUnit: "입력 단위",
+    passLength: "비밀번호 길이",
+    charset: "문자 집합",
+    attackSpeed: "공격 시나리오",
+    ipAddress: "IPv4 주소",
+    cidrPrefix: "CIDR 프리픽스",
+    bitrateMbps: "비트레이트 (Mbps)",
+    streamCount: "스트림 / 카메라 수",
+    hoursPerDay: "일일 가동 시간",
+    retentionDays: "보존 일수",
+    overheadPct: "프로토콜 오버헤드 (%)",
+    driveCount: "드라이브 수",
+    driveSizeTb: "드라이브 용량 (TB)",
+    raidLevel: "RAID 레벨",
+    hotSpares: "핫 스페어 수",
+    rawNumber: "입력 숫자",
+    inputBase: "입력 진법",
+    slaPercent: "목표 SLA (%)",
+    actualOutageMin: "실제 장애 (분/월)",
+    hourlyOutageCost: "시간당 장애 손실",
   },
 };
 

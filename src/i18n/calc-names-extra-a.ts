@@ -15,6 +15,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Закон Ома и мощность DC", "Расчёт напряжения (V), тока (I), сопротивления (R) и мощности (P) по двум значениям."],
     hi: ["ओम का नियम और DC शक्ति", "किन्हीं दो मानों से वोल्टेज (V), करंट (I), प्रतिरोध (R) और शक्ति (P) निकालें।"],
     ja: ["オームの法則とDC電力", "任意の2値から電圧(V)・電流(I)・抵抗(R)・電力(P)を計算します。"],
+    ko: ["옴의 법칙 및 DC 전력", "임의의 두 값으로 전압(V), 전류(I), 저항(R), 전력(P)을 계산합니다."],
   },
   "electrical-power": {
     es: ["Potencia CA monofásica y trifásica", "Calcula potencia activa (kW), aparente (kVA) y reactiva (kVAR)."],
@@ -27,6 +28,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Мощность AC (1 и 3 фазы)", "Расчёт активной (кВт), полной (кВА) и реактивной (кВАр) мощности."],
     hi: ["सिंगल व थ्री-फेज़ AC शक्ति", "DC, सिंगल-फेज़ और थ्री-फेज़ सर्किट के लिए kW, kVA और kVAR की गणना।"],
     ja: ["単相・三相AC電力計算", "直流・単相・三相回路の有効(kW)・皮相(kVA)・無効(kVAR)電力を算出。"],
+    ko: ["단상·삼상 AC 전력 계산", "유효 전력(kW), 피상 전력(kVA), 무효 전력(kVAR)을 계산합니다."],
   },
   "electricity-cost": {
     es: ["Costo de electricidad de aparatos", "Estima consumo diario, mensual y anual en kWh y el costo de factura."],
@@ -39,6 +41,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Стоимость электроэнергии", "Оценка суточного, месячного и годового расхода кВт·ч и стоимости."],
     hi: ["उपकरण बिजली खर्च कैलकुलेटर", "दैनिक, मासिक व वार्षिक kWh खपत और बिजली बिल लागत का अनुमान लगाएँ।"],
     ja: ["家電の電気代・消費電力", "家電の日次・月次・年間のkWh消費量と電気代を見積もります。"],
+    ko: ["가전제품 전기요금 계산", "소비전력과 사용 시간으로 일간·월간·연간 전력량(kWh)과 요금을 산출합니다."],
   },
   "voltage-drop": {
     es: ["Caída de tensión en cables", "Calcula caída de voltaje, porcentaje y pérdida en conductores de cobre o aluminio."],
@@ -51,6 +54,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Падение напряжения в кабеле", "Расчёт падения напряжения, процента и потерь для меди и алюминия."],
     hi: ["केबल वोल्टेज ड्रॉप कैलकुलेटर", "कॉपर या एल्यूमिनियम केबल में वोल्टेज ड्रॉप, प्रतिशत और पावर लॉस निकालें।"],
     ja: ["ケーブル電圧降下計算", "銅・アルミ配線の電圧降下、降下率、電力損失を計算します。"],
+    ko: ["케이블 전압 강하 계산", "전선 길이, 굵기, 전류로 전압 강하와 손실률을 계산합니다."],
   },
   "wire-gauge": {
     es: ["Selector de sección de cable", "Elige la sección métrica mínima estándar según el límite de caída de tensión."],
@@ -63,6 +67,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Подбор сечения кабеля", "Определяет минимальное стандартное сечение по допуску падения напряжения."],
     hi: ["वायर गेज व क्रॉस-सेक्शन चयनकर्ता", "वोल्टेज ड्रॉप सीमा के अनुसार न्यूनतम मानक केबल साइज़ चुनें।"],
     ja: ["電線サイズ・断面積選定", "電圧降下の上限を満たす最小の標準電線断面積を選定します。"],
+    ko: ["전선 굵기 및 단면적 선정", "허용 전류와 전압 강하 기준에 맞는 적정 전선 규격을 찾습니다."],
   },
   "power-factor": {
     es: ["Factor de potencia y ángulo", "Calcula cos(φ), ángulo de fase y demanda aparente desde kW y kVAR."],
@@ -75,6 +80,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Коэффициент мощности", "Расчёт cos(φ), угла сдвига фаз и полной нагрузки по кВт и кВАр."],
     hi: ["पावर फैक्टर और फेज़ कोण", "kW और kVAR से पावर फैक्टर cos(φ), फेज़ एंगल और अपेरेंट डिमांड निकालें।"],
     ja: ["力率・位相角計算機", "kWとkVARから力率cos(φ)・位相角・皮相電力を算出します。"],
+    ko: ["역률 및 위상각 계산기", "유효·피상 전력으로 역률, 위상각, 무효 전력을 계산합니다."],
   },
   "capacitor-bank": {
     es: ["Dimensionamiento de condensadores", "Determina los kVAR necesarios para corregir el factor de potencia."],
@@ -87,6 +93,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Расчёт конденсаторной установки", "Определение мощности кВАр для коррекции коэффициента мощности."],
     hi: ["कैपेसिटर बैंक साइजिंग", "पावर फैक्टर सुधारने के लिए आवश्यक kVAR कैपेसिटर बैंक की गणना करें।"],
     ja: ["コンデンサ容量計算", "目標力率へ改善するために必要な進相コンデンサ容量(kVAR)を算出。"],
+    ko: ["역률 개선 콘덴서 용량", "목표 역률 달성에 필요한 콘덴서 용량(kVAR)을 산출합니다."],
   },
   "battery-capacity": {
     es: ["Capacidad de batería (Ah / Wh)", "Calcula amperios-hora considerando autonomía, profundidad de descarga y eficiencia."],
@@ -99,6 +106,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Ёмкость аккумулятора (А·ч / Вт·ч)", "Расчёт необходимой ёмкости с учётом времени работы, DoD и КПД."],
     hi: ["बैटरी क्षमता (Ah / Wh)", "बैकअप समय, डिस्चार्ज गहराई और इन्वर्टर दक्षता से Ah निकालें।"],
     ja: ["バッテリー容量計算 (Ah/Wh)", "稼働時間・放電深度(DoD)・効率を考慮して必要容量を算出します。"],
+    ko: ["배터리 용량 계산 (Ah/Wh)", "전압과 전류량으로 저장 에너지(Wh/kWh)를 변환합니다."],
   },
   "battery-runtime": {
     es: ["Autonomía de banco de baterías", "Estima las horas reales de respaldo para cargas de CC o CA."],
@@ -111,6 +119,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Время работы от аккумулятора", "Оценка реального времени автономной работы нагрузки DC или AC."],
     hi: ["बैटरी रनटाइम अनुमानक", "मौजूदा बैटरी बैंक से DC या AC लोड चलने के वास्तविक घंटे जानें।"],
     ja: ["バッテリー駆動時間計算", "既存の蓄電池でDC/AC負荷を稼働できる実時間を推定します。"],
+    ko: ["배터리 사용 시간 계산", "부하 전력과 방전 심도(DoD)를 반영해 가동 시간을 추정합니다."],
   },
   "inverter-sizing": {
     es: ["Dimensionamiento de inversor", "Calcula potencia continua y pico de arranque para motores y cargas."],
@@ -123,6 +132,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Подбор мощности инвертора", "Расчёт номинальной и пусковой мощности инвертора с запасом."],
     hi: ["इन्वर्टर व सर्ज क्षमता साइजिंग", "मोटर स्टार्ट लोड और सुरक्षा मार्जिन सहित इन्वर्टर वाट निकालें।"],
     ja: ["インバータ容量選定", "モーター起動サージと余裕率を含む連続・ピーク電力を算出します。"],
+    ko: ["인버터 용량 선정", "연속 부하와 기동 전류(서지)를 고려한 적정 인버터 용량을 계산합니다."],
   },
   "solar-battery-bank": {
     es: ["Batería solar autónoma (off-grid)", "Dimensiona el banco solar para varios días de autonomía sin sol."],
@@ -135,6 +145,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Автономный солнечный АКБ", "Расчёт батарейного банка для автономной СЭС на несколько дней без солнца."],
     hi: ["सोलर ऑफ-ग्रिड बैटरी बैंक", "बादलों वाले दिनों की बैकअप क्षमता के अनुसार सोलर स्टोरेज निकालें।"],
     ja: ["オフグリッド太陽光蓄電池", "無日照日数に応じた独立型太陽光蓄電池容量を計算します。"],
+    ko: ["독립형 태양광 배터리 뱅크", "자립 일수와 방전 한도로 필요한 축전지 용량을 설계합니다."],
   },
   "solar-charge-controller": {
     es: ["Controlador de carga solar MPPT", "Calcula el amperaje necesario desde los paneles solares y la batería."],
@@ -147,6 +158,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Контроллер заряда MPPT", "Расчёт тока контроллера по мощности панелей, напряжению АКБ и запасу."],
     hi: ["सोलर MPPT चार्ज कंट्रोलर", "सोलर पैनल वाट और बैटरी वोल्टेज से आवश्यक एम्पियर निकालें।"],
     ja: ["MPPTチャージコントローラ", "PV出力・バッテリー電圧・安全率から必要電流値を計算します。"],
+    ko: ["MPPT 충전 컨트롤러 선정", "태양광 어레이 전력과 시스템 전압으로 적정 전류(A)를 계산합니다."],
   },
   "solar-payback": {
     es: ["ROI y retorno solar (25 años)", "Proyecta ahorros anuales, años de recuperación y retorno neto total."],
@@ -159,6 +171,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Окупаемость солнечных панелей", "Прогноз годовой экономии, срока окупаемости и дохода за 25 лет."],
     hi: ["सोलर सिस्टम ROI और पेबैक", "वार्षिक बचत, पेबैक वर्ष और 25 वर्षों के शुद्ध रिटर्न का अनुमान।"],
     ja: ["太陽光投資回収(ROI)計算", "年間節電額・回収年数・25年間の純利益を試算します。"],
+    ko: ["태양광 투자 회수(ROI) 계산", "설치 비용, 전기요금 절감액, 인센티브로 회수 기간을 분석합니다."],
   },
   "generator-sizing": {
     es: ["Dimensionamiento de generador kVA", "Calcula los kVA necesarios para cargas continuas y picos de arranque."],
@@ -171,6 +184,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Подбор генератора (кВА)", "Расчёт мощности резервного генератора с учётом пусковых токов."],
     hi: ["बैकअप जनरेटर kVA साइजिंग", "चलते लोड और मोटर सर्ज के अनुसार जनरेटर की kVA रेटिंग निकालें।"],
     ja: ["非常用発電機 kVA 選定", "連続負荷とモーター起動電流から発電機の必要kVAを算出します。"],
+    ko: ["비상 발전기 kVA 선정", "부하 합계와 역률, 안전 여유율로 적정 발전기 용량을 산출합니다."],
   },
   "dca-averaging": {
     es: ["Promedio de costo (DCA)", "Calcula el precio promedio ponderado, unidades acumuladas y ganancia/pérdida."],
@@ -183,6 +197,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Усреднение стоимости (DCA)", "Расчёт средней цены входа, накопленных единиц и нереализованной прибыли."],
     hi: ["डॉलर-कॉस्ट एवरेजिंग (DCA)", "नियमित निवेश पर औसत खरीद लागत, कुल यूनिट और लाभ/हानि निकालें।"],
     ja: ["ドルコスト平均法 (DCA)", "積立購入の加重平均取得単価・保有数・評価損益を計算します。"],
+    ko: ["적립식 분할매수 (DCA) 계산", "정기 매수 평균 단가, 보유 수량, 평가 손익을 시뮬레이션합니다."],
   },
   "position-size-risk": {
     es: ["Tamaño de posición y riesgo", "Calcula unidades óptimas según capital, riesgo %, stop loss y objetivo."],
@@ -195,6 +210,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Размер позиции и риск", "Расчёт оптимального объёма сделки по депозиту, риску и стоп-лоссу."],
     hi: ["पोज़िशन साइज और जोखिम प्रबंधन", "बैलेंस, रिस्क % और स्टॉप-लॉस से सही शेयर या यूनिट संख्या निकालें।"],
     ja: ["ポジションサイズ・リスク管理", "資金・許容リスク%・損切り幅から最適な取引数量を計算します。"],
+    ko: ["포지션 사이즈 및 리스크 관리", "계좌 리스크 비율과 손절폭으로 적정 진입 수량을 계산합니다."],
   },
   "investment-pl": {
     es: ["Ganancia y pérdida (Long / Short)", "Mide beneficio bruto/neto, comisiones y precio exacto de equilibrio."],
@@ -207,6 +223,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Прибыль и убыток (Long / Short)", "Расчёт валовой/чистой прибыли, комиссий и цены безубыточности."],
     hi: ["निवेश लाभ और हानि (Long/Short)", "कुल व शुद्ध मुनाफा, कमीशन और ब्रेक-ईवन कीमत की गणना करें।"],
     ja: ["投資損益 (ロング/ショート)", "総損益・純損益・手数料・損益分岐点を正確に計算します。"],
+    ko: ["투자 손익 계산 (롱/숏)", "진입가, 청산가, 수량, 수수료를 반영한 순손익과 수익률을 구합니다."],
   },
   "portfolio-rebalance": {
     es: ["Rebalanceo de portafolio", "Compara acciones, bonos y efectivo frente a la asignación objetivo."],
@@ -219,6 +236,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Ребалансировка портфеля", "Сравнение долей акций, облигаций и кэша с целевым распределением."],
     hi: ["पोर्टफोलियो रीबैलेंसिंग", "इक्विटी, बॉन्ड और कैश होल्डिंग की लक्ष्य आवंटन से तुलना करें।"],
     ja: ["ポートフォリオ・リバランス", "株式・債券・現金の現在比率と目標配分を比較します。"],
+    ko: ["포트폴리오 리밸런싱", "목표 자산 비중에 맞추기 위한 매수·매도 금액을 계산합니다."],
   },
   "dividend-income": {
     es: ["Ingresos por dividendos", "Estima pagos anuales y mensuales netos tras impuestos y crecimiento."],
@@ -231,6 +249,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Доход от дивидендов", "Оценка годовых и месячных чистых дивидендов после налога."],
     hi: ["डिविडेंड आय और यील्ड अनुमान", "टैक्स व ग्रोथ के बाद वार्षिक और मासिक शुद्ध लाभांश जानें।"],
     ja: ["配当収入・利回り予測", "税引後・増配反映後の年間・月間配当収入を試算します。"],
+    ko: ["배당 수익 및 배당률 예측", "보유 주식 수와 배당 성장률로 연간·월간 배당금을 추정합니다."],
   },
   "dcf-valuation": {
     es: ["Valoración intrínseca DCF", "Calcula valor justo por acción con flujo de caja descontado y WACC."],
@@ -243,6 +262,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Оценка акций DCF", "Расчёт справедливой цены акции по дисконтированному денежному потоку."],
     hi: ["DCF इंट्रिंसिक स्टॉक मूल्यांकन", "फ्री कैश फ्लो ग्रोथ और WACC से प्रति शेयर उचित मूल्य निकालें।"],
     ja: ["DCF企業・株式価値評価", "FCF成長率・WACC・安全域から理論株価を算出します。"],
+    ko: ["DCF 기업·주식 가치평가", "현금흐름 할인 모형으로 내재가치와 안전마진을 계산합니다."],
   },
   "options-profit": {
     es: ["Ganancia de opciones Call / Put", "Calcula valor intrínseco, punto de equilibrio y resultado al vencimiento."],
@@ -255,6 +275,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Прибыль опционов Call / Put", "Расчёт внутренней стоимости, безубыточности и выплаты при экспирации."],
     hi: ["ऑप्शन कॉल/पुट मुनाफा", "एक्सपायरी पर इंट्रिंसिक वैल्यू, ब्रेक-ईवन और शुद्ध पेऑफ़ निकालें।"],
     ja: ["オプション損益 (Call/Put)", "満期時の本質的価値・損益分岐点・純損益を算出します。"],
+    ko: ["옵션 손익 계산 (Call/Put)", "행사가, 프리미엄, 만기 가격별 손익분기점과 수익을 분석합니다."],
   },
   "bond-yield": {
     es: ["Rendimiento al vencimiento (YTM)", "Calcula YTM, rendimiento actual y flujos totales de cupones."],
@@ -267,6 +288,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Доходность облигаций (YTM)", "Расчёт доходности к погашению, текущей доходности и купонов."],
     hi: ["बॉन्ड यील्ड टू मैच्योरिटी (YTM)", "बॉन्ड के लिए YTM, करंट यील्ड और कुल कूपन आय निकालें।"],
     ja: ["債券最終利回り (YTM)", "最終利回り・直接利回り・総クーポン収入を算出します。"],
+    ko: ["채권 만기수익률 (YTM)", "표면금리, 매수가, 잔존 만기로 채권의 실효 수익률을 계산합니다."],
   },
   "rental-roi": {
     es: ["ROI de alquiler y Cap Rate", "Evalúa NOI, Cap Rate, retorno cash-on-cash y flujo anual neto."],
@@ -279,6 +301,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["ROI аренды и Cap Rate", "Оценка NOI, ставки капитализации и годового денежного потока."],
     hi: ["किराया संपत्ति ROI और कैप रेट", "NOI, कैप रेट, कैश-ऑन-कैश रिटर्न और वार्षिक कैश फ्लो जानें।"],
     ja: ["賃貸不動産ROI・キャップレート", "NOI・利回り・CCR・年間キャッシュフローを評価します。"],
+    ko: ["임대 부동산 ROI·캡레이트", "임대 수익, 공실률, 운영비, 대출을 반영해 수익률을 분석합니다."],
   },
   "crypto-liquidation": {
     es: ["Liquidación cripto aislado", "Estima precio de liquidación, margen inicial y distancia de seguridad."],
@@ -291,6 +314,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Ликвидация криптопозиции", "Расчёт цены ликвидации, начальной маржи и дистанции до неё."],
     hi: ["क्रिप्टो लिक्विडेशन मूल्य", "आइसोलेटेड मार्जिन पर लिक्विडेशन कीमत और सुरक्षा दूरी निकालें।"],
     ja: ["仮想通貨ロスカット価格", "分離マージンの清算価格・必要証拠金・乖離率を算出します。"],
+    ko: ["암호화폐 청산 가격 계산", "레버리지와 증거금 유형에 따른 예상 청산가를 산출합니다."],
   },
   "portfolio-risk": {
     es: ["Volatilidad y ratio Sharpe", "Analiza retorno anualizado, volatilidad, Sharpe y caída máxima."],
@@ -303,6 +327,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Риск портфеля и Sharpe", "Анализ годовой доходности, волатильности, коэффициента Шарпа и просадки."],
     hi: ["पोर्टफोलियो जोखिम और शार्प अनुपात", "वार्षिक रिटर्न, अस्थिरता, शार्प रेशियो और अधिकतम गिरावट जांचें।"],
     ja: ["ポートフォリオ変動率・シャープ比", "年率リターン・標準偏差・シャープ比・最大ドローダウンを分析。"],
+    ko: ["포트폴리오 변동성·샤프 비율", "자산 비중과 상관관계로 기대수익, 변동성, 샤프 비율을 구합니다."],
   },
   "capital-gains": {
     es: ["Impuesto sobre ganancias de capital", "Calcula ganancia realizada, exención, impuesto y monto neto."],
@@ -315,6 +340,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Налог на прирост капитала", "Расчёт прибыли, льготы, налога и чистой суммы после уплаты."],
     hi: ["पूंजीगत लाभ (कैपिटल गेन) कर", "शुद्ध लाभ, कर छूट, देय कर और टैक्स के बाद राशि निकालें।"],
     ja: ["キャピタルゲイン税計算", "実現益・控除額・税額・税引後手取り額を計算します。"],
+    ko: ["양도소득세 계산기", "보유 기간과 공제 한도를 반영한 세금과 순이익을 추정합니다."],
   },
   "futures-pl": {
     es: ["Ganancia y margen de futuros", "Calcula puntos ganados, beneficio neto, comisiones y retorno de margen."],
@@ -327,6 +353,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Прибыль фьючерсов и маржа", "Расчёт пунктов, чистой прибыли, комиссий и доходности на маржу."],
     hi: ["फ्यूचर्स कॉन्ट्रैक्ट लाभ/हानि", "पॉइंट्स, शुद्ध लाभ, कमीशन और मार्जिन रिटर्न की गणना करें।"],
     ja: ["先物損益・証拠金リターン", "獲得値幅・手数料・純損益・証拠金利益率を算出します。"],
+    ko: ["선물 손익 및 증거금 수익률", "계약 크기, 틱 가치, 레버리지로 선물 거래 손익을 계산합니다."],
   },
   "etf-cost": {
     es: ["Impacto de comisiones ETF", "Compara el valor futuro antes y después del ratio de gastos anual."],
@@ -339,6 +366,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Комиссия ETF на дистанции", "Сравнение стоимости портфеля до и после годовых расходов ETF."],
     hi: ["ETF खर्च अनुपात प्रभाव", "वार्षिक ETF शुल्क के पहले और बाद के दीर्घकालिक मूल्य की तुलना।"],
     ja: ["ETF信託報酬コスト比較", "年間経費率の差し引き前後で長期資産額を比較します。"],
+    ko: ["ETF 총보수 비용 비교", "장기 투자 시 운용보수 차이가 최종 자산에 미치는 영향을 비교합니다."],
   },
   "debt-to-income": {
     es: ["Relación deuda-ingreso (DTI)", "Comprueba la carga de vivienda y deuda total frente al ingreso bruto."],
@@ -351,6 +379,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Коэффициент долг/доход (DTI)", "Проверка доли жилья и общих долгов в валовом ежемесячном доходе."],
     hi: ["ऋण-से-आय (DTI) अनुपात", "मासिक आय की तुलना में आवास और कुल ऋण भार की जाँच करें।"],
     ja: ["返済負担率 (DTI)", "総収入に対する住居費と総負債の割合を確認します。"],
+    ko: ["부채상환비율 (DTI) 계산", "월 소득 대비 총 부채 상환액 비율과 대출 여력을 진단합니다."],
   },
   "emergency-fund": {
     es: ["Fondo de emergencia", "Calcula tu reserva objetivo y los meses para alcanzar la meta."],
@@ -363,6 +392,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Финансовая подушка", "Расчёт целевого резерва и срока накопления на случай непредвиденных трат."],
     hi: ["आपातकालीन निधि योजनाकार", "लक्षित सुरक्षा कोष और उसे पूरा करने में लगने वाले महीने जानें।"],
     ja: ["生活防衛資金プランナー", "目標の予備資金と積み立て完了までの月数を計算します。"],
+    ko: ["비상금 자금 플래너", "월 필수 지출과 목표 개월 수로 안전한 비상금 규모를 계산합니다."],
   },
   "loan-refinance": {
     es: ["Punto de equilibrio de refinanciación", "Compara ahorro mensual, retorno de costos y ahorro de intereses."],
@@ -375,6 +405,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Рефинансирование кредита", "Сравнение экономии в месяц, окупаемости затрат и остатка процентов."],
     hi: ["ऋण पुनर्वित्त (रीफाइनेंस)", "मासिक बचत, क्लोज़िंग खर्च वापसी महीने और कुल ब्याज की तुलना।"],
     ja: ["ローン借り換え損益分岐", "毎月軽減額・諸費用回収月数・総利息差を比較します。"],
+    ko: ["대출 대환 손익분기점", "새 금리와 중도상환 수수료로 대환 이득 시점을 분석합니다."],
   },
   "rent-vs-buy": {
     es: ["Alquilar vs. comprar vivienda", "Compara alquiler acumulado frente al costo neto y patrimonio propio."],
@@ -387,6 +418,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Аренда или покупка жилья", "Сравнение общей аренды и чистой стоимости владения с ростом цены."],
     hi: ["किराया बनाम घर खरीदना", "कुल किराए की तुलना संपत्ति वृद्धि व इक्विटी के बाद खरीद लागत से करें।"],
     ja: ["賃貸 vs 購入シミュレーション", "累計家賃と資産価値反映後の購入純コストを比較します。"],
+    ko: ["전월세 vs 매매 비교", "장기 주거 비용, 기회비용, 시세 상승률을 반영해 비교합니다."],
   },
   "home-affordability": {
     es: ["Presupuesto para comprar vivienda", "Estima el precio máximo de casa según ingresos, deudas y entrada."],
@@ -399,6 +431,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Доступность жилья", "Оценка максимальной цены дома по доходу, долгам и первому взносу."],
     hi: ["घर खरीदने की क्षमता", "आय, मौजूदा ऋण और डाउन पेमेंट से अधिकतम घर मूल्य निकालें।"],
     ja: ["住宅購入予算シミュレータ", "世帯収入・負債・頭金から購入可能上限価格を推定します。"],
+    ko: ["주택 구매 예산 시뮬레이터", "소득, 계약금, 기존 부채, 금리로 감당 가능한 집값을 계산합니다."],
   },
   "commission-pay": {
     es: ["Comisiones de ventas y sueldo", "Calcula salario base más comisión escalonada o fija y tasa efectiva."],
@@ -411,6 +444,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Комиссия с продаж и оклад", "Расчёт оклада, ступенчатой или фиксированной комиссии и ставки."],
     hi: ["बिक्री कमीशन और वेतन", "बेस सैलरी और स्लैब/फ्लैट बिक्री कमीशन व कुल आय निकालें।"],
     ja: ["営業インセンティブ・給与", "基本給＋段階制/定率コミッションと実効報酬率を算出します。"],
+    ko: ["영업 인센티브·커미션 급여", "기본급과 단계별 매출 수수료율로 총수령액을 계산합니다."],
   },
   "credit-utilization": {
     es: ["Uso de tarjeta de crédito", "Mide el porcentaje utilizado y el pago necesario para bajar al 10% o 30%."],
@@ -423,6 +457,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Использование кредитного лимита", "Доля использованного лимита и сумма погашения для 10% или 30%."],
     hi: ["क्रेडिट कार्ड उपयोग अनुपात", "उपयोग प्रतिशत और 10% या 30% तक लाने हेतु भुगतान राशि जानें।"],
     ja: ["クレジットカード利用率", "利用枠比率と10%・30%以下に抑える返済額を計算します。"],
+    ko: ["신용카드 한도 사용률", "총 한도 대비 사용 금액 비율과 권장 관리 구간을 확인합니다."],
   },
   "tax-refund": {
     es: ["Devolución o saldo fiscal", "Estima el reembolso o impuesto pendiente según tasa y retenciones."],
@@ -435,6 +470,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Налоговый возврат / доплата", "Оценка возврата или доплаты налога по ставке и удержаниям."],
     hi: ["टैक्स रिफंड / बकाया अनुमान", "कर योग्य आय, कर दर और कटौती से रिफंड या देय कर निकालें।"],
     ja: ["税金還付・追加納税試算", "課税所得・実効税率・源泉徴収から還付/納付額を推定します。"],
+    ko: ["세금 환급·추가 납부 추정", "기납부 세액과 예상 산출세액을 비교해 차액을 계산합니다."],
   },
   "calorie-deficit": {
     es: ["Déficit calórico y plan de peso", "Estima el ritmo semanal, indicador de seguridad y tabla de 4 velocidades (−250 a −1.000 kcal)."],
@@ -447,6 +483,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Дефицит калорий и срок цели", "Оценка недельного снижения, индикатор безопасности и таблица 4 темпов."],
     hi: ["कैलोरी डेफिसिट और लक्ष्य समय", "साप्ताहिक बदलाव, सुरक्षा संकेतक व 4 गति विकल्प तालिका (−250 से −1,000 kcal)।"],
     ja: ["カロリー収支・目標期間", "安全ゲージと4段階ペース比較表（-250〜-1,000 kcal）で週間増減と達成週数を予測。"],
+    ko: ["칼로리 적자·감량 기간 계산", "목표 체중까지 필요한 일일 섭취 칼로리와 예상 기간을 구합니다."],
   },
   "one-rep-max": {
     es: ["Fuerza máxima (1RM)", "Estima tu 1RM con Epley y Brzycki más zonas del 60% al 90%."],
@@ -459,6 +496,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Одноповторный максимум (1RM)", "Оценка 1RM по Эпли и Бжицки и рабочих зон 60%–90%."],
     hi: ["वन-रेप मैक्स (1RM) अनुमानक", "Epley और Brzycki सूत्र से 1RM और 60%–90% ट्रेनिंग ज़ोन निकालें।"],
     ja: ["1RM最大挙上重量推定", "Epley/Brzycki式で1RMと60%〜90%のトレーニング重量を算出。"],
+    ko: ["1RM 최대 중량 추정", "중량과 반복 횟수로 다양한 공식의 1RM과 훈련 중량을 계산합니다."],
   },
   "body-surface-area": {
     es: ["Superficie corporal (BSA — 4 fórmulas)", "Calcula el área corporal clínica (m²) con Mosteller, Du Bois, Haycock y Gehan-George."],
@@ -471,6 +509,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Площадь поверхности тела (BSA — 4 формулы)", "Клинический расчёт BSA (м²) по Мостеллеру, Дюбуа, Хейкоку и Гехану–Джорджу."],
     hi: ["शरीर सतह क्षेत्रफल (BSA — 4 सूत्र)", "Mosteller, Du Bois, Haycock और Gehan-George सूत्रों से m² में BSA निकालें।"],
     ja: ["体表面積 (BSA) 4式計算", "Mosteller・Du Bois・Haycock・Gehan-Georgeの4式で体表面積(m²)を算出します。"],
+    ko: ["체표면적 (BSA) 4개 공식", "Mosteller, Du Bois, Haycock, Gehan-George 공식으로 체표면적(m²)을 구합니다."],
   },
   "bmi-body-fat": {
     es: ["IMC avanzado (8 clases OMS)", "Calcula IMC, 8 categorías OMS, peso saludable y cintura/altura para deportistas."],
@@ -483,6 +522,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Расширенный ИМТ (8 классов ВОЗ)", "ИМТ, 8 категорий ВОЗ, норма веса и отношение талии к росту для спортсменов."],
     hi: ["उन्नत BMI (WHO 8 श्रेणियाँ)", "BMI, WHO की 8 श्रेणियाँ, स्वस्थ वज़न व एथलीट पहचान हेतु कमर-लंबाई अनुपात।"],
     ja: ["高度BMI計算（WHO 8分類）", "BMI・WHO 8分類・健康体重・アスリート判定用の身長腹囲比を算出。"],
+    ko: ["고급 BMI 계산 (WHO 8단계)", "BMI, WHO 8단계 분류, 적정 체중, 허리-신장 비율을 계산합니다."],
   },
   "speed-distance-time": {
     es: ["Velocidad, distancia y tiempo", "Calcula cualquiera de las tres magnitudes en km/h, mph y m/s."],
@@ -495,6 +535,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Скорость, расстояние и время", "Расчёт средней скорости, времени в пути или дистанции."],
     hi: ["गति, दूरी और समय", "km/h, mph और m/s में औसत गति, समय या कुल दूरी निकालें।"],
     ja: ["速さ・距離・時間計算", "平均速度・所要時間・総距離をkm/h・mph・m/sで算出します。"],
+    ko: ["속력·거리·시간 계산", "평균 속도, 소요 시간, 이동 거리를 km/h, mph, m/s로 계산합니다."],
   },
   "download-time": {
     es: ["Tiempo de descarga de archivos", "Calcula la duración exacta según tamaño (GB/MB) y velocidad Mbps."],
@@ -507,6 +548,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Время скачивания файла", "Точное время передачи по размеру файла (ГБ/МБ) и скорости Мбит/с."],
     hi: ["फ़ाइल डाउनलोड समय", "फ़ाइल आकार (GB/MB) और Mbps स्पीड से सटीक डाउनलोड समय निकालें।"],
     ja: ["ダウンロード時間計算", "ファイルサイズ(GB/MB)と回線速度(Mbps)から所要時間を算出。"],
+    ko: ["다운로드 시간 계산", "파일 크기(GB/MB)와 인터넷 속도(Mbps)로 전송 시간을 산출합니다."],
   },
   "aspect-ratio": {
     es: ["Relación de aspecto imagen/video", "Simplifica dimensiones (ej. 16:9) y redimensiona proporcionalmente."],
@@ -519,6 +561,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Соотношение сторон", "Упрощение пропорций (например 16:9) и пропорциональный ресайз."],
     hi: ["इमेज व वीडियो एस्पेक्ट रेशियो", "आयामों को सरल अनुपात (जैसे 16:9) में बदलें और सही आकार निकालें।"],
     ja: ["アスペクト比・リサイズ計算", "縦横比を簡約化(例16:9)し、比率維持サイズを計算します。"],
+    ko: ["화면비·이미지 리사이즈", "가로세로 비율을 단순화(예: 16:9)하고 비율 유지 크기를 구합니다."],
   },
   "matrix-determinant": {
     es: ["Sistema lineal 2×2 y determinante", "Resuelve ecuaciones ax + by = c y dx + ey = f con Cramer."],
@@ -531,6 +574,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Система 2×2 и определитель", "Решение линейной системы ax+by=c и dx+ey=f по правилу Крамера."],
     hi: ["2×2 रैखिक समीकरण व सारणिक", "क्रेमर नियम से ax + by = c और dx + ey = f को हल करें।"],
     ja: ["2×2連立方程式・行列式", "クラメルの公式で連立一次方程式と行列式を解きます。"],
+    ko: ["2×2 연립방정식·행렬식", "크래머 공식으로 2×2 행렬식과 연립일차방정식의 해를 구합니다."],
   },
   "pool-volume": {
     es: ["Volumen de piscina", "Calcula litros, metros cúbicos y galones con profundidad promedio."],
@@ -543,6 +587,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Объём бассейна", "Расчёт объёма воды в кубометрах, литрах и галлонах по средней глубине."],
     hi: ["स्विमिंग पूल पानी आयतन", "औसत गहराई से घन मीटर, लीटर और गैलन में पूल जल निकालें।"],
     ja: ["プール水量計算", "平均水深からプール水量をm³・リットル・ガロンで算出します。"],
+    ko: ["수영장 물 용량 계산", "평균 수심과 크기로 수영장 용량을 m³, 리터, 갤런으로 계산합니다."],
   },
   "paint-coverage": {
     es: ["Cantidad de pintura y latas", "Estima litros necesarios según perímetro, altura, aberturas y manos."],
@@ -555,6 +600,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Расход краски для стен", "Оценка литров краски с учётом периметра, высоты, проёмов и слоёв."],
     hi: ["दीवार पेंट लीटर व डिब्बे", "कमरे के परिमाप, ऊँचाई, खिड़की-दरवाजे व कोट से पेंट मात्रा निकालें।"],
     ja: ["壁塗料・必要缶数計算", "周囲長・高さ・開口部控除・塗り回数から必要塗料量を試算。"],
+    ko: ["페인트 소요량·캔 수 계산", "벽 둘레, 높이, 창문·문 공제, 도장 횟수로 필요 페인트를 추정합니다."],
   },
   "business-days": {
     es: ["Contador de días hábiles", "Cuenta días laborables entre dos fechas excluyendo fines de semana y festivos."],
@@ -567,6 +613,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Счётчик рабочих дней", "Подсчёт будних дней между датами без выходных и праздников."],
     hi: ["कार्य दिवस (बिज़नेस डेज़) काउंटर", "सप्ताहांत व छुट्टियाँ घटाकर दो तिथियों के बीच कार्य दिवस गिनें।"],
     ja: ["営業日・稼働日数計算", "土日と祝日を除いた2日付間の営業日数をカウントします。"],
+    ko: ["영업일·근무일 계산", "주말과 공휴일을 제외한 두 날짜 사이의 영업일 수를 셉니다."],
   },
   "age-date-diff": {
     es: ["Edad exacta y diferencia de fechas", "Calcula años, meses, días y semanas totales entre dos fechas."],
@@ -579,6 +626,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Точный возраст и разница дат", "Расчёт точных лет, месяцев, дней и недель между датами."],
     hi: ["सटीक आयु व तिथि अंतर", "दो तिथियों के बीच सही वर्ष, महीने, दिन और कुल सप्ताह निकालें।"],
     ja: ["正確な年齢・日数差計算", "2つの日付間の正確な年・月・日・総週数を計算します。"],
+    ko: ["정확한 나이·날짜 차이", "두 날짜 사이의 연·월·일 및 총 주수와 일수를 계산합니다."],
   },
   "timezone-converter": {
     es: ["Conversor de zonas horarias", "Convierte horarios de reunión entre zonas UTC/GMT con cambio de día."],
@@ -591,6 +639,7 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Конвертер часовых поясов", "Мгновенный перевод времени встречи между зонами UTC с учётом смены суток."],
     hi: ["विश्व टाइम ज़ोन कनवर्टर", "दिन परिवर्तन के साथ UTC/GMT ज़ोन के बीच मीटिंग समय बदलें।"],
     ja: ["世界タイムゾーン変換", "日付またぎ判定付きでUTC/GMT間の会議時刻を即座に変換。"],
+    ko: ["세계 시간대 변환기", "날짜 변경 여부를 포함해 UTC/GMT 기준 회의 시간을 즉시 변환합니다."],
   },
   "price-per-unit": {
     es: ["Comparador de precio por unidad", "Compara tres tamaños de paquete para hallar la opción más económica."],
@@ -603,5 +652,6 @@ export const CALC_EXTRA_A: Record<string, CalcTuple> = {
     ru: ["Сравнение цены за единицу", "Сравните три упаковки, чтобы найти самую выгодную цену."],
     hi: ["प्रति यूनिट मूल्य तुलना", "सबसे सस्ता विकल्प जानने के लिए तीन पैक आकारों की तुलना करें।"],
     ja: ["単価・コスパ比較計算", "3つの容量パックを比較して最安の単価を見つけます。"],
+    ko: ["단위 가격·가성비 비교", "3가지 용량 패키지의 단가를 비교해 가장 경제적인 옵션을 찾습니다."],
   },
 };

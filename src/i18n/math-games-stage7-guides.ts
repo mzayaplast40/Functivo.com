@@ -389,6 +389,19 @@ const COMPACT_PACKS: Partial<Record<LocaleCode, {
       "triangles-quadrilaterals-sorter": { conceptHeading: "ポイント：分類", conceptBody: "角や辺の等しさで見分けます。", ex1L: "直角三角形", ex1D: "90°の角あり。", ex2L: "ひし形", ex2D: "4辺が等しい。" },
     },
   },
+  ko: {
+    howToHeading: "게임 방법", examplesHeading: "예제", faqHeading: "자주 묻는 질문",
+    howToSteps: ["목표를 읽으세요.", "도형·전개도·각도기를 조작하세요.", "정답을 확인하세요.", "5문제로 별 3개!"],
+    faq1Q: "로컬로 동작하나요?", faq1A: "네, 브라우저 안에서 바로 실행됩니다.",
+    faq2Q: "3단계 난이도가 있나요?", faq2A: "네, 쉬움·보통·어려움입니다.",
+    games: {
+      "shape-monsters-2d": { conceptHeading: "포인트: 2D 다각형", conceptBody: "다각형 이름은 변의 개수로 정해집니다.", ex1L: "오각형 = 5", ex1D: "변 5개.", ex2L: "육각형 = 6", ex2D: "변 6개." },
+      "solids-explorer-3d": { conceptHeading: "포인트: 전개도", conceptBody: "전개도를 접으면 입체도형이 됩니다.", ex1L: "정사각형 6개 → 정육면체", ex1D: "모두 같은 면.", ex2L: "원 2개 + 직사각형 → 원기둥", ex2D: "위아래가 원." },
+      "interactive-protractor-angles": { conceptHeading: "포인트: 각도", conceptBody: "예각<90°, 직각=90°, 둔각>90°.", ex1L: "45° = 예각", ex1D: "직각의 절반.", ex2L: "135° = 둔각", ex2D: "90°보다 큼." },
+      "symmetry-mirror-grid": { conceptHeading: "포인트: 선대칭", conceptBody: "대칭축에서 같은 거리에 반대 칸이 옵니다.", ex1L: "왼쪽 1 → 오른쪽 1", ex1D: "축 바로 옆.", ex2L: "왼쪽 3 → 오른쪽 3", ex2D: "바깥 끝." },
+      "triangles-quadrilaterals-sorter": { conceptHeading: "포인트: 분류", conceptBody: "각 크기와 변 길이로 구분합니다.", ex1L: "직각삼각형", ex1D: "90° 각이 있음.", ex2L: "마름모", ex2D: "네 변이 같음." },
+    },
+  },
 };
 
 export function getMathGameStage7Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {

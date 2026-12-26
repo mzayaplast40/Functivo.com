@@ -361,6 +361,16 @@ const JA = makePack(
   }
 );
 
+const KO = makePack(
+  { c: "수학 개념", h: "게임 방법", e: "예시", f: "자주 묻는 질문" },
+  {
+    "combining-like-terms": { cb: "같은 문자·같은 지수의 항끼리만 모읍니다.", hs: ["동류항 정리.", "올바른 식 선택."], ex: [{ label: "3x+5+2x−1", detail: "5x+4" }], fq: [{ q: "x와 x²는?", a: "합칠 수 없습니다." }, { q: "문제 수는?", a: "5문제." }] },
+    "one-step-equations-balance": { cb: "양변에 같은 역연산을 해 x를 구합니다.", hs: ["저울을 확인.", "x 선택."], ex: [{ label: "x+4=11", detail: "x=7" }], fq: [{ q: "검산 방법은?", a: "x를 대입하세요." }, { q: "×의 역연산은?", a: "÷." }] },
+    "multi-step-equations-solver": { cb: "먼저 +−, 다음 ×÷를 없앱니다.", hs: ["힌트 활용.", "x 선택."], ex: [{ label: "2x+5=17", detail: "x=6" }], fq: [{ q: "괄호도 나오나요?", a: "네." }, { q: "문제 수는?", a: "5문제." }] },
+    "inequalities-number-line": { cb: "빈 점 (<, >), 색칠한 점 (≤, ≥).", hs: ["점과 화살표 확인.", "부등식 선택."], ex: [{ label: "2에서 빈 점 오른쪽", detail: "x > 2" }], fq: [{ q: "≥는 그 수를 포함?", a: "네." }, { q: "빈 점은?", a: "포함하지 않습니다." }] },
+    "coordinate-plane-slope-finder": { cb: "(x, y)는 가로 후 세로, 기울기 m = rise / run.", hs: ["좌표 읽기.", "좌표 또는 기울기 선택."], ex: [{ label: "(0,1)→(2,5)", detail: "m = 2" }], fq: [{ q: "x가 먼저인가요?", a: "네." }, { q: "음수 기울기는?", a: "오른쪽 아래로 내려갑니다." }] },
+  });
+
 const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
   en: EN,
   ar: AR,
@@ -374,6 +384,7 @@ const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
   ru: RU,
   hi: HI,
   ja: JA,
+  ko: KO,
 };
 
 export function getMathGameStage11Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {

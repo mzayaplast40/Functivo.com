@@ -367,6 +367,18 @@ const SHORT_LOCALES: Partial<Record<LocaleCode, {
       "fractions-of-a-group": { concept: "全体を分母でわってから分子をかけます。", ex1: ["12の1/4 = 3", "12÷4 = 3。"], ex2: ["9の2/3 = 6", "3×2 = 6。"], a1: "選んだ合計の数があっていれば正解です。" },
     },
   },
+  ko: {
+    conceptH: "수학 포인트", howH: "게임 방법", exH: "예시", faqH: "자주 묻는 질문",
+    steps: ["도형 모델을 확인하세요.", "쉬움·보통·어려움 선택.", "조각이나 답을 탭하세요.", "5문제 완료 시 최대 별 3개!"],
+    faqQ1: "중요한 규칙은?", faqQ2: "계정이 필요한가요?", faqA2: "아니요, 로컬로 실행되며 타이머와 초기화를 지원합니다.",
+    entries: {
+      "visual-equivalent-fractions": { concept: "동치 분수는 모양이나 분모가 달라도 크기가 같습니다.", ex1: ["1/2 = 3/6", "정확히 절반."], ex2: ["2/3 = 4/6", "같은 넓이."], a1: "분자와 분모에 같은 수를 곱하면 크기가 같은 분수가 됩니다." },
+      "comparing-ordering-fractions": { concept: "0~1 사이 분수는 수직선에 하나씩 정해진 위치가 있습니다.", ex1: ["1/4 < 1/2 < 3/4", "4등분 위치."], ex2: ["2/3 > 1/2", "1/2보다 오른쪽."], a1: "가운데 지점은 언제나 1/2입니다." },
+      "adding-subtracting-fractions": { concept: "분모가 같을 때는 분자끼리만 더하거나 뺍니다.", ex1: ["2/5 + 1/5 = 3/5", "2+1 = 3."], ex2: ["5/6 − 2/6 = 3/6", "5−2 = 3."], a1: "분모는 바꾸지 않고 그대로 둡니다." },
+      "mixed-improper-fractions": { concept: "자연수×분모+분자로 가분수를 만듭니다.", ex1: ["1 3/4 = 7/4", "4+3 = 7."], ex2: ["2 1/3 = 7/3", "6+1 = 7."], a1: "가분수는 분자가 분모 이상입니다." },
+      "fractions-of-a-group": { concept: "전체를 분모로 나눈 뒤 분자를 곱하세요.", ex1: ["12의 1/4 = 3", "12÷4 = 3."], ex2: ["9의 2/3 = 6", "3×2 = 6."], a1: "고른 전체 개수가 맞으면 정답입니다." },
+    },
+  },
 };
 
 export function getMathGameStage5Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {

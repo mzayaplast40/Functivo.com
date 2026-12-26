@@ -46,6 +46,10 @@ export const TOP_DEMAND_BATCH5_CALC: Record<string, CalcTuple> = {
       "血中アルコール濃度（BAC）・分解時間計算",
       "ウィドマーク式を用いて現在・ピーク時の血中アルコール濃度、0.05%・0.00%までの分解時間、影響段階を推定します。",
     ],
+    ko: [
+      "혈중 알코올 농도(BAC)·해독 시간 계산기",
+      "위드마크 공식을 사용해 현재·최고 혈중 알코올 농도, 0.05%·0.00% 도달 시간과 영향 단계를 추정합니다.",
+    ],
   },
   "molarity-dilution-calculator": {
     es: [
@@ -87,6 +91,10 @@ export const TOP_DEMAND_BATCH5_CALC: Record<string, CalcTuple> = {
     ja: [
       "モル濃度・希釈計算ツール（C₁V₁ = C₂V₂）",
       "実験室の希釈に必要な原液量と溶媒量（C₁V₁ = C₂V₂）、または溶質質量とモル質量からのモル濃度を計算します。",
+    ],
+    ko: [
+      "몰 농도·희석 계산기(C₁V₁ = C₂V₂)",
+      "실험실 희석에 필요한 원액량·용매량(C₁V₁ = C₂V₂) 또는 용질 질량과 몰 질량으로 몰 농도를 계산합니다.",
     ],
   },
   "heat-index-dew-point": {
@@ -130,6 +138,10 @@ export const TOP_DEMAND_BATCH5_CALC: Record<string, CalcTuple> = {
       "暑さ指数・露点温度・体感温度計算",
       "NOAA熱指数・Magnus-Tetens露点式・NWS風冷指数を用いて体感温度、絶対湿度、屋外の快適・危険レベルを算出します。",
     ],
+    ko: [
+      "열지수·이슬점·체감 온도 계산기",
+      "NOAA 열지수, Magnus-Tetens 이슬점식, NWS 체감 온도식을 사용해 체감 온도, 절대 습도, 안전 등급을 계산합니다.",
+    ],
   },
   "tire-size-comparison": {
     es: [
@@ -171,6 +183,10 @@ export const TOP_DEMAND_BATCH5_CALC: Record<string, CalcTuple> = {
     ja: [
       "タイヤサイズ比較・スピードメーター誤差計算",
       "2つのタイヤサイズ（幅/扁平率/インチ）の外径・サイドウォール・車高変化・±3%適合基準・速度計誤差を比較します。",
+    ],
+    ko: [
+      "타이어 규격 비교·속도계 오차 계산기",
+      "두 타이어 규격(단면폭/편평비/인치)의 외경, 사이드월, 차고 변화, ±3% 호환 기준, 속도계 오차를 비교합니다.",
     ],
   },
 };
@@ -406,6 +422,29 @@ export const TOP_DEMAND_BATCH5_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     tsNewAspect: "新しい扁平率 (%)",
     tsNewRim: "新しいリム径 (インチ)",
   },
+  ko: {
+    bacSex: "성별 (Widmark r)",
+    bacWeightKg: "체중 (kg)",
+    bacDrinkCount: "음주 잔 수",
+    bacDrinkVolumeMl: "1잔 용량 (mL)",
+    bacAbvPct: "알코올 도수 (%)",
+    bacHoursElapsed: "경과 시간 (시간)",
+    chemMode: "계산 모드",
+    chemStockC1: "원액 농도 C₁ (M)",
+    chemTargetC2: "목표 농도 C₂ (M)",
+    chemTargetVolMl: "최종 액량 V₂ (mL)",
+    chemMolarMass: "몰 질량 MW (g/mol)",
+    chemSolidMassG: "용질 질량 m (g)",
+    wxTempC: "기온 (°C)",
+    wxHumidityPct: "상대 습도 (%)",
+    wxWindKmh: "풍속 (km/h)",
+    tsOldWidth: "기존 폭 (mm)",
+    tsOldAspect: "기존 편평비 (%)",
+    tsOldRim: "기존 림 지름 (인치)",
+    tsNewWidth: "신규 폭 (mm)",
+    tsNewAspect: "신규 편평비 (%)",
+    tsNewRim: "신규 림 지름 (인치)",
+  },
 };
 
 export const TOP_DEMAND_BATCH5_SCHEDULE_AR: Record<string, string> = {
@@ -427,21 +466,21 @@ export const TOP_DEMAND_BATCH5_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH5_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Hours From Now": { es: "Horas", fr: "Heures", de: "Stunden", pt: "Horas", "pt-pt": "Horas", tr: "Saat", zh: "小时后", ru: "Через ч.", hi: "घंटे बाद", ja: "経過時間" },
-  "Projected BAC (%)": { es: "BAC proj.", fr: "BAC est.", de: "BAC %", pt: "BAC est.", "pt-pt": "BAC est.", tr: "Tahm. BAC", zh: "预计 BAC", ru: "BAC %", hi: "अनुमानित BAC", ja: "予測 BAC" },
-  Stage: { es: "Etapa", fr: "Stade", de: "Stufe", pt: "Estágio", "pt-pt": "Fase", tr: "Aşama", zh: "阶段", ru: "Стадия", hi: "चरण", ja: "段階" },
-  Reagent: { es: "Reactivo", fr: "Réactif", de: "Reagenz", pt: "Reagente", "pt-pt": "Reagente", tr: "Reaktif", zh: "常用试剂", ru: "Реактив", hi: "अभिकर्मक", ja: "試薬" },
-  Formula: { es: "Fórmula", fr: "Formule", de: "Formel", pt: "Fórmula", "pt-pt": "Fórmula", tr: "Formül", zh: "化学式", ru: "Формула", hi: "सूत्र", ja: "化学式" },
-  "Molar Mass (g/mol)": { es: "Masa molar", fr: "Masse mol.", de: "Molmasse", pt: "Massa molar", "pt-pt": "Massa molar", tr: "Mol Kütlesi", zh: "摩尔质量", ru: "Мол. масса", hi: "मोलर द्रव्य.", ja: "モル質量" },
-  "Mass for Target": { es: "Masa req.", fr: "Masse req.", de: "Ben. Masse", pt: "Massa nec.", "pt-pt": "Massa nec.", tr: "Gerekli Kütle", zh: "所需质量", ru: "Треб. масса", hi: "आवश्यक मात्रा", ja: "必要量" },
-  "Humidity %": { es: "Humedad %", fr: "Humidité %", de: "Feuchte %", pt: "Umidade %", "pt-pt": "Humidade %", tr: "Nem %", zh: "湿度 %", ru: "Влажн. %", hi: "आर्द्रता %", ja: "湿度 %" },
-  "Dew Point": { es: "Rocío", fr: "Rosée", de: "Taupunkt", pt: "Orvalho", "pt-pt": "Orvalho", tr: "Çiy Noktası", zh: "露点", ru: "Точка росы", hi: "ओस बिंदु", ja: "露点" },
-  "Feels Like": { es: "Sensación", fr: "Ressenti", de: "Gefühlt", pt: "Sensação", "pt-pt": "Sensação", tr: "Hissedilen", zh: "体感", ru: "Ощущается", hi: "महसूस", ja: "体感温度" },
-  "Safety Level": { es: "Seguridad", fr: "Sécurité", de: "Sicherheit", pt: "Segurança", "pt-pt": "Segurança", tr: "Güvenlik", zh: "安全等级", ru: "Уровень", hi: "सुरक्षा स्तर", ja: "安全目安" },
-  "Cluster Speed / Metric": { es: "Velocidad / Dato", fr: "Vitesse / Mesure", de: "Tacho / Wert", pt: "Velocidade / Dado", "pt-pt": "Velocidade / Dado", tr: "Gösterge / Ölçüt", zh: "表显 / 参数", ru: "Спидометр / Парам.", hi: "मीटर / मान", ja: "メーター / 項目" },
-  "Original / True": { es: "Real / Orig.", fr: "Réel / Orig.", de: "Real / Alt", pt: "Real / Orig.", "pt-pt": "Real / Orig.", tr: "Gerçek / Eski", zh: "实际 / 原值", ru: "Реал. / Исх.", hi: "वास्तविक / मूल", ja: "実速度 / 旧値" },
-  "Difference / New": { es: "Dif. / Nuevo", fr: "Écart / Nouv.", de: "Diff. / Neu", pt: "Dif. / Novo", "pt-pt": "Dif. / Novo", tr: "Fark / Yeni", zh: "差值 / 新值", ru: "Разн. / Нов.", hi: "अंतर / नया", ja: "誤差 / 新値" },
-  Compatibility: { es: "Compatibilidad", fr: "Compatibilité", de: "Zulässigkeit", pt: "Compatibilidade", "pt-pt": "Compatibilidade", tr: "Uyumluluk", zh: "兼容性", ru: "Совместимость", hi: "अनुकूलता", ja: "適合判定" },
+  "Hours From Now": { es: "Horas", fr: "Heures", de: "Stunden", pt: "Horas", "pt-pt": "Horas", tr: "Saat", zh: "小时后", ru: "Через ч.", hi: "घंटे बाद", ja: "経過時間", ko: "경과 시간" },
+  "Projected BAC (%)": { es: "BAC proj.", fr: "BAC est.", de: "BAC %", pt: "BAC est.", "pt-pt": "BAC est.", tr: "Tahm. BAC", zh: "预计 BAC", ru: "BAC %", hi: "अनुमानित BAC", ja: "予測 BAC", ko: "예상 BAC" },
+  Stage: { es: "Etapa", fr: "Stade", de: "Stufe", pt: "Estágio", "pt-pt": "Fase", tr: "Aşama", zh: "阶段", ru: "Стадия", hi: "चरण", ja: "段階", ko: "단계" },
+  Reagent: { es: "Reactivo", fr: "Réactif", de: "Reagenz", pt: "Reagente", "pt-pt": "Reagente", tr: "Reaktif", zh: "常用试剂", ru: "Реактив", hi: "अभिकर्मक", ja: "試薬", ko: "시약" },
+  Formula: { es: "Fórmula", fr: "Formule", de: "Formel", pt: "Fórmula", "pt-pt": "Fórmula", tr: "Formül", zh: "化学式", ru: "Формула", hi: "सूत्र", ja: "化学式", ko: "화학식" },
+  "Molar Mass (g/mol)": { es: "Masa molar", fr: "Masse mol.", de: "Molmasse", pt: "Massa molar", "pt-pt": "Massa molar", tr: "Mol Kütlesi", zh: "摩尔质量", ru: "Мол. масса", hi: "मोलर द्रव्य.", ja: "モル質量", ko: "몰 질량" },
+  "Mass for Target": { es: "Masa req.", fr: "Masse req.", de: "Ben. Masse", pt: "Massa nec.", "pt-pt": "Massa nec.", tr: "Gerekli Kütle", zh: "所需质量", ru: "Треб. масса", hi: "आवश्यक मात्रा", ja: "必要量", ko: "필요 질량" },
+  "Humidity %": { es: "Humedad %", fr: "Humidité %", de: "Feuchte %", pt: "Umidade %", "pt-pt": "Humidade %", tr: "Nem %", zh: "湿度 %", ru: "Влажн. %", hi: "आर्द्रता %", ja: "湿度 %", ko: "습도 %" },
+  "Dew Point": { es: "Rocío", fr: "Rosée", de: "Taupunkt", pt: "Orvalho", "pt-pt": "Orvalho", tr: "Çiy Noktası", zh: "露点", ru: "Точка росы", hi: "ओस बिंदु", ja: "露点", ko: "이슬점" },
+  "Feels Like": { es: "Sensación", fr: "Ressenti", de: "Gefühlt", pt: "Sensação", "pt-pt": "Sensação", tr: "Hissedilen", zh: "体感", ru: "Ощущается", hi: "महसूस", ja: "体感温度", ko: "체감 온도" },
+  "Safety Level": { es: "Seguridad", fr: "Sécurité", de: "Sicherheit", pt: "Segurança", "pt-pt": "Segurança", tr: "Güvenlik", zh: "安全等级", ru: "Уровень", hi: "सुरक्षा स्तर", ja: "安全目安", ko: "안전 등급" },
+  "Cluster Speed / Metric": { es: "Velocidad / Dato", fr: "Vitesse / Mesure", de: "Tacho / Wert", pt: "Velocidade / Dado", "pt-pt": "Velocidade / Dado", tr: "Gösterge / Ölçüt", zh: "表显 / 参数", ru: "Спидометр / Парам.", hi: "मीटर / मान", ja: "メーター / 項目", ko: "계기판 / 항목" },
+  "Original / True": { es: "Real / Orig.", fr: "Réel / Orig.", de: "Real / Alt", pt: "Real / Orig.", "pt-pt": "Real / Orig.", tr: "Gerçek / Eski", zh: "实际 / 原值", ru: "Реал. / Исх.", hi: "वास्तविक / मूल", ja: "実速度 / 旧値", ko: "실제 / 기존" },
+  "Difference / New": { es: "Dif. / Nuevo", fr: "Écart / Nouv.", de: "Diff. / Neu", pt: "Dif. / Novo", "pt-pt": "Dif. / Novo", tr: "Fark / Yeni", zh: "差值 / 新值", ru: "Разн. / Нов.", hi: "अंतर / नया", ja: "誤差 / 新値", ko: "오차 / 신규" },
+  Compatibility: { es: "Compatibilidad", fr: "Compatibilité", de: "Zulässigkeit", pt: "Compatibilidade", "pt-pt": "Compatibilidade", tr: "Uyumluluk", zh: "兼容性", ru: "Совместимость", hi: "अनुकूलता", ja: "適合判定", ko: "호환 판정" },
 };
 
 export const TOP_DEMAND_BATCH5_BREAKDOWN_AR: Record<string, string> = {
@@ -458,14 +497,14 @@ export const TOP_DEMAND_BATCH5_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH5_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Active Remaining BAC (×1000)": { es: "BAC activo", fr: "BAC actif", de: "Aktiver BAC", pt: "BAC ativo", "pt-pt": "BAC ativo", tr: "Aktif BAC", zh: "剩余活跃 BAC", ru: "Активный BAC", hi: "सक्रिय BAC", ja: "残存 BAC" },
-  "Metabolized BAC (×1000)": { es: "Metabolizado", fr: "Éliminé", de: "Abgebaut", pt: "Metabolizado", "pt-pt": "Eliminado", tr: "Parçalanan", zh: "已代谢部分", ru: "Выведено", hi: "समाप्त BAC", ja: "分解済み" },
-  "Solute Mass (g)": { es: "Soluto (g)", fr: "Soluté (g)", de: "Stoff (g)", pt: "Soluto (g)", "pt-pt": "Soluto (g)", tr: "Çözünen (g)", zh: "溶质 (g)", ru: "Вещество (г)", hi: "विलेय (g)", ja: "溶質 (g)" },
-  "Water/Solvent (mL)": { es: "Solvente (mL)", fr: "Solvant (mL)", de: "Lösungsm. (mL)", pt: "Solvente (mL)", "pt-pt": "Solvente (mL)", tr: "Çözücü (mL)", zh: "溶剂 (mL)", ru: "Растворитель", hi: "विलायक (mL)", ja: "溶媒 (mL)" },
-  "Stock Volume V₁ (mL)": { es: "Vol. madre V₁", fr: "Vol. mère V₁", de: "Stammvol. V₁", pt: "Vol. mãe V₁", "pt-pt": "Vol. mãe V₁", tr: "Stok V₁ (mL)", zh: "母液体积 V₁", ru: "Исх. V₁ (мл)", hi: "स्टॉक V₁ (mL)", ja: "原液 V₁" },
-  "Added Solvent (mL)": { es: "Solvente añ.", fr: "Solvant aj.", de: "Zugabe (mL)", pt: "Solvente ad.", "pt-pt": "Solvente ad.", tr: "Ek Çözücü", zh: "补加溶剂", ru: "Добавка (мл)", hi: "अतिरिक्त विलायक", ja: "追加溶媒" },
-  "Ambient Temp |°C|": { es: "Temp. aire |°C|", fr: "Temp. air |°C|", de: "Lufttemp. |°C|", pt: "Temp. ar |°C|", "pt-pt": "Temp. ar |°C|", tr: "Hava |°C|", zh: "气温 |°C|", ru: "Воздух |°C|", hi: "तापमान |°C|", ja: "気温 |°C|" },
-  "Thermal Offset |Δ°C|": { es: "Desv. térm. |Δ°C|", fr: "Écart therm.", de: "Diff. |Δ°C|", pt: "Diferença |Δ°C|", "pt-pt": "Diferença |Δ°C|", tr: "Fark |Δ°C|", zh: "体感温差", ru: "Разница |Δ°C|", hi: "ताप अंतर |°C|", ja: "体感差" },
-  "New Rim Diameter (mm)": { es: "Rin (mm)", fr: "Jante (mm)", de: "Felge (mm)", pt: "Aro (mm)", "pt-pt": "Jante (mm)", tr: "Jant (mm)", zh: "轮毂直径", ru: "Диск (мм)", hi: "रिम व्यास", ja: "リム径" },
-  "New Twin Sidewalls (mm)": { es: "2× Flanco (mm)", fr: "2× Flanc (mm)", de: "2× Flanke", pt: "2× Flanco", "pt-pt": "2× Flanco", tr: "2× Yanak", zh: "双侧胎壁", ru: "2× Профиль", hi: "2× साइडवॉल", ja: "両側タイヤ厚" },
+  "Active Remaining BAC (×1000)": { es: "BAC activo", fr: "BAC actif", de: "Aktiver BAC", pt: "BAC ativo", "pt-pt": "BAC ativo", tr: "Aktif BAC", zh: "剩余活跃 BAC", ru: "Активный BAC", hi: "सक्रिय BAC", ja: "残存 BAC", ko: "잔존 BAC" },
+  "Metabolized BAC (×1000)": { es: "Metabolizado", fr: "Éliminé", de: "Abgebaut", pt: "Metabolizado", "pt-pt": "Eliminado", tr: "Parçalanan", zh: "已代谢部分", ru: "Выведено", hi: "समाप्त BAC", ja: "分解済み", ko: "분해 완료" },
+  "Solute Mass (g)": { es: "Soluto (g)", fr: "Soluté (g)", de: "Stoff (g)", pt: "Soluto (g)", "pt-pt": "Soluto (g)", tr: "Çözünen (g)", zh: "溶质 (g)", ru: "Вещество (г)", hi: "विलेय (g)", ja: "溶質 (g)", ko: "용질 (g)" },
+  "Water/Solvent (mL)": { es: "Solvente (mL)", fr: "Solvant (mL)", de: "Lösungsm. (mL)", pt: "Solvente (mL)", "pt-pt": "Solvente (mL)", tr: "Çözücü (mL)", zh: "溶剂 (mL)", ru: "Растворитель", hi: "विलायक (mL)", ja: "溶媒 (mL)", ko: "용매 (mL)" },
+  "Stock Volume V₁ (mL)": { es: "Vol. madre V₁", fr: "Vol. mère V₁", de: "Stammvol. V₁", pt: "Vol. mãe V₁", "pt-pt": "Vol. mãe V₁", tr: "Stok V₁ (mL)", zh: "母液体积 V₁", ru: "Исх. V₁ (мл)", hi: "स्टॉक V₁ (mL)", ja: "原液 V₁", ko: "원액 V₁" },
+  "Added Solvent (mL)": { es: "Solvente añ.", fr: "Solvant aj.", de: "Zugabe (mL)", pt: "Solvente ad.", "pt-pt": "Solvente ad.", tr: "Ek Çözücü", zh: "补加溶剂", ru: "Добавка (мл)", hi: "अतिरिक्त विलायक", ja: "追加溶媒", ko: "추가 용매" },
+  "Ambient Temp |°C|": { es: "Temp. aire |°C|", fr: "Temp. air |°C|", de: "Lufttemp. |°C|", pt: "Temp. ar |°C|", "pt-pt": "Temp. ar |°C|", tr: "Hava |°C|", zh: "气温 |°C|", ru: "Воздух |°C|", hi: "तापमान |°C|", ja: "気温 |°C|", ko: "기온 |°C|" },
+  "Thermal Offset |Δ°C|": { es: "Desv. térm. |Δ°C|", fr: "Écart therm.", de: "Diff. |Δ°C|", pt: "Diferença |Δ°C|", "pt-pt": "Diferença |Δ°C|", tr: "Fark |Δ°C|", zh: "体感温差", ru: "Разница |Δ°C|", hi: "ताप अंतर |°C|", ja: "体感差", ko: "체감 차" },
+  "New Rim Diameter (mm)": { es: "Rin (mm)", fr: "Jante (mm)", de: "Felge (mm)", pt: "Aro (mm)", "pt-pt": "Jante (mm)", tr: "Jant (mm)", zh: "轮毂直径", ru: "Диск (мм)", hi: "रिम व्यास", ja: "リム径", ko: "림 지름" },
+  "New Twin Sidewalls (mm)": { es: "2× Flanco (mm)", fr: "2× Flanc (mm)", de: "2× Flanke", pt: "2× Flanco", "pt-pt": "2× Flanco", tr: "2× Yanak", zh: "双侧胎壁", ru: "2× Профиль", hi: "2× साइडवॉल", ja: "両側タイヤ厚", ko: "양측 사이드월" },
 };

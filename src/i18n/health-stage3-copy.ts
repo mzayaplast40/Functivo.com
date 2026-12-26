@@ -16,6 +16,7 @@ export const HEALTH_STAGE3_CALC: Record<string, CalcTuple> = {
     ru: ["Калькулятор БЖУ (Баланс, Кето, Спорт)", "Разделение калорий на белки, жиры и углеводы по 6 диетам и на каждый приём пищи."],
     hi: ["मैक्रोज़ कैलकुलेटर (संतुलित, कीटो, एथलीट)", "6 आहार योजनाओं के अनुसार कैलोरी को प्रोटीन, कार्ब्स और वसा के ग्राम व प्रति भोजन में बाँटें।"],
     ja: ["マクロ栄養素計算機（バランス・ケト・競技者）", "6つの食事プラン別に1日および1食あたりのP・F・Cグラム数を算出します。"],
+    ko: ["매크로 영양소 계산기 (균형·키토·운동선수)", "6가지 식단 패턴에 따라 일일 및 끼니별 단백질·탄수화물·지방(g)을 배분합니다."],
   },
   "daily-protein-intake": {
     es: ["Calculadora de Proteína Diaria (0,8–2,2 g/kg)", "Estima tus gramos diarios de proteína desde sedentarismo hasta ganancia muscular y por comida."],
@@ -28,6 +29,7 @@ export const HEALTH_STAGE3_CALC: Record<string, CalcTuple> = {
     ru: ["Суточная норма белка (0,8–2,2 г/кг)", "Расчёт граммов белка в день от базовой нормы до набора мышц с разбивкой по приёмам пищи."],
     hi: ["दैनिक प्रोटीन सेवन (0.8–2.2 ग्राम/किग्रा)", "वज़न और लक्ष्य के अनुसार 0.8 से 2.2 ग्राम/किग्रा तक दैनिक व प्रति भोजन प्रोटीन निकालें।"],
     ja: ["1日のタンパク質摂取量（0.8〜2.2 g/kg）", "運動不足の最低基準から筋肥大まで、体重あたりの必要量と1食目安を算出します。"],
+    ko: ["일일 단백질 섭취량 계산기 (0.8–2.2 g/kg)", "좌식 기준부터 근비대 목표까지 체중당 일일 및 끼니별 권장 단백질을 계산합니다."],
   },
   "daily-fiber-intake": {
     es: ["Calculadora de Fibra Dietética Diaria", "Calcula tu objetivo diario de fibra (14 g/1.000 kcal) según edad, sexo y tipo soluble/insoluble."],
@@ -40,6 +42,7 @@ export const HEALTH_STAGE3_CALC: Record<string, CalcTuple> = {
     ru: ["Суточная норма клетчатки (IOM / ВОЗ)", "Расчёт растворимой и нерастворимой клетчатки по возрасту, полу и калориям (14 г/1000 ккал)."],
     hi: ["दैनिक फाइबर सेवन कैलकुलेटर", "आयु, लिंग और कैलोरी (14 ग्राम/1,000 kcal) के अनुसार घुलनशील व अघुलनशील फाइबर जानें।"],
     ja: ["1日の食物繊維目標量（IOM / WHO）", "年齢・性別・摂取カロリー（1,000 kcalあたり14g）から水溶性・不溶性バランスを算出。"],
+    ko: ["일일 식이섬유 섭취량 계산기 (IOM / WHO)", "연령·성별·칼로리(1,000 kcal당 14g) 기준으로 수용성/불용성 식이섬유 목표를 계산합니다."],
   },
   "daily-sugar-intake-limit": {
     es: ["Límite Diario de Azúcar Añadido (OMS / AHA)", "Compara tu consumo de azúcar con límites OMS (<10% / <5%) y AHA para adultos y niños, con impacto anual y bebidas comunes."],
@@ -52,6 +55,7 @@ export const HEALTH_STAGE3_CALC: Record<string, CalcTuple> = {
     ru: ["Дневной лимит сахара (ВОЗ / AHA)", "Сравните добавленный сахар с нормами ВОЗ (<10% / <5%) и AHA для взрослых и детей с годовым итогом и напитками."],
     hi: ["दैनिक चीनी सीमा कैलकुलेटर (WHO / AHA)", "वयस्कों व बच्चों के लिए WHO (<10% / <5%) और AHA सीमा से चीनी की तुलना, वार्षिक संचय व पेय उदाहरण सहित करें।"],
     ja: ["1日の糖類上限チェック（WHO / AHA）", "大人・子ども別の砂糖摂取量をWHO（10% / 5%未満）・AHA上限、年間累積、飲料例と比較します。"],
+    ko: ["일일 첨가당 제한량 계산기 (WHO / AHA)", "성인·어린이 당 섭취량을 WHO(<10% / <5%) 및 AHA 상한, 연간 누적량, 음료 예시와 비교합니다."],
   },
 };
 
@@ -66,6 +70,7 @@ export const HEALTH_STAGE3_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
   ru: { goal: "Цель по калориям", dietPreset: "Баланс БЖУ", dailyCalories: "Калории в день (ккал)", dietStyle: "Диета / Цель", mealsPerDay: "Приёмов пищи в день", proteinGoal: "Уровень белка", ageGroup: "Возрастная группа", currentSugarG: "Добавленный сахар (г)" },
   hi: { goal: "कैलोरी लक्ष्य", dietPreset: "मैक्रो विभाजन", dailyCalories: "दैनिक कैलोरी (kcal)", dietStyle: "आहार प्रकार / लक्ष्य", mealsPerDay: "प्रति दिन भोजन", proteinGoal: "प्रोटीन स्तर", ageGroup: "आयु वर्ग", currentSugarG: "वर्तमान अतिरिक्त चीनी (ग्राम)" },
   ja: { goal: "カロリー目標", dietPreset: "PFCバランス", dailyCalories: "1日のカロリー (kcal)", dietStyle: "食事スタイル", mealsPerDay: "1日の食事回数", proteinGoal: "タンパク質係数", ageGroup: "年齢区分", currentSugarG: "1日の砂糖摂取量 (g)" },
+  ko: { goal: "칼로리 목표", dietPreset: "매크로 패턴", dailyCalories: "일일 칼로리 (kcal)", dietStyle: "식단 유형 / 목표", mealsPerDay: "일일 식사 횟수", proteinGoal: "단백질 계수", ageGroup: "연령대", currentSugarG: "일일 첨가당 섭취량 (g)" },
 };
 
 export const HEALTH_STAGE3_METRICS_AR: Record<string, string> = {
@@ -131,13 +136,13 @@ export const HEALTH_STAGE3_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE3_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Calorie Goal": { es: "Objetivo", fr: "Objectif", de: "Ziel", pt: "Objetivo", "pt-pt": "Objetivo", tr: "Hedef", zh: "热量目标", ru: "Цель", hi: "लक्ष्य", ja: "目標" },
-  "Diet Preset": { es: "Dieta", fr: "Régime", de: "Diätform", pt: "Dieta", "pt-pt": "Regime", tr: "Diyet", zh: "饮食模式", ru: "Диета", hi: "आहार", ja: "食事プラン" },
-  "Goal / Activity": { es: "Actividad / Meta", fr: "Activité / Objectif", de: "Aktivität / Ziel", pt: "Atividade / Meta", "pt-pt": "Atividade / Meta", tr: "Aktivite / Hedef", zh: "活动 / 目标", ru: "Активность / Цель", hi: "गतिविधि / लक्ष्य", ja: "活動・目標" },
-  "Guideline": { es: "Guía", fr: "Recommandation", de: "Richtwert", pt: "Diretriz", "pt-pt": "Diretriz", tr: "Öneri", zh: "指导标准", ru: "Норматив", hi: "मानक", ja: "ガイドライン" },
+  "Calorie Goal": { es: "Objetivo", fr: "Objectif", de: "Ziel", pt: "Objetivo", "pt-pt": "Objetivo", tr: "Hedef", zh: "热量目标", ru: "Цель", hi: "लक्ष्य", ja: "目標", ko: "칼로리 목표" },
+  "Diet Preset": { es: "Dieta", fr: "Régime", de: "Diätform", pt: "Dieta", "pt-pt": "Regime", tr: "Diyet", zh: "饮食模式", ru: "Диета", hi: "आहार", ja: "食事プラン", ko: "식단 패턴" },
+  "Goal / Activity": { es: "Actividad / Meta", fr: "Activité / Objectif", de: "Aktivität / Ziel", pt: "Atividade / Meta", "pt-pt": "Atividade / Meta", tr: "Aktivite / Hedef", zh: "活动 / 目标", ru: "Активность / Цель", hi: "गतिविधि / लक्ष्य", ja: "活動・目標", ko: "활동 / 목표" },
+  "Guideline": { es: "Guía", fr: "Recommandation", de: "Richtwert", pt: "Diretriz", "pt-pt": "Diretriz", tr: "Öneri", zh: "指导标准", ru: "Норматив", hi: "मानक", ja: "ガイドライン", ko: "가이드라인" },
 };
 
 export const HEALTH_STAGE3_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Soluble Fiber (25%)": { es: "Fibra soluble (25%)", fr: "Fibres solubles (25 %)", de: "Lösliche Ballastst. (25 %)", pt: "Fibra solúvel (25%)", "pt-pt": "Fibra solúvel (25%)", tr: "Çözünür lif (%25)", zh: "可溶性纤维 (25%)", ru: "Растворимая (25%)", hi: "घुलनशील फाइबर (25%)", ja: "水溶性 (25%)" },
-  "Insoluble Fiber (75%)": { es: "Fibra insoluble (75%)", fr: "Fibres insolubles (75 %)", de: "Unlösliche Ballastst. (75 %)", pt: "Fibra insolúvel (75%)", "pt-pt": "Fibra insolúvel (75%)", tr: "Çözünmez lif (%75)", zh: "不可溶性纤维 (75%)", ru: "Нерастворимая (75%)", hi: "अघुलनशील फाइबर (75%)", ja: "不溶性 (75%)" },
+  "Soluble Fiber (25%)": { es: "Fibra soluble (25%)", fr: "Fibres solubles (25 %)", de: "Lösliche Ballastst. (25 %)", pt: "Fibra solúvel (25%)", "pt-pt": "Fibra solúvel (25%)", tr: "Çözünür lif (%25)", zh: "可溶性纤维 (25%)", ru: "Растворимая (25%)", hi: "घुलनशील फाइबर (25%)", ja: "水溶性 (25%)", ko: "수용성 섬유 (25%)" },
+  "Insoluble Fiber (75%)": { es: "Fibra insoluble (75%)", fr: "Fibres insolubles (75 %)", de: "Unlösliche Ballastst. (75 %)", pt: "Fibra insolúvel (75%)", "pt-pt": "Fibra insolúvel (75%)", tr: "Çözünmez lif (%75)", zh: "不可溶性纤维 (75%)", ru: "Нерастворимая (75%)", hi: "अघुलनशील फाइबर (75%)", ja: "不溶性 (75%)", ko: "불용성 섬유 (75%)" },
 };

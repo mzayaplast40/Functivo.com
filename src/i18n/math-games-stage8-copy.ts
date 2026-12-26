@@ -110,6 +110,13 @@ export const MATH_GAMES_STAGE8_META: Partial<Record<LocaleCode, Record<string, G
     "pythagorean-theorem-visual": { title: "三平方の定理ビジュアル", category: "算数ゲーム", description: "正方形で面積を確認しながら斜辺の長さを求めよう。" },
     "parallel-lines-transversals": { title: "平行線と錯角・同位角", category: "算数ゲーム", description: "錯角・同位角・補角から未知の角度を当てよう。" },
   },
+  ko: {
+    "perimeter-area-grid-builder": { title: "둘레와 넓이 설계사", category: "수학 게임", description: "모눈 격자에 지정된 넓이와 둘레의 도형을 만드세요." },
+    "triangle-circle-area-lab": { title: "삼각형과 원의 넓이 랩", category: "수학 게임", description: "밑변·높이·반지름으로 넓이를 시각적으로 계산하세요." },
+    "volume-packer-3d": { title: "3D 부피 큐브 패커", category: "수학 게임", description: "정육면체 블록을 쌓아 기둥의 부피를 구하세요." },
+    "pythagorean-theorem-visual": { title: "피타고라스 정리 비주얼", category: "수학 게임", description: "정사각형 넓이를 확인하며 빗변 길이를 구하세요." },
+    "parallel-lines-transversals": { title: "평행선과 엇각·동위각", category: "수학 게임", description: "엇각·동위각·보각으로 미지의 각을 찾아보세요." },
+  },
 };
 
 export interface MathGamesStage8Ui {
@@ -289,5 +296,17 @@ export const MATH_GAMES_STAGE8_UI: Record<LocaleCode, MathGamesStage8Ui> = {
     transPrompt: "角 x を求めよう:",
     altInterior: "錯角 (=)", corresponding: "同位角 (=)", supplementary: "補角 (180° − θ)",
     checkLabel: "確認", clearLabel: "クリア",
+  },
+  ko: {
+    stage8BannerTitle: "수학 게임 — 단계 1–8 (40종)",
+    stage8BannerSub: "단계 8 신규: 둘레와 넓이·삼각형/원 넓이·3D 부피·피타고라스·평행선과 각.",
+    paPrompt: "칸을 칠해 만드세요:",
+    areaLabel: "넓이", perimeterLabel: "둘레",
+    tcPrompt: "넓이를 계산하세요:",
+    volPrompt: "부피(세제곱 단위)를 구하세요:", layersLabel: "층",
+    pythPrompt: "a² + b² = c²로 구하세요:",
+    transPrompt: "각 x를 구하세요:",
+    altInterior: "엇각 (=)", corresponding: "동위각 (=)", supplementary: "보각 (180° − θ)",
+    checkLabel: "확인", clearLabel: "지우기",
   },
 };

@@ -367,6 +367,18 @@ const COMPACT_PACKS: Partial<Record<LocaleCode, {
       "parallel-lines-transversals": { conceptHeading: "平行線と角", conceptBody: "錯角は等しく、補角は180°。", ex1L: "錯角 65°", ex1D: "x=65°。", ex2L: "補角 115°", ex2D: "x=65°。" },
     },
   },
+  ko: {
+    howToHeading: "게임 방법", examplesHeading: "예제", faqHeading: "자주 묻는 질문",
+    howToSteps: ["목표를 읽으세요.", "칠하거나 선택하세요.", "확인 버튼을 누르세요.", "5문제를 완료하세요."],
+    faq1Q: "로컬 동작인가요?", faq1A: "네.", faq2Q: "3단계인가요?", faq2A: "네.",
+    games: {
+      "perimeter-area-grid-builder": { conceptHeading: "넓이와 둘레", conceptBody: "안쪽 칸이 넓이, 바깥 테두리가 둘레.", ex1L: "3×4", ex1D: "A=12, P=14.", ex2L: "2×2", ex2D: "A=4, P=8." },
+      "triangle-circle-area-lab": { conceptHeading: "삼각형과 원", conceptBody: "½bh와 πr².", ex1L: "b=8, h=5", ex1D: "A=20.", ex2L: "r=2", ex2D: "A≈12.56." },
+      "volume-packer-3d": { conceptHeading: "3D 부피", conceptBody: "L×W×H와 πr²h.", ex1L: "3×2×4", ex1D: "V=24 u³.", ex2L: "r=2, h=5", ex2D: "V≈62.8 u³." },
+      "pythagorean-theorem-visual": { conceptHeading: "피타고라스 정리", conceptBody: "a² + b² = c².", ex1L: "3,4 → 5", ex1D: "9+16=25.", ex2L: "6,8 → 10", ex2D: "36+64=100." },
+      "parallel-lines-transversals": { conceptHeading: "평행선과 각", conceptBody: "엇각은 같고 보각 합은 180°.", ex1L: "엇각 65°", ex1D: "x=65°.", ex2L: "보각 115°", ex2D: "x=65°." },
+    },
+  },
 };
 
 export function getMathGameStage8Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {

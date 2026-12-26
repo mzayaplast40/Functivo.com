@@ -46,6 +46,10 @@ export const TRAVEL_TECH_EXTRA_CALC: Record<string, CalcTuple> = {
       "手荷物サイズ・超過料金計算機",
       "3辺合計(cm/インチ)と機内持ち込み/預け入れ基準を比較し、超過重量料金を試算します。",
     ],
+    ko: [
+      "수하물 크기·초과 요금 계산기",
+      "세 변의 합(cm/인치)을 기내/위탁 기준과 비교하고 초과 중량 요금을 추정합니다.",
+    ],
   },
   "battery-charging-time": {
     es: [
@@ -87,6 +91,10 @@ export const TRAVEL_TECH_EXTRA_CALC: Record<string, CalcTuple> = {
     ja: [
       "バッテリー・モバイルバッテリー充電時間",
       "容量(mAh/Wh)・現在残量・充電器ワット数(W)・変換効率から正確な充電時間を算出。",
+    ],
+    ko: [
+      "배터리·보조배터리 충전 시간 계산기",
+      "용량(mAh/Wh), 현재 잔량, 충전기 출력(W), 효율을 기준으로 정확한 충전 시간을 계산합니다.",
     ],
   },
 };
@@ -262,6 +270,23 @@ export const TRAVEL_TECH_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     btChargerWatts: "充電器出力 (W)",
     btEfficiencyPct: "充電効率 (%)",
   },
+  ko: {
+    lgLength: "길이 (L)",
+    lgWidth: "너비 (W)",
+    lgHeight: "높이 / 깊이 (H)",
+    lgDimUnit: "치수 단위",
+    lgAllowedKg: "허용 중량 (kg)",
+    lgActualKg: "실제 중량 (kg)",
+    lgFeePerKg: "초과 kg당 요금",
+    lgBags: "수하물 개수",
+    btCapacityVal: "배터리 용량",
+    btCapacityUnit: "용량 단위",
+    btVoltage: "공칭 전압 (V)",
+    btCurrentPct: "현재 잔량 (%)",
+    btTargetPct: "목표 충전 (%)",
+    btChargerWatts: "충전기 출력 (W)",
+    btEfficiencyPct: "충전 효율 (%)",
+  },
 };
 
 export const TRAVEL_TECH_EXTRA_SCHEDULE_AR: Record<string, string> = {
@@ -276,14 +301,14 @@ export const TRAVEL_TECH_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TRAVEL_TECH_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Bag Category": { es: "Categoría", fr: "Catégorie", de: "Kategorie", pt: "Categoria", "pt-pt": "Categoria", tr: "Kategori", zh: "行李标准", ru: "Категория", hi: "बैग प्रकार", ja: "区分" },
-  "Max Linear (cm)": { es: "Máx (cm)", fr: "Max (cm)", de: "Max. (cm)", pt: "Máx (cm)", "pt-pt": "Máx (cm)", tr: "Maks. (cm)", zh: "上限 (cm)", ru: "Макс. (см)", hi: "अधिकतम (cm)", ja: "上限(cm)" },
-  "Max Linear (in)": { es: "Máx (in)", fr: "Max (po)", de: "Max. (Zoll)", pt: "Máx (pol)", "pt-pt": "Máx (pol)", tr: "Maks. (inç)", zh: "上限 (英寸)", ru: "Макс. (дюйм)", hi: "अधिकतम (in)", ja: "上限(インチ)" },
-  "Fit Status": { es: "Estado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Durum", zh: "是否符合", ru: "Статус", hi: "स्थिति", ja: "判定" },
-  "Charger Power": { es: "Cargador", fr: "Chargeur", de: "Ladegerät", pt: "Carregador", "pt-pt": "Carregador", tr: "Şarj Gücü", zh: "充电器功率", ru: "Зарядка", hi: "चार्जर पावर", ja: "充電器" },
-  "Effective Watts": { es: "Vatios reales", fr: "Watts réels", de: "Eff. Watt", pt: "Watts reais", "pt-pt": "Watts reais", tr: "Etkin Watt", zh: "实际功率", ru: "Эфф. Вт", hi: "प्रभावी W", ja: "実効W" },
-  "Charge Time": { es: "Tiempo", fr: "Durée", de: "Ladezeit", pt: "Tempo", "pt-pt": "Duração", tr: "Süre", zh: "耗时", ru: "Время", hi: "समय", ja: "充電時間" },
-  Minutes: { es: "Minutos", fr: "Minutes", de: "Minuten", pt: "Minutos", "pt-pt": "Minutos", tr: "Dakika", zh: "分钟", ru: "Минуты", hi: "मिनट", ja: "分" },
+  "Bag Category": { es: "Categoría", fr: "Catégorie", de: "Kategorie", pt: "Categoria", "pt-pt": "Categoria", tr: "Kategori", zh: "行李标准", ru: "Категория", hi: "बैग प्रकार", ja: "区分", ko: "수하물 구분" },
+  "Max Linear (cm)": { es: "Máx (cm)", fr: "Max (cm)", de: "Max. (cm)", pt: "Máx (cm)", "pt-pt": "Máx (cm)", tr: "Maks. (cm)", zh: "上限 (cm)", ru: "Макс. (см)", hi: "अधिकतम (cm)", ja: "上限(cm)", ko: "최대 합 (cm)" },
+  "Max Linear (in)": { es: "Máx (in)", fr: "Max (po)", de: "Max. (Zoll)", pt: "Máx (pol)", "pt-pt": "Máx (pol)", tr: "Maks. (inç)", zh: "上限 (英寸)", ru: "Макс. (дюйм)", hi: "अधिकतम (in)", ja: "上限(インチ)", ko: "최대 합 (in)" },
+  "Fit Status": { es: "Estado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Durum", zh: "是否符合", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "적합 여부" },
+  "Charger Power": { es: "Cargador", fr: "Chargeur", de: "Ladegerät", pt: "Carregador", "pt-pt": "Carregador", tr: "Şarj Gücü", zh: "充电器功率", ru: "Зарядка", hi: "चार्जर पावर", ja: "充電器", ko: "충전기 출력" },
+  "Effective Watts": { es: "Vatios reales", fr: "Watts réels", de: "Eff. Watt", pt: "Watts reais", "pt-pt": "Watts reais", tr: "Etkin Watt", zh: "实际功率", ru: "Эфф. Вт", hi: "प्रभावी W", ja: "実効W", ko: "실효 와트" },
+  "Charge Time": { es: "Tiempo", fr: "Durée", de: "Ladezeit", pt: "Tempo", "pt-pt": "Duração", tr: "Süre", zh: "耗时", ru: "Время", hi: "समय", ja: "充電時間", ko: "충전 시간" },
+  Minutes: { es: "Minutos", fr: "Minutes", de: "Minuten", pt: "Minutos", "pt-pt": "Minutos", tr: "Dakika", zh: "分钟", ru: "Минуты", hi: "मिनट", ja: "分", ko: "분" },
 };
 
 export const TRAVEL_TECH_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -294,8 +319,8 @@ export const TRAVEL_TECH_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TRAVEL_TECH_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Allowed Weight": { es: "Peso incluido", fr: "Poids inclus", de: "Inkl. Gewicht", pt: "Peso incluído", "pt-pt": "Peso incluído", tr: "Hak Edilen", zh: "免费额度", ru: "В норме", hi: "अनुमत वजन", ja: "許容重量" },
-  "Excess Weight": { es: "Sobrepeso", fr: "Excédent", de: "Übergepäck", pt: "Excesso", "pt-pt": "Excesso", tr: "Fazla Ağırlık", zh: "超重部分", ru: "Перевес", hi: "अतिरिक्त वजन", ja: "超過重量" },
-  "Stored Energy": { es: "Energía útil", fr: "Énergie stockée", de: "Gespeichert", pt: "Energia útil", "pt-pt": "Energia útil", tr: "Depolanan", zh: "充入电量", ru: "В батарею", hi: "संचित ऊर्जा", ja: "充電エネルギー" },
-  "Heat Loss": { es: "Pérdida térmica", fr: "Pertes chaleur", de: "Wärmeverlust", pt: "Perda térmica", "pt-pt": "Perda térmica", tr: "Isı Kaybı", zh: "发热损耗", ru: "Потери тепла", hi: "ऊष्मा हानि", ja: "発熱ロス" },
+  "Allowed Weight": { es: "Peso incluido", fr: "Poids inclus", de: "Inkl. Gewicht", pt: "Peso incluído", "pt-pt": "Peso incluído", tr: "Hak Edilen", zh: "免费额度", ru: "В норме", hi: "अनुमत वजन", ja: "許容重量", ko: "허용 중량" },
+  "Excess Weight": { es: "Sobrepeso", fr: "Excédent", de: "Übergepäck", pt: "Excesso", "pt-pt": "Excesso", tr: "Fazla Ağırlık", zh: "超重部分", ru: "Перевес", hi: "अतिरिक्त वजन", ja: "超過重量", ko: "초과 중량" },
+  "Stored Energy": { es: "Energía útil", fr: "Énergie stockée", de: "Gespeichert", pt: "Energia útil", "pt-pt": "Energia útil", tr: "Depolanan", zh: "充入电量", ru: "В батарею", hi: "संचित ऊर्जा", ja: "充電エネルギー", ko: "충전 에너지" },
+  "Heat Loss": { es: "Pérdida térmica", fr: "Pertes chaleur", de: "Wärmeverlust", pt: "Perda térmica", "pt-pt": "Perda térmica", tr: "Isı Kaybı", zh: "发热损耗", ru: "Потери тепла", hi: "ऊष्मा हानि", ja: "発熱ロス", ko: "발열 손실" },
 };

@@ -110,6 +110,13 @@ export const MATH_GAMES_STAGE7_META: Partial<Record<LocaleCode, Record<string, G
     "symmetry-mirror-grid": { title: "対称ミラーグリッド", category: "算数ゲーム", description: "対称軸に沿ってグリッドの鏡側を完成させよう。" },
     "triangles-quadrilaterals-sorter": { title: "三角形と四角形の分類", category: "算数ゲーム", description: "角の大きさや辺の長さで図形を正しく分類しよう。" },
   },
+  ko: {
+    "shape-monsters-2d": { title: "2D 도형 몬스터", category: "수학 게임", description: "변의 수와 특징으로 평면도형 몬스터를 찾아보세요." },
+    "solids-explorer-3d": { title: "3D 입체와 전개도 헌터", category: "수학 게임", description: "정육면체·원기둥·원뿔·사각뿔과 전개도를 짝지으세요." },
+    "interactive-protractor-angles": { title: "각도기와 각 스튜디오", category: "수학 게임", description: "각도기 바늘을 움직여 예각·직각·둔각을 만드세요." },
+    "symmetry-mirror-grid": { title: "대칭 거울 그리드", category: "수학 게임", description: "대칭축에 따라 반대쪽 격자를 완성하세요." },
+    "triangles-quadrilaterals-sorter": { title: "삼각형과 사각형 분류", category: "수학 게임", description: "각 크기와 변 길이로 도형을 올바르게 분류하세요." },
+  },
 };
 
 export interface MathGamesStage7Ui {
@@ -415,5 +422,24 @@ export const MATH_GAMES_STAGE7_UI: Record<LocaleCode, MathGamesStage7Ui> = {
     symmetryPrompt: "点線に対称になるよう右側を塗ろう:",
     classifyPrompt: "この図形を分類しよう:",
     classes: { rightTri: "直角三角形", acuteTri: "鋭角三角形", obtuseTri: "鈍角三角形", equilateralTri: "正三角形", isoscelesTri: "二等辺三角形", scaleneTri: "不等辺三角形", squareQuad: "正方形", rectQuad: "長方形", rhombusQuad: "ひし形", trapezoidQuad: "台形", parallelogramQuad: "平行四辺形" },
+  },
+  ko: {
+    stage7BannerTitle: "수학 게임 — 단계 1–7 (35종)",
+    stage7BannerSub: "단계 7 신규: 2D 도형·3D 전개도·각도기·대칭 거울·삼각형과 사각형 분류.",
+    shapePromptSides: "이 변 개수의 몬스터를 고르세요:",
+    sidesWord: "변",
+    shapes: { triangle: "삼각형", square: "정사각형", rectangle: "직사각형", pentagon: "오각형", hexagon: "육각형", heptagon: "칠각형", octagon: "팔각형", circle: "원" },
+    solidPrompt: "이 전개도로 만들어지는 입체도형은?",
+    solids: { cube: "정육면체", cylinder: "원기둥", cone: "원뿔", pyramid: "사각뿔" },
+    anglePrompt: "각도기를 움직여 만드세요:",
+    acuteLabel: "예각 (< 90°)",
+    rightLabel: "직각 (90°)",
+    obtuseLabel: "둔각 (> 90°)",
+    straightLabel: "평각 (180°)",
+    checkLabel: "확인",
+    clearLabel: "지우기",
+    symmetryPrompt: "점선에 대칭이 되게 오른쪽을 칠하세요:",
+    classifyPrompt: "이 도형을 분류하세요:",
+    classes: { rightTri: "직각삼각형", acuteTri: "예각삼각형", obtuseTri: "둔각삼각형", equilateralTri: "정삼각형", isoscelesTri: "이등변삼각형", scaleneTri: "부등변삼각형", squareQuad: "정사각형", rectQuad: "직사각형", rhombusQuad: "마름모", trapezoidQuad: "사다리꼴", parallelogramQuad: "평행사변형" },
   },
 };

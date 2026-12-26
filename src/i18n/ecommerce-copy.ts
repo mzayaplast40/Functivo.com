@@ -15,6 +15,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Скидка и итоговая цена", "Расчёт цены с учётом основной скидки, купона и налога."],
     hi: ["छूट और अंतिम बिक्री मूल्य", "प्राथमिक छूट, अतिरिक्त कूपन और कर के बाद अंतिम मूल्य निकालें।"],
     ja: ["割引・クーポン・税込価格", "基本割引・併用クーポン・税金後の最終支払額を計算します。"],
+    ko: [
+      "할인·쿠폰·세금 포함 가격 계산기",
+      "기본 할인, 추가 쿠폰, 세금을 반영한 최종 결제 금액을 계산합니다.",
+    ],
   },
   "roas-breakeven": {
     es: ["ROAS y gasto publicitario", "Calcula ROAS real, mínimo de equilibrio, CPA máximo y ganancia neta."],
@@ -27,6 +31,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["ROAS и окупаемость рекламы", "Фактический и безубыточный ROAS, макс. CPA и чистая прибыль."],
     hi: ["ROAS और ब्रेक-ईवन विज्ञापन", "वास्तविक ROAS, ब्रेक-ईवन सीमा, अधिकतम CPA और शुद्ध लाभ।"],
     ja: ["ROAS・広告損益分岐計算", "実ROAS・損益分岐ROAS・上限CPA・純利益を算出します。"],
+    ko: [
+      "ROAS·광고 손익분기 계산기",
+      "실제 ROAS, 손익분기 ROAS, 최대 CPA, 캠페인 순이익을 계산합니다.",
+    ],
   },
   "marketplace-seller-profit": {
     es: ["Ganancia neta en marketplaces", "Calcula margen en Amazon, eBay o Etsy tras comisiones, envío y devoluciones."],
@@ -39,6 +47,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Чистая прибыль продавца", "Расчёт прибыли после комиссии площадки, доставки и возвратов."],
     hi: ["मार्केटप्लेस विक्रेता शुद्ध लाभ", "कमीशन, पेमेंट शुल्क, शिपिंग व रिटर्न के बाद प्रति ऑर्डर लाभ।"],
     ja: ["ECモール販売純利益計算", "手数料・決済料・送料・返品率を差し引いた純利益を算出。"],
+    ko: [
+      "오픈마켓 판매자 순이익 계산기",
+      "판매 수수료, 결제 수수료, 배송비, 반품률을 제외한 주문당 순이익을 계산합니다.",
+    ],
   },
   "dropshipping-profit": {
     es: ["Ganancia de dropshipping", "Modela ingresos diarios y mensuales según proveedor, envío, CPA y reembolsos."],
@@ -51,6 +63,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Прибыль дропшиппинга", "Модель дневной и месячной прибыли с учётом CPA и возвратов."],
     hi: ["ड्रॉपशिपिंग दैनिक व मासिक लाभ", "सप्लायर, शिपिंग, CPA और रिफंड के बाद 30 दिनों का लाभ।"],
     ja: ["ドロップシッピング損益計算", "仕入・送料・CPA・返金率から日次/月次の純利益を試算します。"],
+    ko: [
+      "드랍쉬핑 일일·월간 손익 계산기",
+      "공급가, 배송비, CPA, 환불률을 반영해 일일 및 30일 순이익을 모델링합니다.",
+    ],
   },
   "inventory-turnover": {
     es: ["Rotación de inventario y DSI", "Mide qué tan rápido se vende el stock y cuántos días cubre al año."],
@@ -63,6 +79,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Оборачиваемость запасов", "Скорость продажи запасов в год и количество дней обеспеченности."],
     hi: ["इन्वेंटरी टर्नओवर व आपूर्ति दिन", "वार्षिक स्टॉक बिक्री गति और उपलब्ध इन्वेंटरी के दिन जानें।"],
     ja: ["在庫回転率・在庫日数(DSI)", "年間の在庫回転数と手持ち在庫の供給日数を算出します。"],
+    ko: [
+      "재고 회전율·재고 일수(DSI)",
+      "연간 재고 회전 횟수와 보유 재고의 공급 가능 일수를 측정합니다.",
+    ],
   },
   "eoq-reorder-quantity": {
     es: ["Cantidad económica de pedido (EOQ)", "Halla el tamaño óptimo de orden para minimizar pedidos y almacenaje."],
@@ -75,6 +95,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Оптимальный заказ (EOQ)", "Объём закупки, минимизирующий затраты на заказ и хранение."],
     hi: ["आर्थिक ऑर्डर मात्रा (EOQ)", "ऑर्डर और भंडारण खर्च कम करने हेतु सर्वोत्तम खरीद मात्रा।"],
     ja: ["経済的発注量 (EOQ) 計算", "発注費用と在庫保管費の合計を最小化する最適発注量を算出。"],
+    ko: [
+      "경제적 주문량(EOQ) 계산기",
+      "발주 비용과 보관 비용의 합계를 최소화하는 최적 주문 수량을 구합니다.",
+    ],
   },
   "safety-stock-reorder": {
     es: ["Stock de seguridad y reposición", "Calcula el colchón de seguridad y el punto exacto para reordenar."],
@@ -87,6 +111,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Страховой запас и точка заказа", "Расчёт буфера и уровня остатка для своевременного дозаказа."],
     hi: ["सुरक्षा स्टॉक व रीऑर्डर पॉइंट", "पीक बिक्री और लीड टाइम के आधार पर बफर स्टॉक स्तर निकालें।"],
     ja: ["安全在庫・発注点計算", "欠品を防ぐ安全在庫数と適切な再発注タイミングを算出します。"],
+    ko: [
+      "안전재고·재주문점 계산기",
+      "품절을 방지하는 안전재고 버퍼와 정확한 재발주 시점을 계산합니다.",
+    ],
   },
   "ab-test-significance": {
     es: ["Test A/B y significancia", "Compara variantes A y B con tasa de conversión, mejora, z-score y confianza."],
@@ -99,6 +127,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["A/B-тест и значимость", "Сравнение вариантов A и B: конверсия, прирост, z-критерий и доверие."],
     hi: ["A/B टेस्ट लाभ व सार्थकता", "वेरिएंट A और B की रूपांतरण दर, लिफ्ट और सांख्यिकीय विश्वास।"],
     ja: ["A/Bテスト有意差計算", "A/B案のCVR・改善率・Z値・統計的信頼度を判定します。"],
+    ko: [
+      "A/B 테스트 통계적 유의성",
+      "A/B 변형의 전환율, 개선율, Z-점수, 통계적 신뢰도를 비교합니다.",
+    ],
   },
   "cart-abandonment-recovery": {
     es: ["Recuperación de carritos", "Estima ventas perdidas y cuánto recuperan los avisos por correo o SMS."],
@@ -111,6 +143,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Возврат брошенных корзин", "Оценка потерь и дохода от автоматических напоминаний за год."],
     hi: ["छूटी कार्ट रिकवरी आय", "मासिक नुकसान और ईमेल/SMS रिमाइंडर से वार्षिक वसूली जानें।"],
     ja: ["カゴ落ち回収収益試算", "機会損失額と自動リマインドによる年間回収収益を算出します。"],
+    ko: [
+      "장바구니 이탈 복구 수익",
+      "월간 이탈 손실액과 이메일/SMS 자동 알림으로 복구되는 연간 수익을 추정합니다.",
+    ],
   },
   "wholesale-retail-pricing": {
     es: ["Precios mayorista y MSRP", "Calcula precio al por mayor, PVP sugerido y margen en cada nivel."],
@@ -123,6 +159,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Оптовая и розничная цена", "Расчёт опта, рекомендованной цены и маржи на каждом уровне."],
     hi: ["थोक और खुदरा मूल्य (MSRP)", "निर्माण लागत से थोक मूल्य, खुदरा MSRP और लाभ निकालें।"],
     ja: ["卸売・小売価格(MSRP)設計", "原価から卸売価格・希望小売価格・各層の利益額を算出します。"],
+    ko: [
+      "도매가·권장소비자가(MSRP)",
+      "원가에서 도매가, 권장소비자가(MSRP), 유통 단계별 마진을 계산합니다.",
+    ],
   },
   "customer-churn-retention": {
     es: ["Tasa de abandono y retención", "Mide fuga mensual, retención, vida media y supervivencia a 12 meses."],
@@ -135,6 +175,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Отток и удержание клиентов", "Месячный churn, удержание, срок жизни и выживаемость за 12 мес."],
     hi: ["ग्राहक चर्न व रिटेंशन दर", "मासिक ग्राहक नुकसान, रिटेंशन और 12-अवधि जीवित रहने की दर।"],
     ja: ["解約率(チャーン)・継続率", "月次解約率・定着率・平均継続期間・12期生存率を算出します。"],
+    ko: [
+      "고객 이탈률(Churn)·유지율",
+      "월간 이탈률, 유지율, 평균 고객 수명, 12개월 생존율을 측정합니다.",
+    ],
   },
   "coupon-bundle-aov": {
     es: ["Precios en paquete y AOV", "Compara venta unitaria vs. paquete con descuento para medir ganancia extra."],
@@ -147,6 +191,10 @@ export const ECOM_CALC_EXTRA: Record<string, CalcTuple> = {
     ru: ["Наборы и рост среднего чека", "Сравнение прибыли с одной штуки и комплекта со скидкой."],
     hi: ["बंडल मूल्य और AOV वृद्धि", "एकल ऑर्डर बनाम छूट वाले बंडल से अतिरिक्त लाभ की तुलना।"],
     ja: ["セット販売価格・客単価向上", "単品注文と割引セット注文の利益額を比較検証します。"],
+    ko: [
+      "번들 세트 가격·객단가(AOV) 향상",
+      "단품 주문과 할인 번들 주문의 이익을 비교해 추가 수익을 검증합니다.",
+    ],
   },
 };
 
@@ -630,6 +678,54 @@ export const ECOM_FIELD_LABELS_EXTRA: Record<ExtraLocale, Record<string, string>
     orderShip: "注文送料",
     bundleQty: "セット数量",
     bundleDisc: "セット割引 (%)",
+  },
+  ko: {
+    price: "원가 / 판매가",
+    discount1: "기본 할인 (%)",
+    discount2: "추가 쿠폰 (%)",
+    tax: "세금 / 부가세 (%)",
+    adSpend: "총 광고비",
+    revenue: "광고 매출",
+    aov: "평균 주문 금액 (AOV)",
+    marginPct: "매출총이익률 (%)",
+    salePrice: "판매가",
+    cogs: "제품 원가",
+    shipping: "배송비",
+    referralPct: "마켓 수수료 (%)",
+    paymentPct: "결제 수수료 (%)",
+    fixedFee: "주문당 고정 수수료",
+    returnPct: "반품률 (%)",
+    supplier: "공급처 단가",
+    cpa: "주문당 광고비 (CPA)",
+    feePct: "결제 대행 수수료 (%)",
+    refundPct: "환불률 (%)",
+    dailyOrders: "일일 주문 수",
+    startInv: "기초 재고",
+    endInv: "기말 재고",
+    annualDemand: "연간 수요량",
+    orderCost: "1회 발주 비용",
+    holdingCost: "연간 단위 보관비",
+    avgDaily: "일평균 판매량",
+    maxDaily: "최대 일일 판매량",
+    avgLead: "평균 리드타임 (일)",
+    maxLead: "최대 리드타임 (일)",
+    visA: "A 방문자 수",
+    convA: "A 전환 수",
+    visB: "B 방문자 수",
+    convB: "B 전환 수",
+    carts: "월 이탈 장바구니",
+    recoveryPct: "복구 전환율 (%)",
+    cost: "월간 비용",
+    wholesaleMargin: "도매 마진 (%)",
+    retailMargin: "소매 마진 (%)",
+    startCust: "기초 고객 수",
+    newCust: "신규 고객 수",
+    endCust: "기말 고객 수",
+    unitPrice: "단품 가격",
+    unitCogs: "단품 원가",
+    orderShip: "주문당 배송비",
+    bundleQty: "번들 구성 수량",
+    bundleDisc: "번들 할인 (%)",
   },
 };
 

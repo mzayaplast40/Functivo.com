@@ -14,6 +14,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор семестрового и общего GPA",
     hi: "सेमेस्टर और संचयी GPA कैलकुलेटर",
     ja: "学期・累積GPA計算機",
+    ko: "학기·누적 학점(GPA) 계산기",
   },
   "weighted-grade-final": {
     en: "Final Exam & Weighted Grade Calculator",
@@ -28,6 +29,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор оценки за финальный экзамен",
     hi: "फाइनल परीक्षा आवश्यक अंक कैलकुलेटर",
     ja: "期末試験必要スコア計算機",
+    ko: "기말고사 필요 점수·가중 성적 계산기",
   },
   "reading-speed-time": {
     en: "Reading Time & Words-Per-Minute Estimator",
@@ -42,6 +44,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор времени и скорости чтения",
     hi: "पठन समय और शब्द/मिनट अनुमानक",
     ja: "読書時間・読速（WPM）計算機",
+    ko: "독서 시간·분당 단어수(WPM) 계산기",
   },
   "typing-speed-wpm": {
     en: "Typing Speed (WPM / CPM) & Accuracy",
@@ -56,6 +59,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Скорость печати (WPM / CPM) и точность",
     hi: "टाइपिंग गति (WPM / CPM) और सटीकता",
     ja: "タイピング速度 (WPM/CPM)・正確率計算",
+    ko: "타자 속도(WPM/CPM)·정확도 계산기",
   },
   "exam-study-planner": {
     en: "Exam Study Schedule & Hours Planner",
@@ -70,6 +74,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Планировщик подготовки к экзаменам",
     hi: "परीक्षा अध्ययन समय-सारणी प्लानर",
     ja: "試験勉強スケジュール・時間配分計算",
+    ko: "시험 공부 일정·시간 배분 플래너",
   },
   "test-score-percentage": {
     en: "Quiz & Exam Score Percentage (Negative Marking)",
@@ -84,6 +89,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор баллов теста (со штрафом)",
     hi: "टेस्ट स्कोर और नेगेटिव मार्किंग कैलकुलेटर",
     ja: "テスト得点率・減点方式計算機",
+    ko: "시험 점수 백분율·오답 감점 계산기",
   },
   "attendance-percentage": {
     en: "School & University Attendance Calculator",
@@ -98,6 +104,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор посещаемости занятий",
     hi: "स्कूल और कॉलेज उपस्थिति कैलकुलेटर",
     ja: "学校・大学出席率シミュレーター",
+    ko: "학교·대학 출석률 계산기",
   },
   "cgpa-percentage-converter": {
     en: "CGPA ↔ Percentage ↔ Global Grade Scale Converter",
@@ -112,6 +119,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Конвертер CGPA ↔ Проценты ↔ ECTS",
     hi: "CGPA ↔ प्रतिशत ↔ ग्रेड स्केल परिवर्तक",
     ja: "CGPA・百分率・世界成績スケール変換",
+    ko: "CGPA·백분율·글로벌 성적 변환기",
   },
   "pomodoro-focus-planner": {
     en: "Pomodoro Study & Focus Session Planner",
@@ -126,6 +134,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Планировщик сессий Помодоро",
     hi: "पोमोडोरो फोकस और ब्रेक प्लानर",
     ja: "ポモドーロ集中セッション計画機",
+    ko: "포모도로 집중 학습 세션 플래너",
   },
   "spaced-repetition-planner": {
     en: "Spaced Repetition & Flashcard Deck Planner",
@@ -140,6 +149,7 @@ export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Планировщик интервального повторения",
     hi: "स्पेस्ड रिपीटिशन और फ्लैशकार्ड प्लानर",
     ja: "間隔反復・単語帳学習プランナー",
+    ko: "간격 반복·플래시카드 학습 플래너",
   },
 };
 
@@ -157,6 +167,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Рассчитайте семестровый и общий GPA по шкале 4.0 с переводом в проценты.",
     hi: "क्रेडिट और पिछले रिकॉर्ड से 4.0 स्केल पर सेमेस्टर व संचयी GPA की गणना करें।",
     ja: "単位数と既修成績から4.0スケールの学期・累積GPAと各国換算値を算出します。",
+    ko: "이수 학점과 이전 성적으로 4.0 만점 학기·누적 GPA를 계산하고 5.0/10.0·백분율로 변환합니다.",
   },
   "weighted-grade-final": {
     en: "Find the exact final exam score needed to achieve your desired course grade based on current standing and final exam weight.",
@@ -171,6 +182,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Узнайте, сколько баллов нужно набрать на экзамене для желаемой итоговой оценки.",
     hi: "वर्तमान अंकों और फाइनल वेटेज से लक्ष्य ग्रेड हेतु आवश्यक अंतिम स्कोर जानें।",
     ja: "現在の成績と期末比率から目標評価に必要な期末試験スコアを逆算します。",
+    ko: "현재 성적과 기말고사 반영 비율을 기준으로 목표 학점에 필요한 기말 점수를 역산합니다.",
   },
   "reading-speed-time": {
     en: "Estimate silent reading, academic study, and speaking time for books, articles, and presentations based on word count and pace.",
@@ -185,6 +197,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Оцените время чтения, глубокого изучения и устного выступления по числу слов.",
     hi: "शब्द संख्या और गति के आधार पर पढ़ाई व प्रस्तुति का अनुमानित समय जानें।",
     ja: "文字数・単語数と読む速さから黙読・精読・発表時間を算出します。",
+    ko: "단어 수와 읽기 속도로 묵독, 정독, 발표·영상 시간을 추정합니다.",
   },
   "typing-speed-wpm": {
     en: "Compute Gross WPM, Net WPM, Characters Per Minute (CPM), accuracy percentage, and skill tier from typed characters and errors.",
@@ -199,6 +212,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Вычислите чистую и общую скорость печати (WPM/CPM) и процент точности.",
     hi: "टाइप किए गए अक्षरों और त्रुटियों से नेट WPM, CPM और सटीकता मापें।",
     ja: "入力文字数・時間・誤字数からWPM・CPM・正確率とスキル判定を行います。",
+    ko: "입력 글자 수, 시간, 오타 수로 순/총 WPM, CPM, 정확도, 숙련 등급을 계산합니다.",
   },
   "exam-study-planner": {
     en: "Turn chapters, days left until your exam, and daily study capacity into a realistic study timeline with dedicated revision buffer days.",
@@ -213,6 +227,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Распределите главы по дням до экзамена с запасом времени на повторение.",
     hi: "परीक्षा के शेष दिनों और अध्यायों से रिवीज़न बफर सहित अध्ययन योजना बनाएँ।",
     ja: "章数・残り日数・1日の勉強時間から復習日を含めた学習計画を作成します。",
+    ko: "챕터 수, 남은 일수, 일일 학습 시간으로 최종 복습일을 포함한 현실적인 시험 계획을 세웁니다.",
   },
   "test-score-percentage": {
     en: "Calculate test scores, letter grades, pass/fail outcomes, and net scores for exams with optional negative marking per wrong answer.",
@@ -227,6 +242,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Посчитайте итоговый балл, процент и оценку с учётом штрафа за ошибки.",
     hi: "सही/गलत प्रश्नों और वैकल्पिक नेगेटिव मार्किंग के साथ शुद्ध प्रतिशत निकालें।",
     ja: "正答数・誤答数・誤答減点から正味得点・正答率・合否判定を計算します。",
+    ko: "정답, 오답, 미응답, 오답 감점 옵션을 반영해 순점수, 백분율, 등급, 합격 여부를 계산합니다.",
   },
   "attendance-percentage": {
     en: "Track your attendance percentage and immediately see how many classes you can safely miss or must attend consecutively to meet requirements.",
@@ -241,6 +257,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Следите за посещаемостью и узнайте, сколько занятий можно пропустить.",
     hi: "अपनी उपस्थिति ट्रैक करें और सुरक्षित छुट्टियों या ज़रूरी कक्षाओं की संख्या जानें।",
     ja: "現在の出席率と、あと何回休めるか・何回連続出席が必要かを計算します。",
+    ko: "현재 출석률을 추적하고 안전 결석 가능 횟수나 연속 출석 필요 횟수를 즉시 확인합니다.",
   },
   "cgpa-percentage-converter": {
     en: "Convert academic scores seamlessly between 4.0 US GPA, 5.0 Saudi/Gulf GPA, 10.0 CGPA, 100% percentage, and ECTS letter grades.",
@@ -255,6 +272,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Конвертируйте оценки между шкалами 4.0, 5.0, 10.0, процентами и ECTS.",
     hi: "4.0, 5.0, 10.0 CGPA, प्रतिशत और ECTS ग्रेडिंग स्केल में त्वरित रूपांतरण।",
     ja: "4.0・5.0・10.0 CGPA・百分率・欧州ECTS評価を相互変換します。",
+    ko: "4.0·5.0·10.0 CGPA, 백분율, 유럽 ECTS 등급 사이를 손쉽게 변환합니다.",
   },
   "pomodoro-focus-planner": {
     en: "Plan focused study or deep-work sessions using custom Pomodoro blocks, short breaks, and long recovery breaks with an exact schedule.",
@@ -269,6 +287,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Составьте точный график рабочих блоков и перерывов по методу Помодоро.",
     hi: "कस्टम पोमोडोरो ब्लॉक और ब्रेक के साथ संपूर्ण अध्ययन समय-सारणी बनाएँ।",
     ja: "集中時間と休憩時間を設定しポモドーロのタイムラインを自動作成します。",
+    ko: "맞춤 집중 시간과 장/단기 휴식 블록으로 포모도로 학습 타임라인을 자동 구성합니다.",
   },
   "spaced-repetition-planner": {
     en: "Plan vocabulary or Anki flashcard learning with daily new cards, steady-state review load, total study minutes, and completion milestones.",
@@ -283,6 +302,7 @@ export const EDU_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, st
     ru: "Спланируйте изучение карточек Anki с учётом ежедневной нагрузки повторений.",
     hi: "दैनिक नए कार्ड और रिवीज़न लोड के साथ फ्लैशकार्ड अध्ययन की योजना बनाएँ।",
     ja: "新規枚数と復習係数から単語帳・Ankiの毎日の学習時間と完了日を試算します。",
+    ko: "일일 신규 카드 수와 복습 배수로 Anki/단어장 학습 부하, 일일 시간, 완료일을 계획합니다.",
   },
 };
 
@@ -686,6 +706,46 @@ export const EDU_FIELD_LABELS_EXTRA: Partial<Record<LocaleCode, Record<string, s
     newPerDay: "Novos / dia",
     reviewFactor: "Fator de revisão",
     secPerCard: "Segundos / cartão",
+  },
+  ko: {
+    priorGpa: "이전 누적 GPA (0–4.0)",
+    priorCredits: "이전 이수 학점",
+    termCreditsA: "A 학점 (4.0)",
+    termCreditsB: "B 학점 (3.0)",
+    termCreditsC: "C 학점 (2.0)",
+    termCreditsD: "D 학점 (1.0)",
+    currentGrade: "현재 성적 (%)",
+    finalWeight: "기말고사 비중 (%)",
+    targetGrade: "목표 성적 (%)",
+    wordCount: "총 단어 수",
+    readingPace: "읽기 속도",
+    reviewPct: "메모 여유율 (%)",
+    charsTyped: "입력 문자 수",
+    durationSec: "소요 시간 (초)",
+    errorCount: "미수정 오타 수",
+    chapters: "총 챕터 수",
+    daysLeft: "시험까지 남은 일수",
+    dailyHours: "일일 학습 시간",
+    revisionPct: "복습 일수 비율 (%)",
+    totalQuestions: "총 문항 수",
+    wrongAnswers: "오답 수",
+    skippedAnswers: "미응답 수",
+    wrongPenalty: "오답당 감점",
+    passThreshold: "합격 기준 (%)",
+    classesHeld: "총 수업 횟수",
+    classesAttended: "출석 횟수",
+    requiredPct: "최소 출석률 (%)",
+    gradeValue: "현재 점수 / 평점",
+    gradeScale: "원본 성적 체계",
+    focusGoalMin: "집중 목표 (분)",
+    blockMin: "집중 블록 (분)",
+    shortBreakMin: "짧은 휴식 (분)",
+    longBreakMin: "긴 휴식 (분)",
+    cycleBlocks: "긴 휴식 전 블록 수",
+    totalCards: "총 카드 수",
+    newPerDay: "일일 신규 카드",
+    reviewFactor: "복습 배수",
+    secPerCard: "카드당 초",
   },
 };
 

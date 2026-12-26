@@ -46,6 +46,10 @@ export const CURRENCY_EXTRA_CALC: Record<string, CalcTuple> = {
       "平均取得単価・DCA（ナンピン）計算",
       "最大4回の分割購入から加重平均単価・合計数量・手数料込み損益分岐点・含み損益を算出。",
     ],
+    ko: [
+      "평균 매수가·DCA(물타기) 계산기",
+      "최대 4회 분할 매수에 대해 가중평균 단가, 총 수량, 수수료 포함 손익분기점, 미실현 손익을 계산합니다.",
+    ],
   },
   "risk-reward-breakeven": {
     es: [
@@ -87,6 +91,10 @@ export const CURRENCY_EXTRA_CALC: Record<string, CalcTuple> = {
     ja: [
       "リスクリワード比・損益分岐勝率計算",
       "エントリー・損切り(SL)・利確(TP)からR:R比・最低必要勝率・期待値を瞬時に算出。",
+    ],
+    ko: [
+      "손익비(R:R)·손익분기 승률 계산기",
+      "진입가, 손절가(SL), 익절가(TP)를 기준으로 손익비(1:R), 최소 필요 승률, 기댓값을 계산합니다.",
     ],
   },
 };
@@ -282,6 +290,25 @@ export const CURRENCY_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, str
     rrRiskPct: "1取引の許容リスク (%)",
     rrExpectedWinPct: "想定勝率 (%)",
   },
+  ko: {
+    dcaPrice1: "1차 매수가",
+    dcaQty1: "1차 수량",
+    dcaPrice2: "2차 매수가",
+    dcaQty2: "2차 수량",
+    dcaPrice3: "3차 매수가",
+    dcaQty3: "3차 수량",
+    dcaPrice4: "4차 매수가 (0 = 생략)",
+    dcaQty4: "4차 수량",
+    dcaMarketPrice: "현재 시장 가격",
+    dcaFeePct: "편도 수수료 (%)",
+    rrDirection: "매매 방향",
+    rrEntryPrice: "진입가",
+    rrStopLoss: "손절가 (SL)",
+    rrTakeProfit: "익절가 (TP)",
+    rrAccountSize: "계좌 자본금",
+    rrRiskPct: "거래당 허용 리스크 (%)",
+    rrExpectedWinPct: "예상 승률 (%)",
+  },
 };
 
 export const CURRENCY_EXTRA_SCHEDULE_AR: Record<string, string> = {
@@ -297,15 +324,15 @@ export const CURRENCY_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const CURRENCY_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Batch: { es: "Lote", fr: "Lot", de: "Tranche", pt: "Lote", "pt-pt": "Lote", tr: "Kademe", zh: "批次", ru: "Ордер", hi: "बैच", ja: "回数" },
-  "Entry Price": { es: "Precio", fr: "Prix", de: "Kurs", pt: "Preço", "pt-pt": "Preço", tr: "Fiyat", zh: "买入价", ru: "Цена", hi: "मूल्य", ja: "価格" },
-  Quantity: { es: "Cantidad", fr: "Quantité", de: "Menge", pt: "Qtd.", "pt-pt": "Qtd.", tr: "Miktar", zh: "数量", ru: "Объём", hi: "मात्रा", ja: "数量" },
-  "Batch Cost": { es: "Costo lote", fr: "Coût lot", de: "Kosten", pt: "Custo", "pt-pt": "Custo", tr: "Tutar", zh: "投入成本", ru: "Сумма", hi: "लागत", ja: "購入額" },
-  "Running Avg": { es: "Prom. acum.", fr: "Moy. cumul.", de: "Lfd. Ø", pt: "Média acum.", "pt-pt": "Média acum.", tr: "Ort. Fiyat", zh: "累计均价", ru: "Средняя", hi: "औसत", ja: "累計平均" },
-  "Win Rate": { es: "Acierto", fr: "Réussite", de: "Trefferquote", pt: "Acerto", "pt-pt": "Acerto", tr: "Kazanma", zh: "胜率", ru: "Винрейт", hi: "विन रेट", ja: "勝率" },
-  "Expectancy (R)": { es: "Esperanza (R)", fr: "Espérance (R)", de: "Erwartung (R)", pt: "Expectativa (R)", "pt-pt": "Esperança (R)", tr: "Beklenti (R)", zh: "期望值 (R)", ru: "Ожидание (R)", hi: "अपेक्षा (R)", ja: "期待値 (R)" },
-  "Net / 100 Trades": { es: "Neto / 100", fr: "Net / 100", de: "Netto / 100", pt: "Líq. / 100", "pt-pt": "Líq. / 100", tr: "100 İşlem Net", zh: "100笔净收益", ru: "За 100 сделок", hi: "100 ट्रेड शुद्ध", ja: "100回損益" },
-  Outcome: { es: "Estado", fr: "Statut", de: "Status", pt: "Resultado", "pt-pt": "Resultado", tr: "Durum", zh: "状态", ru: "Итог", hi: "स्थिति", ja: "判定" },
+  Batch: { es: "Lote", fr: "Lot", de: "Tranche", pt: "Lote", "pt-pt": "Lote", tr: "Kademe", zh: "批次", ru: "Ордер", hi: "बैच", ja: "回数", ko: "차수" },
+  "Entry Price": { es: "Precio", fr: "Prix", de: "Kurs", pt: "Preço", "pt-pt": "Preço", tr: "Fiyat", zh: "买入价", ru: "Цена", hi: "मूल्य", ja: "価格", ko: "진입가" },
+  Quantity: { es: "Cantidad", fr: "Quantité", de: "Menge", pt: "Qtd.", "pt-pt": "Qtd.", tr: "Miktar", zh: "数量", ru: "Объём", hi: "मात्रा", ja: "数量", ko: "수량" },
+  "Batch Cost": { es: "Costo lote", fr: "Coût lot", de: "Kosten", pt: "Custo", "pt-pt": "Custo", tr: "Tutar", zh: "投入成本", ru: "Сумма", hi: "लागत", ja: "購入額", ko: "매수 금액" },
+  "Running Avg": { es: "Prom. acum.", fr: "Moy. cumul.", de: "Lfd. Ø", pt: "Média acum.", "pt-pt": "Média acum.", tr: "Ort. Fiyat", zh: "累计均价", ru: "Средняя", hi: "औसत", ja: "累計平均", ko: "누적 평균" },
+  "Win Rate": { es: "Acierto", fr: "Réussite", de: "Trefferquote", pt: "Acerto", "pt-pt": "Acerto", tr: "Kazanma", zh: "胜率", ru: "Винрейт", hi: "विन रेट", ja: "勝率", ko: "승률" },
+  "Expectancy (R)": { es: "Esperanza (R)", fr: "Espérance (R)", de: "Erwartung (R)", pt: "Expectativa (R)", "pt-pt": "Esperança (R)", tr: "Beklenti (R)", zh: "期望值 (R)", ru: "Ожидание (R)", hi: "अपेक्षा (R)", ja: "期待値 (R)", ko: "기댓값 (R)" },
+  "Net / 100 Trades": { es: "Neto / 100", fr: "Net / 100", de: "Netto / 100", pt: "Líq. / 100", "pt-pt": "Líq. / 100", tr: "100 İşlem Net", zh: "100笔净收益", ru: "За 100 сделок", hi: "100 ट्रेड शुद्ध", ja: "100回損益", ko: "100회 순손익" },
+  Outcome: { es: "Estado", fr: "Statut", de: "Status", pt: "Resultado", "pt-pt": "Resultado", tr: "Durum", zh: "状态", ru: "Итог", hi: "स्थिति", ja: "判定", ko: "결과" },
 };
 
 export const CURRENCY_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -318,10 +345,10 @@ export const CURRENCY_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const CURRENCY_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Batch 1": { es: "Lote 1", fr: "Lot 1", de: "Tranche 1", pt: "Lote 1", "pt-pt": "Lote 1", tr: "1. Kademe", zh: "第1批", ru: "Ордер 1", hi: "बैच 1", ja: "1回目" },
-  "Batch 2": { es: "Lote 2", fr: "Lot 2", de: "Tranche 2", pt: "Lote 2", "pt-pt": "Lote 2", tr: "2. Kademe", zh: "第2批", ru: "Ордер 2", hi: "बैच 2", ja: "2回目" },
-  "Batch 3": { es: "Lote 3", fr: "Lot 3", de: "Tranche 3", pt: "Lote 3", "pt-pt": "Lote 3", tr: "3. Kademe", zh: "第3批", ru: "Ордер 3", hi: "बैच 3", ja: "3回目" },
-  "Batch 4": { es: "Lote 4", fr: "Lot 4", de: "Tranche 4", pt: "Lote 4", "pt-pt": "Lote 4", tr: "4. Kademe", zh: "第4批", ru: "Ордер 4", hi: "बैच 4", ja: "4回目" },
-  "Target Reward": { es: "Beneficio objetivo", fr: "Gain cible", de: "Zielgewinn", pt: "Alvo de lucro", "pt-pt": "Lucro alvo", tr: "Hedef Kâr", zh: "目标盈利", ru: "Целевая прибыль", hi: "लक्षित लाभ", ja: "目標利益" },
-  "Max Risk": { es: "Riesgo máximo", fr: "Risque max", de: "Max. Risiko", pt: "Risco máx.", "pt-pt": "Risco máx.", tr: "Maks. Risk", zh: "最大亏损", ru: "Макс. риск", hi: "अधिकतम जोखिम", ja: "最大損失" },
+  "Batch 1": { es: "Lote 1", fr: "Lot 1", de: "Tranche 1", pt: "Lote 1", "pt-pt": "Lote 1", tr: "1. Kademe", zh: "第1批", ru: "Ордер 1", hi: "बैच 1", ja: "1回目", ko: "1차" },
+  "Batch 2": { es: "Lote 2", fr: "Lot 2", de: "Tranche 2", pt: "Lote 2", "pt-pt": "Lote 2", tr: "2. Kademe", zh: "第2批", ru: "Ордер 2", hi: "बैच 2", ja: "2回目", ko: "2차" },
+  "Batch 3": { es: "Lote 3", fr: "Lot 3", de: "Tranche 3", pt: "Lote 3", "pt-pt": "Lote 3", tr: "3. Kademe", zh: "第3批", ru: "Ордер 3", hi: "बैच 3", ja: "3回目", ko: "3차" },
+  "Batch 4": { es: "Lote 4", fr: "Lot 4", de: "Tranche 4", pt: "Lote 4", "pt-pt": "Lote 4", tr: "4. Kademe", zh: "第4批", ru: "Ордер 4", hi: "बैच 4", ja: "4回目", ko: "4차" },
+  "Target Reward": { es: "Beneficio objetivo", fr: "Gain cible", de: "Zielgewinn", pt: "Alvo de lucro", "pt-pt": "Lucro alvo", tr: "Hedef Kâr", zh: "目标盈利", ru: "Целевая прибыль", hi: "लक्षित लाभ", ja: "目標利益", ko: "목표 수익" },
+  "Max Risk": { es: "Riesgo máximo", fr: "Risque max", de: "Max. Risiko", pt: "Risco máx.", "pt-pt": "Risco máx.", tr: "Maks. Risk", zh: "最大亏损", ru: "Макс. риск", hi: "अधिकतम जोखिम", ja: "最大損失", ko: "최대 손실" },
 };

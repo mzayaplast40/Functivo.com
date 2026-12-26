@@ -586,6 +586,41 @@ const JA = makePack(
   }
 );
 
+const KO = makePack(
+  { c: "수학 개념", h: "게임 방법", e: "예시", f: "자주 묻는 질문" },
+  {
+    "negative-numbers-submarine": {
+      cb: "해수면이 0, 위는 양수, 아래는 음수입니다.",
+      hs: ["시작 위치와 이동을 확인하세요.", "도착 지점을 고르세요.", "5문제 도전."],
+      ex: [{ label: "−2 − 4 = −6", detail: "4만큼 더 잠수하면 −6." }],
+      fq: [{ q: "−8과 −3 중 작은 수는?", a: "−8입니다." }, { q: "음수를 빼면?", a: "덧셈이 됩니다." }],
+    },
+    "absolute-value-distance": {
+      cb: "절댓값 |x|는 0에서의 거리이며 음수가 되지 않습니다.",
+      hs: ["0에서의 거리를 생각하세요.", "답이나 기호를 고르세요.", "5문제."],
+      ex: [{ label: "|−9| = 9", detail: "0에서 9만큼 떨어져 있음." }],
+      fq: [{ q: "음수가 될 수 있나요?", a: "되지 않습니다." }, { q: "|0|은?", a: "0입니다." }],
+    },
+    "exponents-square-roots-tower": {
+      cb: "거듭제곱은 반복 곱셈, 근은 그 반대입니다.",
+      hs: ["식을 읽으세요.", "올바른 답을 고르세요.", "5문제 완료."],
+      ex: [{ label: "3³ = 27", detail: "3×3×3 = 27." }],
+      fq: [{ q: "5⁰은 얼마?", a: "1입니다." }, { q: "세제곱근도 있나요?", a: "네." }],
+    },
+    "order-of-operations-pemdas": {
+      cb: "괄호 → 거듭제곱 → × ÷ → + − 순서.",
+      hs: ["PEMDAS 순서로 푸세요.", "자물쇠 5개를 여세요."],
+      ex: [{ label: "3 + 4 × 2 = 11", detail: "8 + 3 = 11." }],
+      fq: [{ q: "×가 항상 먼저인가요?", a: "×와 ÷는 왼쪽부터 차례로 계산합니다." }, { q: "문제 수는?", a: "5문제." }],
+    },
+    "scientific-notation-rocket": {
+      cb: "1 ≤ a < 10일 때 a × 10ⁿ으로 나타냅니다.",
+      hs: ["소수점 이동 횟수를 세세요.", "올바른 표기법을 고르세요.", "5문제."],
+      ex: [{ label: "4,500,000 = 4.5 × 10⁶", detail: "왼쪽으로 6자리 이동." }],
+      fq: [{ q: "음수 지수는?", a: "아주 작은 소수에 씁니다." }, { q: "a의 범위는?", a: "1 ≤ a < 10." }],
+    },
+  });
+
 const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
   en: EN,
   ar: AR,
@@ -599,6 +634,7 @@ const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
   ru: RU,
   hi: HI,
   ja: JA,
+  ko: KO,
 };
 
 export function getMathGameStage10Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {

@@ -46,6 +46,10 @@ export const TOP_DEMAND_BATCH3_CALC: Record<string, CalcTuple> = {
       "子どもの将来身長予測計算",
       "両親の身長からタナー法を用いて将来の予測身長と遺伝的範囲（±8.5 cm）を算出し、現在年齢での成長目安も確認できます。",
     ],
+    ko: [
+      "자녀 예상 키 예측 계산기",
+      "부모의 키로 태너 공식을 사용해 미래 예상 키와 유전 범위(±8.5 cm)를 계산하고 현재 연령 성장 기준도 확인합니다.",
+    ],
   },
   "savings-goal-calculator": {
     es: [
@@ -87,6 +91,10 @@ export const TOP_DEMAND_BATCH3_CALC: Record<string, CalcTuple> = {
     ja: [
       "貯蓄目標・必要積立額計算",
       "目標額・期間・利回りから、複利効果を考慮して目標達成に必要な毎月・毎週・毎日の積立額を逆算します。",
+    ],
+    ko: [
+      "저축 목표·필요 적립액 계산기",
+      "목표 금액·기간·수익률에서 복리 효과를 반영해 목표 달성에 필요한 매월·매주·매일 적립액을 역산합니다.",
     ],
   },
   "probability-odds-calculator": {
@@ -130,6 +138,10 @@ export const TOP_DEMAND_BATCH3_CALC: Record<string, CalcTuple> = {
       "確率・オッズ・独立事象計算",
       "2つの独立事象の積事象・和事象・余事象・オッズ比および複数回試行で少なくとも1回成功する確率を算出します。",
     ],
+    ko: [
+      "확률·오즈·독립 사건 계산기",
+      "두 독립 사건의 곱·합·여사건·오즈비 및 다중 시행 중 최소 1회 성공 확률을 계산합니다.",
+    ],
   },
   "mulch-soil-landscape": {
     es: [
@@ -171,6 +183,10 @@ export const TOP_DEMAND_BATCH3_CALC: Record<string, CalcTuple> = {
     ja: [
       "土壌・マルチング・砂利の体積計算",
       "培養土・マルチング材・堆肥・砂利・砂の必要体積（m³/yd³）、重量（トン）、袋数および概算費用を比較算出します。",
+    ],
+    ko: [
+      "토양·멀칭·자갈 부피 계산기",
+      "배양토·멀칭재·퇴비·자갈·모래의 필요 부피(m³/yd³), 무게(톤), 포대 수 및 예상 비용을 비교 계산합니다.",
     ],
   },
 };
@@ -396,6 +412,28 @@ export const TOP_DEMAND_BATCH3_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     mlBagLiters: "袋サイズ (L)",
     mlPricePerM3: "1m³あたり単価",
   },
+  ko: {
+    chGender: "자녀 성별",
+    chFatherCm: "아버지 키 (cm)",
+    chMotherCm: "어머니 키 (cm)",
+    chAge: "현재 나이 (세)",
+    chCurrentCm: "현재 키 (cm)",
+    sgTarget: "목표 저축액",
+    sgInitial: "초기 자금",
+    sgYears: "목표 기간 (년)",
+    sgApy: "예상 연수익률 (%)",
+    sgCompound: "복리 주기",
+    prProbA: "사건 A 확률 (%)",
+    prProbB: "사건 B 확률 (%)",
+    prTrials: "독립 시행 횟수 N (A)",
+    mlMaterial: "자재 종류",
+    mlLength: "길이 (m)",
+    mlWidth: "폭 (m)",
+    mlDepthCm: "두께 (cm)",
+    mlWastePct: "다짐·여유율 (%)",
+    mlBagLiters: "포대 용량 (L)",
+    mlPricePerM3: "1m³당 단가",
+  },
 };
 
 export const TOP_DEMAND_BATCH3_SCHEDULE_AR: Record<string, string> = {
@@ -416,20 +454,20 @@ export const TOP_DEMAND_BATCH3_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH3_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Projection Milestone": { es: "Hito estimado", fr: "Palier estimé", de: "Schätzpunkt", pt: "Marco estimado", "pt-pt": "Marco estimado", tr: "Tahmin Basamağı", zh: "预测节点", ru: "Ориентир", hi: "अनुमान स्तर", ja: "予測区分" },
-  "Height (cm)": { es: "Altura (cm)", fr: "Taille (cm)", de: "Größe (cm)", pt: "Altura (cm)", "pt-pt": "Altura (cm)", tr: "Boy (cm)", zh: "身高 (cm)", ru: "Рост (см)", hi: "लंबाई (cm)", ja: "身長 (cm)" },
-  "Height (ft / in)": { es: "Altura (pies/pulg.)", fr: "Taille (pi/po)", de: "Größe (ft/in)", pt: "Altura (ft/in)", "pt-pt": "Altura (ft/in)", tr: "Boy (ft/in)", zh: "英制身高", ru: "Рост (ft/in)", hi: "ऊँचाई (ft/in)", ja: "身長 (ft/in)" },
-  "Deposits Added": { es: "Depósitos", fr: "Versements", de: "Einzahlungen", pt: "Depósitos", "pt-pt": "Depósitos", tr: "Eklenen Yatırım", zh: "本期存入", ru: "Взносы", hi: "जमा राशि", ja: "積立額" },
-  "Cumulative Interest": { es: "Interés acum.", fr: "Intérêts cum.", de: "Zinsen gesamt", pt: "Juros acum.", "pt-pt": "Juros acum.", tr: "Toplam Faiz", zh: "累计利息", ru: "Накопл. проц.", hi: "संचयी ब्याज", ja: "累計利息" },
-  "Ending Balance": { es: "Saldo final", fr: "Solde final", de: "Endsaldo", pt: "Saldo final", "pt-pt": "Saldo final", tr: "Dönem Sonu", zh: "期末余额", ru: "Итого", hi: "अंतिम शेष", ja: "期末残高" },
-  Progress: { es: "Progreso", fr: "Progression", de: "Fortschritt", pt: "Progresso", "pt-pt": "Progresso", tr: "İlerleme", zh: "进度", ru: "Прогресс", hi: "प्रगति", ja: "達成率" },
-  Outcome: { es: "Resultado", fr: "Événement", de: "Ergebnis", pt: "Resultado", "pt-pt": "Resultado", tr: "Sonuç", zh: "事件结果", ru: "Исход", hi: "परिणाम", ja: "事象" },
-  Probability: { es: "Probabilidad", fr: "Probabilité", de: "Wahrscheinl.", pt: "Probabilidade", "pt-pt": "Probabilidade", tr: "Olasılık", zh: "概率", ru: "Вероятность", hi: "प्रायिकता", ja: "確率" },
-  Decimal: { es: "Decimal", fr: "Décimal", de: "Dezimal", pt: "Decimal", "pt-pt": "Decimal", tr: "Ondalık", zh: "小数", ru: "Дробь", hi: "दशमलव", ja: "小数" },
-  "1-in-X Odds": { es: "1 en X", fr: "1 sur X", de: "1 zu X", pt: "1 em X", "pt-pt": "1 em X", tr: "X'te 1", zh: "X 中选 1", ru: "1 к X", hi: "X में 1", ja: "X回に1回" },
-  "Material Type": { es: "Material", fr: "Matériau", de: "Material", pt: "Material", "pt-pt": "Material", tr: "Malzeme", zh: "材料", ru: "Материал", hi: "सामग्री", ja: "資材" },
-  "Weight (tons)": { es: "Peso (t)", fr: "Poids (t)", de: "Gewicht (t)", pt: "Peso (t)", "pt-pt": "Peso (t)", tr: "Ağırlık (t)", zh: "重量 (吨)", ru: "Вес (т)", hi: "वज़न (टन)", ja: "重量 (t)" },
-  "Bags Count": { es: "N.º sacos", fr: "Nb sacs", de: "Sackanzahl", pt: "Qtd. sacos", "pt-pt": "N.º sacos", tr: "Torba", zh: "袋数", ru: "Мешки", hi: "बोरियाँ", ja: "袋数" },
+  "Projection Milestone": { es: "Hito estimado", fr: "Palier estimé", de: "Schätzpunkt", pt: "Marco estimado", "pt-pt": "Marco estimado", tr: "Tahmin Basamağı", zh: "预测节点", ru: "Ориентир", hi: "अनुमान स्तर", ja: "予測区分", ko: "예측 구분" },
+  "Height (cm)": { es: "Altura (cm)", fr: "Taille (cm)", de: "Größe (cm)", pt: "Altura (cm)", "pt-pt": "Altura (cm)", tr: "Boy (cm)", zh: "身高 (cm)", ru: "Рост (см)", hi: "लंबाई (cm)", ja: "身長 (cm)", ko: "키 (cm)" },
+  "Height (ft / in)": { es: "Altura (pies/pulg.)", fr: "Taille (pi/po)", de: "Größe (ft/in)", pt: "Altura (ft/in)", "pt-pt": "Altura (ft/in)", tr: "Boy (ft/in)", zh: "英制身高", ru: "Рост (ft/in)", hi: "ऊँचाई (ft/in)", ja: "身長 (ft/in)", ko: "키 (ft/in)" },
+  "Deposits Added": { es: "Depósitos", fr: "Versements", de: "Einzahlungen", pt: "Depósitos", "pt-pt": "Depósitos", tr: "Eklenen Yatırım", zh: "本期存入", ru: "Взносы", hi: "जमा राशि", ja: "積立額", ko: "적립액" },
+  "Cumulative Interest": { es: "Interés acum.", fr: "Intérêts cum.", de: "Zinsen gesamt", pt: "Juros acum.", "pt-pt": "Juros acum.", tr: "Toplam Faiz", zh: "累计利息", ru: "Накопл. проц.", hi: "संचयी ब्याज", ja: "累計利息", ko: "누적 이자" },
+  "Ending Balance": { es: "Saldo final", fr: "Solde final", de: "Endsaldo", pt: "Saldo final", "pt-pt": "Saldo final", tr: "Dönem Sonu", zh: "期末余额", ru: "Итого", hi: "अंतिम शेष", ja: "期末残高", ko: "기말 잔액" },
+  Progress: { es: "Progreso", fr: "Progression", de: "Fortschritt", pt: "Progresso", "pt-pt": "Progresso", tr: "İlerleme", zh: "进度", ru: "Прогресс", hi: "प्रगति", ja: "達成率", ko: "달성률" },
+  Outcome: { es: "Resultado", fr: "Événement", de: "Ergebnis", pt: "Resultado", "pt-pt": "Resultado", tr: "Sonuç", zh: "事件结果", ru: "Исход", hi: "परिणाम", ja: "事象", ko: "사건" },
+  Probability: { es: "Probabilidad", fr: "Probabilité", de: "Wahrscheinl.", pt: "Probabilidade", "pt-pt": "Probabilidade", tr: "Olasılık", zh: "概率", ru: "Вероятность", hi: "प्रायिकता", ja: "確率", ko: "확률" },
+  Decimal: { es: "Decimal", fr: "Décimal", de: "Dezimal", pt: "Decimal", "pt-pt": "Decimal", tr: "Ondalık", zh: "小数", ru: "Дробь", hi: "दशमलव", ja: "小数", ko: "소수" },
+  "1-in-X Odds": { es: "1 en X", fr: "1 sur X", de: "1 zu X", pt: "1 em X", "pt-pt": "1 em X", tr: "X'te 1", zh: "X 中选 1", ru: "1 к X", hi: "X में 1", ja: "X回に1回", ko: "X회 중 1회" },
+  "Material Type": { es: "Material", fr: "Matériau", de: "Material", pt: "Material", "pt-pt": "Material", tr: "Malzeme", zh: "材料", ru: "Материал", hi: "सामग्री", ja: "資材", ko: "자재" },
+  "Weight (tons)": { es: "Peso (t)", fr: "Poids (t)", de: "Gewicht (t)", pt: "Peso (t)", "pt-pt": "Peso (t)", tr: "Ağırlık (t)", zh: "重量 (吨)", ru: "Вес (т)", hi: "वज़न (टन)", ja: "重量 (t)", ko: "무게 (t)" },
+  "Bags Count": { es: "N.º sacos", fr: "Nb sacs", de: "Sackanzahl", pt: "Qtd. sacos", "pt-pt": "N.º sacos", tr: "Torba", zh: "袋数", ru: "Мешки", hi: "बोरियाँ", ja: "袋数", ko: "포대 수" },
 };
 
 export const TOP_DEMAND_BATCH3_BREAKDOWN_AR: Record<string, string> = {
@@ -447,15 +485,15 @@ export const TOP_DEMAND_BATCH3_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH3_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Current Height (cm)": { es: "Altura actual (cm)", fr: "Taille actuelle (cm)", de: "Aktuelle Größe (cm)", pt: "Altura atual (cm)", "pt-pt": "Altura atual (cm)", tr: "Mevcut Boy (cm)", zh: "当前身高 (cm)", ru: "Текущ. рост (см)", hi: "वर्तमान लंबाई (cm)", ja: "現在身長 (cm)" },
-  "Est. Remaining Growth (cm)": { es: "Crecimiento restante", fr: "Croissance restante", de: "Restwachstum (cm)", pt: "Crescimento restante", "pt-pt": "Crescimento restante", tr: "Kalan Uzama (cm)", zh: "预计余下增长", ru: "Ожидаемый рост", hi: "शेष वृद्धि (cm)", ja: "残り伸び目安 (cm)" },
-  "Starting Balance": { es: "Saldo inicial", fr: "Capital initial", de: "Startguthaben", pt: "Saldo inicial", "pt-pt": "Saldo inicial", tr: "Başlangıç", zh: "初始本金", ru: "Старт", hi: "प्रारंभिक शेष", ja: "初期元本" },
-  "Monthly Deposits": { es: "Depósitos mensuales", fr: "Versements mensuels", de: "Monatl. Sparraten", pt: "Aportes mensais", "pt-pt": "Entregas mensais", tr: "Aylık Yatırım", zh: "每月存入总额", ru: "Взносы", hi: "मासिक जमा", ja: "積立合計" },
-  "Interest Earned": { es: "Interés ganado", fr: "Intérêts générés", de: "Zinsgewinn", pt: "Juros ganhos", "pt-pt": "Juros ganhos", tr: "Kazanılan Faiz", zh: "复利收益", ru: "Проценты", hi: "अर्जित ब्याज", ja: "運用益" },
-  "Both A & B (%)": { es: "Ambos A y B (%)", fr: "A et B (%)", de: "A & B (%)", pt: "A e B (%)", "pt-pt": "A e B (%)", tr: "A ve B (%)", zh: "A与B同时 (%)", ru: "A и B (%)", hi: "A और B (%)", ja: "AかつB (%)" },
-  "A Only (%)": { es: "Solo A (%)", fr: "A seul (%)", de: "Nur A (%)", pt: "Apenas A (%)", "pt-pt": "Apenas A (%)", tr: "Yalnız A (%)", zh: "仅A (%)", ru: "Только A (%)", hi: "केवल A (%)", ja: "Aのみ (%)" },
-  "B Only (%)": { es: "Solo B (%)", fr: "B seul (%)", de: "Nur B (%)", pt: "Apenas B (%)", "pt-pt": "Apenas B (%)", tr: "Yalnız B (%)", zh: "仅B (%)", ru: "Только B (%)", hi: "केवल B (%)", ja: "Bのみ (%)" },
-  "Neither (%)": { es: "Ninguno (%)", fr: "Aucun (%)", de: "Keines (%)", pt: "Nenhum (%)", "pt-pt": "Nenhum (%)", tr: "Hiçbiri (%)", zh: "均不发生 (%)", ru: "Ни одно (%)", hi: "कोई नहीं (%)", ja: "どちらもなし (%)" },
-  "Net Base Volume (m³)": { es: "Volumen neto (m³)", fr: "Volume net (m³)", de: "Nettovolumen (m³)", pt: "Volume líquido (m³)", "pt-pt": "Volume líquido (m³)", tr: "Net Hacim (m³)", zh: "净体积 (m³)", ru: "Чистый объём (м³)", hi: "शुद्ध आयतन (m³)", ja: "正味体積 (m³)" },
-  "Buffer / Compaction (m³)": { es: "Margen / compact. (m³)", fr: "Marge / tassement (m³)", de: "Verschnitt (m³)", pt: "Margem / perda (m³)", "pt-pt": "Margem / perda (m³)", tr: "Fire / Sıkışma (m³)", zh: "预留损耗 (m³)", ru: "Запас (м³)", hi: "बफ़र (m³)", ja: "予備量 (m³)" },
+  "Current Height (cm)": { es: "Altura actual (cm)", fr: "Taille actuelle (cm)", de: "Aktuelle Größe (cm)", pt: "Altura atual (cm)", "pt-pt": "Altura atual (cm)", tr: "Mevcut Boy (cm)", zh: "当前身高 (cm)", ru: "Текущ. рост (см)", hi: "वर्तमान लंबाई (cm)", ja: "現在身長 (cm)", ko: "현재 키 (cm)" },
+  "Est. Remaining Growth (cm)": { es: "Crecimiento restante", fr: "Croissance restante", de: "Restwachstum (cm)", pt: "Crescimento restante", "pt-pt": "Crescimento restante", tr: "Kalan Uzama (cm)", zh: "预计余下增长", ru: "Ожидаемый рост", hi: "शेष वृद्धि (cm)", ja: "残り伸び目安 (cm)", ko: "잔여 성장 예상 (cm)" },
+  "Starting Balance": { es: "Saldo inicial", fr: "Capital initial", de: "Startguthaben", pt: "Saldo inicial", "pt-pt": "Saldo inicial", tr: "Başlangıç", zh: "初始本金", ru: "Старт", hi: "प्रारंभिक शेष", ja: "初期元本", ko: "초기 원금" },
+  "Monthly Deposits": { es: "Depósitos mensuales", fr: "Versements mensuels", de: "Monatl. Sparraten", pt: "Aportes mensais", "pt-pt": "Entregas mensais", tr: "Aylık Yatırım", zh: "每月存入总额", ru: "Взносы", hi: "मासिक जमा", ja: "積立合計", ko: "월 적립 합계" },
+  "Interest Earned": { es: "Interés ganado", fr: "Intérêts générés", de: "Zinsgewinn", pt: "Juros ganhos", "pt-pt": "Juros ganhos", tr: "Kazanılan Faiz", zh: "复利收益", ru: "Проценты", hi: "अर्जित ब्याज", ja: "運用益", ko: "운용 수익" },
+  "Both A & B (%)": { es: "Ambos A y B (%)", fr: "A et B (%)", de: "A & B (%)", pt: "A e B (%)", "pt-pt": "A e B (%)", tr: "A ve B (%)", zh: "A与B同时 (%)", ru: "A и B (%)", hi: "A और B (%)", ja: "AかつB (%)", ko: "A 및 B (%)" },
+  "A Only (%)": { es: "Solo A (%)", fr: "A seul (%)", de: "Nur A (%)", pt: "Apenas A (%)", "pt-pt": "Apenas A (%)", tr: "Yalnız A (%)", zh: "仅A (%)", ru: "Только A (%)", hi: "केवल A (%)", ja: "Aのみ (%)", ko: "A만 (%)" },
+  "B Only (%)": { es: "Solo B (%)", fr: "B seul (%)", de: "Nur B (%)", pt: "Apenas B (%)", "pt-pt": "Apenas B (%)", tr: "Yalnız B (%)", zh: "仅B (%)", ru: "Только B (%)", hi: "केवल B (%)", ja: "Bのみ (%)", ko: "B만 (%)" },
+  "Neither (%)": { es: "Ninguno (%)", fr: "Aucun (%)", de: "Keines (%)", pt: "Nenhum (%)", "pt-pt": "Nenhum (%)", tr: "Hiçbiri (%)", zh: "均不发生 (%)", ru: "Ни одно (%)", hi: "कोई नहीं (%)", ja: "どちらもなし (%)", ko: "둘 다 아님 (%)" },
+  "Net Base Volume (m³)": { es: "Volumen neto (m³)", fr: "Volume net (m³)", de: "Nettovolumen (m³)", pt: "Volume líquido (m³)", "pt-pt": "Volume líquido (m³)", tr: "Net Hacim (m³)", zh: "净体积 (m³)", ru: "Чистый объём (м³)", hi: "शुद्ध आयतन (m³)", ja: "正味体積 (m³)", ko: "순 부피 (m³)" },
+  "Buffer / Compaction (m³)": { es: "Margen / compact. (m³)", fr: "Marge / tassement (m³)", de: "Verschnitt (m³)", pt: "Margem / perda (m³)", "pt-pt": "Margem / perda (m³)", tr: "Fire / Sıkışma (m³)", zh: "预留损耗 (m³)", ru: "Запас (м³)", hi: "बफ़र (m³)", ja: "予備量 (m³)", ko: "여유량 (m³)" },
 };

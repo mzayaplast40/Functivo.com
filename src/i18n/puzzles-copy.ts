@@ -16,6 +16,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
     ru: "Классическая задача",
     hi: "क्लासिक गणित पहेली",
     ja: "定番パズル",
+    ko: "클래식 퍼즐",
   },
   finance: {
     es: "Puzzles financieros",
@@ -28,6 +29,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
     ru: "Финансовые задачи",
     hi: "वित्तीय पहेलियाँ",
     ja: "マネー・金融パズル",
+    ko: "금융·돈 퍼즐",
   },
   mental: {
     es: "Cálculo mental",
@@ -40,6 +42,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
     ru: "Устный счёт",
     hi: "मानसिक गणित",
     ja: "暗算チャレンジ",
+    ko: "암산 챌린지",
   },
   science: {
     es: "Lógica científica",
@@ -52,6 +55,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
     ru: "Научная логика",
     hi: "वैज्ञानिक तर्क",
     ja: "科学ロジック",
+    ko: "과학 논리",
   },
 };
 
@@ -124,6 +128,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (d) => `毎回足される一定の差 (+${d}) に注目しましょう。`,
       explanation: (last, d, ans) => `毎回 ${d} を足します: ${last} + ${d} = ${ans}。`,
     },
+    ko: {
+      title: "다음 수 찾기",
+      prompt: (seq) => `이 수열의 다음 수는 무엇인가요? ${seq} -> ?`,
+      hint: (d) => `매번 더해지는 일정한 차이 (+${d})를 살펴보세요.`,
+      explanation: (last, d, ans) => `매번 ${d}씩 더합니다: ${last} + ${d} = ${ans}.`,
+    },
   },
   "finance-discount-price": {
     es: {
@@ -185,6 +195,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       prompt: (p, d) => `定価 ${p} の商品が ${d}% 引きです。販売価格はいくらですか？`,
       hint: (p, d) => `${p} に (1 - ${d}/100) を掛けます。`,
       explanation: (p, d, ans) => `${p} × (1 - ${d}/100) = ${ans}。`,
+    },
+    ko: {
+      title: "할인 후 가격 계산",
+      prompt: (p, d) => `정가 ${p}인 상품이 ${d}% 할인됩니다. 판매 가격은 얼마인가요?`,
+      hint: (p, d) => `${p}에 (1 - ${d}/100)을 곱하세요.`,
+      explanation: (p, d, ans) => `${p} × (1 - ${d}/100) = ${ans}.`,
     },
   },
   "science-average-speed": {
@@ -248,6 +264,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: () => "平均速度 = 総距離 ÷ 総時間。",
       explanation: (dist, hrs, ans) => `${dist} ÷ ${hrs} = ${ans} km/h。`,
     },
+    ko: {
+      title: "평균 속도 계산",
+      prompt: (dist, hrs) => `자동차가 ${hrs}시간 동안 ${dist}km를 달립니다. 평균 시속(km/h)은?`,
+      hint: () => "평균 속도 = 총 거리 ÷ 총 시간.",
+      explanation: (dist, hrs, ans) => `${dist} ÷ ${hrs} = ${ans} km/h.`,
+    },
   },
   "mental-multiplication-sequence": {
     es: {
@@ -309,6 +331,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       prompt: (seq) => `？に入る数はいくつですか？ ${seq} -> ?`,
       hint: (r) => `各項に ${r} を掛けて次の項を作ります。`,
       explanation: (last, r, ans) => `${last} × ${r} = ${ans}。`,
+    },
+    ko: {
+      title: "등비수열 다음 수 찾기",
+      prompt: (seq) => `?에 들어갈 수는 무엇인가요? ${seq} -> ?`,
+      hint: (r) => `각 항에 ${r}을 곱해 다음 항을 만듭니다.`,
+      explanation: (last, r, ans) => `${last} × ${r} = ${ans}.`,
     },
   },
   "finance-compound-interest": {
@@ -372,6 +400,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (p, r, t) => `式: ${p} × (1 + ${r}/100)^${t}。`,
       explanation: (p, r, t, ans) => `${p} × (1 + ${r}/100)^${t} = ${ans}。`,
     },
+    ko: {
+      title: "복리 미래 가치 계산",
+      prompt: (p, r, t) => `원금 ${p}을 연리 ${r}%로 ${t}년 복리 운용하면 최종 금액은?`,
+      hint: (p, r, t) => `공식: ${p} × (1 + ${r}/100)^${t}.`,
+      explanation: (p, r, t, ans) => `${p} × (1 + ${r}/100)^${t} = ${ans}.`,
+    },
   },
   "science-density": {
     es: {
@@ -433,6 +467,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       prompt: (m, v) => `質量 ${m} g、体積 ${v} cm³ の試料の密度(g/cm³)は？`,
       hint: () => "密度 = 質量 ÷ 体積。",
       explanation: (m, v, ans) => `${m} ÷ ${v} = ${ans} g/cm³。`,
+    },
+    ko: {
+      title: "물질의 밀도 계산",
+      prompt: (m, v) => `질량 ${m}g, 부피 ${v}cm³인 시료의 밀도(g/cm³)는?`,
+      hint: () => "밀도 = 질량 ÷ 부피.",
+      explanation: (m, v, ans) => `${m} ÷ ${v} = ${ans} g/cm³.`,
     },
   },
   "mental-missing-number": {
@@ -496,6 +536,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (a, b) => `${b} から ${a} を引きます。`,
       explanation: (a, b, ans) => `${b} - ${a} = ${ans}。`,
     },
+    ko: {
+      title: "빈칸의 수 찾기",
+      prompt: (a, b) => `식을 성립시키는 수는? ${a} + ? = ${b}`,
+      hint: (a, b) => `${b}에서 ${a}를 빼세요.`,
+      explanation: (a, b, ans) => `${b} - ${a} = ${ans}.`,
+    },
   },
   "finance-price-before-vat": {
     es: {
@@ -557,6 +603,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       prompt: (g, v) => `税込合計 ${g} に消費税 ${v}% が含まれています。税抜価格はいくら？`,
       hint: (g, v) => `${g} を (1 + ${v}/100) で割ります。`,
       explanation: (g, v, ans) => `${g} ÷ (1 + ${v}/100) = ${ans}。`,
+    },
+    ko: {
+      title: "세전 가격 역산",
+      prompt: (g, v) => `부가세 ${v}%가 포함된 금액이 ${g}입니다. 세전 가격은?`,
+      hint: (g, v) => `${g}를 (1 + ${v}/100)으로 나누세요.`,
+      explanation: (g, v, ans) => `${g} ÷ (1 + ${v}/100) = ${ans}.`,
     },
   },
   "science-doubling": {
@@ -620,6 +672,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (c, h) => `${c} に 2^${h} を掛けます。`,
       explanation: (c, h, ans) => `${c} × 2^${h} = ${ans}。`,
     },
+    ko: {
+      title: "세포 배양 배수 퍼즐",
+      prompt: (c, h) => `${c}개의 세포가 매시간 2배씩 늘어납니다. ${h}시간 후에는 몇 개일까요?`,
+      hint: (c, h) => `${c}에 2^${h}을 곱하세요.`,
+      explanation: (c, h, ans) => `${c} × 2^${h} = ${ans}.`,
+    },
   },
   "mental-percent-of-number": {
     es: {
@@ -681,6 +739,12 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       prompt: (p, b) => `${b} の ${p}% はいくつですか？`,
       hint: (p, b) => `${b} の 1% を求めて ${p} 倍します。`,
       explanation: (p, b, ans) => `(${p} / 100) × ${b} = ${ans}。`,
+    },
+    ko: {
+      title: "퍼센트 암산하기",
+      prompt: (p, b) => `${b}의 ${p}%는 얼마인가요?`,
+      hint: (p, b) => `${b}의 1%를 구해 ${p}를 곱하세요.`,
+      explanation: (p, b, ans) => `(${p} / 100) × ${b} = ${ans}.`,
     },
   },
 };

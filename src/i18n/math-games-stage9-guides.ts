@@ -586,6 +586,41 @@ const JA = makePack(
   }
 );
 
+const KO = makePack(
+  { c: "수학 개념", h: "게임 방법", e: "예시", f: "자주 묻는 질문" },
+  {
+    "interactive-analog-digital-clock": {
+      cb: "짧은 바늘은 시, 긴 바늘은 한 눈금당 5분의 분을 나타냅니다.",
+      hs: ["디지털 시각을 확인하세요.", "시·분 버튼으로 바늘을 움직이세요.", "5문제 완료 시 별 3개."],
+      ex: [{ label: "04:30", detail: "짧은 바늘은 4와 5 사이, 긴 바늘은 6." }],
+      fq: [{ q: "왜 짧은 바늘도 움직이나요?", a: "분이 지날수록 다음 숫자 쪽으로 이동하기 때문입니다." }, { q: "어려움 모드는?", a: "5분 단위 문제입니다." }],
+    },
+    "elapsed-time-journey": {
+      cb: "먼저 시간을 세고 남은 분을 셉니다 (60분 = 1시간).",
+      hs: ["시작과 종료 시각을 비교하세요.", "올바른 경과 시간을 고르세요.", "5문제에 도전하세요."],
+      ex: [{ label: "08:20 → 09:55", detail: "1시간 35분." }],
+      fq: [{ q: "왜 60진법인가요?", a: "1시간이 60분이기 때문입니다." }, { q: "몇 문제인가요?", a: "5문제입니다." }],
+    },
+    "counting-money-making-change": {
+      cb: "거스름돈 = 지불 금액 − 가격.",
+      hs: ["필요한 거스름돈을 확인하세요.", "지폐와 동전을 탭하세요.", "금액이 맞으면 확인!"],
+      ex: [{ label: "가격 $6.50, 지불 $10", detail: "거스름돈 $3.50." }],
+      fq: [{ q: "어떤 조합이든 정답인가요?", a: "합계만 정확하면 정답입니다." }, { q: "어려움 단계에서는?", a: "10¢와 5¢가 추가됩니다." }],
+    },
+    "length-mass-unit-converter-game": {
+      cb: "1 m = 100 cm, 1 km = 1000 m, 1 kg = 1000 g.",
+      hs: ["환산하거나 무게를 비교하세요.", "단위를 맞춰 생각하세요.", "5문제를 완료하세요."],
+      ex: [{ label: "3 m → 300 cm", detail: "3 × 100 = 300 cm." }],
+      fq: [{ q: "언제 곱하나요?", a: "큰 단위를 작은 단위로 바꿀 때입니다." }, { q: "어떤 단위가 나오나요?", a: "cm, m, km, g, kg." }],
+    },
+    "capacity-temperature-lab": {
+      cb: "1 L = 1000 mL. 물은 0°C에서 얼고 100°C에서 끓습니다.",
+      hs: ["눈금을 자세히 읽으세요.", "올바른 답을 고르세요.", "5문제 완료에 도전하세요."],
+      ex: [{ label: "750 mL", detail: "0.75 L." }],
+      fq: [{ q: "0.5 L는 몇 mL?", a: "500 mL입니다." }, { q: "영하 온도도 나오나요?", a: "네, 어려움 단계에 나옵니다." }],
+    },
+  });
+
 const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
   en: EN,
   ar: AR,
@@ -599,6 +634,7 @@ const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
   ru: RU,
   hi: HI,
   ja: JA,
+  ko: KO,
 };
 
 export function getMathGameStage9Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {

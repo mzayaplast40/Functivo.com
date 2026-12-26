@@ -110,6 +110,13 @@ export const MATH_GAMES_STAGE10_META: Partial<Record<LocaleCode, Record<string, 
     "order-of-operations-pemdas": { title: "計算の順序ブリッジ", category: "算数ゲーム", description: "かっこ・累乗・かけ割り・たし引きの順で鍵を開けよう。" },
     "scientific-notation-rocket": { title: "指数表記ロケット", category: "算数ゲーム", description: "とても大きい数や小さい数を科学的表記に変換しよう。" },
   },
+  ko: {
+    "negative-numbers-submarine": { title: "음수 잠수함", category: "수학 게임", description: "해수면 위아래를 이동하며 수직선의 양수와 음수를 익히세요." },
+    "absolute-value-distance": { title: "절댓값과 원점 거리", category: "수학 게임", description: "0에서의 거리를 재고 절댓값의 크기를 비교하세요." },
+    "exponents-square-roots-tower": { title: "거듭제곱과 제곱근 타워", category: "수학 게임", description: "거듭제곱·제곱근·세제곱근을 계산해 탑을 오르세요." },
+    "order-of-operations-pemdas": { title: "연산 순서 브리지", category: "수학 게임", description: "괄호·거듭제곱·곱셈/나눗셈·덧셈/뺄셈 순서로 자물쇠를 여세요." },
+    "scientific-notation-rocket": { title: "과학적 표기법 로켓", category: "수학 게임", description: "아주 크거나 작은 수를 과학적 표기법으로 변환하세요." },
+  },
 };
 
 export interface MathGamesStage10Ui {
@@ -334,5 +341,22 @@ export const MATH_GAMES_STAGE10_UI: Record<LocaleCode, MathGamesStage10Ui> = {
     sciPrompt: "科学的表記に変換しよう：",
     correctMsg: "ぴったり正解！すごい！",
     tryAgainMsg: "符号や順番を見直してみよう。",
+  },
+  ko: {
+    stage10BannerTitle: "수학 게임 — 단계 1–10 (50종 공개)",
+    stage10BannerSub: "단계 10 신규: 음수 잠수함, 절댓값, 거듭제곱·제곱근, 연산 순서, 과학적 표기법 로켓.",
+    subPrompt: "잠수함은 어디에 도착할까요?",
+    subStart: "시작",
+    subMove: "이동",
+    subDepth: "위치",
+    subSeaLevel: "해수면",
+    absPromptDist: "0에서의 거리(절댓값)는?",
+    absPromptCompare: "두 절댓값을 비교하세요:",
+    expPrompt: "거듭제곱 또는 근의 값을 구하세요:",
+    pemdasPrompt: "연산 순서로 자물쇠를 여세요:",
+    pemdasHint: "( ) → x² → × ÷ → + −",
+    sciPrompt: "과학적 표기법으로 바꾸세요:",
+    correctMsg: "딱 맞았어요! 최고예요!",
+    tryAgainMsg: "부호나 순서를 다시 확인해 보세요.",
   },
 };

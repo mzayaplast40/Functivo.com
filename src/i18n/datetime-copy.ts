@@ -14,6 +14,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор сложения и вычитания времени",
     hi: "समय अवधि जोड़ और घटाव कैलकुलेटर",
     ja: "時間加算・減算計算機 (HH:MM:SS)",
+    ko: "시간 더하기·빼기 계산기 (HH:MM:SS)",
   },
   "work-hours-timesheet": {
     en: "Work Hours, Break & Overtime Timesheet",
@@ -28,6 +29,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Табель рабочего времени и сверхурочных",
     hi: "कार्य घंटे, ब्रेक और ओवरटाइम कैलकुलेटर",
     ja: "勤務時間・休憩・残業代計算機",
+    ko: "근무시간·휴게·연장수당 계산기",
   },
   "date-add-subtract": {
     en: "Add or Subtract Days, Weeks, Months & Years",
@@ -42,6 +44,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Прибавить или вычесть дни, недели и месяцы",
     hi: "तारीख में दिन, सप्ताह, महीने व वर्ष जोड़ें",
     ja: "日付の加算・減算（日・週・月・年）",
+    ko: "날짜 더하기·빼기 (일·주·월·년)",
   },
   "unix-timestamp-converter": {
     en: "Unix Epoch Timestamp Converter",
@@ -56,6 +59,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Конвертер Unix-метки времени (Epoch)",
     hi: "Unix टाइमस्टैम्प (Epoch) परिवर्तक",
     ja: "Unixタイムスタンプ変換機 (Epoch)",
+    ko: "Unix 타임스탬프 변환기 (Epoch)",
   },
   "countdown-to-event": {
     en: "Event Countdown & Milestone Tracker",
@@ -70,6 +74,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Обратный отсчёт до события",
     hi: "इवेंट काउंटडाउन और लक्ष्य ट्रैकर",
     ja: "イベントカウントダウン計算機",
+    ko: "이벤트 디데이·카운트다운",
   },
   "week-number-calendar": {
     en: "ISO Week Number & Day-of-Year Calculator",
@@ -84,6 +89,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Номер недели ISO и день года",
     hi: "ISO सप्ताह संख्या और वर्ष का दिन",
     ja: "ISO週番号・年間通算日計算機",
+    ko: "ISO 주차·연중 일수 계산기",
   },
   "meeting-overlap-planner": {
     en: "Global Team Meeting Overlap Planner",
@@ -98,6 +104,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Планировщик встреч по часовым поясам",
     hi: "ग्लोबल टीम मीटिंग ओवरलैप प्लानर",
     ja: "時差チーム会議・重複時間プランナー",
+    ko: "글로벌 팀 회의 중복 시간 플래너",
   },
   "sleep-cycle-calculator": {
     en: "Sleep Cycle, Bedtime & Wake-Up Calculator",
@@ -112,6 +119,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Калькулятор циклов сна и пробуждения",
     hi: "स्लीप साइकिल और जागने का सही समय",
     ja: "睡眠サイクル・最適起床時刻計算機",
+    ko: "수면 주기·취침/기상 시각 계산기",
   },
   "leap-year-calendar-stats": {
     en: "Leap Year, Weekdays & Calendar Statistics",
@@ -126,6 +134,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Високосный год и статистика календаря",
     hi: "लीप वर्ष और कैलेंडर सांख्यिकी",
     ja: "うるう年判定・年間カレンダー統計",
+    ko: "윤년 판별·연간 달력 통계",
   },
   "age-on-planets": {
     en: "Age in Days, Seconds & Other Planets",
@@ -140,6 +149,7 @@ export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
     ru: "Возраст в днях, секундах и на планетах",
     hi: "दिनों, सेकंडों और अन्य ग्रहों पर आयु",
     ja: "日数・秒数・太陽系惑星での年齢計算",
+    ko: "일수·초·태양계 행성별 나이 계산기",
   },
 };
 
@@ -157,6 +167,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Складывайте и вычитайте интервалы ЧЧ:ММ:СС с переводом в десятичные часы и минуты.",
     hi: "दो HH:MM:SS अवधियों को जोड़ें या घटाएँ और दशमलव घंटे, मिनट व सेकंड तुरंत देखें।",
     ja: "2つのHH:MM:SS時間を加減算し、小数時間・総分・総秒・勤務比率を即算出します。",
+    ko: "두 개의 HH:MM:SS 시간을 더하거나 빼고 소수 시간, 총 분, 총 초, 근무일 비중을 즉시 확인합니다.",
   },
   "work-hours-timesheet": {
     en: "Calculate net daily shift hours after unpaid breaks, weekly regular vs. overtime hours, and estimated gross weekly and monthly earnings.",
@@ -171,6 +182,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Рассчитайте чистые часы смены, сверхурочные за неделю и ориентировочный доход.",
     hi: "ब्रेक के बाद शुद्ध शिफ्ट घंटे, साप्ताहिक ओवरटाइम और अनुमानित वेतन की गणना करें।",
     ja: "休憩控除後の実働時間、週の残業時間、見込み週収・月収を自動計算します。",
+    ko: "무급 휴게시간을 제외한 일일 실근무 시간, 주간 연장근로 시간, 예상 주급·월급을 계산합니다.",
   },
   "date-add-subtract": {
     en: "Add or subtract exact combinations of years, months, weeks, and days from any starting date to get the resulting date, weekday, and ISO week.",
@@ -185,6 +197,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Прибавляйте или вычитайте годы, месяцы, недели и дни от любой даты.",
     hi: "किसी भी तारीख में वर्ष, महीने, सप्ताह और दिन जोड़ें या घटाएँ और नया दिन जानें।",
     ja: "基準日から年・月・週・日を加減算し、結果の日付・曜日・ISO週番号を表示します。",
+    ko: "임의의 시작일에서 년·월·주·일을 더하거나 빼서 결과 날짜, 요일, ISO 주차를 구합니다.",
   },
   "unix-timestamp-converter": {
     en: "Convert seamlessly between Unix epoch timestamps (seconds or milliseconds) and UTC ISO-8601 dates with weekday and milestone references.",
@@ -199,6 +212,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Мгновенная конвертация между Unix timestamp (сек/мс) и датами UTC ISO-8601.",
     hi: "Unix टाइमस्टैम्प (सेकंड/मिलीसेकंड) और UTC ISO-8601 तारीख के बीच त्वरित रूपांतरण।",
     ja: "Unixタイムスタンプ（秒/ミリ秒）とUTC ISO-8601日付を相互変換します。",
+    ko: "Unix 에포크 타임스탬프(초/밀리초)와 UTC ISO-8601 날짜를 양방향으로 변환합니다.",
   },
   "countdown-to-event": {
     en: "Track days, weeks, months, hours, business days, and total preparation hours remaining until any deadline, wedding, launch, or exam.",
@@ -213,6 +227,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Узнайте сколько дней, недель, месяцев, рабочих дней и часов осталось до события.",
     hi: "किसी भी लक्ष्य या आयोजन तक शेष दिन, सप्ताह, कार्यदिवस और तैयारी के घंटे जानें।",
     ja: "目標日までの残り日数・週・月・営業日・準備合計時間を一目で把握できます。",
+    ko: "목표 마감일, 결혼식, 출시, 시험까지 남은 일수, 주, 개월, 영업일, 준비 시간을 추적합니다.",
   },
   "week-number-calendar": {
     en: "Find the ISO-8601 week number, day of year, calendar quarter, remaining days, and year-progress percentage for any date.",
@@ -227,6 +242,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Определите номер недели ISO, день года, квартал и процент прошедшего года.",
     hi: "किसी भी तारीख की ISO सप्ताह संख्या, वर्ष का दिन, तिमाही और प्रगति देखें।",
     ja: "指定日のISO週番号・年間通算日・四半期・残り日数・年間進捗率を算出します。",
+    ko: "임의의 날짜에 대한 ISO-8601 주차, 연중 일수, 분기, 남은 일수, 연 진행률을 계산합니다.",
   },
   "meeting-overlap-planner": {
     en: "Find the best shared working-hours window across three global UTC offsets so distributed teams can meet at comfortable local times.",
@@ -241,6 +257,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Найдите лучшее общее окно для встречи команд из трёх часовых поясов.",
     hi: "तीन अलग-अलग टाइम ज़ोन वाली टीमों के लिए मीटिंग का सबसे अच्छा साझा समय खोजें।",
     ja: "3つのUTC時差チーム全員が勤務時間内で参加できる最適な会議枠を算出します。",
+    ko: "세 개의 글로벌 UTC 시간대에 걸쳐 모두가 편안한 최적의 공동 회의 시간을 찾습니다.",
   },
   "sleep-cycle-calculator": {
     en: "Calculate ideal bedtimes or wake-up times aligned to natural 90-minute sleep cycles plus your personal time to fall asleep.",
@@ -255,6 +272,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Рассчитайте идеальное время сна и пробуждения по 90-минутным циклам.",
     hi: "90 मिनट के प्राकृतिक स्लीप साइकिल के आधार पर सोने व जागने का सही समय जानें।",
     ja: "90分周期の睡眠リズムと入眠時間から、すっきり起きられる就寝・起床時刻を計算します。",
+    ko: "자연스러운 90분 수면 주기와 입면 시간을 반영해 이상적인 취침·기상 시각을 계산합니다.",
   },
   "leap-year-calendar-stats": {
     en: "Check whether any Gregorian year is a leap year and see total days, hours, weekdays, weekend days, and upcoming leap years.",
@@ -269,6 +287,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Проверьте високосный год и статистику рабочих, выходных дней и часов.",
     hi: "जाँचें कि कोई वर्ष लीप वर्ष है या नहीं तथा कार्यदिवस, सप्ताहांत और कुल घंटे देखें।",
     ja: "西暦がうるう年か判定し、年間総時間・平日日数・土日日数・今後のうるう年を表示します。",
+    ko: "그레고리력 연도의 윤년 여부를 확인하고 총 시간, 평일·주말 일수, 다음 윤년을 표시합니다.",
   },
   "age-on-planets": {
     en: "Discover your exact age in days, hours, seconds, estimated heartbeats, and planetary years across all eight planets of the Solar System.",
@@ -283,6 +302,7 @@ export const DT_CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, str
     ru: "Узнайте свой возраст в днях, секундах, ударах сердца и на планетах Солнечной системы.",
     hi: "दिनों, सेकंडों, अनुमानित धड़कनों और सौरमंडल के सभी ग्रहों पर अपनी आयु जानें।",
     ja: "生後日数・秒数・推定心拍数と太陽系8惑星それぞれでのあなたの年齢を計算します。",
+    ko: "생존 일수, 시간, 초, 예상 심장박동 수와 태양계 8개 행성 기준 나이를 계산합니다.",
   },
 };
 
@@ -456,6 +476,46 @@ export const DT_FIELD_LABELS_EXTRA: Partial<Record<LocaleCode, Record<string, st
     sleepMode: "Modo de cálculo", refHour: "Hora (0–23)", refMin: "Minuto (0–59)",
     latencyMin: "Tempo para adormecer (min)", calYear: "Ano civil",
     birthDate: "Data de nascimento", todayDate: "Data de referência",
+  },
+  ko: {
+    h1: "시간 (A)",
+    m1: "분 (A)",
+    s1: "초 (A)",
+    timeOp: "연산",
+    h2: "시간 (B)",
+    m2: "분 (B)",
+    s2: "초 (B)",
+    startHour: "시작 시 (0–23)",
+    startMin: "시작 분",
+    endHour: "종료 시 (0–23)",
+    endMin: "종료 분",
+    breakMin: "무급 휴게시간 (분)",
+    daysPerWeek: "주 근무 일수",
+    hourlyRate: "시급",
+    baseDate: "기준일 (YYYY-MM-DD)",
+    dateDir: "방향",
+    addYears: "년",
+    addMonths: "월",
+    addWeeks: "주",
+    addDays: "일",
+    epochMode: "변환 방향",
+    epochInput: "Unix 타임스탬프 또는 YYYY-MM-DD",
+    fromDate: "시작일",
+    targetDate: "목표 날짜",
+    dailyPrepHrs: "일일 준비 시간 (h)",
+    calendarDate: "날짜 (YYYY-MM-DD)",
+    tzA: "팀 A (UTC)",
+    tzB: "팀 B (UTC)",
+    tzC: "팀 C (UTC)",
+    workStart: "업무 시작 (시)",
+    workEnd: "업무 종료 (시)",
+    sleepMode: "계산 모드",
+    refHour: "시 (0–23)",
+    refMin: "분 (0–59)",
+    latencyMin: "입면 소요 시간 (분)",
+    calYear: "연도",
+    birthDate: "생년월일",
+    todayDate: "기준일",
   },
 };
 

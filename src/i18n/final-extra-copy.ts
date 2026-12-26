@@ -46,6 +46,10 @@ export const FINAL_EXTRA_CALC: Record<string, CalcTuple> = {
       "石膏ボード・内装資材見積計算",
       "壁や天井の寸法・ボード規格・ロス率から必要枚数、パテ、テープ、ビス代を一括算出。",
     ],
+    ko: [
+      "석고보드·내장 자재 물량 계산기",
+      "벽/천장 치수, 보드 규격, 로스율을 기준으로 석고보드 매수, 퍼티, 조인트 테이프, 피스 비용을 계산합니다.",
+    ],
   },
   "ideal-bedtime-wakeup": {
     es: [
@@ -87,6 +91,10 @@ export const FINAL_EXTRA_CALC: Record<string, CalcTuple> = {
     ja: [
       "睡眠サイクル・最適な起床時間計算",
       "90分周期と入眠時間(15分)から、すっきり目覚められる就寝・起床時刻を一覧表示。",
+    ],
+    ko: [
+      "수면 주기·최적 기상 시간 계산기",
+      "90분 수면 주기와 15분 입면 시간을 반영해 가장 개운한 취침 또는 기상 시각을 계산합니다.",
     ],
   },
 };
@@ -232,6 +240,20 @@ export const FINAL_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, string
     slFallAsleepMins: "入眠までの時間 (分)",
     slCycleMins: "睡眠周期 (分)",
   },
+  ko: {
+    dwLength: "벽 / 천장 길이 (m)",
+    dwHeight: "높이 / 너비 (m)",
+    dwOpeningsArea: "개구부 공제 면적 (m²)",
+    dwSides: "시공 면수",
+    dwBoardSize: "보드 규격",
+    dwWastePct: "로스율 (%)",
+    dwPricePerBoard: "보드 1장 단가",
+    slMode: "계산 모드",
+    slTargetHour: "목표 시간 (0–23)",
+    slTargetMinute: "목표 분 (0–59)",
+    slFallAsleepMins: "입면 소요 시간 (분)",
+    slCycleMins: "수면 주기 (분)",
+  },
 };
 
 export const FINAL_EXTRA_SCHEDULE_AR: Record<string, string> = {
@@ -246,14 +268,14 @@ export const FINAL_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const FINAL_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Board Size": { es: "Formato", fr: "Format", de: "Maße", pt: "Formato", "pt-pt": "Formato", tr: "Boyut", zh: "规格", ru: "Размер", hi: "आकार", ja: "規格" },
-  "Board Area": { es: "Área placa", fr: "Surface", de: "Fläche", pt: "Área", "pt-pt": "Área", tr: "Alan", zh: "单张面积", ru: "Площадь", hi: "क्षेत्रफल", ja: "面積" },
-  "Boards Needed": { es: "Placas", fr: "Plaques", de: "Platten", pt: "Chapas", "pt-pt": "Placas", tr: "Adet", zh: "所需张数", ru: "Листы", hi: "संख्या", ja: "枚数" },
-  "Board Cost": { es: "Costo placas", fr: "Coût plaques", de: "Plattenpreis", pt: "Custo chapas", "pt-pt": "Custo placas", tr: "Plaka Tutarı", zh: "板材成本", ru: "Стоимость", hi: "बोर्ड लागत", ja: "材料費" },
-  "Sleep Cycles": { es: "Ciclos", fr: "Cycles", de: "Zyklen", pt: "Ciclos", "pt-pt": "Ciclos", tr: "Döngü", zh: "周期数", ru: "Циклы", hi: "चक्र", ja: "サイクル" },
-  "Suggested Time": { es: "Hora", fr: "Heure", de: "Uhrzeit", pt: "Horário", "pt-pt": "Hora", tr: "Önerilen Saat", zh: "建议时间", ru: "Время", hi: "सुझाया समय", ja: "推奨時刻" },
-  "Sleep Duration": { es: "Duración", fr: "Durée", de: "Schlafdauer", pt: "Duração", "pt-pt": "Duração", tr: "Uyku Süresi", zh: "睡眠时长", ru: "Длительность", hi: "अवधि", ja: "睡眠時間" },
-  "Alertness Quality": { es: "Calidad", fr: "Qualité", de: "Erholung", pt: "Qualidade", "pt-pt": "Qualidade", tr: "Zindelik", zh: "清醒质量", ru: "Качество", hi: "गुणवत्ता", ja: "目覚め品質" },
+  "Board Size": { es: "Formato", fr: "Format", de: "Maße", pt: "Formato", "pt-pt": "Formato", tr: "Boyut", zh: "规格", ru: "Размер", hi: "आकार", ja: "規格", ko: "보드 규격" },
+  "Board Area": { es: "Área placa", fr: "Surface", de: "Fläche", pt: "Área", "pt-pt": "Área", tr: "Alan", zh: "单张面积", ru: "Площадь", hi: "क्षेत्रफल", ja: "面積", ko: "단위 면적" },
+  "Boards Needed": { es: "Placas", fr: "Plaques", de: "Platten", pt: "Chapas", "pt-pt": "Placas", tr: "Adet", zh: "所需张数", ru: "Листы", hi: "संख्या", ja: "枚数", ko: "필요 매수" },
+  "Board Cost": { es: "Costo placas", fr: "Coût plaques", de: "Plattenpreis", pt: "Custo chapas", "pt-pt": "Custo placas", tr: "Plaka Tutarı", zh: "板材成本", ru: "Стоимость", hi: "बोर्ड लागत", ja: "材料費", ko: "보드 비용" },
+  "Sleep Cycles": { es: "Ciclos", fr: "Cycles", de: "Zyklen", pt: "Ciclos", "pt-pt": "Ciclos", tr: "Döngü", zh: "周期数", ru: "Циклы", hi: "चक्र", ja: "サイクル", ko: "수면 주기" },
+  "Suggested Time": { es: "Hora", fr: "Heure", de: "Uhrzeit", pt: "Horário", "pt-pt": "Hora", tr: "Önerilen Saat", zh: "建议时间", ru: "Время", hi: "सुझाया समय", ja: "推奨時刻", ko: "권장 시각" },
+  "Sleep Duration": { es: "Duración", fr: "Durée", de: "Schlafdauer", pt: "Duração", "pt-pt": "Duração", tr: "Uyku Süresi", zh: "睡眠时长", ru: "Длительность", hi: "अवधि", ja: "睡眠時間", ko: "수면 시간" },
+  "Alertness Quality": { es: "Calidad", fr: "Qualité", de: "Erholung", pt: "Qualidade", "pt-pt": "Qualidade", tr: "Zindelik", zh: "清醒质量", ru: "Качество", hi: "गुणवत्ता", ja: "目覚め品質", ko: "기상 컨디션" },
 };
 
 export const FINAL_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -266,10 +288,10 @@ export const FINAL_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const FINAL_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Gypsum Boards": { es: "Placas yeso", fr: "Plaques plâtre", de: "Gipskarton", pt: "Chapas drywall", "pt-pt": "Placas pladur", tr: "Alçıpan", zh: "石膏板材", ru: "Листы ГКЛ", hi: "जिप्सम बोर्ड", ja: "石膏ボード" },
-  "Compound & Tape": { es: "Masilla y cinta", fr: "Enduit et bande", de: "Spachtel/Band", pt: "Massa e fita", "pt-pt": "Massa e fita", tr: "Dolgu ve Bant", zh: "腻子与接缝带", ru: "Шпаклёвка", hi: "पुट्टी और टेप", ja: "パテ・テープ" },
-  "Screws & Fasteners": { es: "Tornillos", fr: "Visserie", de: "Schrauben", pt: "Parafusos", "pt-pt": "Parafusos", tr: "Vidalar", zh: "螺丝紧固件", ru: "Саморезы", hi: "स्क्रू", ja: "ビス・留め具" },
-  "Light & REM Sleep": { es: "Ligero y REM", fr: "Léger et REM", de: "Leicht/REM", pt: "Leve e REM", "pt-pt": "Leve e REM", tr: "Hafif ve REM", zh: "浅睡与 REM", ru: "Лёгкий и REM", hi: "हल्की व REM", ja: "浅眠・レム" },
-  "Deep Sleep": { es: "Sueño profundo", fr: "Sommeil profond", de: "Tiefschlaf", pt: "Sono profundo", "pt-pt": "Sono profundo", tr: "Derin Uyku", zh: "深度睡眠", ru: "Глубокий сон", hi: "गहरी नींद", ja: "深い睡眠" },
-  "Fall-Asleep Time": { es: "Conciliación", fr: "Endormissement", de: "Einschlafzeit", pt: "Latência", "pt-pt": "Adormecer", tr: "Dalma Süresi", zh: "入睡耗时", ru: "Засыпание", hi: "नींद आने का समय", ja: "入眠時間" },
+  "Gypsum Boards": { es: "Placas yeso", fr: "Plaques plâtre", de: "Gipskarton", pt: "Chapas drywall", "pt-pt": "Placas pladur", tr: "Alçıpan", zh: "石膏板材", ru: "Листы ГКЛ", hi: "जिप्सम बोर्ड", ja: "石膏ボード", ko: "석고보드" },
+  "Compound & Tape": { es: "Masilla y cinta", fr: "Enduit et bande", de: "Spachtel/Band", pt: "Massa e fita", "pt-pt": "Massa e fita", tr: "Dolgu ve Bant", zh: "腻子与接缝带", ru: "Шпаклёвка", hi: "पुट्टी और टेप", ja: "パテ・テープ", ko: "퍼티·테이프" },
+  "Screws & Fasteners": { es: "Tornillos", fr: "Visserie", de: "Schrauben", pt: "Parafusos", "pt-pt": "Parafusos", tr: "Vidalar", zh: "螺丝紧固件", ru: "Саморезы", hi: "स्क्रू", ja: "ビス・留め具", ko: "피스·체결재" },
+  "Light & REM Sleep": { es: "Ligero y REM", fr: "Léger et REM", de: "Leicht/REM", pt: "Leve e REM", "pt-pt": "Leve e REM", tr: "Hafif ve REM", zh: "浅睡与 REM", ru: "Лёгкий и REM", hi: "हल्की व REM", ja: "浅眠・レム", ko: "얕은·렘 수면" },
+  "Deep Sleep": { es: "Sueño profundo", fr: "Sommeil profond", de: "Tiefschlaf", pt: "Sono profundo", "pt-pt": "Sono profundo", tr: "Derin Uyku", zh: "深度睡眠", ru: "Глубокий сон", hi: "गहरी नींद", ja: "深い睡眠", ko: "깊은 수면" },
+  "Fall-Asleep Time": { es: "Conciliación", fr: "Endormissement", de: "Einschlafzeit", pt: "Latência", "pt-pt": "Adormecer", tr: "Dalma Süresi", zh: "入睡耗时", ru: "Засыпание", hi: "नींद आने का समय", ja: "入眠時間", ko: "입면 시간" },
 };

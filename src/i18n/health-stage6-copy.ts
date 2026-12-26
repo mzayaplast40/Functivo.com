@@ -16,6 +16,7 @@ export const HEALTH_STAGE6_CALC: Record<string, CalcTuple> = {
     ru: ["Калькулятор дозировки витамина D (МЕ / мкг)", "Оценка суточной потребности в витамине D3 по возрасту, анализу 25(OH)D, солнцу и весу с лимитом безопасности и таблицей продуктов."],
     hi: ["विटामिन D खुराक व स्तर कैलकुलेटर (IU / mcg)", "आयु, 25(OH)D लैब स्तर, धूप और वज़न के अनुसार दैनिक D3 आवश्यकता, सुरक्षित सीमा और खाद्य स्रोत जानें।"],
     ja: ["ビタミンD必要量・検査値計算機（IU / mcg）", "年齢・25(OH)D検査値・日光浴時間・体重からD3目安量、安全上限、豊富な食品と注意点を算出します。"],
+    ko: ["비타민 D 필요량·혈중 수치 계산기(IU / mcg)", "연령, 25(OH)D 검사치, 일조 시간, 체중으로 D3 권장량, 상한치, 풍부한 식품과 주의사항을 계산합니다."],
   },
   "iron-intake-anemia-risk": {
     es: ["Calculadora de Hierro y Riesgo de Anemia", "Calcula tu meta diaria de hierro (mg) según edad, sexo, embarazo y dieta (1,8× vegetariana), con cribado de hemoglobina y fuentes alimentarias."],
@@ -28,6 +29,7 @@ export const HEALTH_STAGE6_CALC: Record<string, CalcTuple> = {
     ru: ["Калькулятор железа и риска анемии", "Расчёт суточной нормы железа (мг) по возрасту, полу, беременности и диете (1,8× вегетарианцам) со скринингом гемоглобина."],
     hi: ["आयरन सेवन व एनीमिया जोखिम कैलकुलेटर", "आयु, लिंग, गर्भावस्था और आहार (शाकाहारी 1.8×) के अनुसार दैनिक आयरन लक्ष्य, हीमोग्लोबिन जाँच और खाद्य स्रोत जानें।"],
     ja: ["鉄分必要量・貧血リスク評価計算機", "年齢・性別・妊娠・食事タイプ（菜食1.8倍）から1日の鉄目標量、ヘモグロビン目安、食品一覧を表示します。"],
+    ko: ["철분 필요량·빈혈 위험도 계산기", "연령·성별·임신·식단 유형(채식 1.8배)으로 일일 철분 목표, 헤모글로빈 기준 및 주요 식품을 안내합니다."],
   },
   "calcium-magnesium-calculator": {
     es: ["Calculadora de Calcio y Magnesio (Huesos y Músculos)", "Equilibra calcio y magnesio diarios según guías NIH, evalúa la relación Ca:Mg ideal (~2:1) y consulta los alimentos más ricos."],
@@ -40,6 +42,7 @@ export const HEALTH_STAGE6_CALC: Record<string, CalcTuple> = {
     ru: ["Баланс кальция и магния (Кости и мышцы)", "Оценка суточного потребления кальция и магния по стандартам NIH, оптимального соотношения Ca:Mg (~2:1) и таблицы продуктов."],
     hi: ["कैल्शियम व मैग्नीशियम संतुलन कैलकुलेटर", "हड्डियों व मांसपेशियों हेतु NIH मानकों के अनुसार कैल्शियम, मैग्नीशियम, आदर्श Ca:Mg अनुपात (~2:1) और खाद्य स्रोत जानें।"],
     ja: ["カルシウム・マグネシウム比率計算機", "骨と筋肉の健康向けにNIH基準でカルシウム・マグネシウムの充足率と理想比率 Ca:Mg（約2:1）を判定します。"],
+    ko: ["칼슘·마그네슘 비율 계산기", "뼈와 근육 건강을 위한 NIH 기준 칼슘·마그네슘 충족률과 이상적인 Ca:Mg 비율(약 2:1)을 평가합니다."],
   },
   "omega3-epa-dha-calculator": {
     es: ["Calculadora de Omega-3 (EPA y DHA)", "Calcula tu dosis diaria recomendada de EPA + DHA según peso, objetivo de salud y raciones semanales de pescado graso con fuentes."],
@@ -52,6 +55,7 @@ export const HEALTH_STAGE6_CALC: Record<string, CalcTuple> = {
     ru: ["Калькулятор Омега-3 (EPA и DHA)", "Расчёт суточной дозы EPA + DHA по весу, цели для здоровья и числу порций жирной рыбы в неделю с таблицей источников."],
     hi: ["ओमेगा-3 (EPA व DHA) खुराक कैलकुलेटर", "वज़न, स्वास्थ्य लक्ष्य और साप्ताहिक फैटी फिश सेवन के अनुसार दैनिक EPA + DHA लक्ष्य और खाद्य स्रोत निकालें।"],
     ja: ["オメガ3（EPA・DHA）必要量計算機", "体重・健康目的・週あたりの青魚摂取回数から1日のEPA+DHA目標量と不足分、食品含有量を算出します。"],
+    ko: ["오메가3(EPA·DHA) 필요량 계산기", "체중·건강 목표·주간 등푸른생선 섭취 횟수로 일일 EPA+DHA 목표량, 부족분, 식품 함량을 산출합니다."],
   },
 };
 
@@ -186,6 +190,19 @@ export const HEALTH_STAGE6_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
     fishServings: "週あたりの青魚食数",
     suppEpaDha: "現在のEPA+DHAサプリ (mg/日)",
   },
+  ko: {
+    ageTier: "연령 구분",
+    vitDLevel: "현재 25(OH)D 수치 (ng/mL)",
+    sunExposure: "하루 햇빛 노출 시간",
+    ironProfile: "연령·생애 주기",
+    dietType: "철분 식단 유형",
+    currentIronMg: "현재 일일 철분 섭취 (mg)",
+    hemoglobinGdl: "헤모글로빈 (g/dL · 0=생략)",
+    boneProfile: "연령·성별 구분",
+    omegaGoal: "주요 건강 목표",
+    fishServings: "주간 등푸른생선 섭취 횟수",
+    suppEpaDha: "현재 EPA+DHA 보충제 (mg/일)",
+  },
 };
 
 export const HEALTH_STAGE6_METRICS_AR: Record<string, string> = {
@@ -240,22 +257,22 @@ export const HEALTH_STAGE6_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE6_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Food Source": { es: "Alimento", fr: "Aliment", de: "Lebensmittel", pt: "Alimento", "pt-pt": "Alimento", tr: "Besin Kaynağı", zh: "食物来源", ru: "Продукт", hi: "खाद्य स्रोत", ja: "食品名" },
-  "Serving Size": { es: "Porción", fr: "Portion", de: "Portion", pt: "Porção", "pt-pt": "Dose", tr: "Porsiyon", zh: "份量", ru: "Порция", hi: "सर्विंग आकार", ja: "1食量" },
-  "Vitamin D (IU)": { es: "Vit. D (UI)", fr: "Vit. D (UI)", de: "Vit. D (IE)", pt: "Vit. D (UI)", "pt-pt": "Vit. D (UI)", tr: "D Vit. (IU)", zh: "维 D (IU)", ru: "Вит. D (МЕ)", hi: "विट. D (IU)", ja: "ビタミンD (IU)" },
-  "% Daily Value": { es: "% VD", fr: "% VQ", de: "% Tagesbedarf", pt: "% VD", "pt-pt": "% VRN", tr: "% GD", zh: "% 每日参考", ru: "% СН", hi: "% दैनिक मान", ja: "% 推奨量" },
-  "Iron (mg)": { es: "Hierro (mg)", fr: "Fer (mg)", de: "Eisen (mg)", pt: "Ferro (mg)", "pt-pt": "Ferro (mg)", tr: "Demir (mg)", zh: "铁 (mg)", ru: "Железо (мг)", hi: "आयरन (मिग्रा)", ja: "鉄 (mg)" },
-  "Iron Type": { es: "Tipo de hierro", fr: "Type de fer", de: "Eisentyp", pt: "Tipo de ferro", "pt-pt": "Tipo de ferro", tr: "Demir türü", zh: "铁类型", ru: "Тип железа", hi: "आयरन प्रकार", ja: "鉄の種類" },
-  "Omega-3 Amount": { es: "Omega-3", fr: "Oméga-3", de: "Omega-3", pt: "Ômega-3", "pt-pt": "Ómega-3", tr: "Omega-3", zh: "Omega-3 含量", ru: "Омега-3", hi: "ओमेगा-3 मात्रा", ja: "オメガ3量" },
-  "Type": { es: "Tipo", fr: "Type", de: "Typ", pt: "Tipo", "pt-pt": "Tipo", tr: "Tür", zh: "类型", ru: "Тип", hi: "प्रकार", ja: "種類" },
+  "Food Source": { es: "Alimento", fr: "Aliment", de: "Lebensmittel", pt: "Alimento", "pt-pt": "Alimento", tr: "Besin Kaynağı", zh: "食物来源", ru: "Продукт", hi: "खाद्य स्रोत", ja: "食品名", ko: "식품명" },
+  "Serving Size": { es: "Porción", fr: "Portion", de: "Portion", pt: "Porção", "pt-pt": "Dose", tr: "Porsiyon", zh: "份量", ru: "Порция", hi: "सर्विंग आकार", ja: "1食量", ko: "1회 제공량" },
+  "Vitamin D (IU)": { es: "Vit. D (UI)", fr: "Vit. D (UI)", de: "Vit. D (IE)", pt: "Vit. D (UI)", "pt-pt": "Vit. D (UI)", tr: "D Vit. (IU)", zh: "维 D (IU)", ru: "Вит. D (МЕ)", hi: "विट. D (IU)", ja: "ビタミンD (IU)", ko: "비타민 D (IU)" },
+  "% Daily Value": { es: "% VD", fr: "% VQ", de: "% Tagesbedarf", pt: "% VD", "pt-pt": "% VRN", tr: "% GD", zh: "% 每日参考", ru: "% СН", hi: "% दैनिक मान", ja: "% 推奨量", ko: "% 일일 권장량" },
+  "Iron (mg)": { es: "Hierro (mg)", fr: "Fer (mg)", de: "Eisen (mg)", pt: "Ferro (mg)", "pt-pt": "Ferro (mg)", tr: "Demir (mg)", zh: "铁 (mg)", ru: "Железо (мг)", hi: "आयरन (मिग्रा)", ja: "鉄 (mg)", ko: "철분 (mg)" },
+  "Iron Type": { es: "Tipo de hierro", fr: "Type de fer", de: "Eisentyp", pt: "Tipo de ferro", "pt-pt": "Tipo de ferro", tr: "Demir türü", zh: "铁类型", ru: "Тип железа", hi: "आयरन प्रकार", ja: "鉄の種類", ko: "철분 유형" },
+  "Omega-3 Amount": { es: "Omega-3", fr: "Oméga-3", de: "Omega-3", pt: "Ômega-3", "pt-pt": "Ómega-3", tr: "Omega-3", zh: "Omega-3 含量", ru: "Омега-3", hi: "ओमेगा-3 मात्रा", ja: "オメガ3量", ko: "오메가3 함량" },
+  "Type": { es: "Tipo", fr: "Type", de: "Typ", pt: "Tipo", "pt-pt": "Tipo", tr: "Tür", zh: "类型", ru: "Тип", hi: "प्रकार", ja: "種類", ko: "유형" },
 };
 
 export const HEALTH_STAGE6_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "NIH Baseline RDA (IU)": { es: "Base NIH RDA (UI)", fr: "Base NIH (UI)", de: "NIH Basis-RDA (IE)", pt: "Base NIH (UI)", "pt-pt": "Base NIH (UI)", tr: "Temel RDA (IU)", zh: "基础推荐量 (IU)", ru: "База NIH (МЕ)", hi: "मूल RDA (IU)", ja: "基礎推奨量 (IU)" },
-  "Sun & Lab Adjustment (IU)": { es: "Ajuste sol y lab.", fr: "Ajustement soleil/labo", de: "Sonne & Labor", pt: "Ajuste sol e exame", "pt-pt": "Ajuste sol/análise", tr: "Güneş ve test farkı", zh: "日照与指标补差", ru: "Поправка солнце/анализ", hi: "धूप व लैब समायोजन", ja: "日光・検査補正" },
-  "Your Daily Iron (mg)": { es: "Tu hierro diario", fr: "Votre fer quotidien", de: "Ihr Eisenwert", pt: "Seu ferro diário", "pt-pt": "Seu ferro diário", tr: "Günlük demiriniz", zh: "当前铁摄入", ru: "Ваше железо", hi: "आपका आयरन", ja: "現在の鉄分" },
-  "Remaining to Target (mg)": { es: "Falta para meta", fr: "Reste pour cible", de: "Bis zum Ziel", pt: "Falta p/ meta", "pt-pt": "Em falta", tr: "Hedefe kalan", zh: "距目标差值", ru: "До цели", hi: "लक्ष्य हेतु शेष", ja: "目標まで残り" },
-  "From Fish (mg/d)": { es: "De pescado (mg/d)", fr: "Du poisson (mg/j)", de: "Aus Fisch (mg/d)", pt: "De peixe (mg/d)", "pt-pt": "De peixe (mg/d)", tr: "Balıktan (mg/g)", zh: "来自鱼类", ru: "Из рыбы (мг/д)", hi: "मछली से", ja: "魚由来" },
-  "From Supplement (mg/d)": { es: "De suplemento", fr: "Du complément", de: "Aus Präparat", pt: "De suplemento", "pt-pt": "De suplemento", tr: "Takviyeden", zh: "来自补剂", ru: "Из добавки", hi: "सप्लीमेंट से", ja: "サプリ由来" },
-  "Remaining Gap (mg/d)": { es: "Brecha diaria", fr: "Écart restant", de: "Restlücke", pt: "Lacuna restante", "pt-pt": "Lacuna restante", tr: "Kalan açık", zh: "剩余缺口", ru: "Нехватка", hi: "शेष कमी", ja: "不足分" },
+  "NIH Baseline RDA (IU)": { es: "Base NIH RDA (UI)", fr: "Base NIH (UI)", de: "NIH Basis-RDA (IE)", pt: "Base NIH (UI)", "pt-pt": "Base NIH (UI)", tr: "Temel RDA (IU)", zh: "基础推荐量 (IU)", ru: "База NIH (МЕ)", hi: "मूल RDA (IU)", ja: "基礎推奨量 (IU)", ko: "NIH 기초 권장량 (IU)" },
+  "Sun & Lab Adjustment (IU)": { es: "Ajuste sol y lab.", fr: "Ajustement soleil/labo", de: "Sonne & Labor", pt: "Ajuste sol e exame", "pt-pt": "Ajuste sol/análise", tr: "Güneş ve test farkı", zh: "日照与指标补差", ru: "Поправка солнце/анализ", hi: "धूप व लैब समायोजन", ja: "日光・検査補正", ko: "일조·검사 보정 (IU)" },
+  "Your Daily Iron (mg)": { es: "Tu hierro diario", fr: "Votre fer quotidien", de: "Ihr Eisenwert", pt: "Seu ferro diário", "pt-pt": "Seu ferro diário", tr: "Günlük demiriniz", zh: "当前铁摄入", ru: "Ваше железо", hi: "आपका आयरन", ja: "現在の鉄分", ko: "현재 일일 철분" },
+  "Remaining to Target (mg)": { es: "Falta para meta", fr: "Reste pour cible", de: "Bis zum Ziel", pt: "Falta p/ meta", "pt-pt": "Em falta", tr: "Hedefe kalan", zh: "距目标差值", ru: "До цели", hi: "लक्ष्य हेतु शेष", ja: "目標まで残り", ko: "목표까지 잔여량" },
+  "From Fish (mg/d)": { es: "De pescado (mg/d)", fr: "Du poisson (mg/j)", de: "Aus Fisch (mg/d)", pt: "De peixe (mg/d)", "pt-pt": "De peixe (mg/d)", tr: "Balıktan (mg/g)", zh: "来自鱼类", ru: "Из рыбы (мг/д)", hi: "मछली से", ja: "魚由来", ko: "생선 유래 (mg/일)" },
+  "From Supplement (mg/d)": { es: "De suplemento", fr: "Du complément", de: "Aus Präparat", pt: "De suplemento", "pt-pt": "De suplemento", tr: "Takviyeden", zh: "来自补剂", ru: "Из добавки", hi: "सप्लीमेंट से", ja: "サプリ由来", ko: "보충제 유래 (mg/일)" },
+  "Remaining Gap (mg/d)": { es: "Brecha diaria", fr: "Écart restant", de: "Restlücke", pt: "Lacuna restante", "pt-pt": "Lacuna restante", tr: "Kalan açık", zh: "剩余缺口", ru: "Нехватка", hi: "शेष कमी", ja: "不足分", ko: "부족분 (mg/일)" },
 };

@@ -16,6 +16,7 @@ export const HEALTH_STAGE11_CALC: Record<string, CalcTuple> = {
     ru: ["Дефицит сна и индекс качества сна", "Рассчитайте накопленный долг сна, количество ночей восстановления и оценку качества по пробуждениям, кофеину и экранам."],
     hi: ["नींद का कर्ज़ (Sleep Debt) और गुणवत्ता सूचकांक", "संचित नींद की कमी, सुरक्षित रिकवरी रातें और रात में जागने, कैफीन व स्क्रीन समय के आधार पर नींद की गुणवत्ता स्कोर जानें।"],
     ja: ["睡眠負債・睡眠の質インデックス計算", "累積した睡眠負債と回復に必要な日数を算出し、夜間覚醒・カフェイン・画面視聴から睡眠の質スコアを評価します。"],
+    ko: ["수면 부채·수면의 질 지수 계산기", "누적 수면 부채와 회복 필요 일수를 산출하고 야간 각성·카페인·화면 시청 습관으로 수면의 질을 평가합니다."],
   },
   "stress-level-wellness-score": {
     es: ["Nivel de Estrés y Bienestar Cortisol", "Evalúa tu carga diaria de estrés considerando trabajo, sueño, síntomas físicos, ejercicio y apoyo social con técnicas prácticas de calma."],
@@ -28,6 +29,7 @@ export const HEALTH_STAGE11_CALC: Record<string, CalcTuple> = {
     ru: ["Уровень стресса и индекс восстановления", "Оценка ежедневного стресса по нагрузке, сну, физическим симптомам, спорту и поддержке с практическими шагами расслабления."],
     hi: ["तनाव स्तर और वेलनेस स्कोर कैलकुलेटर", "काम के दबाव, नींद, शारीरिक लक्षणों, व्यायाम और सामाजिक सहयोग से दैनिक तनाव का स्तर और शांति उपाय जानें।"],
     ja: ["ストレス度・ウェルネス指数診断", "仕事・睡眠・身体症状・運動・周囲のサポートから日々のストレス度を評価し、実践的な回復習慣を提案します。"],
+    ko: ["스트레스 수준·웰니스 지수 진단", "업무·수면·신체 증상·운동·주변 지지도로 일상 스트레스 수준을 평가하고 실천 가능한 회복 습관을 제안합니다."],
   },
   "smoking-quit-recovery-cost": {
     es: ["Costo de Fumar y Beneficios al Dejarlo", "Calcula el dinero ahorrado en 1, 5 y 10 años, cigarrillos evitados, días de vida recuperados y cronograma biológico OMS/CDC."],
@@ -40,6 +42,7 @@ export const HEALTH_STAGE11_CALC: Record<string, CalcTuple> = {
     ru: ["Стоимость курения и польза отказа", "Рассчитайте экономию за 1, 5 и 10 лет, число невыкуренных сигарет, сохранённые дни жизни и график восстановления ВОЗ/CDC."],
     hi: ["धूम्रपान खर्च और छोड़ने के फ़ायदे", "1, 5 और 10 साल की बचत, बची हुई सिगरेटें, वापस पाया जीवन समय और WHO/CDC शारीरिक रिकवरी समयरेखा जानें।"],
     ja: ["喫煙コスト・禁煙メリット計算ツール", "1年・5年・10年の節約額、吸わずに済む本数、取り戻せる寿命目安、WHO/CDCの身体回復タイムラインを表示します。"],
+    ko: ["흡연 비용·금연 이득 계산기", "1년·5년·10년 절약액, 피하지 않는 개비 수, 되찾는 수명 추정치 및 WHO/CDC 신체 회복 타임라인을 보여줍니다."],
   },
   "burnout-fatigue-risk": {
     es: ["Riesgo de Burnout y Fatiga Digital", "Evalúa el desgaste laboral y fatiga por pantallas según horas semanales, pausas, agotamiento y sueño con un plan de reinicio."],
@@ -52,6 +55,7 @@ export const HEALTH_STAGE11_CALC: Record<string, CalcTuple> = {
     ru: ["Риск выгорания и цифровой усталости", "Оценка профессионального выгорания и усталости от экранов по часам работы, паузам, истощению и сну с планом перезагрузки."],
     hi: ["बर्नआउट और डिजिटल थकान जोखिम कैलकुलेटर", "साप्ताहिक कार्य घंटे, स्क्रीन समय, ब्रेक, थकावट और नींद के आधार पर बर्नआउट जोखिम और रीसेट योजना जानें।"],
     ja: ["バーンアウト・デジタル疲労リスク診断", "週間労働時間・画面視聴時間・休憩頻度・疲労感・睡眠から燃え尽きリスクを評価しリセット計画を提案します。"],
+    ko: ["번아웃·디지털 피로 위험도 진단", "주간 근무 시간, 화면 시청, 휴식 빈도, 피로감, 수면으로 번아웃 위험을 평가하고 리셋 계획을 제안합니다."],
   },
 };
 
@@ -326,6 +330,33 @@ export const HEALTH_STAGE11_FIELD_LABELS: Record<ExtraLocale, Record<string, str
     detachmentLevel: "意欲低下の程度",
     avgSleepHrs: "平均睡眠時間（時間）",
   },
+  ko: {
+    targetSleepHrs: "목표 수면 시간 (시간/밤)",
+    actualSleepHrs: "실제 평균 수면 (시간/밤)",
+    debtDays: "누적 일수",
+    nightAwakenings: "야간 각성 횟수",
+    daytimeFatigue: "주간 피로도",
+    lateCaffeine: "취침 6시간 내 카페인",
+    bedtimeScreen: "취침 60분 내 화면 시청",
+    workPressure: "업무·학업 부담 (1–10)",
+    lifePressure: "사생활·재정 스트레스 (1–10)",
+    sleepQualityRate: "수면의 질 자가 평가 (1–10)",
+    physicalSymptoms: "신체 긴장 증상",
+    exerciseDaysWk: "주간 운동 일수",
+    socialSupport: "주변의 지지",
+    quietMinsDay: "일일 휴식 시간 (분)",
+    cigsPerDay: "일일 흡연 개비 수",
+    packSize: "한 갑당 개비 수",
+    packPrice: "한 갑 가격",
+    yearsSmoked: "흡연 연수",
+    priceInflationPct: "연간 가격 상승률 (%)",
+    weeklyWorkHrs: "주간 근무 시간",
+    dailyScreenHrs: "일일 화면 시청 시간",
+    breakHabit: "휴식 빈도",
+    exhaustionLevel: "정신적 소진도",
+    detachmentLevel: "의욕 저하 정도",
+    avgSleepHrs: "평균 수면 시간 (시간)",
+  },
 };
 
 export const HEALTH_STAGE11_METRICS_AR: Record<string, string> = {
@@ -365,17 +396,17 @@ export const HEALTH_STAGE11_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE11_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Recovery Step": { es: "Paso de recuperación", fr: "Étape récupération", de: "Erholungsschritt", pt: "Etapa de recuperação", "pt-pt": "Etapa recuperação", tr: "Toparlanma adımı", zh: "恢复步骤", ru: "Шаг восстановления", hi: "रिकवरी चरण", ja: "回復ステップ" },
-  "Daily Target": { es: "Objetivo diario", fr: "Objectif quotidien", de: "Tagesziel", pt: "Meta diária", "pt-pt": "Meta diária", tr: "Günlük hedef", zh: "每日目标", ru: "Цель на день", hi: "दैनिक लक्ष्य", ja: "1日の目標" },
-  "Expected Benefit": { es: "Beneficio esperado", fr: "Bénéfice attendu", de: "Erwarteter Nutzen", pt: "Benefício esperado", "pt-pt": "Benefício esperado", tr: "Beklenen fayda", zh: "预期益处", ru: "Эффект", hi: "अपेक्षित लाभ", ja: "期待効果" },
-  "Calming Habit": { es: "Hábito calmante", fr: "Habitude apaisante", de: "Entspannungsübung", pt: "Hábito calmante", "pt-pt": "Hábito calmante", tr: "Sakinleştirici alışkanlık", zh: "减压习惯", ru: "Привычка", hi: "शांति उपाय", ja: "リラックス習慣" },
-  "Recommended Dose": { es: "Dosis recomendada", fr: "Durée recommandée", de: "Empfohlene Dauer", pt: "Duração ideal", "pt-pt": "Duração ideal", tr: "Önerilen süre", zh: "建议时长", ru: "Рекомендация", hi: "सुझाई अवधि", ja: "推奨時間" },
-  "Physiological Effect": { es: "Efecto fisiológico", fr: "Effet physiologique", de: "Körperwirkung", pt: "Efeito fisiológico", "pt-pt": "Efeito fisiológico", tr: "Fizyolojik etki", zh: "生理效果", ru: "Физиол. эффект", hi: "शारीरिक प्रभाव", ja: "生理的効果" },
-  "Time Smoke-Free": { es: "Tiempo sin fumar", fr: "Temps sans tabac", de: "Rauchfreie Zeit", pt: "Tempo sem fumar", "pt-pt": "Tempo sem fumar", tr: "Sigarasız süre", zh: "戒烟时长", ru: "Без сигарет", hi: "धूम्रपान-मुक्त समय", ja: "禁煙期間" },
-  "Biological Recovery Milestone (WHO / CDC)": { es: "Hito biológico (OMS/CDC)", fr: "Récupération (OMS/CDC)", de: "Biolog. Meilenstein (WHO)", pt: "Marco biológico (OMS)", "pt-pt": "Marco biológico (OMS)", tr: "İyileşme aşaması (DSÖ)", zh: "身体恢复里程碑 (WHO)", ru: "Этап восстановления (ВОЗ)", hi: "शारीरिक रिकवरी (WHO)", ja: "身体回復（WHO/CDC）" },
-  "Reset Principle": { es: "Principio reset", fr: "Principe reset", de: "Reset-Prinzip", pt: "Princípio reset", "pt-pt": "Princípio reset", tr: "Yenilenme ilkesi", zh: "减负原则", ru: "Принцип перезагрузки", hi: "रीसेट सिद्धांत", ja: "リセット原則" },
-  "Action Guideline": { es: "Acción práctica", fr: "Action pratique", de: "Umsetzung", pt: "Ação prática", "pt-pt": "Ação prática", tr: "Uygulama adımı", zh: "执行方式", ru: "Действие", hi: "व्यावहारिक कदम", ja: "実践ガイド" },
-  "Expected Outcome": { es: "Resultado esperado", fr: "Résultat attendu", de: "Ergebnis", pt: "Resultado esperado", "pt-pt": "Resultado esperado", tr: "Sonuç", zh: "预期效果", ru: "Результат", hi: "परिणाम", ja: "期待結果" },
+  "Recovery Step": { es: "Paso de recuperación", fr: "Étape récupération", de: "Erholungsschritt", pt: "Etapa de recuperação", "pt-pt": "Etapa recuperação", tr: "Toparlanma adımı", zh: "恢复步骤", ru: "Шаг восстановления", hi: "रिकवरी चरण", ja: "回復ステップ", ko: "회복 단계" },
+  "Daily Target": { es: "Objetivo diario", fr: "Objectif quotidien", de: "Tagesziel", pt: "Meta diária", "pt-pt": "Meta diária", tr: "Günlük hedef", zh: "每日目标", ru: "Цель на день", hi: "दैनिक लक्ष्य", ja: "1日の目標", ko: "일일 목표" },
+  "Expected Benefit": { es: "Beneficio esperado", fr: "Bénéfice attendu", de: "Erwarteter Nutzen", pt: "Benefício esperado", "pt-pt": "Benefício esperado", tr: "Beklenen fayda", zh: "预期益处", ru: "Эффект", hi: "अपेक्षित लाभ", ja: "期待効果", ko: "기대 효과" },
+  "Calming Habit": { es: "Hábito calmante", fr: "Habitude apaisante", de: "Entspannungsübung", pt: "Hábito calmante", "pt-pt": "Hábito calmante", tr: "Sakinleştirici alışkanlık", zh: "减压习惯", ru: "Привычка", hi: "शांति उपाय", ja: "リラックス習慣", ko: "이완 습관" },
+  "Recommended Dose": { es: "Dosis recomendada", fr: "Durée recommandée", de: "Empfohlene Dauer", pt: "Duração ideal", "pt-pt": "Duração ideal", tr: "Önerilen süre", zh: "建议时长", ru: "Рекомендация", hi: "सुझाई अवधि", ja: "推奨時間", ko: "권장 시간" },
+  "Physiological Effect": { es: "Efecto fisiológico", fr: "Effet physiologique", de: "Körperwirkung", pt: "Efeito fisiológico", "pt-pt": "Efeito fisiológico", tr: "Fizyolojik etki", zh: "生理效果", ru: "Физиол. эффект", hi: "शारीरिक प्रभाव", ja: "生理的効果", ko: "생리적 효과" },
+  "Time Smoke-Free": { es: "Tiempo sin fumar", fr: "Temps sans tabac", de: "Rauchfreie Zeit", pt: "Tempo sem fumar", "pt-pt": "Tempo sem fumar", tr: "Sigarasız süre", zh: "戒烟时长", ru: "Без сигарет", hi: "धूम्रपान-मुक्त समय", ja: "禁煙期間", ko: "금연 기간" },
+  "Biological Recovery Milestone (WHO / CDC)": { es: "Hito biológico (OMS/CDC)", fr: "Récupération (OMS/CDC)", de: "Biolog. Meilenstein (WHO)", pt: "Marco biológico (OMS)", "pt-pt": "Marco biológico (OMS)", tr: "İyileşme aşaması (DSÖ)", zh: "身体恢复里程碑 (WHO)", ru: "Этап восстановления (ВОЗ)", hi: "शारीरिक रिकवरी (WHO)", ja: "身体回復（WHO/CDC）", ko: "신체 회복 이정표 (WHO / CDC)" },
+  "Reset Principle": { es: "Principio reset", fr: "Principe reset", de: "Reset-Prinzip", pt: "Princípio reset", "pt-pt": "Princípio reset", tr: "Yenilenme ilkesi", zh: "减负原则", ru: "Принцип перезагрузки", hi: "रीसेट सिद्धांत", ja: "リセット原則", ko: "리셋 원칙" },
+  "Action Guideline": { es: "Acción práctica", fr: "Action pratique", de: "Umsetzung", pt: "Ação prática", "pt-pt": "Ação prática", tr: "Uygulama adımı", zh: "执行方式", ru: "Действие", hi: "व्यावहारिक कदम", ja: "実践ガイド", ko: "실천 가이드" },
+  "Expected Outcome": { es: "Resultado esperado", fr: "Résultat attendu", de: "Ergebnis", pt: "Resultado esperado", "pt-pt": "Resultado esperado", tr: "Sonuç", zh: "预期效果", ru: "Результат", hi: "परिणाम", ja: "期待結果", ko: "기대 결과" },
 };
 
 export const HEALTH_STAGE11_BREAKDOWN_AR: Record<string, string> = {
@@ -394,16 +425,16 @@ export const HEALTH_STAGE11_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE11_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Sleep Duration Gap": { es: "Déficit de duración", fr: "Manque de durée", de: "Schlafdauer-Lücke", pt: "Falta de duração", "pt-pt": "Falta de duração", tr: "Uyku süresi eksiği", zh: "时长缺口", ru: "Дефицит часов", hi: "अवधि कमी", ja: "睡眠時間不足" },
-  "Awakenings & Fatigue": { es: "Despertares y fatiga", fr: "Réveils et fatigue", de: "Aufwachen & Müdigkeit", pt: "Despertares e fadiga", "pt-pt": "Despertares e fadiga", tr: "Uyanma ve yorgunluk", zh: "夜醒与疲劳", ru: "Пробуждения/усталость", hi: "जागना व थकान", ja: "覚醒と疲労" },
-  "Caffeine & Screens": { es: "Cafeína y pantallas", fr: "Caféine et écrans", de: "Koffein & Bildschirme", pt: "Cafeína e telas", "pt-pt": "Cafeína e ecrãs", tr: "Kafein ve ekran", zh: "咖啡因与屏幕", ru: "Кофеин и экраны", hi: "कैफीन व स्क्रीन", ja: "カフェイン・画面" },
-  "Work & Life Load": { es: "Carga laboral y vital", fr: "Charge travail/vie", de: "Arbeits-/Lebenslast", pt: "Carga trabalho/vida", "pt-pt": "Carga trabalho/vida", tr: "İş ve yaşam yükü", zh: "工作生活负荷", ru: "Рабочая/жизн. нагрузка", hi: "कार्य व जीवन भार", ja: "仕事・生活負荷" },
-  "Sleep Deficit Impact": { es: "Impacto sueño", fr: "Impact sommeil", de: "Schlafdefizit-Folge", pt: "Impacto do sono", "pt-pt": "Impacto do sono", tr: "Uyku eksikliği etkisi", zh: "睡眠不足影响", ru: "Влияние недосыпа", hi: "नींद की कमी", ja: "睡眠不足影響" },
-  "Physical Symptoms": { es: "Síntomas físicos", fr: "Symptômes physiques", de: "Körp. Symptome", pt: "Sintomas físicos", "pt-pt": "Sintomas físicos", tr: "Fiziksel belirtiler", zh: "躯体症状", ru: "Физ. симптомы", hi: "शारीरिक लक्षण", ja: "身体症状" },
-  "Year 1 Savings": { es: "Ahorro año 1", fr: "Économie an 1", de: "Ersparnis Jahr 1", pt: "Economia ano 1", "pt-pt": "Poupança ano 1", tr: "1. yıl tasarruf", zh: "第1年节省", ru: "Экономия 1 год", hi: "वर्ष 1 बचत", ja: "1年目の節約" },
-  "Years 2–5 Savings": { es: "Ahorro años 2–5", fr: "Économies ans 2–5", de: "Ersparnis Jahre 2–5", pt: "Economia anos 2–5", "pt-pt": "Poupança anos 2–5", tr: "2–5. yıl tasarruf", zh: "2–5年节省", ru: "Экономия 2–5 лет", hi: "वर्ष 2–5 बचत", ja: "2〜5年目の節約" },
-  "Years 6–10 Savings": { es: "Ahorro años 6–10", fr: "Économies ans 6–10", de: "Ersparnis Jahre 6–10", pt: "Economia anos 6–10", "pt-pt": "Poupança anos 6–10", tr: "6–10. yıl tasarruf", zh: "6–10年节省", ru: "Экономия 6–10 лет", hi: "वर्ष 6–10 बचत", ja: "6〜10年目の節約" },
-  "Work & Screen Load": { es: "Trabajo y pantallas", fr: "Travail et écrans", de: "Arbeit & Bildschirm", pt: "Trabalho e telas", "pt-pt": "Trabalho e ecrãs", tr: "İş ve ekran yükü", zh: "工作与屏幕负荷", ru: "Работа и экраны", hi: "कार्य व स्क्रीन भार", ja: "仕事・画面負荷" },
-  "Exhaustion & Detachment": { es: "Agotamiento/apatía", fr: "Épuisement/recul", de: "Erschöpfung/Distanz", pt: "Exaustão/desapego", "pt-pt": "Exaustão/apatia", tr: "Bitkinlik/kopma", zh: "耗竭与倦怠", ru: "Истощение/апатия", hi: "थकावट/अरुचि", ja: "消耗と意欲低下" },
-  "Sleep Deficit Gap": { es: "Déficit de sueño", fr: "Déficit sommeil", de: "Schlafdauer-Defizit", pt: "Déficit de sono", "pt-pt": "Défice de sono", tr: "Uyku açığı", zh: "睡眠缺口", ru: "Дефицит сна", hi: "नींद कमी", ja: "睡眠不足分" },
+  "Sleep Duration Gap": { es: "Déficit de duración", fr: "Manque de durée", de: "Schlafdauer-Lücke", pt: "Falta de duração", "pt-pt": "Falta de duração", tr: "Uyku süresi eksiği", zh: "时长缺口", ru: "Дефицит часов", hi: "अवधि कमी", ja: "睡眠時間不足", ko: "수면 시간 부족" },
+  "Awakenings & Fatigue": { es: "Despertares y fatiga", fr: "Réveils et fatigue", de: "Aufwachen & Müdigkeit", pt: "Despertares e fadiga", "pt-pt": "Despertares e fadiga", tr: "Uyanma ve yorgunluk", zh: "夜醒与疲劳", ru: "Пробуждения/усталость", hi: "जागना व थकान", ja: "覚醒と疲労", ko: "각성 및 피로" },
+  "Caffeine & Screens": { es: "Cafeína y pantallas", fr: "Caféine et écrans", de: "Koffein & Bildschirme", pt: "Cafeína e telas", "pt-pt": "Cafeína e ecrãs", tr: "Kafein ve ekran", zh: "咖啡因与屏幕", ru: "Кофеин и экраны", hi: "कैफीन व स्क्रीन", ja: "カフェイン・画面", ko: "카페인·화면" },
+  "Work & Life Load": { es: "Carga laboral y vital", fr: "Charge travail/vie", de: "Arbeits-/Lebenslast", pt: "Carga trabalho/vida", "pt-pt": "Carga trabalho/vida", tr: "İş ve yaşam yükü", zh: "工作生活负荷", ru: "Рабочая/жизн. нагрузка", hi: "कार्य व जीवन भार", ja: "仕事・生活負荷", ko: "업무·생활 부담" },
+  "Sleep Deficit Impact": { es: "Impacto sueño", fr: "Impact sommeil", de: "Schlafdefizit-Folge", pt: "Impacto do sono", "pt-pt": "Impacto do sono", tr: "Uyku eksikliği etkisi", zh: "睡眠不足影响", ru: "Влияние недосыпа", hi: "नींद की कमी", ja: "睡眠不足影響", ko: "수면 부족 영향" },
+  "Physical Symptoms": { es: "Síntomas físicos", fr: "Symptômes physiques", de: "Körp. Symptome", pt: "Sintomas físicos", "pt-pt": "Sintomas físicos", tr: "Fiziksel belirtiler", zh: "躯体症状", ru: "Физ. симптомы", hi: "शारीरिक लक्षण", ja: "身体症状", ko: "신체 증상" },
+  "Year 1 Savings": { es: "Ahorro año 1", fr: "Économie an 1", de: "Ersparnis Jahr 1", pt: "Economia ano 1", "pt-pt": "Poupança ano 1", tr: "1. yıl tasarruf", zh: "第1年节省", ru: "Экономия 1 год", hi: "वर्ष 1 बचत", ja: "1年目の節約", ko: "1년 차 절약" },
+  "Years 2–5 Savings": { es: "Ahorro años 2–5", fr: "Économies ans 2–5", de: "Ersparnis Jahre 2–5", pt: "Economia anos 2–5", "pt-pt": "Poupança anos 2–5", tr: "2–5. yıl tasarruf", zh: "2–5年节省", ru: "Экономия 2–5 лет", hi: "वर्ष 2–5 बचत", ja: "2〜5年目の節約", ko: "2~5년 차 절약" },
+  "Years 6–10 Savings": { es: "Ahorro años 6–10", fr: "Économies ans 6–10", de: "Ersparnis Jahre 6–10", pt: "Economia anos 6–10", "pt-pt": "Poupança anos 6–10", tr: "6–10. yıl tasarruf", zh: "6–10年节省", ru: "Экономия 6–10 лет", hi: "वर्ष 6–10 बचत", ja: "6〜10年目の節約", ko: "6~10년 차 절약" },
+  "Work & Screen Load": { es: "Trabajo y pantallas", fr: "Travail et écrans", de: "Arbeit & Bildschirm", pt: "Trabalho e telas", "pt-pt": "Trabalho e ecrãs", tr: "İş ve ekran yükü", zh: "工作与屏幕负荷", ru: "Работа и экраны", hi: "कार्य व स्क्रीन भार", ja: "仕事・画面負荷", ko: "업무·화면 부담" },
+  "Exhaustion & Detachment": { es: "Agotamiento/apatía", fr: "Épuisement/recul", de: "Erschöpfung/Distanz", pt: "Exaustão/desapego", "pt-pt": "Exaustão/apatia", tr: "Bitkinlik/kopma", zh: "耗竭与倦怠", ru: "Истощение/апатия", hi: "थकावट/अरुचि", ja: "消耗と意欲低下", ko: "소진 및 의욕 저하" },
+  "Sleep Deficit Gap": { es: "Déficit de sueño", fr: "Déficit sommeil", de: "Schlafdauer-Defizit", pt: "Déficit de sono", "pt-pt": "Défice de sono", tr: "Uyku açığı", zh: "睡眠缺口", ru: "Дефицит сна", hi: "नींद कमी", ja: "睡眠不足分", ko: "수면 부족분" },
 };
