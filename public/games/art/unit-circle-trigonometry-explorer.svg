@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="320" cy="180" r="145" fill="#2dd4bf" fill-opacity="0.08"/>
+  <!-- Axes -->
+  <line x1="110" y1="180" x2="530" y2="180" stroke="#64748b" stroke-width="2.5"/>
+  <line x1="320" y1="24" x2="320" y2="336" stroke="#64748b" stroke-width="2.5"/>
+  <!-- Unit Circle -->
+  <circle cx="320" cy="180" r="126" stroke="#38bdf8" stroke-width="4" fill="#0f172a" fill-opacity="0.45"/>
+  <!-- Right triangle for 60 deg (cos=0.5, sin=0.866) -->
+  <!-- x = 320 + 63 = 383, y = 180 - 109 = 71 -->
+  <polygon points="320,180 383,180 383,71" fill="#14b8a6" fill-opacity="0.22"/>
+  <!-- cos segment -->
+  <line x1="320" y1="180" x2="383" y2="180" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <!-- sin segment -->
+  <line x1="383" y1="180" x2="383" y2="71" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/>
+  <!-- radius segment -->
+  <line x1="320" y1="180" x2="383" y2="71" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Angle arc -->
+  <path d="M352,180 A32,32 0 0,0 336,152.3" stroke="#fde047" stroke-width="3" fill="none"/>
+  <text x="357" y="168" fill="#fef08a" font-family="system-ui,sans-serif" font-size="14" font-weight="800">θ</text>
+  <!-- Right angle mark -->
+  <path d="M371,180 L371,168 L383,168" stroke="#e2e8f0" stroke-width="2" fill="none"/>
+  <!-- Point P -->
+  <circle cx="383" cy="71" r="9" fill="#fef08a" stroke="#0f172a" stroke-width="3"/>
+  <!-- Labels -->
+  <g font-family="system-ui,sans-serif" font-size="15" font-weight="800">
+    <text x="394" y="68" fill="#fef08a">(cos θ, sin θ)</text>
+    <text x="396" y="132" fill="#fda4af">sin θ</text>
+    <text x="351" y="204" fill="#7dd3fc" text-anchor="middle">cos θ</text>
+    <text x="458" y="198" fill="#94a3b8">(1, 0)</text>
+    <text x="148" y="198" fill="#94a3b8">(−1, 0)</text>
+    <text x="320" y="42" fill="#94a3b8" text-anchor="middle">(0, 1)</text>
+    <text x="320" y="330" fill="#94a3b8" text-anchor="middle">(0, −1)</text>
+  </g>
+</svg>

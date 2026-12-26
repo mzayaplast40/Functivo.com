@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg7e" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg7e)"/>
+  <!-- Left Card: Triangles -->
+  <rect x="52" y="54" width="252" height="252" rx="22" fill="#0b202b" stroke="#34d399" stroke-width="3"/>
+  <!-- Right Triangle with 90° marker -->
+  <polygon points="94,258 94,108 260,258" fill="#10b981" fill-opacity="0.32" stroke="#6ee7b7" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M94 232 L120 232 L120 258" fill="none" stroke="#fde047" stroke-width="4"/>
+  <text x="178" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#a7f3d0">90° △</text>
+  <!-- Right Card: Quadrilaterals -->
+  <rect x="336" y="54" width="252" height="252" rx="22" fill="#0b202b" stroke="#fbbf24" stroke-width="3"/>
+  <!-- Trapezoid / Rhombus showcase -->
+  <polygon points="402,126 522,126 552,196 372,196" fill="#fbbf24" fill-opacity="0.3" stroke="#fde047" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="462,216 522,250 462,284 402,250" fill="#38bdf8" fill-opacity="0.3" stroke="#7dd3fc" stroke-width="4" stroke-linejoin="round"/>
+  <text x="462" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#fde68a">4 sides ◇</text>
+</svg>

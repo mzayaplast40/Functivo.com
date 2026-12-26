@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#38bdf8" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" rx="28" fill="url(#bg)"/>
+  <!-- Stars -->
+  <g fill="#fde047">
+    <circle cx="80" cy="64" r="3"/><circle cx="150" cy="110" r="2.5"/><circle cx="520" cy="58" r="3.5"/>
+    <circle cx="576" cy="150" r="2.5"/><circle cx="480" cy="285" r="3"/><circle cx="96" cy="260" r="2"/>
+    <circle cx="290" cy="48" r="2"/><circle cx="380" cy="306" r="2.5"/>
+  </g>
+
+  <!-- Planet -->
+  <circle cx="525" cy="260" r="56" fill="#0284c7" opacity="0.6"/>
+  <ellipse cx="525" cy="260" rx="88" ry="18" stroke="#7dd3fc" stroke-width="5" fill="none" transform="rotate(-14 525 260)"/>
+
+  <!-- Rocket -->
+  <g transform="translate(200 185) rotate(-32)" filter="url(#sh)">
+    <!-- Flame -->
+    <path d="M-24 58 L0 116 L24 58 Z" fill="#f97316"/>
+    <path d="M-12 58 L0 94 L12 58 Z" fill="#fde047"/>
+    <!-- Fins -->
+    <path d="M-32 22 L-58 62 L-24 52 Z" fill="#ef4444"/>
+    <path d="M32 22 L58 62 L24 52 Z" fill="#ef4444"/>
+    <!-- Body -->
+    <path d="M0 -84 C34 -44 36 16 30 58 L-30 58 C-36 16 -34 -44 0 -84 Z" fill="#f8fafc"/>
+    <path d="M0 -84 C18 -62 24 -36 26 -24 L-26 -24 C-24 -36 -18 -62 0 -84 Z" fill="#ef4444"/>
+    <circle cx="0" cy="4" r="16" fill="#38bdf8" stroke="#0f172a" stroke-width="4"/>
+  </g>
+
+  <!-- Scientific Notation Callout -->
+  <g transform="translate(310 92)" filter="url(#sh)">
+    <rect width="276" height="92" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+    <text x="138" y="42" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-weight="700" font-size="18">4,500,000 =</text>
+    <text x="138" y="76" text-anchor="middle" fill="#fde047" font-family="ui-monospace,monospace" font-weight="900" font-size="30">4.5 × 10⁶</text>
+  </g>
+</svg>

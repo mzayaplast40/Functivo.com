@@ -1,0 +1,311 @@
+{
+  "method": "Chromium + Playwright against an isolated HTML harness embedding the exact original TypeScript source files engine.ts, currency-math.ts and rates.ts, transpiled with global TypeScript, plus actual locale JSON files. This is not the Next.js React production UI.",
+  "calculationAndProviderChecks": [
+    {
+      "name": "Frankfurter v2 parses a multi-currency USD-base response",
+      "actual": 31,
+      "expected": 31,
+      "pass": true
+    },
+    {
+      "name": "Per-currency rate dates are retained",
+      "actual": "2026-12-04",
+      "expected": "2026-12-04",
+      "pass": true
+    },
+    {
+      "name": "Stale rates older than five days are rejected",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "Fiat rates require an explicit currency-only catalogue",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "Currency catalogue rejects rows explicitly typed as metals or crypto",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "Rate feed excludes metals and crypto assets missing from the fiat catalogue",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "Fresh cached dataset remains current",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "Crypto payload parses with USD base",
+      "actual": 1e-05,
+      "expected": 1e-05,
+      "pass": true
+    },
+    {
+      "name": "Currency converter USD→EUR after 2% fee",
+      "actual": 88.2,
+      "expected": 88.2,
+      "pass": true
+    },
+    {
+      "name": "Crypto converter USD→BTC",
+      "actual": 0.001,
+      "expected": 0.001,
+      "pass": true
+    },
+    {
+      "name": "Multi-currency targets",
+      "actual": [
+        90,
+        80,
+        15000,
+        5000
+      ],
+      "expected": "90,80,15000,5000",
+      "pass": true
+    },
+    {
+      "name": "Cross rate EUR→GBP",
+      "actual": 0.888888888888889,
+      "expected": 0.888888888888889,
+      "pass": true
+    },
+    {
+      "name": "Exchange fees",
+      "actual": 87.2,
+      "expected": 87.2,
+      "pass": true
+    },
+    {
+      "name": "International transfer net received",
+      "actual": 85.536,
+      "expected": 85.536,
+      "pass": true
+    },
+    {
+      "name": "Travel budget home cost",
+      "actual": 855.5555555555557,
+      "expected": 855.5555555555555,
+      "pass": true
+    },
+    {
+      "name": "Forex pip value to EGP account",
+      "actual": 500,
+      "expected": 500,
+      "pass": true
+    },
+    {
+      "name": "Forex profit loss to EGP",
+      "actual": 49993.000000000044,
+      "expected": 49993,
+      "pass": true
+    },
+    {
+      "name": "Forex position size",
+      "actual": 0.4,
+      "expected": 0.4,
+      "pass": true
+    },
+    {
+      "name": "Forex margin to EGP account",
+      "actual": 25000,
+      "expected": 25000,
+      "pass": true
+    },
+    {
+      "name": "Forex spread cost to EGP account",
+      "actual": 750,
+      "expected": 750,
+      "pass": true
+    }
+  ],
+  "localeBrowserChecks": [
+    {
+      "locale": "en",
+      "lang": "en",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "es",
+      "lang": "es",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "fr",
+      "lang": "fr",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "de",
+      "lang": "de",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "pt",
+      "lang": "pt",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "pt-pt",
+      "lang": "pt-pt",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "tr",
+      "lang": "tr",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "zh",
+      "lang": "zh",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "hi",
+      "lang": "hi",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    },
+    {
+      "locale": "ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "cards": 12,
+      "missing": 0,
+      "scroll": 1440,
+      "client": 1440,
+      "pass": true
+    }
+  ],
+  "responsiveChecks": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "columns": 3,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "columns": 3,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "columns": 2,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "columns": 1,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "columns": 1,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "manualInputInteraction": {
+    "input": "250",
+    "rendered": "220.50 EUR",
+    "pass": true
+  },
+  "pageErrors": [],
+  "summary": {
+    "checksPassed": 38,
+    "checksTotal": 38,
+    "allPassed": true
+  },
+  "fixture": {
+    "rateBase": "USD",
+    "rateCount": 31,
+    "selectedObservationDate": "2026-12-04",
+    "isSyntheticTestData": true
+  }
+}

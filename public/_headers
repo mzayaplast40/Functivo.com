@@ -1,0 +1,13 @@
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/puzzle-share/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+
+/manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=86400

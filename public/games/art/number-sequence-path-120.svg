@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="32" fill="url(#bg2)"/>
+  <!-- Rolling hills -->
+  <ellipse cx="140" cy="340" rx="220" ry="95" fill="#10b981" opacity="0.45"/>
+  <ellipse cx="520" cy="350" rx="260" ry="110" fill="#34d399" opacity="0.25"/>
+  <!-- Winding path connector -->
+  <path d="M85 260 Q180 260 220 205 T360 155 T505 110" fill="none" stroke="#a7f3d0" stroke-width="10" stroke-dasharray="14 10" stroke-linecap="round" opacity="0.7"/>
+  <!-- Stepping stones -->
+  <g font-family="Arial,sans-serif" font-weight="800" text-anchor="middle">
+    <g transform="translate(88,262)">
+      <ellipse cx="0" cy="6" rx="44" ry="30" fill="#064e3b" opacity="0.4"/>
+      <ellipse r="44" ry="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+      <text y="9" font-size="26" fill="#065f46">116</text>
+    </g>
+    <g transform="translate(200,222)">
+      <ellipse cx="0" cy="6" rx="44" ry="30" fill="#064e3b" opacity="0.4"/>
+      <ellipse r="44" ry="28" fill="#fef08a" stroke="#eab308" stroke-width="4" stroke-dasharray="8 4"/>
+      <text y="11" font-size="30" fill="#854d0e">?</text>
+    </g>
+    <g transform="translate(318,176)">
+      <ellipse cx="0" cy="6" rx="44" ry="30" fill="#064e3b" opacity="0.4"/>
+      <ellipse r="44" ry="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+      <text y="9" font-size="26" fill="#065f46">118</text>
+    </g>
+    <g transform="translate(432,140)">
+      <ellipse cx="0" cy="6" rx="44" ry="30" fill="#064e3b" opacity="0.4"/>
+      <ellipse r="44" ry="28" fill="#fde68a" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 4"/>
+      <text y="11" font-size="30" fill="#92400e">?</text>
+    </g>
+    <g transform="translate(540,108)">
+      <ellipse cx="0" cy="6" rx="50" ry="34" fill="#064e3b" opacity="0.4"/>
+      <ellipse r="50" ry="32" fill="#f59e0b" stroke="#fef08a" stroke-width="4"/>
+      <text y="10" font-size="28" fill="#fff">120</text>
+    </g>
+  </g>
+  <!-- Finish flag on 120 -->
+  <g transform="translate(540,76)">
+    <line x1="0" y1="0" x2="0" y2="-46" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M2 -46 L42 -36 L2 -22 Z" fill="#ef4444"/>
+  </g>
+  <!-- Decorative leaves -->
+  <circle cx="90" cy="80" r="18" fill="#34d399" opacity="0.5"/>
+  <circle cx="122" cy="95" r="12" fill="#6ee7b7" opacity="0.45"/>
+</svg>

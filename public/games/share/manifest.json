@@ -1,0 +1,62 @@
+{
+  "basketball-shootout": {
+    "facebook": {
+      "path": "/games/share/basketball-shootout/facebook-1200x630.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Basketball shooting game — Functivo"
+    },
+    "whatsapp": {
+      "path": "/games/share/basketball-shootout/whatsapp-1080x1080.jpg",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Basketball shooting game — Functivo"
+    },
+    "pinterest": {
+      "path": "/games/share/basketball-shootout/pinterest-1000x1500.jpg",
+      "width": 1000,
+      "height": 1500,
+      "alt": "Basketball shooting game — Functivo"
+    }
+  },
+  "eight-ball-pool": {
+    "facebook": {
+      "path": "/games/share/eight-ball-pool/facebook-1200x630.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Eight ball pool game — Functivo"
+    },
+    "whatsapp": {
+      "path": "/games/share/eight-ball-pool/whatsapp-1080x1080.jpg",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Eight ball pool game — Functivo"
+    },
+    "pinterest": {
+      "path": "/games/share/eight-ball-pool/pinterest-1000x1500.jpg",
+      "width": 1000,
+      "height": 1500,
+      "alt": "Eight ball pool game — Functivo"
+    }
+  },
+  "table-tennis-rally": {
+    "facebook": {
+      "path": "/games/share/table-tennis-rally/facebook-1200x630.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Table tennis game — Functivo"
+    },
+    "whatsapp": {
+      "path": "/games/share/table-tennis-rally/whatsapp-1080x1080.jpg",
+      "width": 1080,
+      "height": 1080,
+      "alt": "Table tennis game — Functivo"
+    },
+    "pinterest": {
+      "path": "/games/share/table-tennis-rally/pinterest-1000x1500.jpg",
+      "width": 1000,
+      "height": 1500,
+      "alt": "Table tennis game — Functivo"
+    }
+  }
+}

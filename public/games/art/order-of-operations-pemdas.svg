@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" rx="28" fill="url(#bg)"/>
+  <circle cx="525" cy="70" r="85" fill="#fde047" opacity="0.16"/>
+
+  <!-- PEMDAS stepping-stone locks -->
+  <g filter="url(#sh)" font-family="system-ui,sans-serif" font-weight="900" text-anchor="middle">
+    <rect x="44" y="138" width="102" height="102" rx="20" fill="#fb7185"/>
+    <text x="95" y="196" fill="#fff" font-size="38">( )</text>
+    <text x="95" y="224" fill="#ffe4e6" font-size="14">1st</text>
+
+    <rect x="166" y="138" width="102" height="102" rx="20" fill="#fbbf24"/>
+    <text x="217" y="196" fill="#0f172a" font-size="38">x²</text>
+    <text x="217" y="224" fill="#78350f" font-size="14">2nd</text>
+
+    <rect x="288" y="138" width="128" height="102" rx="20" fill="#38bdf8"/>
+    <text x="352" y="196" fill="#0f172a" font-size="36">× ÷</text>
+    <text x="352" y="224" fill="#0c4a6e" font-size="14">3rd</text>
+
+    <rect x="436" y="138" width="160" height="102" rx="20" fill="#34d399"/>
+    <text x="516" y="196" fill="#0f172a" font-size="36">+ −</text>
+    <text x="516" y="224" fill="#064e3b" font-size="14">4th</text>
+  </g>
+
+  <!-- Connector bridge beam -->
+  <rect x="34" y="256" width="572" height="18" rx="9" fill="#0f172a" opacity="0.6"/>
+
+  <!-- Sample Expression Header -->
+  <g transform="translate(150 48)" filter="url(#sh)">
+    <rect width="340" height="52" rx="14" fill="#0f172a" stroke="#fde047" stroke-width="2.5"/>
+    <text x="170" y="35" text-anchor="middle" fill="#fde047" font-family="ui-monospace,monospace" font-weight="900" font-size="24">3 + 4 × (2 + 1) = 15</text>
+  </g>
+</svg>

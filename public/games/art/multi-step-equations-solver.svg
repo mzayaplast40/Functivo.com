@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="55%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" rx="28" fill="url(#bg)"/>
+  <circle cx="545" cy="290" r="95" fill="#f472b6" opacity="0.16"/>
+
+  <g filter="url(#sh)" font-family="ui-monospace,monospace" font-weight="900" text-anchor="middle">
+    <!-- Step 1 -->
+    <rect x="92" y="44" width="456" height="68" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="3"/>
+    <text x="320" y="88" fill="#ede9fe" font-size="32">2x + 5 = 17</text>
+
+    <!-- Arrow -->
+    <text x="320" y="136" fill="#fde047" font-size="22">↓ − 5</text>
+
+    <!-- Step 2 -->
+    <rect x="132" y="150" width="376" height="64" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+    <text x="320" y="191" fill="#bae6fd" font-size="30">2x = 12</text>
+
+    <!-- Arrow -->
+    <text x="320" y="238" fill="#fde047" font-size="22">↓ ÷ 2</text>
+
+    <!-- Step 3 -->
+    <rect x="192" y="252" width="256" height="64" rx="16" fill="#10b981"/>
+    <text x="320" y="294" fill="#022c22" font-size="34">x = 6</text>
+  </g>
+</svg>

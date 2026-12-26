@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="s2bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="32" fill="url(#s2bg1)"/>
+  <!-- Subtle grid dots -->
+  <g fill="#93c5fd" opacity="0.2">
+    <circle cx="70" cy="60" r="4"/><circle cx="130" cy="60" r="4"/><circle cx="510" cy="60" r="4"/><circle cx="570" cy="60" r="4"/>
+    <circle cx="70" cy="300" r="4"/><circle cx="570" cy="300" r="4"/>
+  </g>
+  <!-- 3 Tens Rods -->
+  <g transform="translate(115,65)">
+    <g transform="translate(0,0)">
+      <rect width="38" height="210" rx="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="3"/>
+      <g stroke="#0369a1" stroke-width="2" opacity="0.45">
+        <line x1="0" y1="21" x2="38" y2="21"/><line x1="0" y1="42" x2="38" y2="42"/><line x1="0" y1="63" x2="38" y2="63"/>
+        <line x1="0" y1="84" x2="38" y2="84"/><line x1="0" y1="105" x2="38" y2="105"/><line x1="0" y1="126" x2="38" y2="126"/>
+        <line x1="0" y1="147" x2="38" y2="147"/><line x1="0" y1="168" x2="38" y2="168"/><line x1="0" y1="189" x2="38" y2="189"/>
+      </g>
+    </g>
+    <g transform="translate(56,0)">
+      <rect width="38" height="210" rx="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="3"/>
+      <g stroke="#0369a1" stroke-width="2" opacity="0.45">
+        <line x1="0" y1="21" x2="38" y2="21"/><line x1="0" y1="42" x2="38" y2="42"/><line x1="0" y1="63" x2="38" y2="63"/>
+        <line x1="0" y1="84" x2="38" y2="84"/><line x1="0" y1="105" x2="38" y2="105"/><line x1="0" y1="126" x2="38" y2="126"/>
+        <line x1="0" y1="147" x2="38" y2="147"/><line x1="0" y1="168" x2="38" y2="168"/><line x1="0" y1="189" x2="38" y2="189"/>
+      </g>
+    </g>
+    <g transform="translate(112,0)">
+      <rect width="38" height="210" rx="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="3"/>
+      <g stroke="#0369a1" stroke-width="2" opacity="0.45">
+        <line x1="0" y1="21" x2="38" y2="21"/><line x1="0" y1="42" x2="38" y2="42"/><line x1="0" y1="63" x2="38" y2="63"/>
+        <line x1="0" y1="84" x2="38" y2="84"/><line x1="0" y1="105" x2="38" y2="105"/><line x1="0" y1="126" x2="38" y2="126"/>
+        <line x1="0" y1="147" x2="38" y2="147"/><line x1="0" y1="168" x2="38" y2="168"/><line x1="0" y1="189" x2="38" y2="189"/>
+      </g>
+    </g>
+  </g>
+  <!-- 4 Ones Cubes -->
+  <g transform="translate(320,165)">
+    <rect x="0" y="0" width="42" height="42" rx="9" fill="#fbbf24" stroke="#fef3c7" stroke-width="3"/>
+    <rect x="52" y="0" width="42" height="42" rx="9" fill="#fbbf24" stroke="#fef3c7" stroke-width="3"/>
+    <rect x="0" y="52" width="42" height="42" rx="9" fill="#fbbf24" stroke="#fef3c7" stroke-width="3"/>
+    <rect x="52" y="52" width="42" height="42" rx="9" fill="#fbbf24" stroke="#fef3c7" stroke-width="3"/>
+  </g>
+  <!-- Value Badge 34 -->
+  <g transform="translate(465,120)">
+    <rect width="108" height="108" rx="22" fill="#fff" stroke="#fde047" stroke-width="5"/>
+    <text x="54" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="900" fill="#1e3a8a">34</text>
+  </g>
+  <text x="190" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#bae6fd">3 Tens = 30</text>
+  <text x="366" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#fde68a">4 Ones = 4</text>
+</svg>

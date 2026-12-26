@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" rx="28" fill="url(#bg)"/>
+  <circle cx="520" cy="70" r="85" fill="#2dd4bf" opacity="0.14"/>
+  <circle cx="110" cy="295" r="95" fill="#fb7185" opacity="0.14"/>
+
+  <!-- Distance arcs from 0 -->
+  <path d="M120 202 Q 220 96 320 202" stroke="#fb7185" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M320 202 Q 420 96 520 202" stroke="#2dd4bf" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+  <g transform="translate(166 106)">
+    <rect width="108" height="36" rx="10" fill="#fb7185"/>
+    <text x="54" y="25" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-weight="900" font-size="18">5 units</text>
+  </g>
+  <g transform="translate(366 106)">
+    <rect width="108" height="36" rx="10" fill="#2dd4bf"/>
+    <text x="54" y="25" text-anchor="middle" fill="#0f172a" font-family="ui-monospace,monospace" font-weight="900" font-size="18">5 units</text>
+  </g>
+
+  <!-- Number line -->
+  <line x1="70" y1="206" x2="570" y2="206" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="120" cy="206" r="16" fill="#fb7185" stroke="#fff" stroke-width="4" filter="url(#sh)"/>
+  <circle cx="320" cy="206" r="18" fill="#fde047" stroke="#0f172a" stroke-width="4" filter="url(#sh)"/>
+  <circle cx="520" cy="206" r="16" fill="#2dd4bf" stroke="#fff" stroke-width="4" filter="url(#sh)"/>
+
+  <text x="120" y="252" text-anchor="middle" fill="#fecdd3" font-family="ui-monospace,monospace" font-weight="900" font-size="28">−5</text>
+  <text x="320" y="254" text-anchor="middle" fill="#fde047" font-family="ui-monospace,monospace" font-weight="900" font-size="30">0</text>
+  <text x="520" y="252" text-anchor="middle" fill="#99f6e4" font-family="ui-monospace,monospace" font-weight="900" font-size="28">+5</text>
+
+  <!-- Absolute formula badge -->
+  <g transform="translate(185 38)" filter="url(#sh)">
+    <rect width="270" height="48" rx="14" fill="#0f172a" stroke="#fde047" stroke-width="2.5"/>
+    <text x="135" y="33" text-anchor="middle" fill="#fef08a" font-family="ui-monospace,monospace" font-weight="900" font-size="24">|−5| = |5| = 5</text>
+  </g>
+</svg>

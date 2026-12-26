@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="dial" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <!-- Vault body -->
+  <rect x="132" y="36" width="376" height="288" rx="34" fill="#1e293b" stroke="url(#gold)" stroke-width="6"/>
+  <rect x="154" y="58" width="332" height="244" rx="22" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+  <!-- Left dial -->
+  <g transform="translate(278,180)">
+    <circle r="86" fill="url(#dial)" stroke="url(#gold)" stroke-width="6"/>
+    <circle r="56" fill="none" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 8"/>
+    <g stroke="#fde68a" stroke-width="6" stroke-linecap="round">
+      <line x1="0" y1="-44" x2="0" y2="44"/>
+      <line x1="-44" y1="0" x2="44" y2="0"/>
+      <line x1="-31" y1="-31" x2="31" y2="31"/>
+      <line x1="-31" y1="31" x2="31" y2="-31"/>
+    </g>
+    <circle r="22" fill="url(#gold)" stroke="#0f172a" stroke-width="4"/>
+  </g>
+  <!-- Keypad & formulas -->
+  <g transform="translate(384,102)">
+    <rect width="84" height="44" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+    <text x="42" y="29" fill="#a7f3d0" font-family="system-ui,sans-serif" font-size="18" font-weight="800" text-anchor="middle">nPr</text>
+    <rect y="58" width="84" height="44" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.5"/>
+    <text x="42" y="87" fill="#bfdbfe" font-family="system-ui,sans-serif" font-size="18" font-weight="800" text-anchor="middle">nCr</text>
+    <rect y="116" width="84" height="44" rx="10" fill="#581c87" stroke="#c084fc" stroke-width="2.5"/>
+    <text x="42" y="145" fill="#e9d5ff" font-family="system-ui,sans-serif" font-size="18" font-weight="800" text-anchor="middle">n!</text>
+  </g>
+  <!-- Vault hinges -->
+  <rect x="120" y="96" width="22" height="42" rx="6" fill="url(#gold)"/>
+  <rect x="120" y="222" width="22" height="42" rx="6" fill="url(#gold)"/>
+</svg>

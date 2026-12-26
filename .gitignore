@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.next-dev/
+.open-next/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.tsbuildinfo
+.DS_Store
+/.aistudio

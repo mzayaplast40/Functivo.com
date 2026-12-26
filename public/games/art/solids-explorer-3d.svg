@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg7b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f2f44"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg7b)"/>
+  <circle cx="520" cy="80" r="110" fill="#60a5fa" opacity="0.12"/>
+  <!-- Unfolded Cube Net (Left) -->
+  <g transform="translate(68,94)" fill="#38bdf8" fill-opacity="0.22" stroke="#7dd3fc" stroke-width="2.5">
+    <rect x="52" y="0" width="52" height="52" rx="6"/>
+    <rect x="0" y="52" width="52" height="52" rx="6"/>
+    <rect x="52" y="52" width="52" height="52" rx="6" fill="#fbbf24" fill-opacity="0.35" stroke="#fde047"/>
+    <rect x="104" y="52" width="52" height="52" rx="6"/>
+    <rect x="156" y="52" width="52" height="52" rx="6"/>
+    <rect x="52" y="104" width="52" height="52" rx="6"/>
+  </g>
+  <!-- Folding Arrow -->
+  <path d="M292 172 L344 172 M332 158 L348 172 L332 186" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 3D Isometric Cube (Right Top) -->
+  <g transform="translate(382,58)">
+    <polygon points="75,10 140,46 75,82 10,46" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.5"/>
+    <polygon points="10,46 75,82 75,152 10,116" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+    <polygon points="140,46 75,82 75,152 140,116" fill="#0369a1" stroke="#0f172a" stroke-width="2.5"/>
+  </g>
+  <!-- 3D Cylinder (Bottom Right Left) -->
+  <g transform="translate(372,216)">
+    <path d="M12 22 L12 82 A38 14 0 0 0 88 82 L88 22 Z" fill="#10b981" stroke="#064e3b" stroke-width="2.5"/>
+    <ellipse cx="50" cy="22" rx="38" ry="14" fill="#6ee7b7" stroke="#064e3b" stroke-width="2.5"/>
+  </g>
+  <!-- 3D Cone (Bottom Right) -->
+  <g transform="translate(490,204)">
+    <polygon points="44,10 8,92 80,92" fill="#f59e0b" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="44" cy="92" rx="36" ry="12" fill="#fbbf24" stroke="#78350f" stroke-width="2.5"/>
+  </g>
+</svg>

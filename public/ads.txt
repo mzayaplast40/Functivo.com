@@ -1,0 +1,5 @@
+# Functivo — Google AdSense ads.txt placeholder
+# After your AdSense account is approved, replace pub-XXXXXXXXXXXXXXXX with your real
+# Publisher ID and uncomment the line below (remove the leading "# ").
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

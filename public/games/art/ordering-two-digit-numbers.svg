@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="s2bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="32" fill="url(#s2bg2)"/>
+  <!-- Ascending steps -->
+  <g font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">
+    <rect x="65" y="218" width="110" height="90" rx="16" fill="#e0f2fe" stroke="#38bdf8" stroke-width="4"/>
+    <text x="120" y="276" font-size="42" fill="#0369a1">18</text>
+
+    <rect x="198" y="172" width="110" height="136" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>
+    <text x="253" y="250" font-size="42" fill="#92400e">34</text>
+
+    <rect x="331" y="126" width="110" height="182" rx="16" fill="#dcfce7" stroke="#22c55e" stroke-width="4"/>
+    <text x="386" y="226" font-size="42" fill="#166534">57</text>
+
+    <rect x="464" y="76" width="110" height="232" rx="16" fill="#fde047" stroke="#ca8a04" stroke-width="5"/>
+    <text x="519" y="200" font-size="42" fill="#713f12">82</text>
+  </g>
+  <!-- Ascending trend arrow -->
+  <path d="M95 168 L480 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10" opacity="0.85"/>
+  <polygon points="498,42 468,38 476,63" fill="#fff"/>
+</svg>
