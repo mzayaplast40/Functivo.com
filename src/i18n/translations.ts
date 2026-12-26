@@ -14,6 +14,7 @@ export const LOCALE_CODES = [
   "hi",
   "ja",
   "ko",
+  "it",
 ] as const;
 
 export type LocaleCode = (typeof LOCALE_CODES)[number];
@@ -40,6 +41,7 @@ export const LOCALES: Record<LocaleCode, LocaleMeta> = {
   hi: { label: "हिन्दी", dir: "ltr", intlTag: "hi-IN", defaultCurrency: "INR" },
   ja: { label: "日本語", dir: "ltr", intlTag: "ja-JP", defaultCurrency: "JPY" },
   ko: { label: "한국어", dir: "ltr", intlTag: "ko-KR", defaultCurrency: "KRW" },
+  it: { label: "Italiano", dir: "ltr", intlTag: "it-IT", defaultCurrency: "EUR" },
 };
 
 export interface UIDictionary {
@@ -378,6 +380,102 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
     puzzles: { title: "수학 및 논리 퍼즐", subtitle: "힌트와 풀이가 있는 클래식 퍼즐.", yourAnswer: "정답 입력", check: "확인", correct: "정답!", incorrect: "다시 시도해 보세요.", showHint: "힌트", hideHint: "힌트 숨기기", showSolution: "풀이", hideSolution: "풀이 숨기기" },
     footer: { about: "소개", privacy: "개인정보처리방침", terms: "이용약관" },
   }),
+  it: {
+    nav: {
+      calculators: "Calcolatrici",
+      puzzles: "Enigmi",
+      games: "Giochi",
+      saved: "Salvati",
+      searchButton: "Cerca",
+    },
+    hero: {
+      title: "Calcolatrici di precisione, enigmi logici e giochi matematici interattivi",
+      subtitle:
+        "Strumenti di calcolo rapidi e privati direttamente nel browser per finanza, salute, scienza, valute, ingegneria e molto altro — insieme a enigmi classici e giochi interattivi in 14 lingue.",
+    },
+    categories: {
+      all: "Tutte le categorie",
+      finance: "Finanza",
+      ecommerce: "E-commerce",
+      energy: "Energia",
+      publishing: "Editoria",
+      tech: "Tecnologia e Sviluppo",
+      education: "Istruzione",
+      practical: "Uso quotidiano",
+      currency: "Valute",
+      travel: "Viaggi",
+      scientific: "Scientifica",
+      construction: "Edilizia",
+      health: "Salute e Fitness",
+      datetime: "Data e Ora",
+      trending: "Di tendenza",
+    },
+    workspace: {
+      inputs: "Parametri",
+      liveOutput: "Risultati in tempo reale",
+      formula: "Formula",
+      breakdown: "Ripartizione",
+      schedule: "Tabella",
+      workedExamples: "Esempi svolti",
+      reset: "Reimposta",
+      copyLink: "Copia link",
+      copiedToast: "Link copiato negli appunti",
+      saveSnapshot: "Salva istantanea",
+      savedToast: "Salvato nella bacheca di confronto",
+      compareTitle: "Confronti salvati",
+      compareEmpty:
+        "Nessuna istantanea salvata al momento. Apri una calcolatrice e fai clic su Salva istantanea per confrontare i risultati fianco a fianco.",
+      exportCsv: "Esporta CSV",
+      embedCode: "Incorpora",
+      openStandalone: "Apri pagina completa",
+      disclaimer:
+        "I calcoli vengono eseguiti localmente nel browser solo a scopo informativo e non costituiscono consulenza finanziaria, medica o legale.",
+    },
+    games: {
+      title: "Giochi arcade e matematici",
+      subtitle:
+        "Giochi interattivi di logica, strategia, sport e matematica didattica direttamente nel browser.",
+      score: "Punteggio",
+      moves: "Mosse",
+      reset: "Ricomincia",
+    },
+    puzzles: {
+      title: "Enigmi matematici e logici",
+      subtitle:
+        "Mettiti alla prova con indovinelli matematici classici, suggerimenti, soluzioni spiegate e sfide a tempo.",
+      yourAnswer: "La tua risposta",
+      check: "Verifica",
+      correct: "Esatto!",
+      incorrect: "Non esattamente — riprova oppure guarda il suggerimento.",
+      showHint: "Mostra suggerimento",
+      hideHint: "Nascondi suggerimento",
+      showSolution: "Mostra soluzione",
+      hideSolution: "Nascondi soluzione",
+    },
+    faq: {
+      items: [
+        {
+          q: "I miei calcoli vengono inviati a un server?",
+          a: "No. Tutte le formule delle calcolatrici, le istantanee salvate, i preferiti e i progressi negli enigmi restano localmente nel tuo browser.",
+        },
+        {
+          q: "Posso usare Functivo in più lingue e valute?",
+          a: "Sì. Usa il selettore a globo nella barra in alto per passare in qualsiasi momento tra 14 lingue e valute mondiali.",
+        },
+        {
+          q: "Functivo è gratuito?",
+          a: "Sì. Ogni calcolatrice, esempio svolto, enigma e gioco interattivo è completamente gratuito e non richiede registrazione.",
+        },
+      ],
+    },
+    footer: {
+      tagline:
+        "Calcolatrici di precisione, enigmi visivi e giochi matematici interattivi, rapidi e privati nel tuo browser.",
+      about: "Chi siamo",
+      privacy: "Privacy",
+      terms: "Termini",
+    },
+  },
 };
 
 export function resolveLocale(raw?: string | null): LocaleCode {

@@ -1,3 +1,4 @@
+import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
 
@@ -390,6 +391,10 @@ const SHORT_LOCALES: Partial<Record<LocaleCode, {
 export function getMathGameStage4Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {
   const rel = RELATED[slug];
   if (!rel) return null;
+  if (locale === "it") {
+    const it = getItalianMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
+    if (it) return it;
+  }
   if (locale === "ar" && AR[slug]) return { ...AR[slug], ...rel };
   if (locale === "en" && EN[slug]) return { ...EN[slug], ...rel };
   const pack = SHORT_LOCALES[locale];

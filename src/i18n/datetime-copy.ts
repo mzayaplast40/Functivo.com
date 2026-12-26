@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-export const DT_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
+export const DT_CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
   "time-duration-adder": {
     en: "Time Duration Adder & Subtractor",
     ar: "حاسبة جمع وطرح الساعات والدقائق والثواني",

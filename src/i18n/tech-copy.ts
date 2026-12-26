@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-export const TECH_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
+export const TECH_CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
   "ai-token-cost": {
     en: "AI Token & API Cost Calculator",
     ar: "حاسبة تكلفة التوكنات وواجهة الذكاء الاصطناعي",

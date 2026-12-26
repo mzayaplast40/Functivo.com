@@ -1,3 +1,4 @@
+import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
 
@@ -371,7 +372,7 @@ const KO = makePack(
     "coordinate-plane-slope-finder": { cb: "(x, y)는 가로 후 세로, 기울기 m = rise / run.", hs: ["좌표 읽기.", "좌표 또는 기울기 선택."], ex: [{ label: "(0,1)→(2,5)", detail: "m = 2" }], fq: [{ q: "x가 먼저인가요?", a: "네." }, { q: "음수 기울기는?", a: "오른쪽 아래로 내려갑니다." }] },
   });
 
-const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
+const BY_LOCALE: Partial<Record<LocaleCode, Record<string, GuidePack>>> = {
   en: EN,
   ar: AR,
   es: ES,
@@ -390,6 +391,10 @@ const BY_LOCALE: Record<LocaleCode, Record<string, GuidePack>> = {
 export function getMathGameStage11Guide(slug: string, locale: LocaleCode): MathGameGuideContent | null {
   const rel = RELATED[slug];
   if (!rel) return null;
+  if (locale === "it") {
+    const it = getItalianMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
+    if (it) return it;
+  }
   const pack = BY_LOCALE[locale]?.[slug] || EN[slug];
   if (!pack) return null;
   return { ...pack, ...rel };

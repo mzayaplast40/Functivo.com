@@ -57,6 +57,35 @@ export function getPhase3UiStrings(locale: LocaleCode): Phase3UiStrings {
     };
   }
 
+  if (locale === "it") {
+    return {
+      methodologyHeading: "Metodologia e standard",
+      methodologyBadge: "Deterministico · Lato client",
+      methodologyBasisTitle: "Base della formula",
+      methodologyNoteLabel: "Nota di verifica",
+      methodologyRefsTitle: "Standard e riferimenti",
+      methodologyClientSideNote: "Tutti i calcoli vengono eseguiti localmente nel browser per rapidità e privacy.",
+      searchEmptyPrompt: "Inizia a digitare per cercare calcolatrici, enigmi e giochi.",
+      searchHistoryLabel: "Ricerche recenti",
+      searchHistoryClear: "Cancella",
+      searchNoResults: "Nessun risultato trovato.",
+      embedModalTitle: "Incorpora calcolatrice",
+      embedModalSubtitle: "Personalizza tema, colore principale e altezza, poi copia il codice iframe.",
+      embedClose: "Chiudi",
+      embedThemeLabel: "Tema",
+      embedThemeAuto: "Automatico",
+      embedThemeLight: "Chiaro",
+      embedThemeDark: "Scuro",
+      embedAccentLabel: "Colore principale",
+      embedHeightLabel: "Altezza",
+      embedShowDescLabel: "Mostra descrizione",
+      embedCodeLabel: "Codice di incorporamento",
+      embedCopyBtn: "Copia codice",
+      embedCopiedToast: "Codice di incorporamento copiato!",
+      embedPreviewLabel: "Anteprima in tempo reale",
+    };
+  }
+
   return {
     methodologyHeading: "Methodology & Standards",
     methodologyBadge: "Deterministic · Client-Side",

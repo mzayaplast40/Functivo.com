@@ -63,6 +63,39 @@ export function buildCalcGuideContent(
     };
   }
 
+  if (locale === "it") {
+    return {
+      guideHeading: `Come usare ${input.title}`,
+      guideBadge: input.categoryLabel,
+      aboutTitle: "Informazioni su questa calcolatrice",
+      aboutBody: input.description,
+      stepsTitle: "Passaggi",
+      stepsIntro: "Segui questi passaggi per ottenere risultati precisi:",
+      stepsItems: [
+        `Inserisci i valori per ${fieldsList || "i campi disponibili"}.`,
+        "Risultati, metriche e ripartizioni grafiche si aggiornano istantaneamente.",
+        input.hasSchedule
+          ? "Consulta la tabella dettagliata qui sotto oppure esportala in formato CSV."
+          : "Salva un'istantanea per confrontare scenari o copia un link condivisibile.",
+      ],
+      stepsClosing: "Ogni calcolo viene eseguito localmente nel tuo browser nella massima privacy.",
+      resultsTitle: "Come leggere i risultati",
+      resultsBody: `Questa calcolatrice applica la formula ${input.formula} per trasformare i dati inseriti in valori chiari e confrontabili.`,
+      formulaLabel: "Formula",
+      faqHeading: "Domande frequenti",
+      faqs: [
+        {
+          q: `Come calcola i risultati ${input.title}?`,
+          a: `Valuta la formula ${input.formula} in modo deterministico e in tempo reale in base ai valori inseriti.`,
+        },
+        {
+          q: "I miei dati restano privati?",
+          a: "Sì. Tutti i calcoli e i confronti salvati restano localmente nel tuo browser.",
+        },
+      ],
+    };
+  }
+
   return {
     guideHeading: `How to Use ${input.title}`,
     guideBadge: input.categoryLabel,

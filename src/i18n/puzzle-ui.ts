@@ -39,6 +39,26 @@ export function getPuzzleUiStrings(locale: LocaleCode): PuzzleUiStrings {
     };
   }
 
+  if (locale === "it") {
+    return {
+      difficulty: { easy: "Facile", medium: "Medio", hard: "Difficile" },
+      solvedBadge: "Risolto ✓",
+      challengeMode: "Modalità sfida",
+      modeStopwatch: "Cronometro",
+      modeCountdown: "Conto alla rovescia",
+      stopChallenge: "Ferma",
+      restartTimer: "Riavvia timer",
+      timesUp: "Tempo scaduto!",
+      solvedInLabel: "Risolto in",
+      bestTimeLabel: "Miglior tempo",
+      newBestBadge: "Nuovo record!",
+      shareAchievement: "Condividi risultato",
+      achievementCopied: "Risultato copiato!",
+      shareMessageWithTime: 'Ho risolto "{title}" su Functivo in {time}! {url}',
+      shareMessageNoTime: 'Ho risolto "{title}" su Functivo! {url}',
+    };
+  }
+
   return {
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
     solvedBadge: "Solved ✓",

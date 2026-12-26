@@ -1,4 +1,14 @@
 import type { LocaleCode } from "@/i18n/translations";
+import { IT_CALCS_A } from "@/i18n/it-calcs-a";
+import { IT_CALCS_B } from "@/i18n/it-calcs-b";
+import { IT_CALCS_C } from "@/i18n/it-calcs-c";
+import { translateCalcLabelToItalian } from "@/i18n/it-calc-labels";
+
+const IT_CALCS_ALL: Record<string, [name: string, description: string]> = {
+  ...IT_CALCS_A,
+  ...IT_CALCS_B,
+  ...IT_CALCS_C,
+};
 import {
   TECH_BREAKDOWN_LABELS_AR,
   TECH_CALC_DESCRIPTIONS,
@@ -390,7 +400,7 @@ export interface LocalizedCalcMeta {
   description: string;
 }
 
-const CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
+const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
   "compound-interest": {
     en: "Compound Interest & Inflation Growth",
     ar: "حاسبة الفائدة المركبة والتضخم",
@@ -1575,6 +1585,7 @@ const THEME_LABELS: Record<LocaleCode, { light: string; dark: string }> = {
   hi: { light: "लाइट मोड", dark: "डार्क मोड" },
   ja: { light: "ライトモード", dark: "ダークモード" },
   ko: { light: "라이트 모드", dark: "다크 모드" },
+  it: { light: "Modalità chiara", dark: "Modalità scura" },
 };
 
 export function getLocalizedCalcName(
@@ -1583,6 +1594,7 @@ export function getLocalizedCalcName(
   fallback: string,
   nameAr?: string
 ): string {
+  if (locale === "it" && IT_CALCS_ALL[slug]?.[0]) return IT_CALCS_ALL[slug][0];
   if (CALC_NAMES[slug]?.[locale]) return CALC_NAMES[slug][locale];
   if (TECH_CALC_NAMES[slug]?.[locale]) return TECH_CALC_NAMES[slug][locale];
   if (EDU_CALC_NAMES[slug]?.[locale]) return EDU_CALC_NAMES[slug][locale];
@@ -1645,6 +1657,7 @@ export function getLocalizedCalcDescription(
   fallback: string,
   descriptionAr?: string
 ): string {
+  if (locale === "it" && IT_CALCS_ALL[slug]?.[1]) return IT_CALCS_ALL[slug][1];
   if (CALC_DESCRIPTIONS[slug]?.[locale]) return CALC_DESCRIPTIONS[slug][locale];
   if (TECH_CALC_DESCRIPTIONS[slug]?.[locale]) return TECH_CALC_DESCRIPTIONS[slug][locale];
   if (EDU_CALC_DESCRIPTIONS[slug]?.[locale]) return EDU_CALC_DESCRIPTIONS[slug][locale];
@@ -1707,6 +1720,9 @@ export function getLocalizedFieldLabel(
   fallback: string,
   labelAr?: string
 ): string {
+  if (locale === "it") {
+    return translateCalcLabelToItalian(fallback);
+  }
   if (locale === "ar") {
     return labelAr || FIELD_LABELS_AR[fieldKey] || fallback;
   }
@@ -1762,6 +1778,9 @@ export function getLocalizedFieldLabel(
 }
 
 export function getLocalizedMetricLabel(label: string, locale: LocaleCode): string {
+  if (locale === "it") {
+    return translateCalcLabelToItalian(label);
+  }
   if (locale === "ar") {
     const direct =
       METRIC_LABELS_AR[label] ||
@@ -1813,6 +1832,9 @@ export function getLocalizedOptionLabel(
   locale: LocaleCode,
   labelAr?: string
 ): string {
+  if (locale === "it") {
+    return translateCalcLabelToItalian(label);
+  }
   if (locale === "ar") {
     return labelAr || OPTION_LABELS_AR[label] || OPTIONS_CORE_ALL[label]?.ar || HEALTH_STAGE13_OPTIONS_AR[label] || label;
   }
@@ -1823,6 +1845,9 @@ export function getLocalizedOptionLabel(
 }
 
 export function getLocalizedScheduleHeader(header: string, locale: LocaleCode): string {
+  if (locale === "it") {
+    return translateCalcLabelToItalian(header);
+  }
   if (locale === "ar") {
     return (
       SCHEDULE_HEADERS_AR[header] ||
@@ -1927,6 +1952,9 @@ export function getLocalizedScheduleHeader(header: string, locale: LocaleCode): 
 }
 
 export function getLocalizedBreakdownLabel(label: string, locale: LocaleCode): string {
+  if (locale === "it") {
+    return translateCalcLabelToItalian(label);
+  }
   if (locale === "ar") {
     return (
       BREAKDOWN_LABELS_AR[label] ||

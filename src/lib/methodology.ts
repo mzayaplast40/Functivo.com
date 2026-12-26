@@ -1,6 +1,7 @@
 import type { CategoryId } from "@/lib/calc-suites/types";
 import type { LocaleCode } from "@/i18n/translations";
 import { METHODOLOGY_KO_BY_CATEGORY } from "@/i18n/methodology-ko";
+import { METHODOLOGY_IT_BY_CATEGORY } from "@/i18n/methodology-it";
 
 export interface MethodologyReference {
   source: string;
@@ -31,6 +32,23 @@ const DEFAULT_REFS: Record<CategoryId, MethodologyReference[]> = {
   trending: [{ source: "Standard Formulas", standard: "Verified Client-Side Mathematical Models" }],
 };
 
+const DEFAULT_REFS_IT: Record<CategoryId, MethodologyReference[]> = {
+  finance: [{ source: "CFA Institute", standard: "Standard per valore temporale del denaro e ammortamento" }],
+  currency: [{ source: "ISO 4217", standard: "Codici valutari internazionali e tassi di riferimento BCE" }],
+  ecommerce: [{ source: "GAAP / KPI retail", standard: "Formule per margine, ricarico, ROAS e punto di pareggio" }],
+  publishing: [{ source: "BISG / KDP", standard: "Specifiche di dorso, abbondanza (bleed) e royalty di stampa" }],
+  health: [{ source: "OMS / NIH", standard: "Equazioni cliniche e nutrizionali basate su evidenze" }],
+  construction: [{ source: "SI / Imperiale", standard: "Stima di aree, volumi e percentuali di sfrido materiali" }],
+  energy: [{ source: "IEA / EIA", standard: "Consumi elettrici, resa fotovoltaica ed efficienza" }],
+  tech: [{ source: "IEEE / IEC", standard: "Unità binarie/decimali e standard di rete" }],
+  scientific: [{ source: "NIST / SI", standard: "Costanti matematiche e fisiche standard" }],
+  education: [{ source: "Standard accademici", standard: "Calcoli per medie ponderate e scale di valutazione" }],
+  practical: [{ source: "Matematica pratica", standard: "Percentuali, rapporti e conversioni di unità" }],
+  datetime: [{ source: "ISO 8601", standard: "Calendario gregoriano e aritmetica degli intervalli di tempo" }],
+  travel: [{ source: "IATA / Ortodromica", standard: "Distanze, consumi carburante, ritmi e budget di viaggio" }],
+  trending: [{ source: "Formule standard", standard: "Modelli matematici verificati lato client" }],
+};
+
 export function getCalcMethodology(
   _slug: string,
   category: CategoryId,
@@ -42,6 +60,15 @@ export function getCalcMethodology(
       basis: ko.basis,
       verificationNote: ko.verificationNote,
       references: DEFAULT_REFS[category] || DEFAULT_REFS.practical,
+    };
+  }
+
+  if (locale === "it" && METHODOLOGY_IT_BY_CATEGORY[category]) {
+    const it = METHODOLOGY_IT_BY_CATEGORY[category];
+    return {
+      basis: it.basis,
+      verificationNote: it.verificationNote,
+      references: DEFAULT_REFS_IT[category] || DEFAULT_REFS_IT.practical,
     };
   }
 

@@ -1,3 +1,4 @@
+import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameStage2Slug } from "@/i18n/math-games-stage2-copy";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
@@ -16,6 +17,7 @@ const SECTION_LABELS: Record<LocaleCode, { c: string; h: string; e: string; f: s
   hi: { c: "गणितीय नियम", h: "कैसे खेलें", e: "उदाहरण", f: "अक्सर पूछे जाने वाले प्रश्न" },
   ja: { c: "算数のルール", h: "あそび方", e: "例題", f: "よくある質問" },
   ko: { c: "수학 규칙", h: "게임 방법", e: "예시", f: "자주 묻는 질문" },
+  it: { c: "Regola matematica", h: "Come si gioca", e: "Esempi", f: "Domande frequenti" },
 };
 
 const RELATED_CALCS: Record<MathGameStage2Slug, string[]> = {
@@ -44,7 +46,7 @@ type LocalizedCore = Record<
   }
 >;
 
-const GUIDES: Record<LocaleCode, LocalizedCore> = {
+const GUIDES: Partial<Record<LocaleCode, LocalizedCore>> & { en: LocalizedCore } = {
   en: {
     "tens-and-ones-blocks": {
       concept: "Base-ten place value means every digit's position multiplies its value: 1 rod equals 10 unit cubes. Grouping cubes into tens prepares learners for regrouping (carrying and borrowing).",
@@ -569,6 +571,10 @@ export function getMathGameStage2Guide(
 ): MathGameGuideContent | null {
   if (!(slug in RELATED_CALCS)) return null;
   const typed = slug as MathGameStage2Slug;
+  if (locale === "it") {
+    const it = getItalianMathGameGuide(slug, RELATED_CALCS[typed], RELATED_GAMES[typed]);
+    if (it) return it;
+  }
   const core = GUIDES[locale]?.[typed] || GUIDES.en[typed];
   const labels = SECTION_LABELS[locale] || SECTION_LABELS.en;
   return {

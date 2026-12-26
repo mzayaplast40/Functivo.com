@@ -1,6 +1,6 @@
 import type { LocaleCode } from "./translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it">;
 type PuzzleTuple = [title: string, prompt: string, hint: string, explanation: string];
 
 export const CLASSIC_PUZZLE_EXTRA: Record<string, Record<ExtraLocale, PuzzleTuple>> = {

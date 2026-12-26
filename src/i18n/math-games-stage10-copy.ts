@@ -1,3 +1,4 @@
+import { IT_STAGE10_UI } from "@/i18n/it-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -137,7 +138,8 @@ export interface MathGamesStage10Ui {
   tryAgainMsg: string;
 }
 
-export const MATH_GAMES_STAGE10_UI: Record<LocaleCode, MathGamesStage10Ui> = {
+export const MATH_GAMES_STAGE10_UI: Partial<Record<LocaleCode, MathGamesStage10Ui>> & { en: MathGamesStage10Ui } = {
+  it: IT_STAGE10_UI,
   en: {
     stage10BannerTitle: "Interactive Math Games — Stages 1–10 (50 Math Games Live)",
     stage10BannerSub: "New in Stage 10: Negative Numbers Submarine, Absolute Value, Exponents & Roots, PEMDAS Bridge, and Scientific Notation Rocket.",

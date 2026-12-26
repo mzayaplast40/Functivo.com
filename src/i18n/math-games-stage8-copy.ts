@@ -1,3 +1,4 @@
+import { IT_STAGE8_UI } from "@/i18n/it-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -142,7 +143,8 @@ export interface MathGamesStage8Ui {
   clearLabel: string;
 }
 
-export const MATH_GAMES_STAGE8_UI: Record<LocaleCode, MathGamesStage8Ui> = {
+export const MATH_GAMES_STAGE8_UI: Partial<Record<LocaleCode, MathGamesStage8Ui>> & { en: MathGamesStage8Ui } = {
+  it: IT_STAGE8_UI,
   en: {
     stage8BannerTitle: "Interactive Math Games — Stages 1–8 (40 Playable Games)",
     stage8BannerSub: "New in Stage 8: Perimeter & Area Grid, Triangle & Circle Area, 3D Volume Packer, Pythagorean Visual & Parallel Lines Angles.",

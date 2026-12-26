@@ -1,3 +1,4 @@
+import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameStage1Slug } from "@/i18n/math-games-stage1-copy";
 
@@ -30,6 +31,7 @@ const SECTION_LABELS: Record<LocaleCode, { c: string; h: string; e: string; f: s
   hi: { c: "गणितीय अवधारणा", h: "कैसे खेलें", e: "उदाहरण", f: "अक्सर पूछे जाने वाले प्रश्न" },
   ja: { c: "算数のポイント", h: "あそび方", e: "例題", f: "よくある質問" },
   ko: { c: "수학 포인트", h: "게임 방법", e: "예시", f: "자주 묻는 질문" },
+  it: { c: "Concetto matematico", h: "Come si gioca", e: "Esempi", f: "Domande frequenti" },
 };
 
 const RELATED_CALCS_MAP: Record<MathGameStage1Slug, string[]> = {
@@ -58,7 +60,7 @@ type LocalizedCore = Record<
   }
 >;
 
-const GUIDES_BY_LOCALE: Record<LocaleCode, LocalizedCore> = {
+const GUIDES_BY_LOCALE: Partial<Record<LocaleCode, LocalizedCore>> & { en: LocalizedCore } = {
   en: {
     "counting-basket-20": {
       concept: "One-to-one correspondence and ten-frames build strong number sense up to 20. Grouping objects into fives and tens helps learners recognize quantities instantly instead of recounting from one.",
@@ -583,6 +585,10 @@ export function getMathGameGuide(
 ): MathGameGuideContent | null {
   if (!(slug in RELATED_CALCS_MAP)) return null;
   const typedSlug = slug as MathGameStage1Slug;
+  if (locale === "it") {
+    const it = getItalianMathGameGuide(slug, RELATED_CALCS_MAP[typedSlug], RELATED_GAMES_MAP[typedSlug]);
+    if (it) return it;
+  }
   const core = GUIDES_BY_LOCALE[locale]?.[typedSlug] || GUIDES_BY_LOCALE.en[typedSlug];
   const labels = SECTION_LABELS[locale] || SECTION_LABELS.en;
   return {

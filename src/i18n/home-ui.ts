@@ -10,6 +10,11 @@ export function getHomeUiStrings(locale: LocaleCode): HomeUiStrings {
       relatedToolsTitle: "حاسبات ذات صلة",
     };
   }
+  if (locale === "it") {
+    return {
+      relatedToolsTitle: "Calcolatrici correlate",
+    };
+  }
   return {
     relatedToolsTitle: "Related Calculators",
   };

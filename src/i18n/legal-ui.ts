@@ -81,6 +81,61 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
     };
   }
 
+  if (locale === "it") {
+    return {
+      about: {
+        sections: [
+          {
+            heading: "Chi è Functivo",
+            body: "Functivo riunisce centinaia di calcolatrici di precisione, enigmi logici classici e giochi matematici interattivi in un unico spazio veloce e privato disponibile in 14 lingue.",
+          },
+          {
+            heading: "Architettura orientata alla privacy",
+            body: "Tutte le formule, i confronti salvati, i preferiti e i giochi vengono eseguiti direttamente nel tuo browser senza inviare dati personali a server esterni.",
+          },
+        ],
+        contactEmailLabel: "Contatti",
+        contactEmail: "hello@functivo.app",
+      },
+      privacy: {
+        sections: [
+          {
+            heading: "Elaborazione locale nel browser",
+            body: "Functivo non richiede alcun account. Tema, valuta preferita, istantanee salvate, preferiti e progressi di gioco vengono memorizzati localmente nel tuo browser.",
+          },
+          {
+            heading: "Consultazione dei tassi di cambio",
+            body: "Le calcolatrici valutarie possono recuperare tassi di cambio di riferimento pubblici tramite la nostra API senza trasmettere informazioni personali identificabili.",
+          },
+        ],
+        storageLabel: "Chiavi localStorage utilizzate da Functivo",
+        storageKeys: [
+          "fx-theme",
+          "fx-preferred-currency",
+          "fx-saved-snapshots",
+          "fx-favorites",
+          "fx-puzzle-progress",
+        ],
+        adsOptOutLabel: "Impostazioni annunci Google",
+        adsPolicyLabel: "Norme sugli annunci Google",
+        lastUpdatedLabel: "Ultimo aggiornamento: 2026",
+      },
+      terms: {
+        sections: [
+          {
+            heading: "Solo a scopo informativo",
+            body: "Tutti i risultati delle calcolatrici sono forniti esclusivamente a scopo informativo ed educativo e non costituiscono consulenza finanziaria, medica, fiscale o legale.",
+          },
+          {
+            heading: "Precisione e verifica",
+            body: "Sebbene le formule seguano standard riconosciuti, verifica sempre i valori critici con professionisti qualificati prima di prendere decisioni importanti.",
+          },
+        ],
+        lastUpdatedLabel: "Ultimo aggiornamento: 2026",
+      },
+    };
+  }
+
   return {
     about: {
       sections: [

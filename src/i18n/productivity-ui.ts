@@ -83,6 +83,48 @@ export function getProductivityUiStrings(locale: LocaleCode): ProductivityUiStri
     };
   }
 
+  if (locale === "it") {
+    return {
+      closeCompare: "Chiudi confronto",
+      compareDownloaded: "Immagine di confronto scaricata",
+      compareExportFailed: "Impossibile esportare il confronto",
+      compareExporting: "Esportazione del confronto...",
+      compareFooterTagline: "Generato localmente con Functivo",
+      compareScenario: "Confronta scenari",
+      downloadComparePng: "Scarica confronto PNG",
+      downloadReport: "Scarica report PNG",
+      instantCalcCopied: "Copiato!",
+      instantCalcCopy: "Copia risultato",
+      instantCalcLabel: "Calcolo istantaneo",
+      quickCalcClear: "Cancella",
+      quickCalcClose: "Chiudi",
+      quickCalcCopied: "Copiato!",
+      quickCalcCopy: "Copia",
+      quickCalcDeg: "DEG",
+      quickCalcError: "Espressione non valida",
+      quickCalcHint: "Prova 15% * 240, 2^10 o sqrt(144)",
+      quickCalcHistory: "Recenti",
+      quickCalcOpen: "Calcolatrice rapida",
+      quickCalcRad: "RAD",
+      quickCalcTitle: "Calcolatrice rapida",
+      reportBreakdownHeading: "Ripartizione",
+      reportDownloaded: "Report PNG scaricato",
+      reportExportFailed: "Impossibile esportare il report",
+      reportExporting: "Generazione del report...",
+      reportFormulaHeading: "Formula",
+      reportGeneratedOn: "Generato il",
+      reportInputsHeading: "Parametri",
+      reportMoreRows: (shown, total) => `${shown} di ${total} righe visualizzate`,
+      reportResultsHeading: "Risultati",
+      reportTableHeading: "Tabella",
+      scenarioA: "Scenario A",
+      scenarioB: "Scenario B",
+      scenarioDiff: "Differenza",
+      shareCopiedToast: "Link copiato!",
+      shareUnified: "Condividi",
+    };
+  }
+
   return {
     closeCompare: "Close Compare",
     compareDownloaded: "Comparison PNG downloaded",

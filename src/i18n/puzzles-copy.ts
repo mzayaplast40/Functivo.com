@@ -1,10 +1,11 @@
 import type { LocaleCode } from "./translations";
 import type { MathPuzzleMeta, PuzzleCategoryId } from "@/lib/puzzles-catalog";
 import { CLASSIC_PUZZLE_EXTRA } from "./puzzles-classic-extra";
+import { localizeItalianPuzzle } from "./it-puzzles";
 
-export type ExtraLocale = Exclude<LocaleCode, "en" | "ar">;
+export type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it">;
 
-const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
+const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" | "ar">, string>> = {
   classic: {
     es: "Lógica clásica",
     fr: "Énigme classique",
@@ -17,6 +18,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
     hi: "क्लासिक गणित पहेली",
     ja: "定番パズル",
     ko: "클래식 퍼즐",
+    it: "Logica classica",
   },
   finance: {
     es: "Puzzles financieros",
@@ -30,6 +32,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
     hi: "वित्तीय पहेलियाँ",
     ja: "マネー・金融パズル",
     ko: "금융·돈 퍼즐",
+    it: "Enigmi finanziari",
   },
   mental: {
     es: "Cálculo mental",
@@ -43,6 +46,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
     hi: "मानसिक गणित",
     ja: "暗算チャレンジ",
     ko: "암산 챌린지",
+    it: "Calcolo mentale",
   },
   science: {
     es: "Lógica científica",
@@ -56,6 +60,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<ExtraLocale, string>> = {
     hi: "वैज्ञानिक तर्क",
     ja: "科学ロジック",
     ko: "과학 논리",
+    it: "Logica scientifica",
   },
 };
 
@@ -749,8 +754,15 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
   },
 };
 
-export function localizeExtraPuzzle(puzzle: MathPuzzleMeta, locale: ExtraLocale): MathPuzzleMeta {
+export function localizeExtraPuzzle(
+  puzzle: MathPuzzleMeta,
+  locale: Exclude<LocaleCode, "en" | "ar">
+): MathPuzzleMeta {
   const category = CATEGORY_EXTRA[puzzle.puzzleCategory]?.[locale] || puzzle.category;
+
+  if (locale === "it") {
+    return localizeItalianPuzzle(puzzle);
+  }
 
   // Classic 20 puzzles
   const classic = CLASSIC_PUZZLE_EXTRA[puzzle.slug]?.[locale];

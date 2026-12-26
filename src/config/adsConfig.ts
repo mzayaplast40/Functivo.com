@@ -47,6 +47,7 @@ const DISCLOSURE_LABELS: Partial<Record<LocaleCode, string>> = {
   hi: "विज्ञापन",
   ja: "広告",
   ko: "광고",
+  it: "Pubblicità",
 };
 
 export function getAdDisclosureLabel(locale: LocaleCode): string {

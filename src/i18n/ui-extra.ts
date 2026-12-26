@@ -110,14 +110,52 @@ const AR_DAILY: DailyUiCopy = {
   ],
 };
 
-function fillLocales<T>(en: T, ar: T): Record<LocaleCode, T> {
+const IT_FAV: FavoriteUiCopy = { add: "Aggiungi ai preferiti", added: "Nei preferiti" };
+
+const IT_GLOBE: GlobeUiCopy = {
+  selectorLabel: "Lingua e valuta",
+  dialogLabel: "Seleziona lingua e valuta",
+  heading: "Lingua e valuta",
+  reset: "Ripristina valuta",
+  placeholder: "Cerca lingua, paese o valuta...",
+  empty: "Nessuna lingua o valuta corrispondente trovata.",
+  primaryHeading: "Lingue del sito",
+  worldHeading: "Valute aggiuntive",
+};
+
+const IT_DAILY: DailyUiCopy = {
+  title: "Sfida del giorno",
+  defaultPlayer: "Giocatore 1",
+  points: "Punti",
+  streak: "Serie",
+  daySuffix: "g",
+  enterResult: "Inserisci il risultato",
+  submitLabel: (left) => `Invia (${left} rimasti)`,
+  solvedPrefix: (explanation) => `Risolto! ${explanation}`,
+  lostPrefix: (explanation) => `Riprova domani! ${explanation}`,
+  player: "Giocatore",
+  addPlayer: "Aggiungi giocatore",
+  questionOfDay: "Indovinello del giorno",
+  hideAnswer: "Nascondi risposta",
+  revealAnswer: "Mostra risposta",
+  leaderboard: "Classifica",
+  ptsUnit: "pt",
+  pctPrompt: (pct, base) => `Quanto fa il ${pct}% di ${base}?`,
+  riddles: [
+    { q: "Ha le lancette ma non può battere le mani. Che cos'è?", a: "Un orologio." },
+    { q: "Quale numero di una sola cifra non cambia valore moltiplicato per qualsiasi altro?", a: "Zero." },
+    { q: "Quali tre numeri consecutivi hanno somma uguale a 6?", a: "1, 2 e 3." },
+  ],
+};
+
+function fillLocales<T>(en: T, ar: T, it: T): Record<LocaleCode, T> {
   const out = {} as Record<LocaleCode, T>;
   for (const code of LOCALE_CODES) {
-    out[code] = code === "ar" ? ar : en;
+    out[code] = code === "ar" ? ar : code === "it" ? it : en;
   }
   return out;
 }
 
-export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV);
-export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE);
-export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY);
+export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV);
+export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE);
+export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY);

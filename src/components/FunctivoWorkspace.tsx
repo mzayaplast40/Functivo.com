@@ -192,9 +192,11 @@ export function FunctivoWorkspace({
                 placeholder={
                   isRtl
                     ? "ابحث عن حاسبة، لغز، لعبة، أو اكتب عملية حسابية..."
-                    : "Search calculators, puzzles, games, or type 15% * 240..."
+                    : locale === "it"
+                      ? "Cerca calcolatrici, enigmi, giochi o scrivi 15% * 240..."
+                      : "Search calculators, puzzles, games, or type 15% * 240..."
                 }
-                clearLabel={isRtl ? "مسح" : "Clear"}
+                clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : "Clear"}
               />
               {instantMath && (
                 <div className="mt-3 flex items-center justify-between rounded-xl border border-amber-500/40 bg-amber-50/90 px-4 py-2.5 text-sm dark:border-amber-400/40 dark:bg-amber-500/10">
@@ -248,8 +250,14 @@ export function FunctivoWorkspace({
                   <NeumorphicSearchInput
                     value={query}
                     onChange={setQuery}
-                    placeholder={isRtl ? "تصفية الحاسبات..." : "Filter calculators..."}
-                    clearLabel={isRtl ? "مسح" : "Clear"}
+                    placeholder={
+                      isRtl
+                        ? "تصفية الحاسبات..."
+                        : locale === "it"
+                          ? "Filtra calcolatrici..."
+                          : "Filter calculators..."
+                    }
+                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : "Clear"}
                   />
                 </div>
               )}
@@ -345,8 +353,14 @@ export function FunctivoWorkspace({
                   <NeumorphicSearchInput
                     value={query}
                     onChange={setQuery}
-                    placeholder={isRtl ? "ابحث في الألعاب..." : "Search games..."}
-                    clearLabel={isRtl ? "مسح" : "Clear"}
+                    placeholder={
+                      isRtl
+                        ? "ابحث في الألعاب..."
+                        : locale === "it"
+                          ? "Cerca giochi..."
+                          : "Search games..."
+                    }
+                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : "Clear"}
                   />
                 </div>
               )}
@@ -412,8 +426,14 @@ export function FunctivoWorkspace({
                   <NeumorphicSearchInput
                     value={query}
                     onChange={setQuery}
-                    placeholder={isRtl ? "ابحث في الألغاز..." : "Search puzzles..."}
-                    clearLabel={isRtl ? "مسح" : "Clear"}
+                    placeholder={
+                      isRtl
+                        ? "ابحث في الألغاز..."
+                        : locale === "it"
+                          ? "Cerca enigmi..."
+                          : "Search puzzles..."
+                    }
+                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : "Clear"}
                   />
                 </div>
               )}
@@ -480,7 +500,7 @@ export function FunctivoWorkspace({
                   onClick={handleClearSnapshots}
                   className="rounded-lg border border-rose-300 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/40"
                 >
-                  {isRtl ? "مسح الكل" : "Clear All"}
+                  {isRtl ? "مسح الكل" : locale === "it" ? "Cancella tutto" : "Clear All"}
                 </button>
               )}
             </div>

@@ -1,5 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 import { GAMES_EXTRA } from "@/i18n/games-copy";
+import { IT_GAMES_ALL } from "@/i18n/it-games";
 import {
   MATH_GAMES_STAGE1_AR,
   MATH_GAMES_STAGE1_META,
@@ -864,6 +865,9 @@ const GAME_AR: Record<string, GameTranslation> = {
 export function getLocalizedGame(game: ArcadeGameMeta, locale: LocaleCode): ArcadeGameMeta {
   if (locale === "ar" && GAME_AR[game.slug]) {
     return { ...game, ...GAME_AR[game.slug] };
+  }
+  if (locale === "it" && IT_GAMES_ALL[game.slug]) {
+    return { ...game, ...IT_GAMES_ALL[game.slug] };
   }
   const extra =
     MATH_GAMES_STAGE1_META[locale]?.[game.slug] ||

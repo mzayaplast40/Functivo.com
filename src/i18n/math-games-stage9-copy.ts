@@ -1,3 +1,4 @@
+import { IT_STAGE9_UI } from "@/i18n/it-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -148,7 +149,8 @@ export interface MathGamesStage9Ui {
   tryAgainMsg: string;
 }
 
-export const MATH_GAMES_STAGE9_UI: Record<LocaleCode, MathGamesStage9Ui> = {
+export const MATH_GAMES_STAGE9_UI: Partial<Record<LocaleCode, MathGamesStage9Ui>> & { en: MathGamesStage9Ui } = {
+  it: IT_STAGE9_UI,
   en: {
     stage9BannerTitle: "Interactive Math Games — Stages 1–9 (45 Math Games Live)",
     stage9BannerSub: "New in Stage 9: Analog Clock, Elapsed Time, Money & Change, Length & Mass Units, and Capacity & Temperature Lab.",

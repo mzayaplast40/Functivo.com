@@ -22,6 +22,17 @@ export function getPwaUiStrings(locale: LocaleCode): PwaUiStrings {
       openOnFunctivo: "فتح في Functivo",
     };
   }
+  if (locale === "it") {
+    return {
+      installApp: "Installa app",
+      iosTitle: "Installa su iOS",
+      iosStep1: "Tocca il pulsante Condividi in Safari.",
+      iosStep2: "Scegli Aggiungi alla schermata Home.",
+      close: "Chiudi",
+      offlineBanner: "Modalità offline — le calcolatrici funzionano in locale",
+      openOnFunctivo: "Apri su Functivo",
+    };
+  }
   return {
     installApp: "Install App",
     iosTitle: "Install on iOS",

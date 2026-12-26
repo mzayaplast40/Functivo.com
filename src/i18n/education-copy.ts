@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-export const EDU_CALC_NAMES: Record<string, Record<LocaleCode, string>> = {
+export const EDU_CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
   "gpa-calculator": {
     en: "Semester & Cumulative GPA Calculator",
     ar: "حاسبة المعدل الفصلي والتراكمي GPA",
