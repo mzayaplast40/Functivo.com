@@ -2,6 +2,7 @@ import type { CategoryId } from "@/lib/calc-suites/types";
 import type { LocaleCode } from "@/i18n/translations";
 import { METHODOLOGY_KO_BY_CATEGORY } from "@/i18n/methodology-ko";
 import { METHODOLOGY_IT_BY_CATEGORY } from "@/i18n/methodology-it";
+import { METHODOLOGY_BN_BY_CATEGORY } from "@/i18n/methodology-bn";
 
 export interface MethodologyReference {
   source: string;
@@ -49,6 +50,23 @@ const DEFAULT_REFS_IT: Record<CategoryId, MethodologyReference[]> = {
   trending: [{ source: "Formule standard", standard: "Modelli matematici verificati lato client" }],
 };
 
+const DEFAULT_REFS_BN: Record<CategoryId, MethodologyReference[]> = {
+  finance: [{ source: "CFA Institute", standard: "অর্থের সময়-মূল্য ও কিস্তি পরিশোধ মানদণ্ড" }],
+  currency: [{ source: "ISO 4217", standard: "আন্তর্জাতিক মুদ্রা কোড ও ECB রেফারেন্স হার" }],
+  ecommerce: [{ source: "GAAP / খুচরা KPI", standard: "মার্জিন, মার্কআপ, ROAS ও ব্রেক-ইভেন সূত্র" }],
+  publishing: [{ source: "BISG / KDP", standard: "বইয়ের মেরুদণ্ড, ব্লিড ও মুদ্রণ রয়্যালটি মানদণ্ড" }],
+  health: [{ source: "WHO / NIH", standard: "প্রমাণভিত্তিক ক্লিনিক্যাল ও পুষ্টি সমীকরণ" }],
+  construction: [{ source: "SI / ইম্পেরিয়াল", standard: "ক্ষেত্রফল, আয়তন ও উপকরণ অপচয় অনুমান" }],
+  energy: [{ source: "IEA / EIA", standard: "বিদ্যুৎ খরচ, সৌর উৎপাদন ও দক্ষতা" }],
+  tech: [{ source: "IEEE / IEC", standard: "বাইনারি/ডেসিমাল একক ও নেটওয়ার্কিং মানদণ্ড" }],
+  scientific: [{ source: "NIST / SI", standard: "মানক গাণিতিক ও ভৌত ধ্রুবক" }],
+  education: [{ source: "একাডেমিক মানদণ্ড", standard: "ওজনযুক্ত GPA ও গ্রেডিং স্কেল হিসাব" }],
+  practical: [{ source: "ব্যবহারিক গণিত", standard: "শতকরা, অনুপাত ও একক রূপান্তর" }],
+  datetime: [{ source: "ISO 8601", standard: "গ্রেগরিয়ান ক্যালেন্ডার ও সময়ের পার্থক্য" }],
+  travel: [{ source: "IATA / গ্রেট-সার্কেল", standard: "দূরত্ব, জ্বালানি, গতি ও ভ্রমণ বাজেট" }],
+  trending: [{ source: "মানক সূত্রাবলি", standard: "যাচাইকৃত ব্রাউজার-ভিত্তিক গাণিতিক মডেল" }],
+};
+
 export function getCalcMethodology(
   _slug: string,
   category: CategoryId,
@@ -69,6 +87,15 @@ export function getCalcMethodology(
       basis: it.basis,
       verificationNote: it.verificationNote,
       references: DEFAULT_REFS_IT[category] || DEFAULT_REFS_IT.practical,
+    };
+  }
+
+  if (locale === "bn" && METHODOLOGY_BN_BY_CATEGORY[category]) {
+    const bn = METHODOLOGY_BN_BY_CATEGORY[category];
+    return {
+      basis: bn.basis,
+      verificationNote: bn.verificationNote,
+      references: DEFAULT_REFS_BN[category] || DEFAULT_REFS_BN.practical,
     };
   }
 

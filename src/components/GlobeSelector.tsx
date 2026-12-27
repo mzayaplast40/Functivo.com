@@ -110,13 +110,13 @@ export function GlobeSelector({ locale }: GlobeSelectorProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={ui.selectorLabel}
-        title={`${LOCALES[locale].label} · ${activeCurrency}`}
-        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:border-slate-700 dark:bg-[#0d1924] dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+        aria-label={`${ui.selectorLabel}: ${locale.toUpperCase()} ${LOCALES[locale].label}`}
+        title={`${locale.toUpperCase()} · ${LOCALES[locale].label} · ${activeCurrency}`}
+        className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-amber-500/70 hover:bg-slate-100 hover:text-slate-950 dark:border-slate-700 dark:bg-[#0d1924] dark:text-slate-100 dark:hover:border-amber-400/60 dark:hover:bg-slate-800 dark:hover:text-white"
       >
         <svg
-          width="17"
-          height="17"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -124,10 +124,34 @@ export function GlobeSelector({ locale }: GlobeSelectorProps) {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
+          className="shrink-0 text-amber-600 dark:text-amber-400"
         >
           <circle cx="12" cy="12" r="10" />
           <path d="M2 12h20" />
           <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span dir="ltr" className="font-mono text-[11px] font-bold tracking-wide text-slate-900 dark:text-white">
+          {locale.toUpperCase()}
+        </span>
+        <span className="hidden text-slate-300 dark:text-slate-600 sm:inline" aria-hidden="true">
+          ·
+        </span>
+        <span className="hidden max-w-[110px] truncate font-medium text-slate-700 dark:text-slate-200 sm:inline">
+          {LOCALES[locale].label}
+        </span>
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="shrink-0 opacity-60"
+        >
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
 

@@ -96,6 +96,39 @@ export function buildCalcGuideContent(
     };
   }
 
+  if (locale === "bn") {
+    return {
+      guideHeading: `${input.title} ব্যবহারের নির্দেশিকা`,
+      guideBadge: input.categoryLabel,
+      aboutTitle: "এই ক্যালকুলেটর সম্পর্কে",
+      aboutBody: input.description,
+      stepsTitle: "ব্যবহারের ধাপসমূহ",
+      stepsIntro: "সঠিক ফলাফল পেতে নিচের ধাপগুলো অনুসরণ করুন:",
+      stepsItems: [
+        `${fieldsList || "প্রয়োজনীয় ইনপুট ঘরগুলোতে"} আপনার মান লিখুন।`,
+        "মান পরিবর্তনের সাথে সাথে ফলাফল ও চার্ট তাৎক্ষণিকভাবে হালনাগাদ হয়।",
+        input.hasSchedule
+          ? "নিচের বিস্তারিত সময়সূচি দেখুন অথবা CSV ফরম্যাটে এক্সপোর্ট করুন।"
+          : "তুলনা করতে একটি স্ন্যাপশট সংরক্ষণ করুন বা শেয়ারযোগ্য লিঙ্ক কপি করুন।",
+      ],
+      stepsClosing: "সম্পূর্ণ গোপনীয়তা ও দ্রুততার সাথে সকল হিসাব আপনার ব্রাউজারে স্থানীয়ভাবে সম্পন্ন হয়।",
+      resultsTitle: "ফলাফল বোঝার উপায়",
+      resultsBody: `এই ক্যালকুলেটরটি ${input.formula} সূত্র ব্যবহার করে আপনার ইনপুট থেকে স্পষ্ট ও তুলনামূলক ফলাফল তৈরি করে।`,
+      formulaLabel: "ব্যবহৃত সূত্র",
+      faqHeading: "সাধারণ প্রশ্নাবলি",
+      faqs: [
+        {
+          q: `${input.title} কীভাবে ফলাফল হিসাব করে?`,
+          a: `এটি আপনার প্রদত্ত মানের ওপর ভিত্তি করে সরাসরি ব্রাউজারে ${input.formula} সূত্র প্রয়োগ করে।`,
+        },
+        {
+          q: "আমার তথ্য কি নিরাপদ ও ব্যক্তিগত থাকে?",
+          a: "হ্যাঁ। সকল হিসাব এবং সংরক্ষিত তুলনা কেবল আপনার ব্রাউজারেই থাকে।",
+        },
+      ],
+    };
+  }
+
   return {
     guideHeading: `How to Use ${input.title}`,
     guideBadge: input.categoryLabel,

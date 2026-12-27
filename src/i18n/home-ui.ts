@@ -15,6 +15,11 @@ export function getHomeUiStrings(locale: LocaleCode): HomeUiStrings {
       relatedToolsTitle: "Calcolatrici correlate",
     };
   }
+  if (locale === "bn") {
+    return {
+      relatedToolsTitle: "সম্পর্কিত ক্যালকুলেটর",
+    };
+  }
   return {
     relatedToolsTitle: "Related Calculators",
   };

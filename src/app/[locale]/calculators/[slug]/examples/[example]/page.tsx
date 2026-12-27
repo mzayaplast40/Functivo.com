@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { CalculatorWorkspace } from "@/components/CalculatorWorkspace";
 import { getCalculatorBySlug } from "@/lib/calculators";
 import { getLocalizedCalcName } from "@/i18n/calculator-copy";
+import { translateCalcLabelToBengali } from "@/i18n/bn-calc-labels";
 import { LOCALES, resolveLocale, TRANSLATIONS } from "@/i18n/translations";
 import { buildPageMetadata, safeJsonLd } from "@/lib/seo";
 
@@ -19,8 +20,18 @@ export async function generateMetadata({
   const ex = calc?.examples.find((e) => e.slug === params.example);
   if (!calc || !ex) return { title: "Example Not Found" };
 
-  const exTitle = locale === "ar" && ex.titleAr ? ex.titleAr : ex.title;
-  const exSummary = locale === "ar" && ex.summaryAr ? ex.summaryAr : ex.summary;
+  const exTitle =
+    locale === "ar" && ex.titleAr
+      ? ex.titleAr
+      : locale === "bn"
+        ? translateCalcLabelToBengali(ex.title)
+        : ex.title;
+  const exSummary =
+    locale === "ar" && ex.summaryAr
+      ? ex.summaryAr
+      : locale === "bn"
+        ? translateCalcLabelToBengali(ex.summary)
+        : ex.summary;
 
   return buildPageMetadata({
     title: `${exTitle} — ${getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr)}`,
@@ -43,8 +54,18 @@ export default function WorkedExamplePage({
   const dict = TRANSLATIONS[locale];
   const meta = LOCALES[locale];
   const localizedCalcTitle = getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
-  const exTitle = locale === "ar" && ex.titleAr ? ex.titleAr : ex.title;
-  const exSummary = locale === "ar" && ex.summaryAr ? ex.summaryAr : ex.summary;
+  const exTitle =
+    locale === "ar" && ex.titleAr
+      ? ex.titleAr
+      : locale === "bn"
+        ? translateCalcLabelToBengali(ex.title)
+        : ex.title;
+  const exSummary =
+    locale === "ar" && ex.summaryAr
+      ? ex.summaryAr
+      : locale === "bn"
+        ? translateCalcLabelToBengali(ex.summary)
+        : ex.summary;
 
   const jsonLd = {
     "@context": "https://schema.org",

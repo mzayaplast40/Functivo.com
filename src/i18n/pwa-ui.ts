@@ -33,6 +33,17 @@ export function getPwaUiStrings(locale: LocaleCode): PwaUiStrings {
       openOnFunctivo: "Apri su Functivo",
     };
   }
+  if (locale === "bn") {
+    return {
+      installApp: "অ্যাপ ইনস্টল করুন",
+      iosTitle: "iOS-এ ইনস্টল করুন",
+      iosStep1: "Safari-তে Share বাটনে ট্যাপ করুন।",
+      iosStep2: "Add to Home Screen নির্বাচন করুন।",
+      close: "বন্ধ করুন",
+      offlineBanner: "অফলাইন মোড — ক্যালকুলেটরগুলো স্থানীয়ভাবে চলছে",
+      openOnFunctivo: "Functivo-তে খুলুন",
+    };
+  }
   return {
     installApp: "Install App",
     iosTitle: "Install on iOS",

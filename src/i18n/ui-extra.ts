@@ -148,14 +148,52 @@ const IT_DAILY: DailyUiCopy = {
   ],
 };
 
-function fillLocales<T>(en: T, ar: T, it: T): Record<LocaleCode, T> {
+const BN_FAV: FavoriteUiCopy = { add: "প্রিয়তে যোগ করুন", added: "প্রিয়তে সংরক্ষিত" };
+
+const BN_GLOBE: GlobeUiCopy = {
+  selectorLabel: "ভাষা ও মুদ্রা",
+  dialogLabel: "ভাষা ও মুদ্রা নির্বাচন করুন",
+  heading: "ভাষা ও মুদ্রা",
+  reset: "মুদ্রা রিসেট করুন",
+  placeholder: "ভাষা, দেশ বা মুদ্রা খুঁজুন...",
+  empty: "কোনো মিল পাওয়া যায়নি।",
+  primaryHeading: "সাইটের ভাষাসমূহ",
+  worldHeading: "অতিরিক্ত মুদ্রাসমূহ",
+};
+
+const BN_DAILY: DailyUiCopy = {
+  title: "দৈনিক চ্যালেঞ্জ",
+  defaultPlayer: "খেলোয়াড় ১",
+  points: "পয়েন্ট",
+  streak: "ধারা",
+  daySuffix: " দিন",
+  enterResult: "ফলাফল লিখুন",
+  submitLabel: (left) => `জমা দিন (${left}টি বাকি)`,
+  solvedPrefix: (explanation) => `সমাধান হয়েছে! ${explanation}`,
+  lostPrefix: (explanation) => `আগামীকাল আবার চেষ্টা করুন! ${explanation}`,
+  player: "খেলোয়াড়",
+  addPlayer: "খেলোয়াড় যোগ করুন",
+  questionOfDay: "আজকের ধাঁধা",
+  hideAnswer: "উত্তর লুকান",
+  revealAnswer: "উত্তর দেখুন",
+  leaderboard: "লিডারবোর্ড",
+  ptsUnit: "পয়েন্ট",
+  pctPrompt: (pct, base) => `${base}-এর ${pct}% কত?`,
+  riddles: [
+    { q: "কার হাত আছে কিন্তু তালি দিতে পারে না?", a: "ঘড়ি।" },
+    { q: "কোন একক অঙ্কের সংখ্যা অন্য যেকোনো সংখ্যা দিয়ে গুণ করলে ফলাফল সবসময় শূন্য হয়?", a: "শূন্য (0)।" },
+    { q: "কোন তিনটি ক্রমিক সংখ্যার যোগফল 6?", a: "1, 2 এবং 3।" },
+  ],
+};
+
+function fillLocales<T>(en: T, ar: T, it: T, bn: T): Record<LocaleCode, T> {
   const out = {} as Record<LocaleCode, T>;
   for (const code of LOCALE_CODES) {
-    out[code] = code === "ar" ? ar : code === "it" ? it : en;
+    out[code] = code === "ar" ? ar : code === "it" ? it : code === "bn" ? bn : en;
   }
   return out;
 }
 
-export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV);
-export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE);
-export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY);
+export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV, BN_FAV);
+export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE, BN_GLOBE);
+export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY, BN_DAILY);

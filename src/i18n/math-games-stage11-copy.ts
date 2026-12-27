@@ -1,4 +1,5 @@
 import { IT_STAGE11_UI } from "@/i18n/it-math-games-ui";
+import { BN_STAGE11_UI } from "@/i18n/bn-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -138,6 +139,7 @@ export interface MathGamesStage11Ui {
 
 export const MATH_GAMES_STAGE11_UI: Partial<Record<LocaleCode, MathGamesStage11Ui>> & { en: MathGamesStage11Ui } = {
   it: IT_STAGE11_UI,
+  bn: BN_STAGE11_UI,
   en: {
     stage11BannerTitle: "Interactive Math Games — Stages 1–11 (55 Math Games Live)",
     stage11BannerSub: "New in Stage 11: Combining Like Terms, One-Step & Multi-Step Equations, Inequalities, and Coordinate Plane & Slope.",

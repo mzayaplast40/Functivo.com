@@ -15,6 +15,7 @@ export const LOCALE_CODES = [
   "ja",
   "ko",
   "it",
+  "bn",
 ] as const;
 
 export type LocaleCode = (typeof LOCALE_CODES)[number];
@@ -42,6 +43,7 @@ export const LOCALES: Record<LocaleCode, LocaleMeta> = {
   ja: { label: "日本語", dir: "ltr", intlTag: "ja-JP", defaultCurrency: "JPY" },
   ko: { label: "한국어", dir: "ltr", intlTag: "ko-KR", defaultCurrency: "KRW" },
   it: { label: "Italiano", dir: "ltr", intlTag: "it-IT", defaultCurrency: "EUR" },
+  bn: { label: "বাংলা", dir: "ltr", intlTag: "bn-BD", defaultCurrency: "BDT" },
 };
 
 export interface UIDictionary {
@@ -117,7 +119,7 @@ const EN_DICT: UIDictionary = {
   hero: {
     title: "Precision Calculators, Logic Puzzles & Interactive Math Games",
     subtitle:
-      "Fast, private, browser-based calculators for finance, health, science, currency, engineering, and more — paired with classic puzzles and interactive games in 14 languages.",
+      "Fast, private, browser-based calculators for finance, health, science, currency, engineering, and more — paired with classic puzzles and interactive games in 15 languages.",
   },
   categories: {
     all: "All Categories",
@@ -182,7 +184,7 @@ const EN_DICT: UIDictionary = {
       },
       {
         q: "Can I use Functivo in multiple languages and currencies?",
-        a: "Yes. Use the globe selector in the top bar to switch between 14 languages and world currencies at any time.",
+        a: "Yes. Use the globe selector in the top bar to switch between 15 languages and world currencies at any time.",
       },
       {
         q: "Is Functivo free to use?",
@@ -209,7 +211,7 @@ const AR_DICT: UIDictionary = {
   hero: {
     title: "حاسبات دقيقة، ألغاز منطقية، وألعاب رياضيات تفاعلية",
     subtitle:
-      "أدوات حساب سريعة وخاصة تعمل مباشرة في متصفحك للمال والصحة والعلوم والعملات والهندسة وغيرها — إلى جانب ألغاز كلاسيكية وألعاب تفاعلية بـ 14 لغة.",
+      "أدوات حساب سريعة وخاصة تعمل مباشرة في متصفحك للمال والصحة والعلوم والعملات والهندسة وغيرها — إلى جانب ألغاز كلاسيكية وألعاب تفاعلية بـ 15 لغة.",
   },
   categories: {
     all: "جميع الفئات",
@@ -274,7 +276,7 @@ const AR_DICT: UIDictionary = {
       },
       {
         q: "هل يمكنني تغيير اللغة والعملة؟",
-        a: "نعم. استخدم أيقونة الكرة الأرضية في الشريط العلوي للتبديل بين 14 لغة وعملات العالم في أي وقت.",
+        a: "نعم. استخدم أيقونة الكرة الأرضية في الشريط العلوي للتبديل بين 15 لغة وعملات العالم في أي وقت.",
       },
       {
         q: "هل المنصة مجانية؟",
@@ -391,7 +393,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
     hero: {
       title: "Calcolatrici di precisione, enigmi logici e giochi matematici interattivi",
       subtitle:
-        "Strumenti di calcolo rapidi e privati direttamente nel browser per finanza, salute, scienza, valute, ingegneria e molto altro — insieme a enigmi classici e giochi interattivi in 14 lingue.",
+        "Strumenti di calcolo rapidi e privati direttamente nel browser per finanza, salute, scienza, valute, ingegneria e molto altro — insieme a enigmi classici e giochi interattivi in 15 lingue.",
     },
     categories: {
       all: "Tutte le categorie",
@@ -460,7 +462,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
         },
         {
           q: "Posso usare Functivo in più lingue e valute?",
-          a: "Sì. Usa il selettore a globo nella barra in alto per passare in qualsiasi momento tra 14 lingue e valute mondiali.",
+          a: "Sì. Usa il selettore a globo nella barra in alto per passare in qualsiasi momento tra 15 lingue e valute mondiali.",
         },
         {
           q: "Functivo è gratuito?",
@@ -474,6 +476,102 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
       about: "Chi siamo",
       privacy: "Privacy",
       terms: "Termini",
+    },
+  },
+  bn: {
+    nav: {
+      calculators: "ক্যালকুলেটর",
+      puzzles: "ধাঁধা",
+      games: "গেমস",
+      saved: "সংরক্ষিত",
+      searchButton: "অনুসন্ধান",
+    },
+    hero: {
+      title: "নির্ভুল ক্যালকুলেটর, যুক্তির ধাঁধা ও ইন্টারঅ্যাক্টিভ গণিত গেমস",
+      subtitle:
+        "অর্থনীতি, স্বাস্থ্য, বিজ্ঞান, মুদ্রা, প্রকৌশল এবং আরও অনেক কিছুর জন্য দ্রুত ও ব্যক্তিগত ব্রাউজার-ভিত্তিক ক্যালকুলেটর — সাথে ১৫টি ভাষায় ক্লাসিক ধাঁধা ও ইন্টারঅ্যাক্টিভ গেমস।",
+    },
+    categories: {
+      all: "সকল বিভাগ",
+      finance: "অর্থ ও বিনিয়োগ",
+      ecommerce: "ই-কমার্স",
+      energy: "জ্বালানি ও শক্তি",
+      publishing: "প্রকাশনা ও মুদ্রণ",
+      tech: "প্রযুক্তি ও ডেভেলপমেন্ট",
+      education: "শিক্ষা",
+      practical: "ব্যবহারিক",
+      currency: "মুদ্রা",
+      travel: "ভ্রমণ",
+      scientific: "বৈজ্ঞানিক",
+      construction: "নির্মাণ ও উপকরণ",
+      health: "স্বাস্থ্য ও ফিটনেস",
+      datetime: "তারিখ ও সময়",
+      trending: "জনপ্রিয়",
+    },
+    workspace: {
+      inputs: "ইনপুট",
+      liveOutput: "তাৎক্ষণিক ফলাফল",
+      formula: "সূত্র",
+      breakdown: "বিস্তারিত বিভাজন",
+      schedule: "সময়সূচি",
+      workedExamples: "সমাধানকৃত উদাহরণ",
+      reset: "রিসেট",
+      copyLink: "লিঙ্ক কপি করুন",
+      copiedToast: "লিঙ্ক ক্লিপবোর্ডে কপি হয়েছে",
+      saveSnapshot: "তুলনার জন্য সংরক্ষণ করুন",
+      savedToast: "তুলনা বোর্ডে সংরক্ষিত হয়েছে",
+      compareTitle: "সংরক্ষিত তুলনা",
+      compareEmpty:
+        "এখনও কোনো স্ন্যাপশট সংরক্ষিত নেই। যেকোনো ক্যালকুলেটর খুলে 'তুলনার জন্য সংরক্ষণ করুন' বাটনে ক্লিক করে পাশাপাশি ফলাফল তুলনা করুন।",
+      exportCsv: "CSV এক্সপোর্ট",
+      embedCode: "এম্বেড",
+      openStandalone: "পূর্ণ পৃষ্ঠায় খুলুন",
+      disclaimer:
+        "সকল হিসাব কেবল তথ্যমূলক উদ্দেশ্যে আপনার ব্রাউজারে স্থানীয়ভাবে সম্পন্ন হয় এবং এটি আর্থিক, চিকিৎসা বা আইনি পরামর্শ নয়।",
+    },
+    games: {
+      title: "আর্কেড ও গণিত গেমস",
+      subtitle:
+        "আপনার ব্রাউজারেই যুক্তি, কৌশল, খেলাধুলা এবং পাঠ্যক্রম-অনুযায়ী ইন্টারঅ্যাক্টিভ গণিত গেমস খেলুন।",
+      score: "স্কোর",
+      moves: "চাল",
+      reset: "পুনরায় শুরু",
+    },
+    puzzles: {
+      title: "গণিত ও যুক্তির ধাঁধা",
+      subtitle:
+        "ইঙ্গিত, সমাধান এবং সময়-নিয়ন্ত্রিত চ্যালেঞ্জসহ ক্লাসিক গণিত ধাঁধায় নিজেকে যাচাই করুন।",
+      yourAnswer: "আপনার উত্তর",
+      check: "যাচাই করুন",
+      correct: "সঠিক উত্তর!",
+      incorrect: "সঠিক হয়নি — আবার চেষ্টা করুন অথবা ইঙ্গিত দেখুন।",
+      showHint: "ইঙ্গিত দেখুন",
+      hideHint: "ইঙ্গিত লুকান",
+      showSolution: "সমাধান দেখুন",
+      hideSolution: "সমাধান লুকান",
+    },
+    faq: {
+      items: [
+        {
+          q: "আমার হিসাব কি কোনো সার্ভারে পাঠানো হয়?",
+          a: "না। সকল ক্যালকুলেটর সূত্র, সংরক্ষিত স্ন্যাপশট, প্রিয় তালিকা এবং ধাঁধার অগ্রগতি আপনার ব্রাউজারের লোকাল স্টোরেজে সংরক্ষিত থাকে।",
+        },
+        {
+          q: "আমি কি একাধিক ভাষা ও মুদ্রায় Functivo ব্যবহার করতে পারব?",
+          a: "হ্যাঁ। উপরের বারের ভাষা নির্বাচক বাটন ব্যবহার করে যেকোনো সময় ১৫টি ভাষা এবং বিশ্বের বিভিন্ন মুদ্রার মধ্যে পরিবর্তন করতে পারেন।",
+        },
+        {
+          q: "Functivo কি সম্পূর্ণ বিনামূল্যে?",
+          a: "হ্যাঁ। প্রতিটি ক্যালকুলেটর, সমাধানকৃত উদাহরণ, ধাঁধা এবং ইন্টারঅ্যাক্টিভ গেম অ্যাকাউন্ট ছাড়াই সম্পূর্ণ বিনামূল্যে ব্যবহার করা যায়।",
+        },
+      ],
+    },
+    footer: {
+      tagline:
+        "দ্রুত ও ব্যক্তিগতভাবে আপনার ব্রাউজারে চলমান নির্ভুল ক্যালকুলেটর, দৃশ্যমান ধাঁধা এবং ইন্টারঅ্যাক্টিভ গণিত গেমস।",
+      about: "আমাদের সম্পর্কে",
+      privacy: "গোপনীয়তা",
+      terms: "শর্তাবলি",
     },
   },
 };

@@ -1,6 +1,6 @@
 import type { LocaleCode } from "./translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn">;
 export type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 
 export const CALC_EXTRA_A: Record<string, CalcTuple> = {

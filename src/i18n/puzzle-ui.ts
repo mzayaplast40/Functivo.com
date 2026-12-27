@@ -59,6 +59,26 @@ export function getPuzzleUiStrings(locale: LocaleCode): PuzzleUiStrings {
     };
   }
 
+  if (locale === "bn") {
+    return {
+      difficulty: { easy: "সহজ", medium: "মাঝারি", hard: "কঠিন" },
+      solvedBadge: "সমাধান হয়েছে ✓",
+      challengeMode: "চ্যালেঞ্জ মোড",
+      modeStopwatch: "স্টপওয়াচ",
+      modeCountdown: "কাউন্টডাউন",
+      stopChallenge: "থামান",
+      restartTimer: "টাইমার রিস্টার্ট",
+      timesUp: "সময় শেষ!",
+      solvedInLabel: "সমাধানের সময়",
+      bestTimeLabel: "সেরা সময়",
+      newBestBadge: "নতুন রেকর্ড!",
+      shareAchievement: "অর্জন শেয়ার করুন",
+      achievementCopied: "অর্জনের বার্তা কপি হয়েছে!",
+      shareMessageWithTime: 'আমি Functivo-তে "{title}" ধাঁধাটি {time}-এ সমাধান করেছি! {url}',
+      shareMessageNoTime: 'আমি Functivo-তে "{title}" ধাঁধাটি সমাধান করেছি! {url}',
+    };
+  }
+
   return {
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
     solvedBadge: "Solved ✓",

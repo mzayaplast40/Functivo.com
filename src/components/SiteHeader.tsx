@@ -176,12 +176,16 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
                   ? "إغلاق القائمة"
                   : locale === "it"
                     ? "Chiudi menu"
-                    : "Close menu"
+                    : locale === "bn"
+                      ? "মেনু বন্ধ করুন"
+                      : "Close menu"
                 : locale === "ar"
                   ? "فتح القائمة"
                   : locale === "it"
                     ? "Apri menu"
-                    : "Open menu"
+                    : locale === "bn"
+                      ? "মেনু খুলুন"
+                      : "Open menu"
             }
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0d1924] dark:text-slate-200 dark:hover:bg-slate-800 md:hidden"
           >

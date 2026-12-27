@@ -2,8 +2,9 @@ import type { LocaleCode } from "./translations";
 import type { MathPuzzleMeta, PuzzleCategoryId } from "@/lib/puzzles-catalog";
 import { CLASSIC_PUZZLE_EXTRA } from "./puzzles-classic-extra";
 import { localizeItalianPuzzle } from "./it-puzzles";
+import { localizeBengaliPuzzle } from "./bn-puzzles";
 
-export type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it">;
+export type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn">;
 
 const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" | "ar">, string>> = {
   classic: {
@@ -19,6 +20,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     ja: "定番パズル",
     ko: "클래식 퍼즐",
     it: "Logica classica",
+    bn: "ক্লাসিক যুক্তি",
   },
   finance: {
     es: "Puzzles financieros",
@@ -33,6 +35,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     ja: "マネー・金融パズル",
     ko: "금융·돈 퍼즐",
     it: "Enigmi finanziari",
+    bn: "আর্থিক ধাঁধা",
   },
   mental: {
     es: "Cálculo mental",
@@ -47,6 +50,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     ja: "暗算チャレンジ",
     ko: "암산 챌린지",
     it: "Calcolo mentale",
+    bn: "মানসিক গণিত",
   },
   science: {
     es: "Lógica científica",
@@ -61,6 +65,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     ja: "科学ロジック",
     ko: "과학 논리",
     it: "Logica scientifica",
+    bn: "বৈজ্ঞানিক যুক্তি",
   },
 };
 
@@ -762,6 +767,9 @@ export function localizeExtraPuzzle(
 
   if (locale === "it") {
     return localizeItalianPuzzle(puzzle);
+  }
+  if (locale === "bn") {
+    return localizeBengaliPuzzle(puzzle);
   }
 
   // Classic 20 puzzles

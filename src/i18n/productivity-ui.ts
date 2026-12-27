@@ -125,6 +125,48 @@ export function getProductivityUiStrings(locale: LocaleCode): ProductivityUiStri
     };
   }
 
+  if (locale === "bn") {
+    return {
+      closeCompare: "তুলনা বন্ধ করুন",
+      compareDownloaded: "তুলনার PNG ছবি ডাউনলোড হয়েছে",
+      compareExportFailed: "তুলনা এক্সপোর্ট করা যায়নি",
+      compareExporting: "তুলনা এক্সপোর্ট হচ্ছে...",
+      compareFooterTagline: "Functivo-তে স্থানীয়ভাবে তৈরি",
+      compareScenario: "দৃশ্যপট তুলনা করুন",
+      downloadComparePng: "তুলনা PNG ডাউনলোড করুন",
+      downloadReport: "রিপোর্ট PNG ডাউনলোড করুন",
+      instantCalcCopied: "কপি হয়েছে!",
+      instantCalcCopy: "ফলাফল কপি করুন",
+      instantCalcLabel: "তাৎক্ষণিক ক্যালকুলেটর",
+      quickCalcClear: "মুছে ফেলুন",
+      quickCalcClose: "বন্ধ করুন",
+      quickCalcCopied: "কপি হয়েছে!",
+      quickCalcCopy: "কপি",
+      quickCalcDeg: "DEG",
+      quickCalcError: "অবৈধ গাণিতিক রাশি",
+      quickCalcHint: "লিখে দেখুন 15% * 240, 2^10 অথবা sqrt(144)",
+      quickCalcHistory: "সাম্প্রতিক",
+      quickCalcOpen: "দ্রুত ক্যালকুলেটর",
+      quickCalcRad: "RAD",
+      quickCalcTitle: "দ্রুত ক্যালকুলেটর",
+      reportBreakdownHeading: "বিস্তারিত বিভাজন",
+      reportDownloaded: "রিপোর্ট PNG ডাউনলোড হয়েছে",
+      reportExportFailed: "রিপোর্ট তৈরি করা যায়নি",
+      reportExporting: "রিপোর্ট তৈরি হচ্ছে...",
+      reportFormulaHeading: "সূত্র",
+      reportGeneratedOn: "তৈরির তারিখ",
+      reportInputsHeading: "ইনপুট",
+      reportMoreRows: (shown, total) => `${total}টি সারির মধ্যে ${shown}টি দেখানো হচ্ছে`,
+      reportResultsHeading: "ফলাফল",
+      reportTableHeading: "সময়সূচি",
+      scenarioA: "দৃশ্যপট ক",
+      scenarioB: "দৃশ্যপট খ",
+      scenarioDiff: "পার্থক্য",
+      shareCopiedToast: "লিঙ্ক কপি হয়েছে!",
+      shareUnified: "শেয়ার",
+    };
+  }
+
   return {
     closeCompare: "Close Compare",
     compareDownloaded: "Comparison PNG downloaded",

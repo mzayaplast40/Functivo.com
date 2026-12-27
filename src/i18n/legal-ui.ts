@@ -32,7 +32,7 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
         sections: [
           {
             heading: "عن Functivo",
-            body: "تجمع منصة Functivo مئات الحاسبات المتخصصة والألغاز المنطقية وألعاب الرياضيات التفاعلية في واجهة واحدة سريعة وخاصة تدعم 14 لغة.",
+            body: "تجمع منصة Functivo مئات الحاسبات المتخصصة والألغاز المنطقية وألعاب الرياضيات التفاعلية في واجهة واحدة سريعة وخاصة تدعم 15 لغة.",
           },
           {
             heading: "الخصوصية والأداء",
@@ -87,7 +87,7 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
         sections: [
           {
             heading: "Chi è Functivo",
-            body: "Functivo riunisce centinaia di calcolatrici di precisione, enigmi logici classici e giochi matematici interattivi in un unico spazio veloce e privato disponibile in 14 lingue.",
+            body: "Functivo riunisce centinaia di calcolatrici di precisione, enigmi logici classici e giochi matematici interattivi in un unico spazio veloce e privato disponibile in 15 lingue.",
           },
           {
             heading: "Architettura orientata alla privacy",
@@ -136,12 +136,67 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
     };
   }
 
+  if (locale === "bn") {
+    return {
+      about: {
+        sections: [
+          {
+            heading: "Functivo সম্পর্কে",
+            body: "Functivo শত শত নির্ভুল ক্যালকুলেটর, ক্লাসিক যুক্তির ধাঁধা এবং ইন্টারঅ্যাক্টিভ গণিত গেমসকে ১৫টি ভাষায় একটি দ্রুত ও ব্যক্তিগত প্ল্যাটফর্মে একত্রিত করেছে।",
+          },
+          {
+            heading: "গোপনীয়তা-প্রধান স্থাপত্য",
+            body: "সকল সূত্র, সংরক্ষিত তুলনা, প্রিয় তালিকা এবং গেমস কোনো ব্যক্তিগত তথ্য বাইরের সার্ভারে না পাঠিয়ে সরাসরি আপনার ব্রাউজারে চলে।",
+          },
+        ],
+        contactEmailLabel: "যোগাযোগ",
+        contactEmail: "hello@functivo.app",
+      },
+      privacy: {
+        sections: [
+          {
+            heading: "ব্রাউজারে স্থানীয় প্রক্রিয়াকরণ",
+            body: "Functivo ব্যবহারের জন্য কোনো অ্যাকাউন্টের প্রয়োজন নেই। আপনার থিম, পছন্দের মুদ্রা, সংরক্ষিত স্ন্যাপশট, প্রিয় তালিকা ও গেমের অগ্রগতি কেবল আপনার ব্রাউজারে সংরক্ষিত থাকে।",
+          },
+          {
+            heading: "বিনিময় হার অনুসন্ধান",
+            body: "মুদ্রা ক্যালকুলেটরগুলো কোনো ব্যক্তিগত শনাক্তযোগ্য তথ্য না পাঠিয়েই সর্বজনীন রেফারেন্স বিনিময় হার সংগ্রহ করতে পারে।",
+          },
+        ],
+        storageLabel: "Functivo ব্যবহৃত localStorage কী-সমূহ",
+        storageKeys: [
+          "fx-theme",
+          "fx-preferred-currency",
+          "fx-saved-snapshots",
+          "fx-favorites",
+          "fx-puzzle-progress",
+        ],
+        adsOptOutLabel: "Google বিজ্ঞাপন সেটিংস",
+        adsPolicyLabel: "Google বিজ্ঞাপন নীতি",
+        lastUpdatedLabel: "সর্বশেষ হালনাগাদ: ২০২৬",
+      },
+      terms: {
+        sections: [
+          {
+            heading: "কেবল তথ্যমূলক ব্যবহারের জন্য",
+            body: "সকল ক্যালকুলেটর ফলাফল কেবল তথ্যমূলক ও শিক্ষামূলক উদ্দেশ্যে প্রদান করা হয় এবং এটি আর্থিক, চিকিৎসা, কর বা আইনি পরামর্শ নয়।",
+          },
+          {
+            heading: "নির্ভুলতা ও যাচাইকরণ",
+            body: "সূত্রগুলো স্বীকৃত মানদণ্ড অনুসরণ করে তৈরি হলেও গুরুত্বপূর্ণ সিদ্ধান্ত নেওয়ার আগে সর্বদা যোগ্য বিশেষজ্ঞের সাথে সংখ্যাগুলো যাচাই করে নিন।",
+          },
+        ],
+        lastUpdatedLabel: "সর্বশেষ হালনাগাদ: ২০২৬",
+      },
+    };
+  }
+
   return {
     about: {
       sections: [
         {
           heading: "About Functivo",
-          body: "Functivo brings together hundreds of precision calculators, classic logic puzzles, and interactive math games in one fast, private workspace across 14 languages.",
+          body: "Functivo brings together hundreds of precision calculators, classic logic puzzles, and interactive math games in one fast, private workspace across 15 languages.",
         },
         {
           heading: "Privacy-First Architecture",

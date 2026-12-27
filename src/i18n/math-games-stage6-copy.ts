@@ -1,4 +1,5 @@
 import { IT_STAGE6_UI } from "@/i18n/it-math-games-ui";
+import { BN_STAGE6_UI } from "@/i18n/bn-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -58,6 +59,7 @@ export const MATH_GAMES_STAGE6_UI: Partial<Record<LocaleCode, MathGameStage6Ui>>
   ar: MathGameStage6Ui;
 } = {
   it: IT_STAGE6_UI,
+  bn: BN_STAGE6_UI,
   en: EN_UI,
   ar: AR_UI,
 };

@@ -78,9 +78,9 @@ export function SharePrintActions({
   };
 
   const padClass = size === "sm" ? "px-2.5 py-1 text-[11px]" : "px-3 py-1.5 text-xs";
-  const defaultShare = locale === "ar" ? "مشاركة" : locale === "it" ? "Condividi" : "Share";
-  const copiedText = locale === "ar" ? "تم النسخ ✓" : locale === "it" ? "Copiato ✓" : "Copied ✓";
-  const printText = locale === "ar" ? "طباعة" : locale === "it" ? "Stampa" : "Print";
+  const defaultShare = locale === "ar" ? "مشاركة" : locale === "it" ? "Condividi" : locale === "bn" ? "শেয়ার" : "Share";
+  const copiedText = locale === "ar" ? "تم النسخ ✓" : locale === "it" ? "Copiato ✓" : locale === "bn" ? "কপি হয়েছে ✓" : "Copied ✓";
+  const printText = locale === "ar" ? "طباعة" : locale === "it" ? "Stampa" : locale === "bn" ? "প্রিন্ট" : "Print";
 
   return (
     <div className="fx-no-print inline-flex flex-wrap items-center gap-1.5">

@@ -86,6 +86,35 @@ export function getPhase3UiStrings(locale: LocaleCode): Phase3UiStrings {
     };
   }
 
+  if (locale === "bn") {
+    return {
+      methodologyHeading: "পদ্ধতি ও মানদণ্ড",
+      methodologyBadge: "নির্ভুল · ব্রাউজার-ভিত্তিক",
+      methodologyBasisTitle: "সূত্রের ভিত্তি",
+      methodologyNoteLabel: "যাচাইকরণ নোট",
+      methodologyRefsTitle: "মানদণ্ড ও তথ্যসূত্র",
+      methodologyClientSideNote: "দ্রুততা ও গোপনীয়তার জন্য সকল হিসাব আপনার ব্রাউজারে স্থানীয়ভাবে সম্পন্ন হয়।",
+      searchEmptyPrompt: "ক্যালকুলেটর, ধাঁধা এবং গেমস খুঁজতে টাইপ করা শুরু করুন।",
+      searchHistoryLabel: "সাম্প্রতিক অনুসন্ধান",
+      searchHistoryClear: "মুছে ফেলুন",
+      searchNoResults: "কোনো মিল পাওয়া যায়নি।",
+      embedModalTitle: "ক্যালকুলেটর এম্বেড করুন",
+      embedModalSubtitle: "থিম, রঙ এবং উচ্চতা কাস্টমাইজ করে iframe কোডটি কপি করুন।",
+      embedClose: "বন্ধ করুন",
+      embedThemeLabel: "থিম",
+      embedThemeAuto: "স্বয়ংক্রিয়",
+      embedThemeLight: "হালকা",
+      embedThemeDark: "গাঢ়",
+      embedAccentLabel: "প্রধান রঙ",
+      embedHeightLabel: "উচ্চতা",
+      embedShowDescLabel: "বিবরণ দেখান",
+      embedCodeLabel: "এম্বেড কোড",
+      embedCopyBtn: "কোড কপি করুন",
+      embedCopiedToast: "এম্বেড কোড কপি হয়েছে!",
+      embedPreviewLabel: "তাৎক্ষণিক প্রিভিউ",
+    };
+  }
+
   return {
     methodologyHeading: "Methodology & Standards",
     methodologyBadge: "Deterministic · Client-Side",

@@ -9,6 +9,16 @@ const IT_CALCS_ALL: Record<string, [name: string, description: string]> = {
   ...IT_CALCS_B,
   ...IT_CALCS_C,
 };
+import { BN_CALCS_A } from "@/i18n/bn-calcs-a";
+import { BN_CALCS_B } from "@/i18n/bn-calcs-b";
+import { BN_CALCS_C } from "@/i18n/bn-calcs-c";
+import { translateCalcLabelToBengali } from "@/i18n/bn-calc-labels";
+
+const BN_CALCS_ALL: Record<string, [name: string, description: string]> = {
+  ...BN_CALCS_A,
+  ...BN_CALCS_B,
+  ...BN_CALCS_C,
+};
 import {
   TECH_BREAKDOWN_LABELS_AR,
   TECH_CALC_DESCRIPTIONS,
@@ -1586,6 +1596,7 @@ const THEME_LABELS: Record<LocaleCode, { light: string; dark: string }> = {
   ja: { light: "ライトモード", dark: "ダークモード" },
   ko: { light: "라이트 모드", dark: "다크 모드" },
   it: { light: "Modalità chiara", dark: "Modalità scura" },
+  bn: { light: "হালকা মোড", dark: "গাঢ় মোড" },
 };
 
 export function getLocalizedCalcName(
@@ -1595,6 +1606,7 @@ export function getLocalizedCalcName(
   nameAr?: string
 ): string {
   if (locale === "it" && IT_CALCS_ALL[slug]?.[0]) return IT_CALCS_ALL[slug][0];
+  if (locale === "bn" && BN_CALCS_ALL[slug]?.[0]) return BN_CALCS_ALL[slug][0];
   if (CALC_NAMES[slug]?.[locale]) return CALC_NAMES[slug][locale];
   if (TECH_CALC_NAMES[slug]?.[locale]) return TECH_CALC_NAMES[slug][locale];
   if (EDU_CALC_NAMES[slug]?.[locale]) return EDU_CALC_NAMES[slug][locale];
@@ -1658,6 +1670,7 @@ export function getLocalizedCalcDescription(
   descriptionAr?: string
 ): string {
   if (locale === "it" && IT_CALCS_ALL[slug]?.[1]) return IT_CALCS_ALL[slug][1];
+  if (locale === "bn" && BN_CALCS_ALL[slug]?.[1]) return BN_CALCS_ALL[slug][1];
   if (CALC_DESCRIPTIONS[slug]?.[locale]) return CALC_DESCRIPTIONS[slug][locale];
   if (TECH_CALC_DESCRIPTIONS[slug]?.[locale]) return TECH_CALC_DESCRIPTIONS[slug][locale];
   if (EDU_CALC_DESCRIPTIONS[slug]?.[locale]) return EDU_CALC_DESCRIPTIONS[slug][locale];
@@ -1723,6 +1736,9 @@ export function getLocalizedFieldLabel(
   if (locale === "it") {
     return translateCalcLabelToItalian(fallback);
   }
+  if (locale === "bn") {
+    return translateCalcLabelToBengali(fallback);
+  }
   if (locale === "ar") {
     return labelAr || FIELD_LABELS_AR[fieldKey] || fallback;
   }
@@ -1781,6 +1797,9 @@ export function getLocalizedMetricLabel(label: string, locale: LocaleCode): stri
   if (locale === "it") {
     return translateCalcLabelToItalian(label);
   }
+  if (locale === "bn") {
+    return translateCalcLabelToBengali(label);
+  }
   if (locale === "ar") {
     const direct =
       METRIC_LABELS_AR[label] ||
@@ -1835,6 +1854,9 @@ export function getLocalizedOptionLabel(
   if (locale === "it") {
     return translateCalcLabelToItalian(label);
   }
+  if (locale === "bn") {
+    return translateCalcLabelToBengali(label);
+  }
   if (locale === "ar") {
     return labelAr || OPTION_LABELS_AR[label] || OPTIONS_CORE_ALL[label]?.ar || HEALTH_STAGE13_OPTIONS_AR[label] || label;
   }
@@ -1847,6 +1869,9 @@ export function getLocalizedOptionLabel(
 export function getLocalizedScheduleHeader(header: string, locale: LocaleCode): string {
   if (locale === "it") {
     return translateCalcLabelToItalian(header);
+  }
+  if (locale === "bn") {
+    return translateCalcLabelToBengali(header);
   }
   if (locale === "ar") {
     return (
@@ -1954,6 +1979,9 @@ export function getLocalizedScheduleHeader(header: string, locale: LocaleCode): 
 export function getLocalizedBreakdownLabel(label: string, locale: LocaleCode): string {
   if (locale === "it") {
     return translateCalcLabelToItalian(label);
+  }
+  if (locale === "bn") {
+    return translateCalcLabelToBengali(label);
   }
   if (locale === "ar") {
     return (

@@ -1,4 +1,5 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
+import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameStage1Slug } from "@/i18n/math-games-stage1-copy";
 
@@ -32,6 +33,7 @@ const SECTION_LABELS: Record<LocaleCode, { c: string; h: string; e: string; f: s
   ja: { c: "算数のポイント", h: "あそび方", e: "例題", f: "よくある質問" },
   ko: { c: "수학 포인트", h: "게임 방법", e: "예시", f: "자주 묻는 질문" },
   it: { c: "Concetto matematico", h: "Come si gioca", e: "Esempi", f: "Domande frequenti" },
+  bn: { c: "গাণিতিক ধারণা", h: "খেলার নিয়ম", e: "উদাহরণ", f: "সাধারণ প্রশ্নাবলি" },
 };
 
 const RELATED_CALCS_MAP: Record<MathGameStage1Slug, string[]> = {
@@ -588,6 +590,10 @@ export function getMathGameGuide(
   if (locale === "it") {
     const it = getItalianMathGameGuide(slug, RELATED_CALCS_MAP[typedSlug], RELATED_GAMES_MAP[typedSlug]);
     if (it) return it;
+  }
+  if (locale === "bn") {
+    const bn = getBengaliMathGameGuide(slug, RELATED_CALCS_MAP[typedSlug], RELATED_GAMES_MAP[typedSlug]);
+    if (bn) return bn;
   }
   const core = GUIDES_BY_LOCALE[locale]?.[typedSlug] || GUIDES_BY_LOCALE.en[typedSlug];
   const labels = SECTION_LABELS[locale] || SECTION_LABELS.en;

@@ -28,7 +28,7 @@ const arabicFont = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: "Functivo — Precision Calculators, Logic Puzzles & Interactive Math Games",
   description:
-    "Fast, private, browser-based calculators for finance, health, science, currency, engineering, and more — paired with classic puzzles and interactive games in 14 languages.",
+    "Fast, private, browser-based calculators for finance, health, science, currency, engineering, and more — paired with classic puzzles and interactive games in 15 languages.",
   manifest: "/manifest.json",
   icons: {
     icon: "/icon.svg",
