@@ -129,6 +129,39 @@ export function buildCalcGuideContent(
     };
   }
 
+  if (locale === "id") {
+    return {
+      guideHeading: `Cara Menggunakan ${input.title}`,
+      guideBadge: input.categoryLabel,
+      aboutTitle: "Tentang Kalkulator Ini",
+      aboutBody: input.description,
+      stepsTitle: "Langkah-Langkah",
+      stepsIntro: "Ikuti langkah berikut untuk mendapatkan hasil akurat:",
+      stepsItems: [
+        `Masukkan nilai Anda pada kolom ${fieldsList || "input yang tersedia"}.`,
+        "Hasil, metrik, dan rincian visual diperbarui secara otomatis saat Anda mengetik.",
+        input.hasSchedule
+          ? "Periksa tabel jadwal terperinci di bawah atau ekspor ke format CSV."
+          : "Simpan cuplikan untuk membandingkan skenario atau salin tautan yang dapat dibagikan.",
+      ],
+      stepsClosing: "Setiap perhitungan dijalankan secara lokal di peramban Anda dengan privasi penuh.",
+      resultsTitle: "Memahami Hasil",
+      resultsBody: `Kalkulator ini menerapkan rumus ${input.formula} untuk mengubah data input menjadi angka yang jelas dan mudah dibandingkan.`,
+      formulaLabel: "Rumus",
+      faqHeading: "Pertanyaan yang Sering Diajukan",
+      faqs: [
+        {
+          q: `Bagaimana cara kerja ${input.title}?`,
+          a: `Alat ini mengevaluasi rumus ${input.formula} secara deterministik dan langsung berdasarkan input yang Anda berikan.`,
+        },
+        {
+          q: "Apakah data saya tetap privat?",
+          a: "Ya. Semua perhitungan dan perbandingan tersimpan dijalankan secara lokal di peramban Anda.",
+        },
+      ],
+    };
+  }
+
   return {
     guideHeading: `How to Use ${input.title}`,
     guideBadge: input.categoryLabel,

@@ -7,6 +7,7 @@ import { CalculatorWorkspace } from "@/components/CalculatorWorkspace";
 import { getCalculatorBySlug } from "@/lib/calculators";
 import { getLocalizedCalcName } from "@/i18n/calculator-copy";
 import { translateCalcLabelToBengali } from "@/i18n/bn-calc-labels";
+import { translateCalcLabelToIndonesian } from "@/i18n/id-calc-labels";
 import { LOCALES, resolveLocale, TRANSLATIONS } from "@/i18n/translations";
 import { buildPageMetadata, safeJsonLd } from "@/lib/seo";
 
@@ -25,13 +26,17 @@ export async function generateMetadata({
       ? ex.titleAr
       : locale === "bn"
         ? translateCalcLabelToBengali(ex.title)
-        : ex.title;
+        : locale === "id"
+          ? translateCalcLabelToIndonesian(ex.title)
+          : ex.title;
   const exSummary =
     locale === "ar" && ex.summaryAr
       ? ex.summaryAr
       : locale === "bn"
         ? translateCalcLabelToBengali(ex.summary)
-        : ex.summary;
+        : locale === "id"
+          ? translateCalcLabelToIndonesian(ex.summary)
+          : ex.summary;
 
   return buildPageMetadata({
     title: `${exTitle} — ${getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr)}`,
@@ -59,13 +64,17 @@ export default function WorkedExamplePage({
       ? ex.titleAr
       : locale === "bn"
         ? translateCalcLabelToBengali(ex.title)
-        : ex.title;
+        : locale === "id"
+          ? translateCalcLabelToIndonesian(ex.title)
+          : ex.title;
   const exSummary =
     locale === "ar" && ex.summaryAr
       ? ex.summaryAr
       : locale === "bn"
         ? translateCalcLabelToBengali(ex.summary)
-        : ex.summary;
+        : locale === "id"
+          ? translateCalcLabelToIndonesian(ex.summary)
+          : ex.summary;
 
   const jsonLd = {
     "@context": "https://schema.org",

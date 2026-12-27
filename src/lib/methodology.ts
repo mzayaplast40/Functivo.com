@@ -3,6 +3,7 @@ import type { LocaleCode } from "@/i18n/translations";
 import { METHODOLOGY_KO_BY_CATEGORY } from "@/i18n/methodology-ko";
 import { METHODOLOGY_IT_BY_CATEGORY } from "@/i18n/methodology-it";
 import { METHODOLOGY_BN_BY_CATEGORY } from "@/i18n/methodology-bn";
+import { METHODOLOGY_ID_BY_CATEGORY } from "@/i18n/methodology-id";
 
 export interface MethodologyReference {
   source: string;
@@ -67,6 +68,23 @@ const DEFAULT_REFS_BN: Record<CategoryId, MethodologyReference[]> = {
   trending: [{ source: "মানক সূত্রাবলি", standard: "যাচাইকৃত ব্রাউজার-ভিত্তিক গাণিতিক মডেল" }],
 };
 
+const DEFAULT_REFS_ID: Record<CategoryId, MethodologyReference[]> = {
+  finance: [{ source: "CFA Institute", standard: "Standar Nilai Waktu Uang & Amortisasi" }],
+  currency: [{ source: "ISO 4217", standard: "Kode Mata Uang Internasional & Kurs Referensi ECB" }],
+  ecommerce: [{ source: "GAAP / KPI Ritel", standard: "Rumus Margin, Markup, ROAS & Titik Impas" }],
+  publishing: [{ source: "BISG / KDP", standard: "Spesifikasi Punggung Buku, Bleed & Royalti Cetak" }],
+  health: [{ source: "WHO / NIH", standard: "Persamaan Klinis & Nutrisi Berbasis Bukti" }],
+  construction: [{ source: "SI / Imperial", standard: "Estimasi Luas, Volume & Limbah Material" }],
+  energy: [{ source: "IEA / EIA", standard: "Konsumsi Daya, Keluaran Surya & Efisiensi" }],
+  tech: [{ source: "IEEE / IEC", standard: "Satuan Biner/Desimal & Standar Jaringan" }],
+  scientific: [{ source: "NIST / SI", standard: "Konstanta Matematika & Fisika Standar" }],
+  education: [{ source: "Standar Akademik", standard: "Perhitungan IPK Berbobot & Skala Nilai" }],
+  practical: [{ source: "Matematika Harian", standard: "Persentase, Rasio & Konversi Satuan" }],
+  datetime: [{ source: "ISO 8601", standard: "Kalender Gregorian & Selisih Waktu" }],
+  travel: [{ source: "IATA / Lingkaran Besar", standard: "Jarak, Bahan Bakar, Kecepatan & Anggaran Perjalanan" }],
+  trending: [{ source: "Rumus Standar", standard: "Model Matematika Terverifikasi Sisi Klien" }],
+};
+
 export function getCalcMethodology(
   _slug: string,
   category: CategoryId,
@@ -96,6 +114,15 @@ export function getCalcMethodology(
       basis: bn.basis,
       verificationNote: bn.verificationNote,
       references: DEFAULT_REFS_BN[category] || DEFAULT_REFS_BN.practical,
+    };
+  }
+
+  if (locale === "id" && METHODOLOGY_ID_BY_CATEGORY[category]) {
+    const idMeta = METHODOLOGY_ID_BY_CATEGORY[category];
+    return {
+      basis: idMeta.basis,
+      verificationNote: idMeta.verificationNote,
+      references: DEFAULT_REFS_ID[category] || DEFAULT_REFS_ID.practical,
     };
   }
 

@@ -30,6 +30,7 @@ export const WORLD_LANGUAGE_CURRENCIES: WorldLanguageCurrency[] = [
   { id: "ko-KR", languageNative: "한국어", languageEn: "Korean", countryEn: "South Korea", currencyCode: "KRW", currencyName: "South Korean Won", siteLocaleCode: "ko", isPrimarySiteLocale: true },
   { id: "it-IT", languageNative: "Italiano", languageEn: "Italian", countryEn: "Italy", currencyCode: "EUR", currencyName: "Euro", siteLocaleCode: "it", isPrimarySiteLocale: true },
   { id: "bn-BD", languageNative: "বাংলা", languageEn: "Bengali", countryEn: "Bangladesh", currencyCode: "BDT", currencyName: "Bangladeshi Taka", siteLocaleCode: "bn", isPrimarySiteLocale: true },
+  { id: "id-ID", languageNative: "Bahasa Indonesia", languageEn: "Indonesian", countryEn: "Indonesia", currencyCode: "IDR", currencyName: "Indonesian Rupiah", siteLocaleCode: "id", isPrimarySiteLocale: true },
   { id: "en-GB", languageNative: "English (UK)", languageEn: "English", countryEn: "United Kingdom", currencyCode: "GBP", currencyName: "British Pound" },
   { id: "en-CA", languageNative: "English (CA)", languageEn: "English", countryEn: "Canada", currencyCode: "CAD", currencyName: "Canadian Dollar" },
   { id: "en-AU", languageNative: "English (AU)", languageEn: "English", countryEn: "Australia", currencyCode: "AUD", currencyName: "Australian Dollar" },

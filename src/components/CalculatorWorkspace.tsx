@@ -14,6 +14,7 @@ import {
   getLocalizedScheduleHeader,
 } from "@/i18n/calculator-copy";
 import { translateCalcLabelToBengali } from "@/i18n/bn-calc-labels";
+import { translateCalcLabelToIndonesian } from "@/i18n/id-calc-labels";
 import { LOCALES, type LocaleCode, type UIDictionary } from "@/i18n/translations";
 import { FX_CURRENCY_EVENT, FX_CURRENCY_STORAGE_KEY } from "@/i18n/world-currencies";
 import { CalculatorIcon } from "@/components/CalculatorIcon";
@@ -1063,7 +1064,9 @@ export function CalculatorWorkspace({
                     ? ex.titleAr
                     : locale === "bn"
                       ? translateCalcLabelToBengali(ex.title)
-                      : ex.title}
+                      : locale === "id"
+                        ? translateCalcLabelToIndonesian(ex.title)
+                        : ex.title}
                 </Link>
               ))}
             </div>

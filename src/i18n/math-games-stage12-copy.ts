@@ -1,5 +1,6 @@
 import { IT_STAGE12_UI } from "@/i18n/it-math-games-ui";
 import { BN_STAGE12_UI } from "@/i18n/bn-math-games-ui";
+import { ID_STAGE12_UI } from "@/i18n/id-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -148,6 +149,7 @@ export interface MathGamesStage12Ui {
 export const MATH_GAMES_STAGE12_UI: Partial<Record<LocaleCode, MathGamesStage12Ui>> & { en: MathGamesStage12Ui } = {
   it: IT_STAGE12_UI,
   bn: BN_STAGE12_UI,
+  id: ID_STAGE12_UI,
   en: {
     stage12BannerTitle: "Interactive Math Games — Complete Collection (60 Math Games Live!)",
     stage12BannerSub: "Stage 12 Finale: Bar Graphs & Line Plots, Mean/Median/Mode Lab, Probability Spinner & Dice, Permutations & Combinations Vault, and Unit Circle & Trigonometry.",

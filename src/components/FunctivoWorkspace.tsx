@@ -196,9 +196,11 @@ export function FunctivoWorkspace({
                       ? "Cerca calcolatrici, enigmi, giochi o scrivi 15% * 240..."
                       : locale === "bn"
                         ? "ক্যালকুলেটর, ধাঁধা, গেম খুঁজুন বা লিখুন 15% * 240..."
-                        : "Search calculators, puzzles, games, or type 15% * 240..."
+                        : locale === "id"
+                          ? "Cari kalkulator, teka-teki, permainan, atau ketik 15% * 240..."
+                          : "Search calculators, puzzles, games, or type 15% * 240..."
                 }
-                clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : "Clear"}
+                clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
               />
               {instantMath && (
                 <div className="mt-3 flex items-center justify-between rounded-xl border border-amber-500/40 bg-amber-50/90 px-4 py-2.5 text-sm dark:border-amber-400/40 dark:bg-amber-500/10">
@@ -259,9 +261,11 @@ export function FunctivoWorkspace({
                           ? "Filtra calcolatrici..."
                           : locale === "bn"
                             ? "ক্যালকুলেটর ফিল্টার করুন..."
-                            : "Filter calculators..."
+                            : locale === "id"
+                              ? "Saring kalkulator..."
+                              : "Filter calculators..."
                     }
-                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : "Clear"}
+                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
                   />
                 </div>
               )}
@@ -364,9 +368,11 @@ export function FunctivoWorkspace({
                           ? "Cerca giochi..."
                           : locale === "bn"
                             ? "গেমস খুঁজুন..."
-                            : "Search games..."
+                            : locale === "id"
+                              ? "Cari permainan..."
+                              : "Search games..."
                     }
-                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : "Clear"}
+                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
                   />
                 </div>
               )}
@@ -439,9 +445,11 @@ export function FunctivoWorkspace({
                           ? "Cerca enigmi..."
                           : locale === "bn"
                             ? "ধাঁধা খুঁজুন..."
-                            : "Search puzzles..."
+                            : locale === "id"
+                              ? "Cari teka-teki..."
+                              : "Search puzzles..."
                     }
-                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : "Clear"}
+                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
                   />
                 </div>
               )}
@@ -508,7 +516,7 @@ export function FunctivoWorkspace({
                   onClick={handleClearSnapshots}
                   className="rounded-lg border border-rose-300 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/40"
                 >
-                  {isRtl ? "مسح الكل" : locale === "it" ? "Cancella tutto" : locale === "bn" ? "সব মুছে ফেলুন" : "Clear All"}
+                  {isRtl ? "مسح الكل" : locale === "it" ? "Cancella tutto" : locale === "bn" ? "সব মুছে ফেলুন" : locale === "id" ? "Hapus Semua" : "Clear All"}
                 </button>
               )}
             </div>

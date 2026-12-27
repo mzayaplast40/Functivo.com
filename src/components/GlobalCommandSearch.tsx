@@ -42,7 +42,7 @@ function readHistory(): HistoryEntry[] {
   }
 }
 
-export function GlobalCommandSearch() {
+export function GlobalCommandSearch({ initialOpen = false }: { initialOpen?: boolean }) {
   const pathname = usePathname();
   const locale = useMemo(() => detectLocale(pathname), [pathname]);
   const dict = TRANSLATIONS[locale];
@@ -50,7 +50,7 @@ export function GlobalCommandSearch() {
   const productivityUi = useMemo(() => getProductivityUiStrings(locale), [locale]);
   const p3 = useMemo(() => getPhase3UiStrings(locale), [locale]);
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [query, setQuery] = useState("");
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [copiedInstant, setCopiedInstant] = useState(false);

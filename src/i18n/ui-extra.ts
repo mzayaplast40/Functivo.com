@@ -186,14 +186,53 @@ const BN_DAILY: DailyUiCopy = {
   ],
 };
 
-function fillLocales<T>(en: T, ar: T, it: T, bn: T): Record<LocaleCode, T> {
+const ID_FAV: FavoriteUiCopy = { add: "Tambah ke Favorit", added: "Di Favorit" };
+
+const ID_GLOBE: GlobeUiCopy = {
+  selectorLabel: "Bahasa & mata uang",
+  dialogLabel: "Pilih bahasa dan mata uang",
+  heading: "Bahasa & Mata Uang",
+  reset: "Atur ulang mata uang",
+  placeholder: "Cari bahasa, negara, atau mata uang...",
+  empty: "Tidak ada bahasa atau mata uang yang cocok.",
+  primaryHeading: "Bahasa Situs",
+  worldHeading: "Mata Uang Tambahan",
+};
+
+const ID_DAILY: DailyUiCopy = {
+  title: "Tantangan Harian",
+  defaultPlayer: "Pemain 1",
+  points: "Poin",
+  streak: "Beruntun",
+  daySuffix: "h",
+  enterResult: "Masukkan hasil",
+  submitLabel: (left) => `Kirim (${left} tersisa)`,
+  solvedPrefix: (explanation) => `Terpecahkan! ${explanation}`,
+  lostPrefix: (explanation) => `Coba lagi besok! ${explanation}`,
+  player: "Pemain",
+  addPlayer: "Tambah pemain",
+  questionOfDay: "Teka-teki Hari Ini",
+  hideAnswer: "Sembunyikan Jawaban",
+  revealAnswer: "Tampilkan Jawaban",
+  leaderboard: "Papan Peringkat",
+  ptsUnit: "poin",
+  pctPrompt: (pct, base) => `Berapa ${pct}% dari ${base}?`,
+  riddles: [
+    { q: "Punya jarum tapi tidak bisa menjahit atau bertepuk tangan. Benda apakah itu?", a: "Jam." },
+    { q: "Angka satu digit mana yang selalu menghasilkan nol jika dikalikan angka apa pun?", a: "Nol (0)." },
+    { q: "Tiga bilangan bulat berurutan mana yang jumlahnya sama dengan 6?", a: "1, 2, dan 3." },
+  ],
+};
+
+function fillLocales<T>(en: T, ar: T, it: T, bn: T, id: T): Record<LocaleCode, T> {
   const out = {} as Record<LocaleCode, T>;
   for (const code of LOCALE_CODES) {
-    out[code] = code === "ar" ? ar : code === "it" ? it : code === "bn" ? bn : en;
+    out[code] =
+      code === "ar" ? ar : code === "it" ? it : code === "bn" ? bn : code === "id" ? id : en;
   }
   return out;
 }
 
-export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV, BN_FAV);
-export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE, BN_GLOBE);
-export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY, BN_DAILY);
+export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV, BN_FAV, ID_FAV);
+export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE, BN_GLOBE, ID_GLOBE);
+export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY, BN_DAILY, ID_DAILY);

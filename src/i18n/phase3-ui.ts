@@ -115,6 +115,35 @@ export function getPhase3UiStrings(locale: LocaleCode): Phase3UiStrings {
     };
   }
 
+  if (locale === "id") {
+    return {
+      methodologyHeading: "Metodologi & Standar",
+      methodologyBadge: "Deterministik · Sisi Klien",
+      methodologyBasisTitle: "Dasar Rumus",
+      methodologyNoteLabel: "Catatan Verifikasi",
+      methodologyRefsTitle: "Standar & Referensi",
+      methodologyClientSideNote: "Semua perhitungan dijalankan secara lokal di peramban Anda untuk kecepatan dan privasi.",
+      searchEmptyPrompt: "Mulai mengetik untuk mencari kalkulator, teka-teki, dan permainan.",
+      searchHistoryLabel: "Pencarian Terbaru",
+      searchHistoryClear: "Hapus",
+      searchNoResults: "Tidak ada hasil yang cocok.",
+      embedModalTitle: "Sematkan Kalkulator",
+      embedModalSubtitle: "Sesuaikan tema, warna aksen, dan tinggi, lalu salin cuplikan iframe.",
+      embedClose: "Tutup",
+      embedThemeLabel: "Tema",
+      embedThemeAuto: "Otomatis",
+      embedThemeLight: "Terang",
+      embedThemeDark: "Gelap",
+      embedAccentLabel: "Warna Aksen",
+      embedHeightLabel: "Tinggi",
+      embedShowDescLabel: "Tampilkan deskripsi",
+      embedCodeLabel: "Kode Semat",
+      embedCopyBtn: "Salin Kode",
+      embedCopiedToast: "Kode semat disalin!",
+      embedPreviewLabel: "Pratinjau Langsung",
+    };
+  }
+
   return {
     methodologyHeading: "Methodology & Standards",
     methodologyBadge: "Deterministic · Client-Side",

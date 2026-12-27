@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { AdSenseScript } from "@/components/AdSenseScript";
 import { PwaRuntime } from "@/components/PwaRuntime";
-import { GlobalCommandSearch } from "@/components/GlobalCommandSearch";
+import { GlobalCommandSearchLoader } from "@/components/GlobalCommandSearchLoader";
 import { FloatingQuickCalculator } from "@/components/FloatingQuickCalculator";
 import "./globals.css";
 
@@ -28,7 +28,7 @@ const arabicFont = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: "Functivo — Precision Calculators, Logic Puzzles & Interactive Math Games",
   description:
-    "Fast, private, browser-based calculators for finance, health, science, currency, engineering, and more — paired with classic puzzles and interactive games in 15 languages.",
+    "Fast, private, browser-based calculators for finance, health, science, currency, engineering, and more — paired with classic puzzles and interactive games in 16 languages.",
   manifest: "/manifest.json",
   icons: {
     icon: "/icon.svg",
@@ -61,7 +61,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased dark:bg-[#08111a] dark:text-slate-100">
         {children}
-        <GlobalCommandSearch />
+        <GlobalCommandSearchLoader />
         <FloatingQuickCalculator />
         <PwaRuntime />
         <AdSenseScript />

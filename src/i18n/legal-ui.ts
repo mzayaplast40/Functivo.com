@@ -32,7 +32,7 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
         sections: [
           {
             heading: "عن Functivo",
-            body: "تجمع منصة Functivo مئات الحاسبات المتخصصة والألغاز المنطقية وألعاب الرياضيات التفاعلية في واجهة واحدة سريعة وخاصة تدعم 15 لغة.",
+            body: "تجمع منصة Functivo مئات الحاسبات المتخصصة والألغاز المنطقية وألعاب الرياضيات التفاعلية في واجهة واحدة سريعة وخاصة تدعم 16 لغة.",
           },
           {
             heading: "الخصوصية والأداء",
@@ -87,7 +87,7 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
         sections: [
           {
             heading: "Chi è Functivo",
-            body: "Functivo riunisce centinaia di calcolatrici di precisione, enigmi logici classici e giochi matematici interattivi in un unico spazio veloce e privato disponibile in 15 lingue.",
+            body: "Functivo riunisce centinaia di calcolatrici di precisione, enigmi logici classici e giochi matematici interattivi in un unico spazio veloce e privato disponibile in 16 lingue.",
           },
           {
             heading: "Architettura orientata alla privacy",
@@ -142,7 +142,7 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
         sections: [
           {
             heading: "Functivo সম্পর্কে",
-            body: "Functivo শত শত নির্ভুল ক্যালকুলেটর, ক্লাসিক যুক্তির ধাঁধা এবং ইন্টারঅ্যাক্টিভ গণিত গেমসকে ১৫টি ভাষায় একটি দ্রুত ও ব্যক্তিগত প্ল্যাটফর্মে একত্রিত করেছে।",
+            body: "Functivo শত শত নির্ভুল ক্যালকুলেটর, ক্লাসিক যুক্তির ধাঁধা এবং ইন্টারঅ্যাক্টিভ গণিত গেমসকে ১৬টি ভাষায় একটি দ্রুত ও ব্যক্তিগত প্ল্যাটফর্মে একত্রিত করেছে।",
           },
           {
             heading: "গোপনীয়তা-প্রধান স্থাপত্য",
@@ -191,12 +191,67 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
     };
   }
 
+  if (locale === "id") {
+    return {
+      about: {
+        sections: [
+          {
+            heading: "Tentang Functivo",
+            body: "Functivo menghadirkan ratusan kalkulator presisi, teka-teki logika klasik, dan permainan matematika interaktif dalam satu ruang kerja cepat dan privat yang tersedia dalam 16 bahasa.",
+          },
+          {
+            heading: "Arsitektur Mengutamakan Privasi",
+            body: "Semua rumus kalkulator, perbandingan tersimpan, daftar favorit, dan permainan dijalankan langsung di peramban Anda tanpa mengirim data pribadi ke server eksternal.",
+          },
+        ],
+        contactEmailLabel: "Kontak",
+        contactEmail: "hello@functivo.app",
+      },
+      privacy: {
+        sections: [
+          {
+            heading: "Pemrosesan Lokal di Peramban",
+            body: "Functivo tidak memerlukan akun. Tema, mata uang pilihan, cuplikan tersimpan, favorit, dan progres permainan disimpan secara lokal di peramban Anda.",
+          },
+          {
+            heading: "Pencarian Kurs Mata Uang",
+            body: "Kalkulator mata uang dapat mengambil kurs referensi publik tanpa mengirimkan informasi identitas pribadi.",
+          },
+        ],
+        storageLabel: "Kunci localStorage yang digunakan Functivo",
+        storageKeys: [
+          "fx-theme",
+          "fx-preferred-currency",
+          "fx-saved-snapshots",
+          "fx-favorites",
+          "fx-puzzle-progress",
+        ],
+        adsOptOutLabel: "Setelan Iklan Google",
+        adsPolicyLabel: "Kebijakan Iklan Google",
+        lastUpdatedLabel: "Terakhir diperbarui: 2026",
+      },
+      terms: {
+        sections: [
+          {
+            heading: "Hanya untuk Tujuan Informasi",
+            body: "Semua hasil kalkulator disediakan hanya untuk tujuan informasi dan edukasi serta bukan merupakan nasihat keuangan, medis, pajak, atau hukum.",
+          },
+          {
+            heading: "Akurasi & Verifikasi",
+            body: "Meskipun rumus mengikuti standar yang diakui, selalu verifikasi angka penting bersama tenaga profesional sebelum mengambil keputusan penting.",
+          },
+        ],
+        lastUpdatedLabel: "Terakhir diperbarui: 2026",
+      },
+    };
+  }
+
   return {
     about: {
       sections: [
         {
           heading: "About Functivo",
-          body: "Functivo brings together hundreds of precision calculators, classic logic puzzles, and interactive math games in one fast, private workspace across 15 languages.",
+          body: "Functivo brings together hundreds of precision calculators, classic logic puzzles, and interactive math games in one fast, private workspace across 16 languages.",
         },
         {
           heading: "Privacy-First Architecture",

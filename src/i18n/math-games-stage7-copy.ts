@@ -1,5 +1,6 @@
 import { IT_STAGE7_UI } from "@/i18n/it-math-games-ui";
 import { BN_STAGE7_UI } from "@/i18n/bn-math-games-ui";
+import { ID_STAGE7_UI } from "@/i18n/id-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -175,6 +176,7 @@ export interface MathGamesStage7Ui {
 export const MATH_GAMES_STAGE7_UI: Partial<Record<LocaleCode, MathGamesStage7Ui>> & { en: MathGamesStage7Ui } = {
   it: IT_STAGE7_UI,
   bn: BN_STAGE7_UI,
+  id: ID_STAGE7_UI,
   en: {
     stage7BannerTitle: "Interactive Math Games — Stages 1–7 (35 Playable Games)",
     stage7BannerSub: "New in Stage 7: 2D Shape Monsters, 3D Solids & Nets, Interactive Protractor, Symmetry Mirror & Triangle/Quadrilateral Sorter.",

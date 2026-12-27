@@ -20,6 +20,11 @@ export function getHomeUiStrings(locale: LocaleCode): HomeUiStrings {
       relatedToolsTitle: "সম্পর্কিত ক্যালকুলেটর",
     };
   }
+  if (locale === "id") {
+    return {
+      relatedToolsTitle: "Kalkulator Terkait",
+    };
+  }
   return {
     relatedToolsTitle: "Related Calculators",
   };

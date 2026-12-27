@@ -79,6 +79,26 @@ export function getPuzzleUiStrings(locale: LocaleCode): PuzzleUiStrings {
     };
   }
 
+  if (locale === "id") {
+    return {
+      difficulty: { easy: "Mudah", medium: "Sedang", hard: "Sulit" },
+      solvedBadge: "Terpecahkan ✓",
+      challengeMode: "Mode Tantangan",
+      modeStopwatch: "Stopwatch",
+      modeCountdown: "Hitung Mundur",
+      stopChallenge: "Berhenti",
+      restartTimer: "Ulangi Timer",
+      timesUp: "Waktu habis!",
+      solvedInLabel: "Selesai dalam",
+      bestTimeLabel: "Waktu terbaik",
+      newBestBadge: "Rekor baru!",
+      shareAchievement: "Bagikan Pencapaian",
+      achievementCopied: "Pesan pencapaian disalin!",
+      shareMessageWithTime: 'Saya berhasil memecahkan "{title}" di Functivo dalam {time}! {url}',
+      shareMessageNoTime: 'Saya berhasil memecahkan "{title}" di Functivo! {url}',
+    };
+  }
+
   return {
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
     solvedBadge: "Solved ✓",

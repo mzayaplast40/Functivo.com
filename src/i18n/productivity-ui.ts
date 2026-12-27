@@ -167,6 +167,48 @@ export function getProductivityUiStrings(locale: LocaleCode): ProductivityUiStri
     };
   }
 
+  if (locale === "id") {
+    return {
+      closeCompare: "Tutup Perbandingan",
+      compareDownloaded: "Gambar perbandingan PNG diunduh",
+      compareExportFailed: "Gagal mengekspor perbandingan",
+      compareExporting: "Mengekspor perbandingan...",
+      compareFooterTagline: "Dibuat secara lokal dengan Functivo",
+      compareScenario: "Bandingkan Skenario",
+      downloadComparePng: "Unduh Perbandingan PNG",
+      downloadReport: "Unduh Laporan PNG",
+      instantCalcCopied: "Disalin!",
+      instantCalcCopy: "Salin hasil",
+      instantCalcLabel: "Kalkulator Instan",
+      quickCalcClear: "Hapus",
+      quickCalcClose: "Tutup",
+      quickCalcCopied: "Disalin!",
+      quickCalcCopy: "Salin",
+      quickCalcDeg: "DEG",
+      quickCalcError: "Ekspresi tidak valid",
+      quickCalcHint: "Coba ketik 15% * 240, 2^10, atau sqrt(144)",
+      quickCalcHistory: "Terbaru",
+      quickCalcOpen: "Kalkulator Cepat",
+      quickCalcRad: "RAD",
+      quickCalcTitle: "Kalkulator Cepat",
+      reportBreakdownHeading: "Rincian",
+      reportDownloaded: "Laporan PNG diunduh",
+      reportExportFailed: "Gagal membuat laporan",
+      reportExporting: "Membuat laporan...",
+      reportFormulaHeading: "Rumus",
+      reportGeneratedOn: "Dibuat pada",
+      reportInputsHeading: "Input",
+      reportMoreRows: (shown, total) => `Menampilkan ${shown} dari ${total} baris`,
+      reportResultsHeading: "Hasil",
+      reportTableHeading: "Jadwal",
+      scenarioA: "Skenario A",
+      scenarioB: "Skenario B",
+      scenarioDiff: "Selisih",
+      shareCopiedToast: "Tautan disalin!",
+      shareUnified: "Bagikan",
+    };
+  }
+
   return {
     closeCompare: "Close Compare",
     compareDownloaded: "Comparison PNG downloaded",

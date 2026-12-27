@@ -3,8 +3,9 @@ import type { MathPuzzleMeta, PuzzleCategoryId } from "@/lib/puzzles-catalog";
 import { CLASSIC_PUZZLE_EXTRA } from "./puzzles-classic-extra";
 import { localizeItalianPuzzle } from "./it-puzzles";
 import { localizeBengaliPuzzle } from "./bn-puzzles";
+import { localizeIndonesianPuzzle } from "./id-puzzles";
 
-export type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn">;
+export type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
 
 const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" | "ar">, string>> = {
   classic: {
@@ -21,6 +22,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     ko: "클래식 퍼즐",
     it: "Logica classica",
     bn: "ক্লাসিক যুক্তি",
+    id: "Logika klasik",
   },
   finance: {
     es: "Puzzles financieros",
@@ -36,6 +38,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     ko: "금융·돈 퍼즐",
     it: "Enigmi finanziari",
     bn: "আর্থিক ধাঁধা",
+    id: "Teka-teki keuangan",
   },
   mental: {
     es: "Cálculo mental",
@@ -51,6 +54,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     ko: "암산 챌린지",
     it: "Calcolo mentale",
     bn: "মানসিক গণিত",
+    id: "Hitung cepat",
   },
   science: {
     es: "Lógica científica",
@@ -66,6 +70,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     ko: "과학 논리",
     it: "Logica scientifica",
     bn: "বৈজ্ঞানিক যুক্তি",
+    id: "Logika ilmiah",
   },
 };
 
@@ -770,6 +775,9 @@ export function localizeExtraPuzzle(
   }
   if (locale === "bn") {
     return localizeBengaliPuzzle(puzzle);
+  }
+  if (locale === "id") {
+    return localizeIndonesianPuzzle(puzzle);
   }
 
   // Classic 20 puzzles

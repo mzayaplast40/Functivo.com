@@ -16,6 +16,7 @@ export const LOCALE_CODES = [
   "ko",
   "it",
   "bn",
+  "id",
 ] as const;
 
 export type LocaleCode = (typeof LOCALE_CODES)[number];
@@ -44,6 +45,7 @@ export const LOCALES: Record<LocaleCode, LocaleMeta> = {
   ko: { label: "한국어", dir: "ltr", intlTag: "ko-KR", defaultCurrency: "KRW" },
   it: { label: "Italiano", dir: "ltr", intlTag: "it-IT", defaultCurrency: "EUR" },
   bn: { label: "বাংলা", dir: "ltr", intlTag: "bn-BD", defaultCurrency: "BDT" },
+  id: { label: "Bahasa Indonesia", dir: "ltr", intlTag: "id-ID", defaultCurrency: "IDR" },
 };
 
 export interface UIDictionary {
@@ -119,7 +121,7 @@ const EN_DICT: UIDictionary = {
   hero: {
     title: "Precision Calculators, Logic Puzzles & Interactive Math Games",
     subtitle:
-      "Fast, private, browser-based calculators for finance, health, science, currency, engineering, and more — paired with classic puzzles and interactive games in 15 languages.",
+      "Fast, private, browser-based calculators for finance, health, science, currency, engineering, and more — paired with classic puzzles and interactive games in 16 languages.",
   },
   categories: {
     all: "All Categories",
@@ -184,7 +186,7 @@ const EN_DICT: UIDictionary = {
       },
       {
         q: "Can I use Functivo in multiple languages and currencies?",
-        a: "Yes. Use the globe selector in the top bar to switch between 15 languages and world currencies at any time.",
+        a: "Yes. Use the globe selector in the top bar to switch between 16 languages and world currencies at any time.",
       },
       {
         q: "Is Functivo free to use?",
@@ -211,7 +213,7 @@ const AR_DICT: UIDictionary = {
   hero: {
     title: "حاسبات دقيقة، ألغاز منطقية، وألعاب رياضيات تفاعلية",
     subtitle:
-      "أدوات حساب سريعة وخاصة تعمل مباشرة في متصفحك للمال والصحة والعلوم والعملات والهندسة وغيرها — إلى جانب ألغاز كلاسيكية وألعاب تفاعلية بـ 15 لغة.",
+      "أدوات حساب سريعة وخاصة تعمل مباشرة في متصفحك للمال والصحة والعلوم والعملات والهندسة وغيرها — إلى جانب ألغاز كلاسيكية وألعاب تفاعلية بـ 16 لغة.",
   },
   categories: {
     all: "جميع الفئات",
@@ -276,7 +278,7 @@ const AR_DICT: UIDictionary = {
       },
       {
         q: "هل يمكنني تغيير اللغة والعملة؟",
-        a: "نعم. استخدم أيقونة الكرة الأرضية في الشريط العلوي للتبديل بين 15 لغة وعملات العالم في أي وقت.",
+        a: "نعم. استخدم أيقونة الكرة الأرضية في الشريط العلوي للتبديل بين 16 لغة وعملات العالم في أي وقت.",
       },
       {
         q: "هل المنصة مجانية؟",
@@ -393,7 +395,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
     hero: {
       title: "Calcolatrici di precisione, enigmi logici e giochi matematici interattivi",
       subtitle:
-        "Strumenti di calcolo rapidi e privati direttamente nel browser per finanza, salute, scienza, valute, ingegneria e molto altro — insieme a enigmi classici e giochi interattivi in 15 lingue.",
+        "Strumenti di calcolo rapidi e privati direttamente nel browser per finanza, salute, scienza, valute, ingegneria e molto altro — insieme a enigmi classici e giochi interattivi in 16 lingue.",
     },
     categories: {
       all: "Tutte le categorie",
@@ -462,7 +464,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
         },
         {
           q: "Posso usare Functivo in più lingue e valute?",
-          a: "Sì. Usa il selettore a globo nella barra in alto per passare in qualsiasi momento tra 15 lingue e valute mondiali.",
+          a: "Sì. Usa il selettore a globo nella barra in alto per passare in qualsiasi momento tra 16 lingue e valute mondiali.",
         },
         {
           q: "Functivo è gratuito?",
@@ -489,7 +491,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
     hero: {
       title: "নির্ভুল ক্যালকুলেটর, যুক্তির ধাঁধা ও ইন্টারঅ্যাক্টিভ গণিত গেমস",
       subtitle:
-        "অর্থনীতি, স্বাস্থ্য, বিজ্ঞান, মুদ্রা, প্রকৌশল এবং আরও অনেক কিছুর জন্য দ্রুত ও ব্যক্তিগত ব্রাউজার-ভিত্তিক ক্যালকুলেটর — সাথে ১৫টি ভাষায় ক্লাসিক ধাঁধা ও ইন্টারঅ্যাক্টিভ গেমস।",
+        "অর্থনীতি, স্বাস্থ্য, বিজ্ঞান, মুদ্রা, প্রকৌশল এবং আরও অনেক কিছুর জন্য দ্রুত ও ব্যক্তিগত ব্রাউজার-ভিত্তিক ক্যালকুলেটর — সাথে ১৬টি ভাষায় ক্লাসিক ধাঁধা ও ইন্টারঅ্যাক্টিভ গেমস।",
     },
     categories: {
       all: "সকল বিভাগ",
@@ -558,7 +560,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
         },
         {
           q: "আমি কি একাধিক ভাষা ও মুদ্রায় Functivo ব্যবহার করতে পারব?",
-          a: "হ্যাঁ। উপরের বারের ভাষা নির্বাচক বাটন ব্যবহার করে যেকোনো সময় ১৫টি ভাষা এবং বিশ্বের বিভিন্ন মুদ্রার মধ্যে পরিবর্তন করতে পারেন।",
+          a: "হ্যাঁ। উপরের বারের ভাষা নির্বাচক বাটন ব্যবহার করে যেকোনো সময় ১৬টি ভাষা এবং বিশ্বের বিভিন্ন মুদ্রার মধ্যে পরিবর্তন করতে পারেন।",
         },
         {
           q: "Functivo কি সম্পূর্ণ বিনামূল্যে?",
@@ -572,6 +574,102 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
       about: "আমাদের সম্পর্কে",
       privacy: "গোপনীয়তা",
       terms: "শর্তাবলি",
+    },
+  },
+  id: {
+    nav: {
+      calculators: "Kalkulator",
+      puzzles: "Teka-teki",
+      games: "Permainan",
+      saved: "Tersimpan",
+      searchButton: "Cari",
+    },
+    hero: {
+      title: "Kalkulator Presisi, Teka-teki Logika & Permainan Matematika Interaktif",
+      subtitle:
+        "Kalkulator cepat dan privat berbasis peramban untuk keuangan, kesehatan, sains, mata uang, teknik, dan lainnya — dilengkapi teka-teki klasik dan permainan interaktif dalam 16 bahasa.",
+    },
+    categories: {
+      all: "Semua Kategori",
+      finance: "Keuangan & Investasi",
+      ecommerce: "E-Commerce",
+      energy: "Energi & Listrik",
+      publishing: "Penerbitan & Cetak",
+      tech: "Teknologi & Pengembangan",
+      education: "Pendidikan",
+      practical: "Praktis",
+      currency: "Mata Uang",
+      travel: "Perjalanan",
+      scientific: "Ilmiah",
+      construction: "Konstruksi & Material",
+      health: "Kesehatan & Kebugaran",
+      datetime: "Tanggal & Waktu",
+      trending: "Populer",
+    },
+    workspace: {
+      inputs: "Input",
+      liveOutput: "Hasil Langsung",
+      formula: "Rumus",
+      breakdown: "Rincian Lengkap",
+      schedule: "Jadwal",
+      workedExamples: "Contoh Perhitungan",
+      reset: "Atur Ulang",
+      copyLink: "Salin Tautan",
+      copiedToast: "Tautan disalin ke papan klip",
+      saveSnapshot: "Simpan untuk Bandingkan",
+      savedToast: "Disimpan ke papan perbandingan",
+      compareTitle: "Perbandingan Tersimpan",
+      compareEmpty:
+        "Belum ada cuplikan tersimpan. Buka kalkulator apa saja lalu klik 'Simpan untuk Bandingkan' untuk membandingkan hasil secara berdampingan.",
+      exportCsv: "Ekspor CSV",
+      embedCode: "Sematkan",
+      openStandalone: "Buka Halaman Penuh",
+      disclaimer:
+        "Semua perhitungan diproses secara lokal di peramban Anda hanya untuk tujuan informasi dan bukan merupakan nasihat keuangan, medis, atau hukum.",
+    },
+    games: {
+      title: "Permainan Arkade & Matematika",
+      subtitle:
+        "Mainkan permainan logika, strategi, olahraga, dan matematika interaktif berbasis kurikulum langsung di peramban Anda.",
+      score: "Skor",
+      moves: "Langkah",
+      reset: "Ulangi",
+    },
+    puzzles: {
+      title: "Teka-teki Matematika & Logika",
+      subtitle:
+        "Uji diri Anda dengan teka-teki matematika klasik lengkap dengan petunjuk, pembahasan, dan tantangan berbatas waktu.",
+      yourAnswer: "Jawaban Anda",
+      check: "Periksa",
+      correct: "Benar!",
+      incorrect: "Belum tepat — coba lagi atau lihat petunjuk.",
+      showHint: "Tampilkan Petunjuk",
+      hideHint: "Sembunyikan Petunjuk",
+      showSolution: "Tampilkan Solusi",
+      hideSolution: "Sembunyikan Solusi",
+    },
+    faq: {
+      items: [
+        {
+          q: "Apakah perhitungan saya dikirim ke server?",
+          a: "Tidak. Semua rumus kalkulator, cuplikan tersimpan, daftar favorit, dan progres teka-teki disimpan di penyimpanan lokal peramban Anda.",
+        },
+        {
+          q: "Apakah saya bisa memakai Functivo dalam berbagai bahasa dan mata uang?",
+          a: "Ya. Gunakan tombol pemilih bahasa di bilah atas untuk beralih antara 16 bahasa dan mata uang dunia kapan saja.",
+        },
+        {
+          q: "Apakah Functivo sepenuhnya gratis?",
+          a: "Ya. Setiap kalkulator, contoh perhitungan, teka-teki, dan permainan interaktif dapat digunakan gratis tanpa akun.",
+        },
+      ],
+    },
+    footer: {
+      tagline:
+        "Kalkulator presisi, teka-teki visual, dan permainan matematika interaktif yang berjalan cepat dan privat langsung di peramban Anda.",
+      about: "Tentang Kami",
+      privacy: "Privasi",
+      terms: "Ketentuan",
     },
   },
 };

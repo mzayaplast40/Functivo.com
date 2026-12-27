@@ -44,6 +44,17 @@ export function getPwaUiStrings(locale: LocaleCode): PwaUiStrings {
       openOnFunctivo: "Functivo-তে খুলুন",
     };
   }
+  if (locale === "id") {
+    return {
+      installApp: "Pasang Aplikasi",
+      iosTitle: "Pasang di iOS",
+      iosStep1: "Ketuk tombol Bagikan di Safari.",
+      iosStep2: "Pilih Tambah ke Layar Utama.",
+      close: "Tutup",
+      offlineBanner: "Mode luring — kalkulator berjalan secara lokal",
+      openOnFunctivo: "Buka di Functivo",
+    };
+  }
   return {
     installApp: "Install App",
     iosTitle: "Install on iOS",
