@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH9_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de custo-benefício de pizza (por área)",
       "Compare duas promoções de pizza por diâmetro, quantidade e preço usando a área real (πr²) para saber qual compensa mais.",
-    ],
-    "pt-pt": [
-      "Calculadora de preço de pizza por área (cm²)",
-      "Compare duas promoções de pizza por diâmetro, quantidade e preço usando a área real (πr²) para descobrir o melhor negócio.",
     ],
     tr: [
       "Pizza Boyut ve Alan Başına Fiyat Karşılaştırma",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH9_CALC: Record<string, CalcTuple> = {
       "Relação cintura-quadril (RCQ / WHR) pela OMS",
       "Calcule a relação cintura-quadril e cintura-altura, avalie o risco pelos critérios da OMS e veja a cintura alvo saudável.",
     ],
-    "pt-pt": [
-      "Relação cintura-anca (RCA / WHR) pela OMS",
-      "Calcule a relação cintura-anca e cintura-altura, avalie o risco segundo a OMS e veja o perímetro de cintura ideal.",
-    ],
     tr: [
       "Bel-Kalça Oranı (WHR) ve DSÖ Risk Hesaplayıcı",
       "Bel-kalça ve bel-boy oranınızı hesaplayın, DSÖ (WHO) eşiklerine göre sağlık riskinizi ve hedef bel çevrenizi öğrenin.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH9_CALC: Record<string, CalcTuple> = {
       "Calculadora de recuperação de jet lag e fuso horário",
       "Calcule quantos dias leva para se adaptar ao fuso horário (leste/oeste) com um plano diário de sono e luz.",
     ],
-    "pt-pt": [
-      "Calculadora de recuperação de jet lag e fuso horário",
-      "Calcule os dias necessários para se adaptar ao fuso horário (este/oeste) com um plano diário de sono e luz.",
-    ],
     tr: [
       "Jet Lag Toparlanma Süresi ve Uyku Planlayıcı",
       "Doğu veya batı yönlü uçuşlarda saat farkına uyum süresini ve günlük uyku/ışık adaptasyon planını hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH9_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora da proporção áurea (φ = 1,618)",
       "Divida qualquer largura, comprimento ou fonte pela razão áurea φ = 1,618 com segmentos maior/menor e escala modular.",
-    ],
-    "pt-pt": [
-      "Calculadora da proporção áurea (φ = 1,618)",
-      "Divida qualquer comprimento, largura ou fonte pela razão áurea φ = 1,618 com segmentos maior/menor e escala modular.",
     ],
     tr: [
       "Altın Oran Hesaplayıcı (φ = 1,618)",
@@ -260,24 +244,6 @@ export const TOP_DEMAND_BATCH9_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     jlHoursDiff: "Diferença fuso (h)",
     jlDirection: "Direção do voo",
     jlHomeBedHour: "Hora habitual dormir",
-    jlHomeWakeHour: "Hora habitual acordar",
-    grMode: "Medida conhecida",
-    grLength: "Valor da medida",
-  },
-  "pt-pt": {
-    pzDiaA: "Opção A — Diâmetro (cm)",
-    pzQtyA: "Opção A — Quantidade",
-    pzPriceA: "Opção A — Preço un.",
-    pzDiaB: "Opção B — Diâmetro (cm)",
-    pzQtyB: "Opção B — Quantidade",
-    pzPriceB: "Opção B — Preço un.",
-    whrSex: "Sexo biológico (OMS)",
-    whrWaistCm: "Cintura (cm)",
-    whrHipCm: "Anca (cm)",
-    whrHeightCm: "Altura (cm)",
-    jlHoursDiff: "Diferença horária (h)",
-    jlDirection: "Direção do voo",
-    jlHomeBedHour: "Hora habitual deitar",
     jlHomeWakeHour: "Hora habitual acordar",
     grMode: "Medida conhecida",
     grLength: "Valor da medida",
@@ -412,22 +378,22 @@ export const TOP_DEMAND_BATCH9_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH9_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Deal Option": { es: "Opción", fr: "Option", de: "Option", pt: "Opção", "pt-pt": "Opção", tr: "Seçenek", zh: "方案", ru: "Вариант", hi: "विकल्प", ja: "プラン", ko: "옵션" },
-  "Total Area": { es: "Área total", fr: "Surface", de: "Fläche", pt: "Área total", "pt-pt": "Área total", tr: "Toplam Alan", zh: "总面积", ru: "Площадь", hi: "कुल क्षेत्र", ja: "総面積", ko: "총 면적" },
-  "Total Price": { es: "Precio total", fr: "Prix total", de: "Gesamtpreis", pt: "Preço total", "pt-pt": "Preço total", tr: "Toplam Fiyat", zh: "总价", ru: "Цена", hi: "कुल मूल्य", ja: "合計金額", ko: "총 금액" },
-  "Unit Value": { es: "Valor unit.", fr: "Prix/100 cm²", de: "Je 100 cm²", pt: "Por 100 cm²", "pt-pt": "Por 100 cm²", tr: "100 cm²", zh: "每100cm²", ru: "За 100 см²", hi: "प्रति 100cm²", ja: "100cm²単価", ko: "100cm² 단가" },
-  "WHO Risk Level": { es: "Riesgo OMS", fr: "Risque OMS", de: "WHO-Risiko", pt: "Risco OMS", "pt-pt": "Risco OMS", tr: "DSÖ Riski", zh: "WHO 风险", ru: "Риск ВОЗ", hi: "WHO जोखिम", ja: "WHOリスク", ko: "WHO 위험" },
-  "Male WHR": { es: "Hombres", fr: "Hommes", de: "Männer", pt: "Homens", "pt-pt": "Homens", tr: "Erkek", zh: "男性", ru: "Мужчины", hi: "पुरुष", ja: "男性", ko: "남성" },
-  "Female WHR": { es: "Mujeres", fr: "Femmes", de: "Frauen", pt: "Mulheres", "pt-pt": "Mulheres", tr: "Kadın", zh: "女性", ru: "Женщины", hi: "महिला", ja: "女性", ko: "여성" },
-  "Your Status": { es: "Tu estado", fr: "Votre cas", de: "Ihr Status", pt: "Seu status", "pt-pt": "Estado", tr: "Durumunuz", zh: "当前状态", ru: "Ваш статус", hi: "स्थिति", ja: "判定", ko: "판정" },
-  "Recovery Day": { es: "Día", fr: "Jour", de: "Tag", pt: "Dia", "pt-pt": "Dia", tr: "Gün", zh: "天数", ru: "День", hi: "दिन", ja: "日数", ko: "일차" },
-  "Target Bedtime": { es: "Dormir", fr: "Coucher", de: "Schlafen", pt: "Dormir", "pt-pt": "Deitar", tr: "Uyku", zh: "入睡", ru: "Сон", hi: "सोने का समय", ja: "就寝", ko: "취침" },
-  "Target Wake": { es: "Despertar", fr: "Réveil", de: "Aufwachen", pt: "Acordar", "pt-pt": "Acordar", tr: "Uyanma", zh: "起床", ru: "Подъём", hi: "उठना", ja: "起床", ko: "기상" },
-  "Remaining Shift": { es: "Restante", fr: "Reste", de: "Restzeit", pt: "Restante", "pt-pt": "Restante", tr: "Kalan", zh: "剩余时差", ru: "Остаток", hi: "शेष", ja: "残差", ko: "잔여 시차" },
-  "Scale Power": { es: "Potencia", fr: "Puissance", de: "Potenz", pt: "Potência", "pt-pt": "Potência", tr: "Kuvvet", zh: "幂次", ru: "Степень", hi: "घात", ja: "累乗", ko: "거듭제곱" },
-  Multiplier: { es: "Factor", fr: "Facteur", de: "Faktor", pt: "Fator", "pt-pt": "Fator", tr: "Çarpan", zh: "倍数", ru: "Множитель", hi: "गुणक", ja: "倍率", ko: "배율" },
-  Value: { es: "Valor", fr: "Valeur", de: "Wert", pt: "Valor", "pt-pt": "Valor", tr: "Değer", zh: "数值", ru: "Знач.", hi: "मान", ja: "値", ko: "값" },
-  Role: { es: "Rol", fr: "Rôle", de: "Rolle", pt: "Papel", "pt-pt": "Papel", tr: "Rol", zh: "角色", ru: "Роль", hi: "भूमिका", ja: "役割", ko: "역할" },
+  "Deal Option": { es: "Opción", fr: "Option", de: "Option", pt: "Opção", tr: "Seçenek", zh: "方案", ru: "Вариант", hi: "विकल्प", ja: "プラン", ko: "옵션" },
+  "Total Area": { es: "Área total", fr: "Surface", de: "Fläche", pt: "Área total", tr: "Toplam Alan", zh: "总面积", ru: "Площадь", hi: "कुल क्षेत्र", ja: "総面積", ko: "총 면적" },
+  "Total Price": { es: "Precio total", fr: "Prix total", de: "Gesamtpreis", pt: "Preço total", tr: "Toplam Fiyat", zh: "总价", ru: "Цена", hi: "कुल मूल्य", ja: "合計金額", ko: "총 금액" },
+  "Unit Value": { es: "Valor unit.", fr: "Prix/100 cm²", de: "Je 100 cm²", pt: "Por 100 cm²", tr: "100 cm²", zh: "每100cm²", ru: "За 100 см²", hi: "प्रति 100cm²", ja: "100cm²単価", ko: "100cm² 단가" },
+  "WHO Risk Level": { es: "Riesgo OMS", fr: "Risque OMS", de: "WHO-Risiko", pt: "Risco OMS", tr: "DSÖ Riski", zh: "WHO 风险", ru: "Риск ВОЗ", hi: "WHO जोखिम", ja: "WHOリスク", ko: "WHO 위험" },
+  "Male WHR": { es: "Hombres", fr: "Hommes", de: "Männer", pt: "Homens", tr: "Erkek", zh: "男性", ru: "Мужчины", hi: "पुरुष", ja: "男性", ko: "남성" },
+  "Female WHR": { es: "Mujeres", fr: "Femmes", de: "Frauen", pt: "Mulheres", tr: "Kadın", zh: "女性", ru: "Женщины", hi: "महिला", ja: "女性", ko: "여성" },
+  "Your Status": { es: "Tu estado", fr: "Votre cas", de: "Ihr Status", pt: "Seu status", tr: "Durumunuz", zh: "当前状态", ru: "Ваш статус", hi: "स्थिति", ja: "判定", ko: "판정" },
+  "Recovery Day": { es: "Día", fr: "Jour", de: "Tag", pt: "Dia", tr: "Gün", zh: "天数", ru: "День", hi: "दिन", ja: "日数", ko: "일차" },
+  "Target Bedtime": { es: "Dormir", fr: "Coucher", de: "Schlafen", pt: "Dormir", tr: "Uyku", zh: "入睡", ru: "Сон", hi: "सोने का समय", ja: "就寝", ko: "취침" },
+  "Target Wake": { es: "Despertar", fr: "Réveil", de: "Aufwachen", pt: "Acordar", tr: "Uyanma", zh: "起床", ru: "Подъём", hi: "उठना", ja: "起床", ko: "기상" },
+  "Remaining Shift": { es: "Restante", fr: "Reste", de: "Restzeit", pt: "Restante", tr: "Kalan", zh: "剩余时差", ru: "Остаток", hi: "शेष", ja: "残差", ko: "잔여 시차" },
+  "Scale Power": { es: "Potencia", fr: "Puissance", de: "Potenz", pt: "Potência", tr: "Kuvvet", zh: "幂次", ru: "Степень", hi: "घात", ja: "累乗", ko: "거듭제곱" },
+  Multiplier: { es: "Factor", fr: "Facteur", de: "Faktor", pt: "Fator", tr: "Çarpan", zh: "倍数", ru: "Множитель", hi: "गुणक", ja: "倍率", ko: "배율" },
+  Value: { es: "Valor", fr: "Valeur", de: "Wert", pt: "Valor", tr: "Değer", zh: "数值", ru: "Знач.", hi: "मान", ja: "値", ko: "값" },
+  Role: { es: "Rol", fr: "Rôle", de: "Rolle", pt: "Papel", tr: "Rol", zh: "角色", ru: "Роль", hi: "भूमिका", ja: "役割", ko: "역할" },
 };
 
 export const TOP_DEMAND_BATCH9_BREAKDOWN_AR: Record<string, string> = {
@@ -442,12 +408,12 @@ export const TOP_DEMAND_BATCH9_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH9_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Option A Area (cm²)": { es: "Área A (cm²)", fr: "Surface A", de: "Fläche A", pt: "Área A", "pt-pt": "Área A", tr: "Alan A", zh: "方案A面积", ru: "Площадь A", hi: "क्षेत्र A", ja: "プランA面積", ko: "옵션 A 면적" },
-  "Option B Area (cm²)": { es: "Área B (cm²)", fr: "Surface B", de: "Fläche B", pt: "Área B", "pt-pt": "Área B", tr: "Alan B", zh: "方案B面积", ru: "Площадь B", hi: "क्षेत्र B", ja: "プランB面積", ko: "옵션 B 면적" },
-  "Waist Measurement (cm)": { es: "Cintura (cm)", fr: "Taille (cm)", de: "Taille (cm)", pt: "Cintura (cm)", "pt-pt": "Cintura (cm)", tr: "Bel (cm)", zh: "腰围", ru: "Талия", hi: "कमर", ja: "ウエスト", ko: "허리둘레" },
-  "Hip Surplus Above Waist": { es: "Dif. cadera", fr: "Écart hanche", de: "Hüftdiff.", pt: "Dif. quadril", "pt-pt": "Dif. anca", tr: "Kalça Farkı", zh: "臀腰差", ru: "Разн. бёдер", hi: "कूल्हा अंतर", ja: "ヒップ差", ko: "엉덩이 차이" },
-  "Total Shift (hours)": { es: "Cambio (h)", fr: "Décalage (h)", de: "Versch. (h)", pt: "Diferença (h)", "pt-pt": "Diferença (h)", tr: "Saat Farkı", zh: "时差小时", ru: "Сдвиг (ч)", hi: "अंतर (h)", ja: "時差 (h)", ko: "시차 (h)" },
-  "Recovery Days Required": { es: "Días rec.", fr: "Jours adap.", de: "Tage Erh.", pt: "Dias rec.", "pt-pt": "Dias rec.", tr: "Gün Sayısı", zh: "恢复天数", ru: "Дней адапт.", hi: "रिकवरी दिन", ja: "回復日数", ko: "회복 일수" },
-  "Major Section A (61.8%)": { es: "Mayor A", fr: "Majeur A", de: "Großer Teil A", pt: "Maior A", "pt-pt": "Maior A", tr: "Büyük A", zh: "长段 A", ru: "Большая A", hi: "बड़ा भाग A", ja: "長辺 A", ko: "장변 A" },
-  "Minor Section B (38.2%)": { es: "Menor B", fr: "Mineur B", de: "Kleiner Teil B", pt: "Menor B", "pt-pt": "Menor B", tr: "Küçük B", zh: "短段 B", ru: "Малая B", hi: "छोटा भाग B", ja: "短辺 B", ko: "단변 B" },
+  "Option A Area (cm²)": { es: "Área A (cm²)", fr: "Surface A", de: "Fläche A", pt: "Área A", tr: "Alan A", zh: "方案A面积", ru: "Площадь A", hi: "क्षेत्र A", ja: "プランA面積", ko: "옵션 A 면적" },
+  "Option B Area (cm²)": { es: "Área B (cm²)", fr: "Surface B", de: "Fläche B", pt: "Área B", tr: "Alan B", zh: "方案B面积", ru: "Площадь B", hi: "क्षेत्र B", ja: "プランB面積", ko: "옵션 B 면적" },
+  "Waist Measurement (cm)": { es: "Cintura (cm)", fr: "Taille (cm)", de: "Taille (cm)", pt: "Cintura (cm)", tr: "Bel (cm)", zh: "腰围", ru: "Талия", hi: "कमर", ja: "ウエスト", ko: "허리둘레" },
+  "Hip Surplus Above Waist": { es: "Dif. cadera", fr: "Écart hanche", de: "Hüftdiff.", pt: "Dif. quadril", tr: "Kalça Farkı", zh: "臀腰差", ru: "Разн. бёдер", hi: "कूल्हा अंतर", ja: "ヒップ差", ko: "엉덩이 차이" },
+  "Total Shift (hours)": { es: "Cambio (h)", fr: "Décalage (h)", de: "Versch. (h)", pt: "Diferença (h)", tr: "Saat Farkı", zh: "时差小时", ru: "Сдвиг (ч)", hi: "अंतर (h)", ja: "時差 (h)", ko: "시차 (h)" },
+  "Recovery Days Required": { es: "Días rec.", fr: "Jours adap.", de: "Tage Erh.", pt: "Dias rec.", tr: "Gün Sayısı", zh: "恢复天数", ru: "Дней адапт.", hi: "रिकवरी दिन", ja: "回復日数", ko: "회복 일수" },
+  "Major Section A (61.8%)": { es: "Mayor A", fr: "Majeur A", de: "Großer Teil A", pt: "Maior A", tr: "Büyük A", zh: "长段 A", ru: "Большая A", hi: "बड़ा भाग A", ja: "長辺 A", ko: "장변 A" },
+  "Minor Section B (38.2%)": { es: "Menor B", fr: "Mineur B", de: "Kleiner Teil B", pt: "Menor B", tr: "Küçük B", zh: "短段 B", ru: "Малая B", hi: "छोटा भाग B", ja: "短辺 B", ko: "단변 B" },
 };

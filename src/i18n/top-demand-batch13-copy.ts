@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH13_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de rentabilidade de mineração cripto",
       "Calcule o lucro líquido diário, mensal e anual após energia e taxas de pool, além do preço de energia de equilíbrio e retorno.",
-    ],
-    "pt-pt": [
-      "Calculadora de rentabilidade de mineração cripto",
-      "Calcule o lucro líquido diário, mensal e anual após eletricidade e taxas de pool, bem como o ponto de equilíbrio e retorno.",
     ],
     tr: [
       "Kripto Madencilik Kârlılık Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH13_CALC: Record<string, CalcTuple> = {
       "Calculadora de custo e tempo de recarga EV",
       "Calcule tempo de recarga, kWh consumidos com perdas, custo total, autonomia adicionada e custo por 100 km.",
     ],
-    "pt-pt": [
-      "Calculadora de custo e tempo de carregamento EV",
-      "Calcule o tempo de carregamento, kWh gastos com perdas, custo total, autonomia ganha e custo aos 100 km.",
-    ],
     tr: [
       "Elektrikli Araç (EV) Şarj Süresi ve Maliyet Hesaplayıcı",
       "Şarj süresini, kayıp dahil çekilen kWh miktarını, toplam ücreti, kazanılan menzili ve 100 km maliyetini hesaplayın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH13_CALC: Record<string, CalcTuple> = {
       "Calculadora de herança do tipo sanguíneo (ABO + Rh)",
       "Calcule as probabilidades genéticas dos 8 tipos sanguíneos possíveis do filho a partir dos pais (ABO e Rh).",
     ],
-    "pt-pt": [
-      "Calculadora de hereditariedade do grupo sanguíneo",
-      "Calcule as probabilidades mendelianas para os 8 grupos sanguíneos possíveis do bebé com base nos pais.",
-    ],
     tr: [
       "Kan Grubu Kalıtım Hesaplayıcı (ABO + Rh)",
       "Anne ve babanın kan grubu ve Rh faktörüne göre bebeğin olası 8 kan grubunun genetik olasılıklarını hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH13_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de profundidade de campo e hiperfocal",
       "Calcule a distância hiperfocal, limites de foco nítido e profundidade total para Full Frame, APS-C e Micro 4/3.",
-    ],
-    "pt-pt": [
-      "Calculadora de profundidade de campo e hiperfocal",
-      "Calcule a distância hiperfocal, limites nítidos próximo/longe e profundidade total para Full Frame, APS-C e MFT.",
     ],
     tr: [
       "Alan Derinliği (DoF) ve Hiperfokal Mesafe",
@@ -279,28 +263,6 @@ export const TOP_DEMAND_BATCH13_FIELD_LABELS: Record<ExtraLocale, Record<string,
     dfFocalMm: "Distância focal (mm)",
     dfAperture: "Abertura (f-stop)",
     dfDistM: "Distância do assunto (m)",
-  },
-  "pt-pt": {
-    cmDailyRev: "Receita bruta diária",
-    cmWatts: "Consumo (W)",
-    cmElecRate: "Tarifa luz (/kWh)",
-    cmPoolFeePct: "Taxa da pool (%)",
-    cmHardwareCost: "Custo do hardware",
-    evBattKwh: "Capacidade bateria (kWh)",
-    evStartSoc: "Carga inicial (%)",
-    evTargetSoc: "Carga alvo (%)",
-    evChargerKw: "Potência posto (kW)",
-    evEffPct: "Eficiência (%)",
-    evRateKwh: "Tarifa (/kWh)",
-    evRangeKm: "Autonomia total (km)",
-    btMotherAbo: "Mãe — Grupo ABO",
-    btMotherRh: "Mãe — Fator Rh",
-    btFatherAbo: "Pai — Grupo ABO",
-    btFatherRh: "Pai — Fator Rh",
-    dfSensor: "Formato do sensor",
-    dfFocalMm: "Distância focal (mm)",
-    dfAperture: "Abertura (f-stop)",
-    dfDistM: "Distância ao motivo (m)",
   },
   tr: {
     cmDailyRev: "Günlük Brüt Gelir",
@@ -456,22 +418,22 @@ export const TOP_DEMAND_BATCH13_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH13_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Period: { es: "Periodo", fr: "Période", de: "Zeitraum", pt: "Período", "pt-pt": "Período", tr: "Dönem", zh: "周期", ru: "Период", hi: "अवधि", ja: "期間", ko: "기간" },
-  "Gross Rev": { es: "Ingreso", fr: "Revenu", de: "Brutto", pt: "Receita", "pt-pt": "Receita", tr: "Brüt", zh: "毛收益", ru: "Доход", hi: "सकल आय", ja: "粗収益", ko: "총수익" },
-  "Power Cost": { es: "Energía", fr: "Électricité", de: "Strom", pt: "Energia", "pt-pt": "Energia", tr: "Elektrik", zh: "电费", ru: "Свет", hi: "बिजली", ja: "電気代", ko: "전기요금" },
-  "Net Profit": { es: "Neto", fr: "Net", de: "Netto", pt: "Líquido", "pt-pt": "Líquido", tr: "Net Kâr", zh: "净利润", ru: "Прибыль", hi: "शुद्ध लाभ", ja: "純利益", ko: "순이익" },
-  "Charger Type": { es: "Cargador", fr: "Borne", de: "Lader", pt: "Carregador", "pt-pt": "Carregador", tr: "Şarj Tipi", zh: "充电桩", ru: "Зарядка", hi: "चार्जर", ja: "充電器", ko: "충전기" },
-  Power: { es: "Potencia", fr: "Puiss.", de: "Leistung", pt: "Potência", "pt-pt": "Potência", tr: "Güç", zh: "功率", ru: "Мощн.", hi: "शक्ति", ja: "出力", ko: "출력" },
-  "Est. Time": { es: "Tiempo", fr: "Durée", de: "Dauer", pt: "Tempo", "pt-pt": "Tempo", tr: "Süre", zh: "时长", ru: "Время", hi: "समय", ja: "時間", ko: "시간" },
-  Cost: { es: "Costo", fr: "Coût", de: "Kosten", pt: "Custo", "pt-pt": "Custo", tr: "Ücret", zh: "费用", ru: "Цена", hi: "लागत", ja: "料金", ko: "요금" },
-  "Blood Type": { es: "Grupo", fr: "Groupe", de: "Gruppe", pt: "Tipo", "pt-pt": "Grupo", tr: "Kan Grubu", zh: "血型", ru: "Группа", hi: "रक्त समूह", ja: "血液型", ko: "혈액형" },
-  Probability: { es: "Prob.", fr: "Prob.", de: "Wahrsch.", pt: "Prob.", "pt-pt": "Prob.", tr: "Olasılık", zh: "概率", ru: "Вероятн.", hi: "प्रायिकता", ja: "確率", ko: "확률" },
-  Outcome: { es: "Resultado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Sonuç", zh: "结论", ru: "Статус", hi: "परिणाम", ja: "判定", ko: "판정" },
-  Aperture: { es: "Apertura", fr: "Ouvert.", de: "Blende", pt: "Abertura", "pt-pt": "Abertura", tr: "Diyafram", zh: "光圈", ru: "Диафрагма", hi: "अपरचर", ja: "絞り", ko: "조리개" },
-  Hyperfocal: { es: "Hiperfocal", fr: "Hyperfoc.", de: "Hyperfok.", pt: "Hiperfocal", "pt-pt": "Hiperfocal", tr: "Hiperfokal", zh: "超焦距", ru: "Гиперф.", hi: "हाइपरफ़ोकल", ja: "過焦点", ko: "과초점" },
-  "Near Limit": { es: "Cercano", fr: "Proche", de: "Nahpunkt", pt: "Próximo", "pt-pt": "Próximo", tr: "Yakın", zh: "近界", ru: "Ближн.", hi: "निकट सीमा", ja: "手前", ko: "전방 한계" },
-  "Far Limit": { es: "Lejano", fr: "Lointain", de: "Fernpunkt", pt: "Distante", "pt-pt": "Distante", tr: "Uzak", zh: "远界", ru: "Дальн.", hi: "दूर सीमा", ja: "奥", ko: "후방 한계" },
-  "Total DoF": { es: "DoF total", fr: "PdC tot.", de: "Ges. DoF", pt: "DoF total", "pt-pt": "DoF total", tr: "Toplam DoF", zh: "总景深", ru: "ГРИП", hi: "कुल DoF", ja: "総景深", ko: "총 심도" },
+  Period: { es: "Periodo", fr: "Période", de: "Zeitraum", pt: "Período", tr: "Dönem", zh: "周期", ru: "Период", hi: "अवधि", ja: "期間", ko: "기간" },
+  "Gross Rev": { es: "Ingreso", fr: "Revenu", de: "Brutto", pt: "Receita", tr: "Brüt", zh: "毛收益", ru: "Доход", hi: "सकल आय", ja: "粗収益", ko: "총수익" },
+  "Power Cost": { es: "Energía", fr: "Électricité", de: "Strom", pt: "Energia", tr: "Elektrik", zh: "电费", ru: "Свет", hi: "बिजली", ja: "電気代", ko: "전기요금" },
+  "Net Profit": { es: "Neto", fr: "Net", de: "Netto", pt: "Líquido", tr: "Net Kâr", zh: "净利润", ru: "Прибыль", hi: "शुद्ध लाभ", ja: "純利益", ko: "순이익" },
+  "Charger Type": { es: "Cargador", fr: "Borne", de: "Lader", pt: "Carregador", tr: "Şarj Tipi", zh: "充电桩", ru: "Зарядка", hi: "चार्जर", ja: "充電器", ko: "충전기" },
+  Power: { es: "Potencia", fr: "Puiss.", de: "Leistung", pt: "Potência", tr: "Güç", zh: "功率", ru: "Мощн.", hi: "शक्ति", ja: "出力", ko: "출력" },
+  "Est. Time": { es: "Tiempo", fr: "Durée", de: "Dauer", pt: "Tempo", tr: "Süre", zh: "时长", ru: "Время", hi: "समय", ja: "時間", ko: "시간" },
+  Cost: { es: "Costo", fr: "Coût", de: "Kosten", pt: "Custo", tr: "Ücret", zh: "费用", ru: "Цена", hi: "लागत", ja: "料金", ko: "요금" },
+  "Blood Type": { es: "Grupo", fr: "Groupe", de: "Gruppe", pt: "Tipo", tr: "Kan Grubu", zh: "血型", ru: "Группа", hi: "रक्त समूह", ja: "血液型", ko: "혈액형" },
+  Probability: { es: "Prob.", fr: "Prob.", de: "Wahrsch.", pt: "Prob.", tr: "Olasılık", zh: "概率", ru: "Вероятн.", hi: "प्रायिकता", ja: "確率", ko: "확률" },
+  Outcome: { es: "Resultado", fr: "Statut", de: "Status", pt: "Status", tr: "Sonuç", zh: "结论", ru: "Статус", hi: "परिणाम", ja: "判定", ko: "판정" },
+  Aperture: { es: "Apertura", fr: "Ouvert.", de: "Blende", pt: "Abertura", tr: "Diyafram", zh: "光圈", ru: "Диафрагма", hi: "अपरचर", ja: "絞り", ko: "조리개" },
+  Hyperfocal: { es: "Hiperfocal", fr: "Hyperfoc.", de: "Hyperfok.", pt: "Hiperfocal", tr: "Hiperfokal", zh: "超焦距", ru: "Гиперф.", hi: "हाइपरफ़ोकल", ja: "過焦点", ko: "과초점" },
+  "Near Limit": { es: "Cercano", fr: "Proche", de: "Nahpunkt", pt: "Próximo", tr: "Yakın", zh: "近界", ru: "Ближн.", hi: "निकट सीमा", ja: "手前", ko: "전방 한계" },
+  "Far Limit": { es: "Lejano", fr: "Lointain", de: "Fernpunkt", pt: "Distante", tr: "Uzak", zh: "远界", ru: "Дальн.", hi: "दूर सीमा", ja: "奥", ko: "후방 한계" },
+  "Total DoF": { es: "DoF total", fr: "PdC tot.", de: "Ges. DoF", pt: "DoF total", tr: "Toplam DoF", zh: "总景深", ru: "ГРИП", hi: "कुल DoF", ja: "総景深", ko: "총 심도" },
 };
 
 export const TOP_DEMAND_BATCH13_BREAKDOWN_AR: Record<string, string> = {
@@ -489,15 +451,15 @@ export const TOP_DEMAND_BATCH13_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH13_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Net Profit / Day": { es: "Neto/día", fr: "Net/jour", de: "Netto/Tag", pt: "Líq./dia", "pt-pt": "Líq./dia", tr: "Net/Gün", zh: "日净利", ru: "Прибыль", hi: "शुद्ध/दिन", ja: "日純益", ko: "일 순이익" },
-  "Electricity Cost / Day": { es: "Luz/día", fr: "Élec./j", de: "Strom/Tag", pt: "Luz/dia", "pt-pt": "Luz/dia", tr: "Elektrik", zh: "日电费", ru: "Свет/день", hi: "बिजली/दिन", ja: "電気代", ko: "전기료" },
-  "Pool Fee / Day": { es: "Com. pool", fr: "Frais pool", de: "Poolgeb.", pt: "Taxa pool", "pt-pt": "Taxa pool", tr: "Havuz", zh: "矿池费", ru: "Пул", hi: "पूल शुल्क", ja: "手数料", ko: "수수료" },
-  "Stored Battery Energy (kWh)": { es: "Almacenada", fr: "Stockée", de: "Gespeichert", pt: "Armazen.", "pt-pt": "Armazen.", tr: "Depolanan", zh: "充入电量", ru: "В батарее", hi: "संग्रहित", ja: "蓄電分", ko: "충전 에너지" },
-  "Conversion Heat Loss (kWh)": { es: "Pérdidas", fr: "Pertes", de: "Verluste", pt: "Perdas", "pt-pt": "Perdas", tr: "Kayıp", zh: "转换损耗", ru: "Потери", hi: "हानि", ja: "ロス分", ko: "손실 에너지" },
-  "Type AB (%)": { es: "AB (%)", fr: "AB (%)", de: "AB (%)", pt: "AB (%)", "pt-pt": "AB (%)", tr: "AB (%)", zh: "AB型", ru: "AB (%)", hi: "AB (%)", ja: "AB型", ko: "AB형" },
-  "Type A (%)": { es: "A (%)", fr: "A (%)", de: "A (%)", pt: "A (%)", "pt-pt": "A (%)", tr: "A (%)", zh: "A型", ru: "A (%)", hi: "A (%)", ja: "A型", ko: "A형" },
-  "Type B (%)": { es: "B (%)", fr: "B (%)", de: "B (%)", pt: "B (%)", "pt-pt": "B (%)", tr: "B (%)", zh: "B型", ru: "B (%)", hi: "B (%)", ja: "B型", ko: "B형" },
-  "Type O (%)": { es: "O (%)", fr: "O (%)", de: "O (%)", pt: "O (%)", "pt-pt": "O (%)", tr: "O (%)", zh: "O型", ru: "O (%)", hi: "O (%)", ja: "O型", ko: "O형" },
-  "In-Front Sharp Zone (cm)": { es: "Delante (cm)", fr: "Avant (cm)", de: "Vor (cm)", pt: "Frente", "pt-pt": "Frente", tr: "Ön Netlik", zh: "前景深", ru: "Перед (см)", hi: "आगे (cm)", ja: "前方", ko: "전방" },
-  "Behind Sharp Zone (cm)": { es: "Detrás (cm)", fr: "Arrière", de: "Hinter (cm)", pt: "Atrás", "pt-pt": "Atrás", tr: "Arka Netlik", zh: "后景深", ru: "За (см)", hi: "पीछे (cm)", ja: "後方", ko: "후방" },
+  "Net Profit / Day": { es: "Neto/día", fr: "Net/jour", de: "Netto/Tag", pt: "Líq./dia", tr: "Net/Gün", zh: "日净利", ru: "Прибыль", hi: "शुद्ध/दिन", ja: "日純益", ko: "일 순이익" },
+  "Electricity Cost / Day": { es: "Luz/día", fr: "Élec./j", de: "Strom/Tag", pt: "Luz/dia", tr: "Elektrik", zh: "日电费", ru: "Свет/день", hi: "बिजली/दिन", ja: "電気代", ko: "전기료" },
+  "Pool Fee / Day": { es: "Com. pool", fr: "Frais pool", de: "Poolgeb.", pt: "Taxa pool", tr: "Havuz", zh: "矿池费", ru: "Пул", hi: "पूल शुल्क", ja: "手数料", ko: "수수료" },
+  "Stored Battery Energy (kWh)": { es: "Almacenada", fr: "Stockée", de: "Gespeichert", pt: "Armazen.", tr: "Depolanan", zh: "充入电量", ru: "В батарее", hi: "संग्रहित", ja: "蓄電分", ko: "충전 에너지" },
+  "Conversion Heat Loss (kWh)": { es: "Pérdidas", fr: "Pertes", de: "Verluste", pt: "Perdas", tr: "Kayıp", zh: "转换损耗", ru: "Потери", hi: "हानि", ja: "ロス分", ko: "손실 에너지" },
+  "Type AB (%)": { es: "AB (%)", fr: "AB (%)", de: "AB (%)", pt: "AB (%)", tr: "AB (%)", zh: "AB型", ru: "AB (%)", hi: "AB (%)", ja: "AB型", ko: "AB형" },
+  "Type A (%)": { es: "A (%)", fr: "A (%)", de: "A (%)", pt: "A (%)", tr: "A (%)", zh: "A型", ru: "A (%)", hi: "A (%)", ja: "A型", ko: "A형" },
+  "Type B (%)": { es: "B (%)", fr: "B (%)", de: "B (%)", pt: "B (%)", tr: "B (%)", zh: "B型", ru: "B (%)", hi: "B (%)", ja: "B型", ko: "B형" },
+  "Type O (%)": { es: "O (%)", fr: "O (%)", de: "O (%)", pt: "O (%)", tr: "O (%)", zh: "O型", ru: "O (%)", hi: "O (%)", ja: "O型", ko: "O형" },
+  "In-Front Sharp Zone (cm)": { es: "Delante (cm)", fr: "Avant (cm)", de: "Vor (cm)", pt: "Frente", tr: "Ön Netlik", zh: "前景深", ru: "Перед (см)", hi: "आगे (cm)", ja: "前方", ko: "전방" },
+  "Behind Sharp Zone (cm)": { es: "Detrás (cm)", fr: "Arrière", de: "Hinter (cm)", pt: "Atrás", tr: "Arka Netlik", zh: "后景深", ru: "За (см)", hi: "पीछे (cm)", ja: "後方", ko: "후방" },
 };

@@ -1,6 +1,7 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import { getIndonesianMathGameGuide } from "@/i18n/id-math-games-guide-helper";
+import { getUrduMathGameGuide } from "@/i18n/ur-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
 
@@ -344,28 +345,6 @@ const SHORT_LOCALES: Partial<Record<LocaleCode, {
       "growing-number-patterns": { concept: "Padrões crescentes seguem uma regra fixa como +4 ou ×2.", ex1: ["3, 7, 11, 15, ?", "Soma +4 → 19."], ex2: ["2, 4, 8, 16, ?", "Dobra ×2 → 32."], a1: "Subtraia dois termos vizinhos ou teste multiplicar por 2." },
     },
   },
-  "pt-pt": {
-    conceptH: "Conceito matemático",
-    howH: "Como jogar",
-    exH: "Exemplos",
-    faqH: "Perguntas frequentes",
-    stepTemplate: () => [
-      "Observa o desafio visual no ecrã.",
-      "Escolhe Fácil, Médio ou Difícil.",
-      "Usa os botões táteis grandes para responder.",
-      "Conclui 5 rondas para ganhar até 3 estrelas.",
-    ],
-    faqQ1: "Qual é a regra essencial?",
-    faqQ2: "Funciona diretamente no navegador?",
-    faqA2: "Sim, corre localmente com cronómetro opcional e botão de reinício.",
-    entries: {
-      "place-value-hundreds-thousands": { concept: "Cada algarismo tem valor consoante a sua ordem: milhares, centenas, dezenas e unidades.", ex1: ["342 = 300 + 40 + 2", "3 centenas, 4 dezenas e 2 unidades."], ex2: ["2405 = 2000 + 400 + 0 + 5", "O zero mantém a ordem das dezenas."], a1: "O zero assegura que os outros dígitos mantêm o seu valor." },
-      "rounding-roller-10-100": { concept: "Arredondar aproxima um número da dezena ou centena mais próxima face ao meio (5 ou 50).", ex1: ["47 → 50", "Acima de 45."], ex2: ["340 → 300", "Abaixo de 350."], a1: "No ponto médio exato (5 ou 50) arredonda-se para cima." },
-      "even-odd-sorter": { concept: "Os pares acabam em 0, 2, 4, 6 ou 8; os ímpares acabam em 1, 3, 5, 7 ou 9.", ex1: ["248 → Par", "Acaba em 8."], ex2: ["715 → Ímpar", "Acaba em 5."], a1: "Basta olhar para o algarismo das unidades." },
-      "repeating-patterns-builder": { concept: "Um padrão repetitivo repete sempre o mesmo núcleo (AB, ABC, AAB).", ex1: ["● ▲ ● ▲ ● ?", "Núcleo (● ▲) → ▲."], ex2: ["2, 5, 8, 2, 5, ?", "Falta o 8."], a1: "Identifica o menor bloco que se repete." },
-      "growing-number-patterns": { concept: "As sequências crescentes seguem uma regra fixa como +4 ou ×2.", ex1: ["3, 7, 11, 15, ?", "Regra +4 → 19."], ex2: ["2, 4, 8, 16, ?", "Regra ×2 → 32."], a1: "Calcula a diferença entre termos consecutivos." },
-    },
-  },
   tr: {
     conceptH: "Matematik Kavramı",
     howH: "Nasıl Oynanır",
@@ -514,6 +493,10 @@ export function getMathGameStage3Guide(slug: string, locale: LocaleCode): MathGa
   if (locale === "id") {
     const id = getIndonesianMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
     if (id) return id;
+  }
+  if (locale === "ur") {
+    const ur = getUrduMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
+    if (ur) return ur;
   }
 
   if (locale === "ar" && AR[slug]) {

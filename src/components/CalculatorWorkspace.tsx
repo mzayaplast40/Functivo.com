@@ -15,6 +15,7 @@ import {
 } from "@/i18n/calculator-copy";
 import { translateCalcLabelToBengali } from "@/i18n/bn-calc-labels";
 import { translateCalcLabelToIndonesian } from "@/i18n/id-calc-labels";
+import { translateCalcLabelToUrdu, translateCalcValueToUrdu } from "@/i18n/ur-calc-labels";
 import { LOCALES, type LocaleCode, type UIDictionary } from "@/i18n/translations";
 import { FX_CURRENCY_EVENT, FX_CURRENCY_STORAGE_KEY } from "@/i18n/world-currencies";
 import { CalculatorIcon } from "@/components/CalculatorIcon";
@@ -981,23 +982,27 @@ export function CalculatorWorkspace({
               {dict.workspace.liveOutput}
             </h3>
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
-              {result.metrics.map((metric) => (
+              {result.metrics.map((metric) => {
+                const displayVal = locale === "ur" ? translateCalcValueToUrdu(metric.value) : metric.value;
+                const valIsUr = locale === "ur" && /[\u0600-\u06FF]/.test(displayVal);
+                return (
                 <div key={metric.label} className="flex flex-col items-start gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <span className="text-sm text-slate-600 dark:text-slate-300">
                     {getLocalizedMetricLabel(metric.label, locale)}
                   </span>
                   <span
-                    dir="ltr"
-                    className={`break-all font-mono tabular-nums sm:break-normal sm:text-end ${
+                    dir={valIsUr ? "rtl" : "ltr"}
+                    className={`break-all sm:break-normal sm:text-end ${valIsUr ? "" : "font-mono tabular-nums"} ${
                       metric.highlight
                         ? "text-xl font-bold text-slate-950 dark:text-amber-400"
                         : "text-sm font-semibold text-slate-900 dark:text-slate-100"
                     }`}
                   >
-                    {metric.value}
+                    {displayVal}
                   </span>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -1066,7 +1071,9 @@ export function CalculatorWorkspace({
                       ? translateCalcLabelToBengali(ex.title)
                       : locale === "id"
                         ? translateCalcLabelToIndonesian(ex.title)
-                        : ex.title}
+                        : locale === "ur"
+                          ? translateCalcLabelToUrdu(ex.title)
+                          : ex.title}
                 </Link>
               ))}
             </div>
@@ -1094,11 +1101,19 @@ export function CalculatorWorkspace({
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {result.schedule.rows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-900/50">
-                    {row.map((cell, cIdx) => (
-                      <td key={cIdx} className="whitespace-nowrap px-3 py-2 font-mono text-slate-800 dark:text-slate-200">
-                        {cell}
+                    {row.map((cell, cIdx) => {
+                      const displayCell = locale === "ur" ? translateCalcValueToUrdu(cell) : cell;
+                      const cellIsUr = locale === "ur" && /[\u0600-\u06FF]/.test(displayCell);
+                      return (
+                      <td
+                        key={cIdx}
+                        dir={cellIsUr ? "rtl" : undefined}
+                        className={`whitespace-nowrap px-3 py-2 text-slate-800 dark:text-slate-200 ${cellIsUr ? "" : "font-mono"}`}
+                      >
+                        {displayCell}
                       </td>
-                    ))}
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>

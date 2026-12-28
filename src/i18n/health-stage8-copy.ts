@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -10,7 +10,6 @@ export const HEALTH_STAGE8_CALC: Record<string, CalcTuple> = {
     fr: ["Courbes de Croissance Enfant (OMS 0–5 ans)", "Calculez les percentiles OMS et scores Z du poids, taille, IMC et périmètre crânien (0–60 mois, garçon/fille) avec courbe interactive."],
     de: ["WHO-Wachstumsperzentilen für Kinder (0–5 Jahre)", "Berechnet WHO-Perzentilen und Z-Scores für Gewicht, Größe, BMI und Kopfumfang (0–60 Monate, Junge/Mädchen) inkl. Wachstumskurve."],
     pt: ["Percentis de Crescimento Infantil (OMS 0–5 anos)", "Calcule percentis OMS e escores Z de peso, estatura, IMC e perímetro cefálico (0–60 meses, menino/menina) com curva visual."],
-    "pt-pt": ["Percentis de Crescimento Infantil (OMS 0–5 anos)", "Estime percentis OMS e scores Z de peso, altura, IMC e perímetro cefálico (0–60 meses) com curva de referência."],
     tr: ["DSÖ Çocuk Büyüme Persentilleri (0–5 Yaş)", "0–60 ay arası kız ve erkek çocuklarda kilo, boy, VKİ ve baş çevresi persentil ve Z-skorlarını DSÖ eğrisiyle hesaplayın."],
     zh: ["WHO 儿童生长曲线百分位（0–5 岁）", "依据世界卫生组织 LMS 标准计算 0–60 月龄男/女童的体重、身高、BMI 与头围百分位及 Z 评分，附生长参考曲线。"],
     ru: ["Перцентили роста ребёнка (ВОЗ 0–5 лет)", "Расчёт перцентилей и Z-оценок ВОЗ по весу, росту, ИМТ и окружности головы (0–60 мес.) с наглядной кривой роста."],
@@ -23,7 +22,6 @@ export const HEALTH_STAGE8_CALC: Record<string, CalcTuple> = {
     fr: ["Calculateur Dose Fièvre Enfant (ml / mg)", "Calculez les doses exactes de Paracétamol et Ibuprofène selon le poids (sirops 120mg/5ml, 250mg/5ml, gouttes) avec alertes de sécurité."],
     de: ["Fieber- & Schmerzmittel-Dosierrechner für Kinder", "Berechnet gewichtsbasierte Paracetamol- und Ibuprofen-Dosen (ml/mg) für Saft & Tropfen inkl. Alters- und Tageshöchstmengen-Warnung."],
     pt: ["Calculadora de Dose de Febre Infantil (ml / mg)", "Calcule doses exatas de Paracetamol e Ibuprofeno por peso (xaropes 120mg/5ml, 250mg/5ml e gotas) com limites diários e alertas médicos."],
-    "pt-pt": ["Calculadora de Dose Infantil para Febre (ml / mg)", "Determine a dose segura de Paracetamol ou Ibuprofeno pelo peso (xaropes e gotas) com aviso de idade e limite diário."],
     tr: ["Çocuk Ateş Düşürücü Doz Hesaplayıcı (ml / mg)", "Kilo ve şurup/damla konsantrasyonuna göre Parasetamol ve İbuprofen dozunu, günlük üst sınırı ve yaş güvenlik uyarılarını hesaplayın."],
     zh: ["儿童退烧药精准剂量计算器 (ml / mg)", "根据体重与药液浓度（120mg/5ml、250mg/5ml、滴剂）计算对乙酰氨基酚与布洛芬单次及每日上限剂量，含年龄安全警示。"],
     ru: ["Калькулятор дозы жаропонижающего детям (мл / мг)", "Точный расчёт Парацетамола и Ибупрофена по весу ребёнка (сиропы 120/5, 250/5, капли) с контролем суточного лимита."],
@@ -36,7 +34,6 @@ export const HEALTH_STAGE8_CALC: Record<string, CalcTuple> = {
     fr: ["Calendrier Vaccinal de l'Enfant (Imprimable)", "Calculez les dates exactes des vaccins de la naissance à l'école (OMS / CDC) avec progression et carnet prêt à imprimer."],
     de: ["Impfkalender für Kinder (Druckbar)", "Berechnet exakte Impftermine ab Geburt bis zum Schuleintritt (WHO / CDC) inklusive Fortschritt und druckbarer Übersicht."],
     pt: ["Calendário de Vacinação Infantil (Imprimível)", "Calcule datas exatas das vacinas do nascimento à idade escolar (OMS / CDC) com progresso e cartão pronto para imprimir."],
-    "pt-pt": ["Plano de Vacinação Infantil (Imprimível)", "Calcule as datas exatas das vacinas desde o nascimento até à idade escolar (OMS / CDC) com vista imprimível."],
     tr: ["Çocukluk Çağı Aşı Takvimi (Yazdırılabilir)", "Doğum tarihinden okul çağına kadar DSÖ ve CDC rutin aşı tarihlerini, yaklaşan dozu ve yazdırılabilir tabloyu oluşturun."],
     zh: ["儿童基础免疫接种时间表（可打印）", "根据出生日期自动生成从出生、2/4/6/9/12/18 月龄到学龄期的 WHO/CDC 疫苗接种日期与可打印记录表。"],
     ru: ["Календарь детских прививок (для печати)", "Автоматический расчёт дат вакцинации от рождения до школы (ВОЗ / CDC) со статусом каждой дозы и печатной карточкой."],
@@ -49,7 +46,6 @@ export const HEALTH_STAGE8_CALC: Record<string, CalcTuple> = {
     fr: ["Calculateur de Lait et Hydratation Bébé", "Estimez le volume quotidien de lait infantile ou maternel (ml/oz), le nombre de biberons et l'eau recommandée de 0 à 24 mois."],
     de: ["Baby-Milch- & Flüssigkeitsrechner", "Berechnet die tägliche Milchmenge (ml/oz), Mahlzeiten pro Tag, Flaschengröße und sichere Wasserempfehlungen für 0–24 Monate."],
     pt: ["Calculadora de Leite e Hidratação do Bebê", "Calcule o volume diário de fórmula ou leite materno (ml e oz), mamadas por dia e orientação segura de água de 0 a 24 meses."],
-    "pt-pt": ["Calculadora de Leite e Hidratação do Bebé", "Determine o volume diário recomendado de leite (ml/oz), número de refeições e guia seguro de água dos 0 aos 24 meses."],
     tr: ["Bebek Süt ve Sıvı İhtiyacı Hesaplayıcı", "0–24 ay bebekler için yaş ve kiloya göre günlük mama/süt miktarını (ml/oz), öğün sayısını ve güvenli su rehberini hesaplayın."],
     zh: ["宝宝奶量与每日饮水计算器（0–24 月）", "按月龄与体重计算配方奶或母乳每日建议总量（ml/oz）、喂养次数、单次奶量及安全饮水月龄指导。"],
     ru: ["Калькулятор нормы молока и воды для малыша", "Расчёт суточного объёма смеси или молока (мл/унции), числа кормлений и безопасной нормы воды от 0 до 24 месяцев."],
@@ -110,19 +106,6 @@ export const HEALTH_STAGE8_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
     scheduleRegion: "Calendário de referência",
     babyAgeMonths: "Idade do bebê (0–24 meses)",
     babyWeightKg: "Peso do bebê (kg)",
-    feedingMode: "Tipo de alimentação",
-  },
-  "pt-pt": {
-    childSex: "Sexo da criança",
-    childAgeMonths: "Idade da criança (meses)",
-    childWeightKg: "Peso da criança (kg)",
-    childHeightCm: "Estatura (cm)",
-    headCircCm: "Perímetro cefálico (cm)",
-    medicationType: "Medicamento e concentração",
-    birthDate: "Data de nascimento (AAAA-MM-DD)",
-    scheduleRegion: "Plano de referência",
-    babyAgeMonths: "Idade do bebé (0–24 meses)",
-    babyWeightKg: "Peso do bebé (kg)",
     feedingMode: "Tipo de alimentação",
   },
   tr: {
@@ -257,24 +240,24 @@ export const HEALTH_STAGE8_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE8_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Measurement": { es: "Medida", fr: "Mesure", de: "Messwert", pt: "Medida", "pt-pt": "Medida", tr: "Ölçüm", zh: "指标", ru: "Показатель", hi: "माप", ja: "項目", ko: "측정 항목" },
-  "3rd %ile": { es: "P3", fr: "P3", de: "P3", pt: "P3", "pt-pt": "P3", tr: "P3", zh: "P3", ru: "P3", hi: "P3", ja: "3%ile", ko: "3백분위" },
-  "15th %ile": { es: "P15", fr: "P15", de: "P15", pt: "P15", "pt-pt": "P15", tr: "P15", zh: "P15", ru: "P15", hi: "P15", ja: "15%ile", ko: "15백분위" },
-  "50th (Avg)": { es: "P50 (Media)", fr: "P50 (Moy.)", de: "P50 (Norm)", pt: "P50 (Média)", "pt-pt": "P50 (Média)", tr: "P50 (Ort.)", zh: "P50 (中位)", ru: "P50 (Норма)", hi: "P50 (औसत)", ja: "50%ile (標準)", ko: "50백분위 (표준)" },
-  "85th %ile": { es: "P85", fr: "P85", de: "P85", pt: "P85", "pt-pt": "P85", tr: "P85", zh: "P85", ru: "P85", hi: "P85", ja: "85%ile", ko: "85백분위" },
-  "97th %ile": { es: "P97", fr: "P97", de: "P97", pt: "P97", "pt-pt": "P97", tr: "P97", zh: "P97", ru: "P97", hi: "P97", ja: "97%ile", ko: "97백분위" },
-  "Formulation / Strength": { es: "Concentración", fr: "Dosage / Forme", de: "Präparat / Stärke", pt: "Concentração", "pt-pt": "Concentração", tr: "İlaç / Güç", zh: "剂型与浓度", ru: "Форма / Дозировка", hi: "दवा / सांद्रता", ja: "製剤・濃度", ko: "제제·농도" },
-  "Min Dose (ml)": { es: "Dosis mín. (ml)", fr: "Dose min. (ml)", de: "Min. Dosis (ml)", pt: "Dose mín. (ml)", "pt-pt": "Dose mín. (ml)", tr: "Min. doz (ml)", zh: "最小量 (ml)", ru: "Мин. доза (мл)", hi: "न्यूनतम (ml)", ja: "最小量 (ml)", ko: "최소량 (ml)" },
-  "Target Dose (ml)": { es: "Dosis ideal (ml)", fr: "Dose cible (ml)", de: "Zieldosis (ml)", pt: "Dose alvo (ml)", "pt-pt": "Dose alvo (ml)", tr: "Hedef doz (ml)", zh: "目标量 (ml)", ru: "Целевая (мл)", hi: "लक्ष्य खुराक (ml)", ja: "目安量 (ml)", ko: "권장량 (ml)" },
-  "Max 24h (ml)": { es: "Máx. 24h (ml)", fr: "Max 24h (ml)", de: "Max. 24h (ml)", pt: "Máx. 24h (ml)", "pt-pt": "Máx. 24h (ml)", tr: "Maks. 24s (ml)", zh: "24h上限 (ml)", ru: "Макс. 24ч (мл)", hi: "24h अधिकतम (ml)", ja: "24h上限 (ml)", ko: "24시간 상한 (ml)" },
-  "Milestone Age": { es: "Edad", fr: "Âge", de: "Alter", pt: "Idade", "pt-pt": "Idade", tr: "Yaş", zh: "月龄/年龄", ru: "Возраст", hi: "उम्र", ja: "対象時期", ko: "대상 시기" },
-  "Target Date": { es: "Fecha prevista", fr: "Date prévue", de: "Termin", pt: "Data prevista", "pt-pt": "Data prevista", tr: "Tarih", zh: "接种日期", ru: "Дата", hi: "निर्धारित तिथि", ja: "予定日", ko: "예정일" },
-  "Recommended Vaccines": { es: "Vacunas", fr: "Vaccins", de: "Impfstoffe", pt: "Vacinas", "pt-pt": "Vacinas", tr: "Aşılar", zh: "建议疫苗", ru: "Прививки", hi: "टीके", ja: "接種ワクチン", ko: "권장 백신" },
-  "Status": { es: "Estado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Durum", zh: "状态", ru: "Статус", hi: "स्थिति", ja: "状況", ko: "상태" },
-  "Age Range": { es: "Rango de edad", fr: "Tranche d'âge", de: "Altersgruppe", pt: "Faixa etária", "pt-pt": "Grupo etário", tr: "Yaş aralığı", zh: "月龄段", ru: "Возраст", hi: "उम्र सीमा", ja: "月齢", ko: "월령" },
-  "Daily Milk (ml)": { es: "Leche/día (ml)", fr: "Lait/jour (ml)", de: "Milch/Tag (ml)", pt: "Leite/dia (ml)", "pt-pt": "Leite/dia (ml)", tr: "Süt/gün (ml)", zh: "日奶量 (ml)", ru: "Молоко/д (мл)", hi: "दैनिक दूध (ml)", ja: "1日量 (ml)", ko: "일일 수유량 (ml)" },
-  "Feeds / Day": { es: "Tomas / día", fr: "Repas / jour", de: "Mahlzeiten/Tag", pt: "Mamadas / dia", "pt-pt": "Refeições/dia", tr: "Öğün / gün", zh: "喂养次数", ru: "Кормлений/д", hi: "फ़ीड / दिन", ja: "回数/日", ko: "횟수/일" },
-  "Water Guidance": { es: "Agua segura", fr: "Eau conseillée", de: "Wasser-Hinweis", pt: "Água segura", "pt-pt": "Água segura", tr: "Su rehberi", zh: "饮水指导", ru: "Норма воды", hi: "पानी सलाह", ja: "水分目安", ko: "수분 안내" },
+  "Measurement": { es: "Medida", fr: "Mesure", de: "Messwert", pt: "Medida", tr: "Ölçüm", zh: "指标", ru: "Показатель", hi: "माप", ja: "項目", ko: "측정 항목" },
+  "3rd %ile": { es: "P3", fr: "P3", de: "P3", pt: "P3", tr: "P3", zh: "P3", ru: "P3", hi: "P3", ja: "3%ile", ko: "3백분위" },
+  "15th %ile": { es: "P15", fr: "P15", de: "P15", pt: "P15", tr: "P15", zh: "P15", ru: "P15", hi: "P15", ja: "15%ile", ko: "15백분위" },
+  "50th (Avg)": { es: "P50 (Media)", fr: "P50 (Moy.)", de: "P50 (Norm)", pt: "P50 (Média)", tr: "P50 (Ort.)", zh: "P50 (中位)", ru: "P50 (Норма)", hi: "P50 (औसत)", ja: "50%ile (標準)", ko: "50백분위 (표준)" },
+  "85th %ile": { es: "P85", fr: "P85", de: "P85", pt: "P85", tr: "P85", zh: "P85", ru: "P85", hi: "P85", ja: "85%ile", ko: "85백분위" },
+  "97th %ile": { es: "P97", fr: "P97", de: "P97", pt: "P97", tr: "P97", zh: "P97", ru: "P97", hi: "P97", ja: "97%ile", ko: "97백분위" },
+  "Formulation / Strength": { es: "Concentración", fr: "Dosage / Forme", de: "Präparat / Stärke", pt: "Concentração", tr: "İlaç / Güç", zh: "剂型与浓度", ru: "Форма / Дозировка", hi: "दवा / सांद्रता", ja: "製剤・濃度", ko: "제제·농도" },
+  "Min Dose (ml)": { es: "Dosis mín. (ml)", fr: "Dose min. (ml)", de: "Min. Dosis (ml)", pt: "Dose mín. (ml)", tr: "Min. doz (ml)", zh: "最小量 (ml)", ru: "Мин. доза (мл)", hi: "न्यूनतम (ml)", ja: "最小量 (ml)", ko: "최소량 (ml)" },
+  "Target Dose (ml)": { es: "Dosis ideal (ml)", fr: "Dose cible (ml)", de: "Zieldosis (ml)", pt: "Dose alvo (ml)", tr: "Hedef doz (ml)", zh: "目标量 (ml)", ru: "Целевая (мл)", hi: "लक्ष्य खुराक (ml)", ja: "目安量 (ml)", ko: "권장량 (ml)" },
+  "Max 24h (ml)": { es: "Máx. 24h (ml)", fr: "Max 24h (ml)", de: "Max. 24h (ml)", pt: "Máx. 24h (ml)", tr: "Maks. 24s (ml)", zh: "24h上限 (ml)", ru: "Макс. 24ч (мл)", hi: "24h अधिकतम (ml)", ja: "24h上限 (ml)", ko: "24시간 상한 (ml)" },
+  "Milestone Age": { es: "Edad", fr: "Âge", de: "Alter", pt: "Idade", tr: "Yaş", zh: "月龄/年龄", ru: "Возраст", hi: "उम्र", ja: "対象時期", ko: "대상 시기" },
+  "Target Date": { es: "Fecha prevista", fr: "Date prévue", de: "Termin", pt: "Data prevista", tr: "Tarih", zh: "接种日期", ru: "Дата", hi: "निर्धारित तिथि", ja: "予定日", ko: "예정일" },
+  "Recommended Vaccines": { es: "Vacunas", fr: "Vaccins", de: "Impfstoffe", pt: "Vacinas", tr: "Aşılar", zh: "建议疫苗", ru: "Прививки", hi: "टीके", ja: "接種ワクチン", ko: "권장 백신" },
+  "Status": { es: "Estado", fr: "Statut", de: "Status", pt: "Status", tr: "Durum", zh: "状态", ru: "Статус", hi: "स्थिति", ja: "状況", ko: "상태" },
+  "Age Range": { es: "Rango de edad", fr: "Tranche d'âge", de: "Altersgruppe", pt: "Faixa etária", tr: "Yaş aralığı", zh: "月龄段", ru: "Возраст", hi: "उम्र सीमा", ja: "月齢", ko: "월령" },
+  "Daily Milk (ml)": { es: "Leche/día (ml)", fr: "Lait/jour (ml)", de: "Milch/Tag (ml)", pt: "Leite/dia (ml)", tr: "Süt/gün (ml)", zh: "日奶量 (ml)", ru: "Молоко/д (мл)", hi: "दैनिक दूध (ml)", ja: "1日量 (ml)", ko: "일일 수유량 (ml)" },
+  "Feeds / Day": { es: "Tomas / día", fr: "Repas / jour", de: "Mahlzeiten/Tag", pt: "Mamadas / dia", tr: "Öğün / gün", zh: "喂养次数", ru: "Кормлений/д", hi: "फ़ीड / दिन", ja: "回数/日", ko: "횟수/일" },
+  "Water Guidance": { es: "Agua segura", fr: "Eau conseillée", de: "Wasser-Hinweis", pt: "Água segura", tr: "Su rehberi", zh: "饮水指导", ru: "Норма воды", hi: "पानी सलाह", ja: "水分目安", ko: "수분 안내" },
 };
 
 export const HEALTH_STAGE8_BREAKDOWN_AR: Record<string, string> = {};

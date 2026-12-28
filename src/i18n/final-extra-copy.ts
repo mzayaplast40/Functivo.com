@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const FINAL_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de Drywall e Gesso Acartonado",
       "Estime chapas de drywall, massa, fita de juntas, parafusos e custo total conforme medidas e perdas.",
-    ],
-    "pt-pt": [
-      "Estimador de Pladur e Gesso Cartonado",
-      "Calcule placas de pladur, massa de juntas, fita, parafusos e custo total conforme dimensões e desperdício.",
     ],
     tr: [
       "Alçıpan ve Sarf Malzemesi Hesaplayıcı",
@@ -67,10 +63,6 @@ export const FINAL_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Ciclos de sono e hora ideal de acordar",
       "Calcule os melhores horários para dormir ou acordar com ciclos de 90 minutos mais 15 min para adormecer.",
-    ],
-    "pt-pt": [
-      "Ciclos de sono e hora ideal de acordar",
-      "Calcule as melhores horas para deitar ou acordar segundo ciclos de 90 min mais o tempo de adormecer.",
     ],
     tr: [
       "Uyku Döngüsü ve İdeal Uyanma Saati",
@@ -154,20 +146,6 @@ export const FINAL_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, string
     slTargetHour: "Hora alvo (0–23)",
     slTargetMinute: "Minutos (0–59)",
     slFallAsleepMins: "Tempo para adormecer (min)",
-    slCycleMins: "Duração do ciclo (min)",
-  },
-  "pt-pt": {
-    dwLength: "Comprimento (m)",
-    dwHeight: "Altura / largura (m)",
-    dwOpeningsArea: "Desconto vãos (m²)",
-    dwSides: "Faces a revestir",
-    dwBoardSize: "Tamanho da placa",
-    dwWastePct: "Desperdício (%)",
-    dwPricePerBoard: "Preço por placa",
-    slMode: "Modo de cálculo",
-    slTargetHour: "Hora alvo (0–23)",
-    slTargetMinute: "Minutos (0–59)",
-    slFallAsleepMins: "Tempo a adormecer (min)",
     slCycleMins: "Duração do ciclo (min)",
   },
   tr: {
@@ -268,14 +246,14 @@ export const FINAL_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const FINAL_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Board Size": { es: "Formato", fr: "Format", de: "Maße", pt: "Formato", "pt-pt": "Formato", tr: "Boyut", zh: "规格", ru: "Размер", hi: "आकार", ja: "規格", ko: "보드 규격" },
-  "Board Area": { es: "Área placa", fr: "Surface", de: "Fläche", pt: "Área", "pt-pt": "Área", tr: "Alan", zh: "单张面积", ru: "Площадь", hi: "क्षेत्रफल", ja: "面積", ko: "단위 면적" },
-  "Boards Needed": { es: "Placas", fr: "Plaques", de: "Platten", pt: "Chapas", "pt-pt": "Placas", tr: "Adet", zh: "所需张数", ru: "Листы", hi: "संख्या", ja: "枚数", ko: "필요 매수" },
-  "Board Cost": { es: "Costo placas", fr: "Coût plaques", de: "Plattenpreis", pt: "Custo chapas", "pt-pt": "Custo placas", tr: "Plaka Tutarı", zh: "板材成本", ru: "Стоимость", hi: "बोर्ड लागत", ja: "材料費", ko: "보드 비용" },
-  "Sleep Cycles": { es: "Ciclos", fr: "Cycles", de: "Zyklen", pt: "Ciclos", "pt-pt": "Ciclos", tr: "Döngü", zh: "周期数", ru: "Циклы", hi: "चक्र", ja: "サイクル", ko: "수면 주기" },
-  "Suggested Time": { es: "Hora", fr: "Heure", de: "Uhrzeit", pt: "Horário", "pt-pt": "Hora", tr: "Önerilen Saat", zh: "建议时间", ru: "Время", hi: "सुझाया समय", ja: "推奨時刻", ko: "권장 시각" },
-  "Sleep Duration": { es: "Duración", fr: "Durée", de: "Schlafdauer", pt: "Duração", "pt-pt": "Duração", tr: "Uyku Süresi", zh: "睡眠时长", ru: "Длительность", hi: "अवधि", ja: "睡眠時間", ko: "수면 시간" },
-  "Alertness Quality": { es: "Calidad", fr: "Qualité", de: "Erholung", pt: "Qualidade", "pt-pt": "Qualidade", tr: "Zindelik", zh: "清醒质量", ru: "Качество", hi: "गुणवत्ता", ja: "目覚め品質", ko: "기상 컨디션" },
+  "Board Size": { es: "Formato", fr: "Format", de: "Maße", pt: "Formato", tr: "Boyut", zh: "规格", ru: "Размер", hi: "आकार", ja: "規格", ko: "보드 규격" },
+  "Board Area": { es: "Área placa", fr: "Surface", de: "Fläche", pt: "Área", tr: "Alan", zh: "单张面积", ru: "Площадь", hi: "क्षेत्रफल", ja: "面積", ko: "단위 면적" },
+  "Boards Needed": { es: "Placas", fr: "Plaques", de: "Platten", pt: "Chapas", tr: "Adet", zh: "所需张数", ru: "Листы", hi: "संख्या", ja: "枚数", ko: "필요 매수" },
+  "Board Cost": { es: "Costo placas", fr: "Coût plaques", de: "Plattenpreis", pt: "Custo chapas", tr: "Plaka Tutarı", zh: "板材成本", ru: "Стоимость", hi: "बोर्ड लागत", ja: "材料費", ko: "보드 비용" },
+  "Sleep Cycles": { es: "Ciclos", fr: "Cycles", de: "Zyklen", pt: "Ciclos", tr: "Döngü", zh: "周期数", ru: "Циклы", hi: "चक्र", ja: "サイクル", ko: "수면 주기" },
+  "Suggested Time": { es: "Hora", fr: "Heure", de: "Uhrzeit", pt: "Horário", tr: "Önerilen Saat", zh: "建议时间", ru: "Время", hi: "सुझाया समय", ja: "推奨時刻", ko: "권장 시각" },
+  "Sleep Duration": { es: "Duración", fr: "Durée", de: "Schlafdauer", pt: "Duração", tr: "Uyku Süresi", zh: "睡眠时长", ru: "Длительность", hi: "अवधि", ja: "睡眠時間", ko: "수면 시간" },
+  "Alertness Quality": { es: "Calidad", fr: "Qualité", de: "Erholung", pt: "Qualidade", tr: "Zindelik", zh: "清醒质量", ru: "Качество", hi: "गुणवत्ता", ja: "目覚め品質", ko: "기상 컨디션" },
 };
 
 export const FINAL_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -288,10 +266,10 @@ export const FINAL_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const FINAL_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Gypsum Boards": { es: "Placas yeso", fr: "Plaques plâtre", de: "Gipskarton", pt: "Chapas drywall", "pt-pt": "Placas pladur", tr: "Alçıpan", zh: "石膏板材", ru: "Листы ГКЛ", hi: "जिप्सम बोर्ड", ja: "石膏ボード", ko: "석고보드" },
-  "Compound & Tape": { es: "Masilla y cinta", fr: "Enduit et bande", de: "Spachtel/Band", pt: "Massa e fita", "pt-pt": "Massa e fita", tr: "Dolgu ve Bant", zh: "腻子与接缝带", ru: "Шпаклёвка", hi: "पुट्टी और टेप", ja: "パテ・テープ", ko: "퍼티·테이프" },
-  "Screws & Fasteners": { es: "Tornillos", fr: "Visserie", de: "Schrauben", pt: "Parafusos", "pt-pt": "Parafusos", tr: "Vidalar", zh: "螺丝紧固件", ru: "Саморезы", hi: "स्क्रू", ja: "ビス・留め具", ko: "피스·체결재" },
-  "Light & REM Sleep": { es: "Ligero y REM", fr: "Léger et REM", de: "Leicht/REM", pt: "Leve e REM", "pt-pt": "Leve e REM", tr: "Hafif ve REM", zh: "浅睡与 REM", ru: "Лёгкий и REM", hi: "हल्की व REM", ja: "浅眠・レム", ko: "얕은·렘 수면" },
-  "Deep Sleep": { es: "Sueño profundo", fr: "Sommeil profond", de: "Tiefschlaf", pt: "Sono profundo", "pt-pt": "Sono profundo", tr: "Derin Uyku", zh: "深度睡眠", ru: "Глубокий сон", hi: "गहरी नींद", ja: "深い睡眠", ko: "깊은 수면" },
-  "Fall-Asleep Time": { es: "Conciliación", fr: "Endormissement", de: "Einschlafzeit", pt: "Latência", "pt-pt": "Adormecer", tr: "Dalma Süresi", zh: "入睡耗时", ru: "Засыпание", hi: "नींद आने का समय", ja: "入眠時間", ko: "입면 시간" },
+  "Gypsum Boards": { es: "Placas yeso", fr: "Plaques plâtre", de: "Gipskarton", pt: "Chapas drywall", tr: "Alçıpan", zh: "石膏板材", ru: "Листы ГКЛ", hi: "जिप्सम बोर्ड", ja: "石膏ボード", ko: "석고보드" },
+  "Compound & Tape": { es: "Masilla y cinta", fr: "Enduit et bande", de: "Spachtel/Band", pt: "Massa e fita", tr: "Dolgu ve Bant", zh: "腻子与接缝带", ru: "Шпаклёвка", hi: "पुट्टी और टेप", ja: "パテ・テープ", ko: "퍼티·테이프" },
+  "Screws & Fasteners": { es: "Tornillos", fr: "Visserie", de: "Schrauben", pt: "Parafusos", tr: "Vidalar", zh: "螺丝紧固件", ru: "Саморезы", hi: "स्क्रू", ja: "ビス・留め具", ko: "피스·체결재" },
+  "Light & REM Sleep": { es: "Ligero y REM", fr: "Léger et REM", de: "Leicht/REM", pt: "Leve e REM", tr: "Hafif ve REM", zh: "浅睡与 REM", ru: "Лёгкий и REM", hi: "हल्की व REM", ja: "浅眠・レム", ko: "얕은·렘 수면" },
+  "Deep Sleep": { es: "Sueño profundo", fr: "Sommeil profond", de: "Tiefschlaf", pt: "Sono profundo", tr: "Derin Uyku", zh: "深度睡眠", ru: "Глубокий сон", hi: "गहरी नींद", ja: "深い睡眠", ko: "깊은 수면" },
+  "Fall-Asleep Time": { es: "Conciliación", fr: "Endormissement", de: "Einschlafzeit", pt: "Latência", tr: "Dalma Süresi", zh: "入睡耗时", ru: "Засыпание", hi: "नींद आने का समय", ja: "入眠時間", ko: "입면 시간" },
 };

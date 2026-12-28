@@ -27,7 +27,7 @@ function addDaysUtc(base: Date, days: number): Date {
 
 function formatDateShort(date: Date, locale: string): string {
   try {
-    return new Intl.DateTimeFormat(locale === "pt-pt" ? "pt-PT" : locale, {
+    return new Intl.DateTimeFormat(locale === "ur" ? "ur-PK" : locale, {
       year: "numeric",
       month: "short",
       day: "numeric",

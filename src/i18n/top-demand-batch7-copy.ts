@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -19,10 +19,6 @@ export const TOP_DEMAND_BATCH7_CALC: Record<string, CalcTuple> = {
       "Berechnet Feingoldgehalt, Schmelzwert und Netto-Ankaufspreis für 24K, 22K, 21K, 18K, 14K, 10K und 9K in Gramm, Feinunzen oder Tola.",
     ],
     pt: [
-      "Calculadora de pureza e valor de fundição do ouro",
-      "Calcule o teor de ouro puro, o valor de fundição e o pagamento líquido para ouro 24K, 22K, 21K, 18K, 14K, 10K e 9K em gramas, onças troy ou tola.",
-    ],
-    "pt-pt": [
       "Calculadora de pureza e valor de fundição do ouro",
       "Calcule o teor de ouro puro, o valor de fundição e o pagamento líquido para ouro 24K, 22K, 21K, 18K, 14K, 10K e 9K em gramas, onças troy ou tola.",
     ],
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH7_CALC: Record<string, CalcTuple> = {
       "Calculadora de atenuação em decibéis (dB) e segurança auditiva",
       "Calcule a queda do nível sonoro (dB SPL) pela distância e o limite diário seguro de exposição pelas normas OSHA e NIOSH.",
     ],
-    "pt-pt": [
-      "Calculadora de atenuação em decibéis (dB) e segurança auditiva",
-      "Calcule a queda do nível sonoro (dB SPL) com a distância e o tempo seguro de exposição segundo OSHA e NIOSH.",
-    ],
     tr: [
       "Desibel (dB) Mesafe Zayıflama ve Ses Güvenliği",
       "Ters kare yasasına göre mesafeyle ses şiddeti (dB SPL) düşüşünü ve OSHA/NIOSH güvenli günlük maruz kalma süresini hesaplayın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH7_CALC: Record<string, CalcTuple> = {
       "Calculadora de legibilidade Flesch-Kincaid e nível de leitura",
       "Analise artigos ou textos para obter facilidade Flesch (0–100), nível escolar, índice Gunning Fog e tempo de leitura.",
     ],
-    "pt-pt": [
-      "Calculadora de legibilidade Flesch-Kincaid e nível de texto",
-      "Analise artigos ou parágrafos para obter facilidade Flesch (0–100), nível escolar, índice Gunning Fog e tempo de leitura.",
-    ],
     tr: [
       "Flesch-Kincaid Okunabilirlik ve Seviye Hesaplayıcı",
       "Yapıştırılan metinler için Flesch okunabilirlik puanını (0–100), sınıf düzeyini, Gunning Fog indeksini ve okuma süresini analiz edin.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH7_CALC: Record<string, CalcTuple> = {
     pt: [
       "Energia cinética, potencial e momento linear",
       "Calcule energia cinética (KE), energia potencial gravitacional (PE), energia mecânica total, momento (p) e distância de frenagem.",
-    ],
-    "pt-pt": [
-      "Energia cinética, potencial e momento linear",
-      "Calcule energia cinética (KE), energia potencial gravítica (PE), energia mecânica total, momento (p) e distância de travagem.",
     ],
     tr: [
       "Kinetik Enerji, Potansiyel Enerji ve Momentum",
@@ -241,22 +225,6 @@ export const TOP_DEMAND_BATCH7_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     keFrictionMu: "Reibungskoeffizient μ",
   },
   pt: {
-    gkSpotPerOz: "Preço spot 24K (onça troy)",
-    gkWeight: "Peso da peça",
-    gkUnit: "Unidade de peso",
-    gkKarat: "Pureza (quilates)",
-    gkSpreadPct: "Desconto comprador (%)",
-    dbSourceSpl: "Nível sonoro L₁ (dB)",
-    dbSourceDistM: "Distância ref. r₁ (m)",
-    dbTargetDistM: "Distância alvo r₂ (m)",
-    dbEnvMode: "Ambiente acústico",
-    frSampleText: "Texto para analisar",
-    keMassKg: "Massa m (kg)",
-    keSpeedMs: "Velocidade v (m/s)",
-    keHeightM: "Altura h (m)",
-    keFrictionMu: "Coef. atrito μ",
-  },
-  "pt-pt": {
     gkSpotPerOz: "Preço spot 24K (onça troy)",
     gkWeight: "Peso da peça",
     gkUnit: "Unidade de peso",
@@ -390,22 +358,22 @@ export const TOP_DEMAND_BATCH7_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH7_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Karat: { es: "Quilates", fr: "Carats", de: "Karat", pt: "Quilates", "pt-pt": "Quilates", tr: "Ayar", zh: "K 数", ru: "Карат", hi: "कैरेट", ja: "品位", ko: "순도" },
-  "Purity %": { es: "Pureza %", fr: "Pureté %", de: "Reinheit %", pt: "Pureza %", "pt-pt": "Pureza %", tr: "Saflık %", zh: "纯度 %", ru: "Проба %", hi: "शुद्धता %", ja: "純度 %", ko: "함량 %" },
-  "Rate / Gram": { es: "Precio / g", fr: "Prix / g", de: "Kurs / g", pt: "Valor / g", "pt-pt": "Valor / g", tr: "Gram Fiyatı", zh: "单价 / 克", ru: "Цена / г", hi: "दर / ग्राम", ja: "単価 / g", ko: "단가 / g" },
-  "Melt Value": { es: "Fundición", fr: "Fonte", de: "Schmelzwert", pt: "Fundição", "pt-pt": "Fundição", tr: "Eritme Değ.", zh: "熔金价值", ru: "Плавка", hi: "मेल्ट मूल्य", ja: "地金価値", ko: "용해 가치" },
-  Distance: { es: "Distancia", fr: "Distance", de: "Abstand", pt: "Distância", "pt-pt": "Distância", tr: "Mesafe", zh: "距离", ru: "Дистанция", hi: "दूरी", ja: "距離", ko: "거리" },
-  "Sound Level": { es: "Nivel dB", fr: "Niveau dB", de: "Pegel dB", pt: "Nível dB", "pt-pt": "Nível dB", tr: "Ses (dB)", zh: "声压级", ru: "Уровень дБ", hi: "ध्वनि स्तर", ja: "音圧", ko: "음압" },
-  "NIOSH Limit": { es: "Lím. NIOSH", fr: "Limite NIOSH", de: "NIOSH-Limit", pt: "Lim. NIOSH", "pt-pt": "Lim. NIOSH", tr: "NIOSH Sınırı", zh: "NIOSH 限值", ru: "Норма NIOSH", hi: "NIOSH सीमा", ja: "NIOSH基準", ko: "NIOSH 기준" },
-  "Risk Level": { es: "Riesgo", fr: "Risque", de: "Risiko", pt: "Risco", "pt-pt": "Risco", tr: "Risk", zh: "风险等级", ru: "Риск", hi: "जोखिम स्तर", ja: "リスク", ko: "위험도" },
-  "Text Metric": { es: "Métrica", fr: "Indicateur", de: "Kennzahl", pt: "Métrica", "pt-pt": "Métrica", tr: "Ölçüt", zh: "文本指标", ru: "Метрика", hi: "मानक", ja: "指標", ko: "지표" },
-  Count: { es: "Cantidad", fr: "Nombre", de: "Anzahl", pt: "Contagem", "pt-pt": "Contagem", tr: "Adet", zh: "数量", ru: "Кол-во", hi: "संख्या", ja: "数", ko: "개수" },
-  Average: { es: "Promedio", fr: "Moyenne", de: "Schnitt", pt: "Média", "pt-pt": "Média", tr: "Ortalama", zh: "均值", ru: "Среднее", hi: "औसत", ja: "平均", ko: "평균" },
-  Benchmark: { es: "Referencia", fr: "Référence", de: "Richtwert", pt: "Referência", "pt-pt": "Referência", tr: "Hedef", zh: "参考基准", ru: "Ориентир", hi: "आदर्श", ja: "目安", ko: "기준" },
-  Velocity: { es: "Velocidad", fr: "Vitesse", de: "Tempo", pt: "Velocidade", "pt-pt": "Velocidade", tr: "Hız", zh: "速度", ru: "Скорость", hi: "वेग", ja: "速度", ko: "속도" },
-  "Kinetic Energy": { es: "E. Cinética", fr: "Én. Cinét.", de: "Bew.-Energie", pt: "E. Cinética", "pt-pt": "E. Cinética", tr: "Kinetik En.", zh: "动能", ru: "Кин. энерг.", hi: "गतिज ऊर्जा", ja: "運動エネ", ko: "운동 에너지" },
-  Momentum: { es: "Momento", fr: "Quant. mvt", de: "Impuls", pt: "Momento", "pt-pt": "Momento", tr: "Momentum", zh: "动量", ru: "Импульс", hi: "संवेग", ja: "運動量", ko: "운동량" },
-  "Stop Distance": { es: "Frenado", fr: "Freinage", de: "Bremsweg", pt: "Frenagem", "pt-pt": "Travagem", tr: "Fren Mes.", zh: "制动距离", ru: "Торм. путь", hi: "ब्रेक दूरी", ja: "制動距離", ko: "제동 거리" },
+  Karat: { es: "Quilates", fr: "Carats", de: "Karat", pt: "Quilates", tr: "Ayar", zh: "K 数", ru: "Карат", hi: "कैरेट", ja: "品位", ko: "순도" },
+  "Purity %": { es: "Pureza %", fr: "Pureté %", de: "Reinheit %", pt: "Pureza %", tr: "Saflık %", zh: "纯度 %", ru: "Проба %", hi: "शुद्धता %", ja: "純度 %", ko: "함량 %" },
+  "Rate / Gram": { es: "Precio / g", fr: "Prix / g", de: "Kurs / g", pt: "Valor / g", tr: "Gram Fiyatı", zh: "单价 / 克", ru: "Цена / г", hi: "दर / ग्राम", ja: "単価 / g", ko: "단가 / g" },
+  "Melt Value": { es: "Fundición", fr: "Fonte", de: "Schmelzwert", pt: "Fundição", tr: "Eritme Değ.", zh: "熔金价值", ru: "Плавка", hi: "मेल्ट मूल्य", ja: "地金価値", ko: "용해 가치" },
+  Distance: { es: "Distancia", fr: "Distance", de: "Abstand", pt: "Distância", tr: "Mesafe", zh: "距离", ru: "Дистанция", hi: "दूरी", ja: "距離", ko: "거리" },
+  "Sound Level": { es: "Nivel dB", fr: "Niveau dB", de: "Pegel dB", pt: "Nível dB", tr: "Ses (dB)", zh: "声压级", ru: "Уровень дБ", hi: "ध्वनि स्तर", ja: "音圧", ko: "음압" },
+  "NIOSH Limit": { es: "Lím. NIOSH", fr: "Limite NIOSH", de: "NIOSH-Limit", pt: "Lim. NIOSH", tr: "NIOSH Sınırı", zh: "NIOSH 限值", ru: "Норма NIOSH", hi: "NIOSH सीमा", ja: "NIOSH基準", ko: "NIOSH 기준" },
+  "Risk Level": { es: "Riesgo", fr: "Risque", de: "Risiko", pt: "Risco", tr: "Risk", zh: "风险等级", ru: "Риск", hi: "जोखिम स्तर", ja: "リスク", ko: "위험도" },
+  "Text Metric": { es: "Métrica", fr: "Indicateur", de: "Kennzahl", pt: "Métrica", tr: "Ölçüt", zh: "文本指标", ru: "Метрика", hi: "मानक", ja: "指標", ko: "지표" },
+  Count: { es: "Cantidad", fr: "Nombre", de: "Anzahl", pt: "Contagem", tr: "Adet", zh: "数量", ru: "Кол-во", hi: "संख्या", ja: "数", ko: "개수" },
+  Average: { es: "Promedio", fr: "Moyenne", de: "Schnitt", pt: "Média", tr: "Ortalama", zh: "均值", ru: "Среднее", hi: "औसत", ja: "平均", ko: "평균" },
+  Benchmark: { es: "Referencia", fr: "Référence", de: "Richtwert", pt: "Referência", tr: "Hedef", zh: "参考基准", ru: "Ориентир", hi: "आदर्श", ja: "目安", ko: "기준" },
+  Velocity: { es: "Velocidad", fr: "Vitesse", de: "Tempo", pt: "Velocidade", tr: "Hız", zh: "速度", ru: "Скорость", hi: "वेग", ja: "速度", ko: "속도" },
+  "Kinetic Energy": { es: "E. Cinética", fr: "Én. Cinét.", de: "Bew.-Energie", pt: "E. Cinética", tr: "Kinetik En.", zh: "动能", ru: "Кин. энерг.", hi: "गतिज ऊर्जा", ja: "運動エネ", ko: "운동 에너지" },
+  Momentum: { es: "Momento", fr: "Quant. mvt", de: "Impuls", pt: "Momento", tr: "Momentum", zh: "动量", ru: "Импульс", hi: "संवेग", ja: "運動量", ko: "운동량" },
+  "Stop Distance": { es: "Frenado", fr: "Freinage", de: "Bremsweg", pt: "Frenagem", tr: "Fren Mes.", zh: "制动距离", ru: "Торм. путь", hi: "ब्रेक दूरी", ja: "制動距離", ko: "제동 거리" },
 };
 
 export const TOP_DEMAND_BATCH7_BREAKDOWN_AR: Record<string, string> = {
@@ -420,12 +388,12 @@ export const TOP_DEMAND_BATCH7_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH7_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Pure Gold Mass (g)": { es: "Oro puro (g)", fr: "Or pur (g)", de: "Feingold (g)", pt: "Ouro puro (g)", "pt-pt": "Ouro puro (g)", tr: "Saf Altın (g)", zh: "纯金重 (g)", ru: "Чист. золото", hi: "शुद्ध सोना", ja: "純金量 (g)", ko: "순금량 (g)" },
-  "Alloy Metals Mass (g)": { es: "Aleación (g)", fr: "Alliage (g)", de: "Legierung (g)", pt: "Liga (g)", "pt-pt": "Liga (g)", tr: "Alaşım (g)", zh: "合金重 (g)", ru: "Лигатура", hi: "मिश्र धातु", ja: "割金量 (g)", ko: "합금량 (g)" },
-  "Remaining Level (dB)": { es: "Restante dB", fr: "Niveau rest.", de: "Restpegel", pt: "Restante dB", "pt-pt": "Restante dB", tr: "Kalan dB", zh: "剩余声压", ru: "Остаток дБ", hi: "शेष स्तर", ja: "残存 dB", ko: "잔여 dB" },
-  "Attenuated Drop (dB)": { es: "Atenuado dB", fr: "Atténuation", de: "Dämpfung dB", pt: "Atenuação", "pt-pt": "Atenuação", tr: "Azalma dB", zh: "衰减幅度", ru: "Затухание", hi: "कमी dB", ja: "減衰量 dB", ko: "감쇠량 dB" },
-  "Simple Words (1–2 syl)": { es: "Simples", fr: "Simples", de: "Einfache W.", pt: "Simples", "pt-pt": "Simples", tr: "Basit", zh: "简单词", ru: "Простые", hi: "सरल शब्द", ja: "平易語", ko: "쉬운 단어" },
-  "Complex Words (3+ syl)": { es: "Complejas", fr: "Complexes", de: "Komplexe W.", pt: "Complexas", "pt-pt": "Complexas", tr: "Karmaşık", zh: "复杂词", ru: "Сложные", hi: "जटिल शब्द", ja: "難語", ko: "복잡한 단어" },
-  "Kinetic Energy (J)": { es: "Cinética (J)", fr: "Cinétique (J)", de: "Kinetisch (J)", pt: "Cinética (J)", "pt-pt": "Cinética (J)", tr: "Kinetik (J)", zh: "动能 (J)", ru: "Кин. (Дж)", hi: "गतिज (J)", ja: "運動 (J)", ko: "운동 (J)" },
-  "Potential Energy (J)": { es: "Potencial (J)", fr: "Potentielle", de: "Potenziell", pt: "Potencial", "pt-pt": "Potencial", tr: "Potansiyel", zh: "势能 (J)", ru: "Пот. (Дж)", hi: "स्थितिज (J)", ja: "位置 (J)", ko: "위치 (J)" },
+  "Pure Gold Mass (g)": { es: "Oro puro (g)", fr: "Or pur (g)", de: "Feingold (g)", pt: "Ouro puro (g)", tr: "Saf Altın (g)", zh: "纯金重 (g)", ru: "Чист. золото", hi: "शुद्ध सोना", ja: "純金量 (g)", ko: "순금량 (g)" },
+  "Alloy Metals Mass (g)": { es: "Aleación (g)", fr: "Alliage (g)", de: "Legierung (g)", pt: "Liga (g)", tr: "Alaşım (g)", zh: "合金重 (g)", ru: "Лигатура", hi: "मिश्र धातु", ja: "割金量 (g)", ko: "합금량 (g)" },
+  "Remaining Level (dB)": { es: "Restante dB", fr: "Niveau rest.", de: "Restpegel", pt: "Restante dB", tr: "Kalan dB", zh: "剩余声压", ru: "Остаток дБ", hi: "शेष स्तर", ja: "残存 dB", ko: "잔여 dB" },
+  "Attenuated Drop (dB)": { es: "Atenuado dB", fr: "Atténuation", de: "Dämpfung dB", pt: "Atenuação", tr: "Azalma dB", zh: "衰减幅度", ru: "Затухание", hi: "कमी dB", ja: "減衰量 dB", ko: "감쇠량 dB" },
+  "Simple Words (1–2 syl)": { es: "Simples", fr: "Simples", de: "Einfache W.", pt: "Simples", tr: "Basit", zh: "简单词", ru: "Простые", hi: "सरल शब्द", ja: "平易語", ko: "쉬운 단어" },
+  "Complex Words (3+ syl)": { es: "Complejas", fr: "Complexes", de: "Komplexe W.", pt: "Complexas", tr: "Karmaşık", zh: "复杂词", ru: "Сложные", hi: "जटिल शब्द", ja: "難語", ko: "복잡한 단어" },
+  "Kinetic Energy (J)": { es: "Cinética (J)", fr: "Cinétique (J)", de: "Kinetisch (J)", pt: "Cinética (J)", tr: "Kinetik (J)", zh: "动能 (J)", ru: "Кин. (Дж)", hi: "गतिज (J)", ja: "運動 (J)", ko: "운동 (J)" },
+  "Potential Energy (J)": { es: "Potencial (J)", fr: "Potentielle", de: "Potenziell", pt: "Potencial", tr: "Potansiyel", zh: "势能 (J)", ru: "Пот. (Дж)", hi: "स्थितिज (J)", ja: "位置 (J)", ko: "위치 (J)" },
 };

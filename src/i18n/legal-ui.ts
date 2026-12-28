@@ -246,6 +246,61 @@ export function getLegalUiCopy(locale: LocaleCode): LegalUiCopy {
     };
   }
 
+  if (locale === "ur") {
+    return {
+      about: {
+        sections: [
+          {
+            heading: "Functivo کے بارے میں",
+            body: "Functivo سینکڑوں درست کیلکولیٹر، کلاسک منطقی پہیلیاں اور انٹرایکٹو ریاضی کے گیمز کو 16 زبانوں میں ایک تیز اور محفوظ پلیٹ فارم پر یکجا کرتا ہے۔",
+          },
+          {
+            heading: "رازداری پر مبنی نظام",
+            body: "تمام کیلکولیٹر فارمولے، محفوظ شدہ موازنے، پسندیدہ فہرست اور گیمز بغیر کوئی ذاتی معلومات بیرونی سرور پر بھیجے براہِ راست آپ کے براؤزر میں چلتے ہیں۔",
+          },
+        ],
+        contactEmailLabel: "رابطہ کریں",
+        contactEmail: "hello@functivo.app",
+      },
+      privacy: {
+        sections: [
+          {
+            heading: "براؤزر میں مقامی کارروائی",
+            body: "Functivo کے لیے کسی اکاؤنٹ کی ضرورت نہیں ہے۔ آپ کا تھیم، پسندیدہ کرنسی، محفوظ شدہ نتائج اور گیم کی پیشرفت صرف آپ کے براؤزر میں محفوظ رہتی ہے۔",
+          },
+          {
+            heading: "شرح مبادلہ کی معلومات",
+            body: "کرنسی کیلکولیٹر کسی بھی ذاتی شناختی معلومات کو بھیجے بغیر عوامی حوالہ شرح مبادلہ حاصل کر سکتے ہیں۔",
+          },
+        ],
+        storageLabel: "Functivo کے استعمال کردہ localStorage کیز",
+        storageKeys: [
+          "fx-theme",
+          "fx-preferred-currency",
+          "fx-saved-snapshots",
+          "fx-favorites",
+          "fx-puzzle-progress",
+        ],
+        adsOptOutLabel: "Google اشتہارات کی ترتیبات",
+        adsPolicyLabel: "Google اشتہاری پالیسی",
+        lastUpdatedLabel: "آخری اپ ڈیٹ: 2026",
+      },
+      terms: {
+        sections: [
+          {
+            heading: "صرف معلوماتی استعمال کے لیے",
+            body: "تمام کیلکولیٹر نتائج صرف معلوماتی اور تعلیمی مقاصد کے لیے فراہم کیے جاتے ہیں اور یہ مالی، طبی، ٹیکس یا قانونی مشورہ نہیں ہیں۔",
+          },
+          {
+            heading: "درستگی اور تصدیق",
+            body: "اگرچہ فارمولے تسلیم شدہ عالمی معیارات کے مطابق تیار کیے گئے ہیں، لیکن اہم فیصلوں سے پہلے ہمیشہ ماہرین سے تصدیق کر لیں۔",
+          },
+        ],
+        lastUpdatedLabel: "آخری اپ ڈیٹ: 2026",
+      },
+    };
+  }
+
   return {
     about: {
       sections: [

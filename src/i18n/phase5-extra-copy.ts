@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const PHASE5_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Plano de estudo e revisão espaçada",
       "Calcule páginas ou aulas diárias e semanais até a prova, descontando folgas e com agenda de revisão espaçada.",
-    ],
-    "pt-pt": [
-      "Plano de estudo e revisão espaçada",
-      "Calcule páginas ou aulas por dia e semana até ao exame, excluindo folgas e com ciclos de revisão espaçada.",
     ],
     tr: [
       "Ders Çalışma Planı ve Aralıklı Tekrar",
@@ -68,10 +64,6 @@ export const PHASE5_EXTRA_CALC: Record<string, CalcTuple> = {
       "Consumo de energia e kWh de aparelhos",
       "Calcule o consumo diário, mensal e anual em kWh e o valor na conta de luz conforme potência (W) e tarifa.",
     ],
-    "pt-pt": [
-      "Custo de eletricidade e kWh de aparelhos",
-      "Calcule o consumo diário, mensal e anual em kWh e o custo na fatura com base nos watts, horas e tarifa.",
-    ],
     tr: [
       "Elektrikli Cihaz Tüketimi ve kWh",
       "Watt gücü, günlük çalışma saati ve tarifeye göre günlük, aylık ve yıllık kWh ile fatura tutarını hesaplayın.",
@@ -113,10 +105,6 @@ export const PHASE5_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Economia de hábitos e juros compostos",
       "Calcule quanto dinheiro, tempo e calorias você economiza ao cortar cigarro ou café diário e investir o valor.",
-    ],
-    "pt-pt": [
-      "Poupança de hábitos e capital composto",
-      "Calcule o dinheiro, tempo e calorias poupados ao deixar tabaco ou café diário e investir a poupança.",
     ],
     tr: [
       "Alışkanlık Tasarrufu ve Bileşik Birikim",
@@ -222,27 +210,6 @@ export const PHASE5_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, strin
     elStandbyWatts: "Standby (Watts)",
     elDaysPerMonth: "Dias de uso / mês",
     elTariffPerKwh: "Tarifa por kWh",
-    hbPreset: "Tipo de hábito",
-    hbCostPerUnit: "Custo por unidade",
-    hbUnitsPerDay: "Unidades por dia",
-    hbCaloriesPerUnit: "Calorias por unidade",
-    hbMinutesPerUnit: "Minutos por vez",
-    hbAnnualReturnPct: "Retorno anual (%)",
-    hbYears: "Período (anos)",
-  },
-  "pt-pt": {
-    spTotalUnits: "Total páginas / aulas",
-    spUnitType: "Tipo de unidade",
-    spDaysUntilExam: "Dias até ao exame",
-    spRestDaysPerWeek: "Dias de descanso / sem.",
-    spRevisionReservePct: "Reserva revisão final (%)",
-    spMinutesPerUnit: "Minutos por unidade",
-    elWatts: "Potência (Watts)",
-    elQty: "Número de aparelhos",
-    elHoursPerDay: "Horas ativas / dia",
-    elStandbyWatts: "Standby (Watts)",
-    elDaysPerMonth: "Dias de uso / mês",
-    elTariffPerKwh: "Preço por kWh",
     hbPreset: "Tipo de hábito",
     hbCostPerUnit: "Custo por unidade",
     hbUnitsPerDay: "Unidades por dia",
@@ -395,18 +362,18 @@ export const PHASE5_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const PHASE5_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Revision Stage": { es: "Etapa", fr: "Étape", de: "Phase", pt: "Etapa", "pt-pt": "Etapa", tr: "Aşama", zh: "阶段", ru: "Этап", hi: "चरण", ja: "段階", ko: "복습 단계" },
-  "Target Day": { es: "Día objetivo", fr: "Jour cible", de: "Zieltag", pt: "Dia alvo", "pt-pt": "Dia alvo", tr: "Hedef Gün", zh: "目标日", ru: "День", hi: "लक्ष्य दिन", ja: "目標日", ko: "목표 일차" },
-  "Cumulative Units": { es: "Acumulado", fr: "Cumul", de: "Kumuliert", pt: "Acumulado", "pt-pt": "Acumulado", tr: "Toplam", zh: "累计进度", ru: "Итого", hi: "कुल इकाई", ja: "累計量", ko: "누적 학습량" },
-  "Review Cycle": { es: "Ciclo", fr: "Cycle", de: "Zyklus", pt: "Ciclo", "pt-pt": "Ciclo", tr: "Döngü", zh: "复习周期", ru: "Цикл", hi: "चक्र", ja: "周期", ko: "복습 주기" },
-  "Daily Hours": { es: "Horas/día", fr: "Heures/j", de: "Std./Tag", pt: "Horas/dia", "pt-pt": "Horas/dia", tr: "Günlük Saat", zh: "每日时长", ru: "Часы/день", hi: "दैनिक घंटे", ja: "稼働時間", ko: "일일 시간" },
-  "Monthly kWh": { es: "kWh/mes", fr: "kWh/mois", de: "kWh/Mon.", pt: "kWh/mês", "pt-pt": "kWh/mês", tr: "Aylık kWh", zh: "月耗电量", ru: "кВт·ч/мес", hi: "मासिक kWh", ja: "月間kWh", ko: "월간 kWh" },
-  "Monthly Cost": { es: "Costo/mes", fr: "Coût/mois", de: "Kosten/Mon.", pt: "Custo/mês", "pt-pt": "Custo/mês", tr: "Aylık Tutar", zh: "月电费", ru: "В месяц", hi: "मासिक लागत", ja: "月額電気代", ko: "월 요금" },
-  "Annual Cost": { es: "Costo/año", fr: "Coût/an", de: "Kosten/Jahr", pt: "Custo/ano", "pt-pt": "Custo/ano", tr: "Yıllık Tutar", zh: "年电费", ru: "В год", hi: "वार्षिक लागत", ja: "年額電気代", ko: "연 요금" },
-  Milestone: { es: "Plazo", fr: "Échéance", de: "Zeitraum", pt: "Marco", "pt-pt": "Marco", tr: "Dönem", zh: "里程碑", ru: "Срок", hi: "अवधि", ja: "期間", ko: "기간" },
-  "Cash Saved": { es: "Ahorro", fr: "Épargne", de: "Ersparnis", pt: "Economia", "pt-pt": "Poupança", tr: "Birikim", zh: "直接省下", ru: "Экономия", hi: "नकद बचत", ja: "現金節約額", ko: "절약 금액" },
-  "Invested Value": { es: "Invertido", fr: "Capitalisé", de: "Endwert", pt: "Investido", "pt-pt": "Investido", tr: "Yatırım Değeri", zh: "复利价值", ru: "С процентами", hi: "निवेश मूल्य", ja: "運用評価額", ko: "투자 평가액" },
-  "Hours Reclaimed": { es: "Horas", fr: "Heures", de: "Stunden", pt: "Horas", "pt-pt": "Horas", tr: "Kazanılan Saat", zh: "节省时间", ru: "Часы", hi: "बचा समय", ja: "節約時間", ko: "절약 시간" },
+  "Revision Stage": { es: "Etapa", fr: "Étape", de: "Phase", pt: "Etapa", tr: "Aşama", zh: "阶段", ru: "Этап", hi: "चरण", ja: "段階", ko: "복습 단계" },
+  "Target Day": { es: "Día objetivo", fr: "Jour cible", de: "Zieltag", pt: "Dia alvo", tr: "Hedef Gün", zh: "目标日", ru: "День", hi: "लक्ष्य दिन", ja: "目標日", ko: "목표 일차" },
+  "Cumulative Units": { es: "Acumulado", fr: "Cumul", de: "Kumuliert", pt: "Acumulado", tr: "Toplam", zh: "累计进度", ru: "Итого", hi: "कुल इकाई", ja: "累計量", ko: "누적 학습량" },
+  "Review Cycle": { es: "Ciclo", fr: "Cycle", de: "Zyklus", pt: "Ciclo", tr: "Döngü", zh: "复习周期", ru: "Цикл", hi: "चक्र", ja: "周期", ko: "복습 주기" },
+  "Daily Hours": { es: "Horas/día", fr: "Heures/j", de: "Std./Tag", pt: "Horas/dia", tr: "Günlük Saat", zh: "每日时长", ru: "Часы/день", hi: "दैनिक घंटे", ja: "稼働時間", ko: "일일 시간" },
+  "Monthly kWh": { es: "kWh/mes", fr: "kWh/mois", de: "kWh/Mon.", pt: "kWh/mês", tr: "Aylık kWh", zh: "月耗电量", ru: "кВт·ч/мес", hi: "मासिक kWh", ja: "月間kWh", ko: "월간 kWh" },
+  "Monthly Cost": { es: "Costo/mes", fr: "Coût/mois", de: "Kosten/Mon.", pt: "Custo/mês", tr: "Aylık Tutar", zh: "月电费", ru: "В месяц", hi: "मासिक लागत", ja: "月額電気代", ko: "월 요금" },
+  "Annual Cost": { es: "Costo/año", fr: "Coût/an", de: "Kosten/Jahr", pt: "Custo/ano", tr: "Yıllık Tutar", zh: "年电费", ru: "В год", hi: "वार्षिक लागत", ja: "年額電気代", ko: "연 요금" },
+  Milestone: { es: "Plazo", fr: "Échéance", de: "Zeitraum", pt: "Marco", tr: "Dönem", zh: "里程碑", ru: "Срок", hi: "अवधि", ja: "期間", ko: "기간" },
+  "Cash Saved": { es: "Ahorro", fr: "Épargne", de: "Ersparnis", pt: "Economia", tr: "Birikim", zh: "直接省下", ru: "Экономия", hi: "नकद बचत", ja: "現金節約額", ko: "절약 금액" },
+  "Invested Value": { es: "Invertido", fr: "Capitalisé", de: "Endwert", pt: "Investido", tr: "Yatırım Değeri", zh: "复利价值", ru: "С процентами", hi: "निवेश मूल्य", ja: "運用評価額", ko: "투자 평가액" },
+  "Hours Reclaimed": { es: "Horas", fr: "Heures", de: "Stunden", pt: "Horas", tr: "Kazanılan Saat", zh: "节省时间", ru: "Часы", hi: "बचा समय", ja: "節約時間", ko: "절약 시간" },
 };
 
 export const PHASE5_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -420,11 +387,11 @@ export const PHASE5_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const PHASE5_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Learning Days": { es: "Días estudio", fr: "Jours étude", de: "Lerntage", pt: "Dias estudo", "pt-pt": "Dias estudo", tr: "Çalışma Günü", zh: "学习天数", ru: "Учёба", hi: "अध्ययन दिन", ja: "学習日数", ko: "학습 일수" },
-  "Revision Days": { es: "Días repaso", fr: "Jours révision", de: "Wiederholung", pt: "Dias revisão", "pt-pt": "Dias revisão", tr: "Tekrar Günü", zh: "复习天数", ru: "Повторение", hi: "रिवीजन दिन", ja: "復習日数", ko: "복습 일수" },
-  "Rest Days": { es: "Descanso", fr: "Repos", de: "Ruhetage", pt: "Descanso", "pt-pt": "Descanso", tr: "Dinlenme", zh: "休息天数", ru: "Выходные", hi: "विश्राम दिन", ja: "休日", ko: "휴일 수" },
-  "Active Usage": { es: "Uso activo", fr: "Usage actif", de: "Aktivbetrieb", pt: "Uso ativo", "pt-pt": "Uso ativo", tr: "Aktif Tüketim", zh: "运行耗电", ru: "Работа", hi: "सक्रिय खपत", ja: "稼働電力", ko: "가동 소비" },
-  "Standby Draw": { es: "Espera", fr: "Veille", de: "Standby", pt: "Standby", "pt-pt": "Standby", tr: "Bekleme", zh: "待机功耗", ru: "Ожидание", hi: "स्टैंडबाय", ja: "待機電力", ko: "대기 소비" },
-  "Direct Cash Saved": { es: "Ahorro directo", fr: "Épargne directe", de: "Direkt gespart", pt: "Economia direta", "pt-pt": "Poupança direta", tr: "Doğrudan Tasarruf", zh: "本金节省", ru: "Прямая экономия", hi: "सीधी बचत", ja: "元本節約", ko: "직접 절약 원금" },
-  "Compound Growth": { es: "Interés compuesto", fr: "Plus-value", de: "Zinseszins", pt: "Juros compostos", "pt-pt": "Juros compostos", tr: "Bileşik Kazanç", zh: "复利收益", ru: "Доход", hi: "चक्रवृद्धि लाभ", ja: "運用益", ko: "복리 수익" },
+  "Learning Days": { es: "Días estudio", fr: "Jours étude", de: "Lerntage", pt: "Dias estudo", tr: "Çalışma Günü", zh: "学习天数", ru: "Учёба", hi: "अध्ययन दिन", ja: "学習日数", ko: "학습 일수" },
+  "Revision Days": { es: "Días repaso", fr: "Jours révision", de: "Wiederholung", pt: "Dias revisão", tr: "Tekrar Günü", zh: "复习天数", ru: "Повторение", hi: "रिवीजन दिन", ja: "復習日数", ko: "복습 일수" },
+  "Rest Days": { es: "Descanso", fr: "Repos", de: "Ruhetage", pt: "Descanso", tr: "Dinlenme", zh: "休息天数", ru: "Выходные", hi: "विश्राम दिन", ja: "休日", ko: "휴일 수" },
+  "Active Usage": { es: "Uso activo", fr: "Usage actif", de: "Aktivbetrieb", pt: "Uso ativo", tr: "Aktif Tüketim", zh: "运行耗电", ru: "Работа", hi: "सक्रिय खपत", ja: "稼働電力", ko: "가동 소비" },
+  "Standby Draw": { es: "Espera", fr: "Veille", de: "Standby", pt: "Standby", tr: "Bekleme", zh: "待机功耗", ru: "Ожидание", hi: "स्टैंडबाय", ja: "待機電力", ko: "대기 소비" },
+  "Direct Cash Saved": { es: "Ahorro directo", fr: "Épargne directe", de: "Direkt gespart", pt: "Economia direta", tr: "Doğrudan Tasarruf", zh: "本金节省", ru: "Прямая экономия", hi: "सीधी बचत", ja: "元本節約", ko: "직접 절약 원금" },
+  "Compound Growth": { es: "Interés compuesto", fr: "Plus-value", de: "Zinseszins", pt: "Juros compostos", tr: "Bileşik Kazanç", zh: "复利收益", ru: "Доход", hi: "चक्रवृद्धि लाभ", ja: "運用益", ko: "복리 수익" },
 };

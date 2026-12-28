@@ -78,9 +78,9 @@ export function SharePrintActions({
   };
 
   const padClass = size === "sm" ? "px-2.5 py-1 text-[11px]" : "px-3 py-1.5 text-xs";
-  const defaultShare = locale === "ar" ? "مشاركة" : locale === "it" ? "Condividi" : locale === "bn" ? "শেয়ার" : locale === "id" ? "Bagikan" : "Share";
-  const copiedText = locale === "ar" ? "تم النسخ ✓" : locale === "it" ? "Copiato ✓" : locale === "bn" ? "কপি হয়েছে ✓" : locale === "id" ? "Disalin ✓" : "Copied ✓";
-  const printText = locale === "ar" ? "طباعة" : locale === "it" ? "Stampa" : locale === "bn" ? "প্রিন্ট" : locale === "id" ? "Cetak" : "Print";
+  const defaultShare = locale === "ar" ? "مشاركة" : locale === "ur" ? "شیئر کریں" : locale === "it" ? "Condividi" : locale === "bn" ? "শেয়ার" : locale === "id" ? "Bagikan" : "Share";
+  const copiedText = locale === "ar" ? "تم النسخ ✓" : locale === "ur" ? "کاپی ہو گیا ✓" : locale === "it" ? "Copiato ✓" : locale === "bn" ? "কপি হয়েছে ✓" : locale === "id" ? "Disalin ✓" : "Copied ✓";
+  const printText = locale === "ar" ? "طباعة" : locale === "ur" ? "پرنٹ" : locale === "it" ? "Stampa" : locale === "bn" ? "প্রিন্ট" : locale === "id" ? "Cetak" : "Print";
 
   return (
     <div className="fx-no-print inline-flex flex-wrap items-center gap-1.5">

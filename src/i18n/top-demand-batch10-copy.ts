@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH10_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de perda impermanente (DeFi LP)",
       "Meça a perda impermanente em pools AMM (Uniswap), compare HODL vs LP, taxas ganhas e o APR de equilíbrio.",
-    ],
-    "pt-pt": [
-      "Calculadora de perda impermanente (DeFi LP)",
-      "Calcule a perda impermanente em pools AMM, compare HODL vs LP, comissões acumuladas e a APR de equilíbrio.",
     ],
     tr: [
       "Geçici Kayıp (Impermanent Loss) Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH10_CALC: Record<string, CalcTuple> = {
       "Calculadora de VO2 Máx e aptidão aeróbica",
       "Estime seu consumo máximo de oxigênio (VO2 máx) pelo teste de Cooper de 12 minutos ou razão de frequência cardíaca.",
     ],
-    "pt-pt": [
-      "Calculadora de VO2 Máx e condição aeróbica",
-      "Estime o seu VO2 máx (mL/kg/min) através do teste de Cooper de 12 min ou da relação de frequência cardíaca.",
-    ],
     tr: [
       "VO2 Max ve Aerobik Kondisyon Hesaplayıcı",
       "12 dakikalık Cooper testi veya nabız oranı yöntemiyle VO2 max değerinizi (mL/kg/dk), METs ve fitness seviyenizi öğrenin.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH10_CALC: Record<string, CalcTuple> = {
       "Calculadora de fermentação natural e % do padeiro",
       "Calcule farinha, água adicionada, levain, sal e peso por pão considerando a hidratação exata do fermento natural.",
     ],
-    "pt-pt": [
-      "Calculadora de massa mãe e percentagem de padeiro",
-      "Calcule farinha, água, isco/levain, sal e peso por pão ajustando exatamente a hidratação do fermento natural.",
-    ],
     tr: [
       "Ekşi Maya ve Fırıncı Yüzdesi Hesaplayıcı",
       "Ekşi maya nem oranını hesaba katarak tam un, eklenecek su, maya, tuz ve somun başı hamur ağırlığını hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH10_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de meia-vida e decaimento exponencial",
       "Calcule quantidade restante, decaída, constante λ, vida média τ e número de meias-vidas para isótopos e fármacos.",
-    ],
-    "pt-pt": [
-      "Calculadora de semivida e decaimento radioativo",
-      "Calcule a quantidade restante, desintegrada, constante λ, vida média τ e número de semividas decorridas.",
     ],
     tr: [
       "Yarı Ömür ve Radyoaktif Bozunma Hesaplayıcı",
@@ -281,29 +265,6 @@ export const TOP_DEMAND_BATCH10_FIELD_LABELS: Record<ExtraLocale, Record<string,
     sdLoaves: "Número de pães",
     hlInitialQty: "Quantidade inicial (N₀)",
     hlHalfLife: "Meia-vida (t½)",
-    hlElapsedTime: "Tempo decorrido (t)",
-    hlTimeUnit: "Unidade de tempo",
-  },
-  "pt-pt": {
-    ilDeposit: "Depósito inicial LP (50/50)",
-    ilPriceChangePct: "Variação Token A (%)",
-    ilTokenBPct: "Variação Token B (%)",
-    ilFeesEarned: "Comissões ganhas",
-    ilDaysInPool: "Dias na pool",
-    vo2Method: "Método de cálculo",
-    vo2Age: "Idade (anos)",
-    vo2Sex: "Sexo biológico",
-    vo2CooperMeters: "Distância 12 min (m)",
-    vo2HrMax: "FC máxima (bpm)",
-    vo2HrRest: "FC repouso (bpm)",
-    sdFlourG: "Farinha principal (g)",
-    sdHydrationPct: "Hidratação alvo (%)",
-    sdStarterPct: "Massa mãe (%)",
-    sdStarterHydrationPct: "Hidratação massa mãe (%)",
-    sdSaltPct: "Sal (%)",
-    sdLoaves: "Número de pães",
-    hlInitialQty: "Quantidade inicial (N₀)",
-    hlHalfLife: "Semivida (t½)",
     hlElapsedTime: "Tempo decorrido (t)",
     hlTimeUnit: "Unidade de tempo",
   },
@@ -469,24 +430,24 @@ export const TOP_DEMAND_BATCH10_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH10_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Token A Move": { es: "Cambio A", fr: "Var. A", de: "Änd. A", pt: "Var. A", "pt-pt": "Var. A", tr: "A Değişim", zh: "A 涨跌", ru: "Изм. A", hi: "A बदलाव", ja: "A変動", ko: "A 변동" },
-  "Price Ratio": { es: "Ratio", fr: "Ratio", de: "Faktor", pt: "Razão", "pt-pt": "Rácio", tr: "Oran", zh: "价格比", ru: "Коэф.", hi: "अनुपात", ja: "価格比", ko: "가격비" },
-  "IL %": { es: "IL %", fr: "IL %", de: "IL %", pt: "IL %", "pt-pt": "IL %", tr: "IL %", zh: "IL %", ru: "IL %", hi: "IL %", ja: "IL %", ko: "IL %" },
-  "LP Value": { es: "Valor LP", fr: "Valeur LP", de: "LP-Wert", pt: "Valor LP", "pt-pt": "Valor LP", tr: "LP Değeri", zh: "LP 价值", ru: "Сумма LP", hi: "LP मूल्य", ja: "LP評価額", ko: "LP 가치" },
-  "LP vs HODL": { es: "LP vs HODL", fr: "LP vs HODL", de: "LP vs. HODL", pt: "LP vs HODL", "pt-pt": "LP vs HODL", tr: "LP / HODL", zh: "较 HODL", ru: "LP к HODL", hi: "LP बनाम HODL", ja: "HODL差", ko: "HODL 차" },
-  Tier: { es: "Nivel", fr: "Niveau", de: "Stufe", pt: "Nível", "pt-pt": "Nível", tr: "Seviye", zh: "等级", ru: "Уровень", hi: "स्तर", ja: "レベル", ko: "등급" },
-  "12-Min Run": { es: "12 min", fr: "12 min", de: "12 Min.", pt: "12 min", "pt-pt": "12 min", tr: "12 Dk", zh: "12分钟跑", ru: "12 мин", hi: "12 मिनट", ja: "12分間走", ko: "12분 주행" },
-  "VO2 Max": { es: "VO2 Max", fr: "VO2 Max", de: "VO2max", pt: "VO2 Máx", "pt-pt": "VO2 Máx", tr: "VO2 Max", zh: "VO2 Max", ru: "VO2 Max", hi: "VO2 Max", ja: "VO2 Max", ko: "VO2 Max" },
-  "Peak METs": { es: "METs máx", fr: "METs max", de: "Max METs", pt: "METs máx", "pt-pt": "METs máx", tr: "Tepe METs", zh: "峰值 METs", ru: "Макс METs", hi: "पीक METs", ja: "最大METs", ko: "최대 METs" },
-  Ingredient: { es: "Ingrediente", fr: "Ingrédient", de: "Zutat", pt: "Ingrediente", "pt-pt": "Ingrediente", tr: "Malzeme", zh: "原料", ru: "Ингредиент", hi: "सामग्री", ja: "材料", ko: "재료" },
-  "Total Grams": { es: "Total (g)", fr: "Total (g)", de: "Gesamt (g)", pt: "Total (g)", "pt-pt": "Total (g)", tr: "Toplam (g)", zh: "总克数", ru: "Всего (г)", hi: "कुल (g)", ja: "合計 (g)", ko: "합계 (g)" },
-  "Per Loaf": { es: "Por pan", fr: "Par pain", de: "Pro Laib", pt: "Por pão", "pt-pt": "Por pão", tr: "Somun başı", zh: "单个重", ru: "На хлеб", hi: "प्रति लोफ़", ja: "1個あたり", ko: "1개당" },
-  "Baker's %": { es: "% Panadero", fr: "% Boulanger", de: "Bäcker %", pt: "% Padeiro", "pt-pt": "% Padeiro", tr: "Fırıncı %", zh: "烘焙 %", ru: "Пекар. %", hi: "बेकर %", ja: "ベーカー%", ko: "베이커 %" },
-  "Half-Lives": { es: "Vidas med.", fr: "Demi-vies", de: "Halbwerts.", pt: "Meias-vidas", "pt-pt": "Semividas", tr: "Yarı Ömür", zh: "半衰期数", ru: "Периодов", hi: "अर्ध-आयु", ja: "半減期数", ko: "반감기 수" },
-  "Elapsed Time": { es: "Tiempo", fr: "Temps", de: "Zeit", pt: "Tempo", "pt-pt": "Tempo", tr: "Süre", zh: "经过时间", ru: "Время", hi: "समय", ja: "経過時間", ko: "경과 시간" },
-  Remaining: { es: "Restante", fr: "Restant", de: "Rest", pt: "Restante", "pt-pt": "Restante", tr: "Kalan", zh: "剩余量", ru: "Остаток", hi: "शेष", ja: "残存量", ko: "잔존량" },
-  "Remaining %": { es: "Rest. %", fr: "Rest. %", de: "Rest %", pt: "Rest. %", "pt-pt": "Rest. %", tr: "Kalan %", zh: "剩余 %", ru: "Остаток %", hi: "शेष %", ja: "残存%", ko: "잔존 %" },
-  Decayed: { es: "Decaído", fr: "Désint.", de: "Zerfallen", pt: "Decaído", "pt-pt": "Desint.", tr: "Bozunan", zh: "衰变量", ru: "Распад", hi: "क्षय", ja: "崩壊量", ko: "붕괴량" },
+  "Token A Move": { es: "Cambio A", fr: "Var. A", de: "Änd. A", pt: "Var. A", tr: "A Değişim", zh: "A 涨跌", ru: "Изм. A", hi: "A बदलाव", ja: "A変動", ko: "A 변동" },
+  "Price Ratio": { es: "Ratio", fr: "Ratio", de: "Faktor", pt: "Razão", tr: "Oran", zh: "价格比", ru: "Коэф.", hi: "अनुपात", ja: "価格比", ko: "가격비" },
+  "IL %": { es: "IL %", fr: "IL %", de: "IL %", pt: "IL %", tr: "IL %", zh: "IL %", ru: "IL %", hi: "IL %", ja: "IL %", ko: "IL %" },
+  "LP Value": { es: "Valor LP", fr: "Valeur LP", de: "LP-Wert", pt: "Valor LP", tr: "LP Değeri", zh: "LP 价值", ru: "Сумма LP", hi: "LP मूल्य", ja: "LP評価額", ko: "LP 가치" },
+  "LP vs HODL": { es: "LP vs HODL", fr: "LP vs HODL", de: "LP vs. HODL", pt: "LP vs HODL", tr: "LP / HODL", zh: "较 HODL", ru: "LP к HODL", hi: "LP बनाम HODL", ja: "HODL差", ko: "HODL 차" },
+  Tier: { es: "Nivel", fr: "Niveau", de: "Stufe", pt: "Nível", tr: "Seviye", zh: "等级", ru: "Уровень", hi: "स्तर", ja: "レベル", ko: "등급" },
+  "12-Min Run": { es: "12 min", fr: "12 min", de: "12 Min.", pt: "12 min", tr: "12 Dk", zh: "12分钟跑", ru: "12 мин", hi: "12 मिनट", ja: "12分間走", ko: "12분 주행" },
+  "VO2 Max": { es: "VO2 Max", fr: "VO2 Max", de: "VO2max", pt: "VO2 Máx", tr: "VO2 Max", zh: "VO2 Max", ru: "VO2 Max", hi: "VO2 Max", ja: "VO2 Max", ko: "VO2 Max" },
+  "Peak METs": { es: "METs máx", fr: "METs max", de: "Max METs", pt: "METs máx", tr: "Tepe METs", zh: "峰值 METs", ru: "Макс METs", hi: "पीक METs", ja: "最大METs", ko: "최대 METs" },
+  Ingredient: { es: "Ingrediente", fr: "Ingrédient", de: "Zutat", pt: "Ingrediente", tr: "Malzeme", zh: "原料", ru: "Ингредиент", hi: "सामग्री", ja: "材料", ko: "재료" },
+  "Total Grams": { es: "Total (g)", fr: "Total (g)", de: "Gesamt (g)", pt: "Total (g)", tr: "Toplam (g)", zh: "总克数", ru: "Всего (г)", hi: "कुल (g)", ja: "合計 (g)", ko: "합계 (g)" },
+  "Per Loaf": { es: "Por pan", fr: "Par pain", de: "Pro Laib", pt: "Por pão", tr: "Somun başı", zh: "单个重", ru: "На хлеб", hi: "प्रति लोफ़", ja: "1個あたり", ko: "1개당" },
+  "Baker's %": { es: "% Panadero", fr: "% Boulanger", de: "Bäcker %", pt: "% Padeiro", tr: "Fırıncı %", zh: "烘焙 %", ru: "Пекар. %", hi: "बेकर %", ja: "ベーカー%", ko: "베이커 %" },
+  "Half-Lives": { es: "Vidas med.", fr: "Demi-vies", de: "Halbwerts.", pt: "Meias-vidas", tr: "Yarı Ömür", zh: "半衰期数", ru: "Периодов", hi: "अर्ध-आयु", ja: "半減期数", ko: "반감기 수" },
+  "Elapsed Time": { es: "Tiempo", fr: "Temps", de: "Zeit", pt: "Tempo", tr: "Süre", zh: "经过时间", ru: "Время", hi: "समय", ja: "経過時間", ko: "경과 시간" },
+  Remaining: { es: "Restante", fr: "Restant", de: "Rest", pt: "Restante", tr: "Kalan", zh: "剩余量", ru: "Остаток", hi: "शेष", ja: "残存量", ko: "잔존량" },
+  "Remaining %": { es: "Rest. %", fr: "Rest. %", de: "Rest %", pt: "Rest. %", tr: "Kalan %", zh: "剩余 %", ru: "Остаток %", hi: "शेष %", ja: "残存%", ko: "잔존 %" },
+  Decayed: { es: "Decaído", fr: "Désint.", de: "Zerfallen", pt: "Decaído", tr: "Bozunan", zh: "衰变量", ru: "Распад", hi: "क्षय", ja: "崩壊量", ko: "붕괴량" },
 };
 
 export const TOP_DEMAND_BATCH10_BREAKDOWN_AR: Record<string, string> = {
@@ -503,14 +464,14 @@ export const TOP_DEMAND_BATCH10_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH10_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "LP Value (before fees)": { es: "LP sin com.", fr: "LP hors frais", de: "LP o. Geb.", pt: "LP s/ taxas", "pt-pt": "LP s/ com.", tr: "LP (ücret h.)", zh: "LP 价值", ru: "LP до ком.", hi: "LP मूल्य", ja: "LP評価額", ko: "LP 평가액" },
-  "Trading Fees Earned": { es: "Comisiones", fr: "Frais swap", de: "Gebühren", pt: "Taxas", "pt-pt": "Comissões", tr: "Komisyon", zh: "手续费", ru: "Комиссии", hi: "शुल्क", ja: "手数料", ko: "수수료" },
-  "Impermanent Loss Gap": { es: "Brecha IL", fr: "Écart IL", de: "IL-Lücke", pt: "Perda IL", "pt-pt": "Perda IL", tr: "IL Farkı", zh: "无常损失", ru: "Потери IL", hi: "IL अंतर", ja: "IL差損", ko: "IL 차손" },
-  "Current Aerobic Score": { es: "Nivel actual", fr: "Score actuel", de: "Aktueller Wert", pt: "Nível atual", "pt-pt": "Nível atual", tr: "Mevcut Skor", zh: "当前水平", ru: "Текущий балл", hi: "वर्तमान स्तर", ja: "現在値", ko: "현재 수치" },
-  "Remaining Headroom": { es: "Margen mejora", fr: "Marge", de: "Potenzial", pt: "Potencial", "pt-pt": "Potencial", tr: "Potansiyel", zh: "提升空间", ru: "Потенциал", hi: "सुधार क्षमता", ja: "伸びしろ", ko: "성장 여력" },
-  "Total Flour (g)": { es: "Harina total", fr: "Farine tot.", de: "Gesamtmehl", pt: "Farinha tot.", "pt-pt": "Farinha tot.", tr: "Toplam Un", zh: "总面粉", ru: "Вся мука", hi: "कुल आटा", ja: "総粉量", ko: "총 밀가루" },
-  "Total Water (g)": { es: "Agua total", fr: "Eau totale", de: "Gesamtwasser", pt: "Água total", "pt-pt": "Água total", tr: "Toplam Su", zh: "总水量", ru: "Вся вода", hi: "कुल पानी", ja: "総水量", ko: "총 물량" },
-  "Salt (g)": { es: "Sal (g)", fr: "Sel (g)", de: "Salz (g)", pt: "Sal (g)", "pt-pt": "Sal (g)", tr: "Tuz (g)", zh: "盐 (g)", ru: "Соль (г)", hi: "नमक (g)", ja: "塩 (g)", ko: "소금 (g)" },
-  "Remaining Substance": { es: "Restante", fr: "Restant", de: "Restmenge", pt: "Restante", "pt-pt": "Restante", tr: "Kalan", zh: "剩余量", ru: "Остаток", hi: "शेष मात्रा", ja: "残存量", ko: "잔존 물질" },
-  "Decayed Substance": { es: "Decaído", fr: "Désintégré", de: "Zerfallen", pt: "Decaído", "pt-pt": "Desintegrado", tr: "Bozunan", zh: "衰变量", ru: "Распалось", hi: "क्षय मात्रा", ja: "崩壊量", ko: "붕괴 물질" },
+  "LP Value (before fees)": { es: "LP sin com.", fr: "LP hors frais", de: "LP o. Geb.", pt: "LP s/ taxas", tr: "LP (ücret h.)", zh: "LP 价值", ru: "LP до ком.", hi: "LP मूल्य", ja: "LP評価額", ko: "LP 평가액" },
+  "Trading Fees Earned": { es: "Comisiones", fr: "Frais swap", de: "Gebühren", pt: "Taxas", tr: "Komisyon", zh: "手续费", ru: "Комиссии", hi: "शुल्क", ja: "手数料", ko: "수수료" },
+  "Impermanent Loss Gap": { es: "Brecha IL", fr: "Écart IL", de: "IL-Lücke", pt: "Perda IL", tr: "IL Farkı", zh: "无常损失", ru: "Потери IL", hi: "IL अंतर", ja: "IL差損", ko: "IL 차손" },
+  "Current Aerobic Score": { es: "Nivel actual", fr: "Score actuel", de: "Aktueller Wert", pt: "Nível atual", tr: "Mevcut Skor", zh: "当前水平", ru: "Текущий балл", hi: "वर्तमान स्तर", ja: "現在値", ko: "현재 수치" },
+  "Remaining Headroom": { es: "Margen mejora", fr: "Marge", de: "Potenzial", pt: "Potencial", tr: "Potansiyel", zh: "提升空间", ru: "Потенциал", hi: "सुधार क्षमता", ja: "伸びしろ", ko: "성장 여력" },
+  "Total Flour (g)": { es: "Harina total", fr: "Farine tot.", de: "Gesamtmehl", pt: "Farinha tot.", tr: "Toplam Un", zh: "总面粉", ru: "Вся мука", hi: "कुल आटा", ja: "総粉量", ko: "총 밀가루" },
+  "Total Water (g)": { es: "Agua total", fr: "Eau totale", de: "Gesamtwasser", pt: "Água total", tr: "Toplam Su", zh: "总水量", ru: "Вся вода", hi: "कुल पानी", ja: "総水量", ko: "총 물량" },
+  "Salt (g)": { es: "Sal (g)", fr: "Sel (g)", de: "Salz (g)", pt: "Sal (g)", tr: "Tuz (g)", zh: "盐 (g)", ru: "Соль (г)", hi: "नमक (g)", ja: "塩 (g)", ko: "소금 (g)" },
+  "Remaining Substance": { es: "Restante", fr: "Restant", de: "Restmenge", pt: "Restante", tr: "Kalan", zh: "剩余量", ru: "Остаток", hi: "शेष मात्रा", ja: "残存量", ko: "잔존 물질" },
+  "Decayed Substance": { es: "Decaído", fr: "Désintégré", de: "Zerfallen", pt: "Decaído", tr: "Bozunan", zh: "衰变量", ru: "Распалось", hi: "क्षय मात्रा", ja: "崩壊量", ko: "붕괴 물질" },
 };

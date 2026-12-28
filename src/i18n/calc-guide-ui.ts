@@ -162,6 +162,39 @@ export function buildCalcGuideContent(
     };
   }
 
+  if (locale === "ur") {
+    return {
+      guideHeading: `${input.title} کے استعمال کی رہنمائی`,
+      guideBadge: input.categoryLabel,
+      aboutTitle: "اس کیلکولیٹر کے بارے میں",
+      aboutBody: input.description,
+      stepsTitle: "استعمال کے مراحل",
+      stepsIntro: "درست نتائج حاصل کرنے کے لیے درج ذیل مراحل پر عمل کریں:",
+      stepsItems: [
+        `${fieldsList || "مطلوبہ خانوں"} میں اپنی اقدار درج کریں۔`,
+        "قدریں بدلتے ہی نتائج، اعدادوشمار اور چارٹس فوری طور پر اپ ڈیٹ ہو جاتے ہیں۔",
+        input.hasSchedule
+          ? "نیچے تفصیلی جدول دیکھیں یا اسے CSV فارمیٹ میں برآمد کریں۔"
+          : "موازنہ کرنے کے لیے نتیجہ محفوظ کریں یا شیئر کرنے کے لیے لنک کاپی کریں۔",
+      ],
+      stepsClosing: "مکمل رازداری اور رفتار کے ساتھ تمام حسابات آپ کے براؤزر میں مقامی طور پر انجام پاتے ہیں۔",
+      resultsTitle: "نتائج کو سمجھنا",
+      resultsBody: `یہ کیلکولیٹر آپ کی اقدار سے واضح اور قابلِ موازنہ نتائج حاصل کرنے کے لیے فارمولا ${input.formula} استعمال کرتا ہے۔`,
+      formulaLabel: "فارمولا",
+      faqHeading: "عام سوالات",
+      faqs: [
+        {
+          q: `${input.title} نتائج کیسے نکالتا ہے؟`,
+          a: `یہ آپ کی فراہم کردہ اقدار پر براہِ راست آپ کے براؤزر میں فارمولا ${input.formula} لاگو کرتا ہے۔`,
+        },
+        {
+          q: "کیا میرا ڈیٹا محفوظ اور نجی رہتا ہے؟",
+          a: "جی ہاں۔ تمام حسابات اور محفوظ شدہ موازنے صرف آپ کے براؤزر میں ہی رہتے ہیں۔",
+        },
+      ],
+    };
+  }
+
   return {
     guideHeading: `How to Use ${input.title}`,
     guideBadge: input.categoryLabel,

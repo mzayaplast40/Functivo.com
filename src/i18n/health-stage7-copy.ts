@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -10,7 +10,6 @@ export const HEALTH_STAGE7_CALC: Record<string, CalcTuple> = {
     fr: ["Suivi de Grossesse Semaine par Semaine", "Chronologie interactive (semaines 4 à 40) affichant la taille du bébé comparée à un fruit, sa longueur, son poids estimé, ses étapes clés et la courbe de croissance."],
     de: ["Schwangerschafts-Tracker Woche für Woche", "Interaktive Zeitleiste (SSW 4–40) mit Frucht-Größenvergleich, geschätzter Länge, Gewicht, Meilensteinen und Wachstumskurve des Babys."],
     pt: ["Acompanhamento da Gravidez Semana a Semana", "Linha do tempo interativa (semanas 4 a 40) com comparação do tamanho do bebê com frutas, comprimento, peso estimado, marcos e curva de crescimento."],
-    "pt-pt": ["Acompanhamento da Gravidez Semana a Semana", "Linha cronológica interativa (semanas 4 a 40) com comparação do tamanho do bebé, comprimento, peso estimado, marcos e curva de crescimento."],
     tr: ["Hafta Hafta Gebelik Takibi ve Bebek Boyutu", "4–40. haftalar arası meyve boyut karşılaştırması, tahmini boy ve kilo, gelişim aşamaları ve büyüme eğrisiyle etkileşimli gebelik takibi."],
     zh: ["孕周追踪器与胎儿大小对比（第4–40周）", "交互式孕期时间轴（第4至40周），展示胎儿水果大小对比、预估身长体重、关键发育里程碑与生长曲线。"],
     ru: ["Трекер беременности по неделям", "Интерактивная шкала (4–40 недели) со сравнением размера плода с фруктами, длиной, весом, этапами развития и кривой роста."],
@@ -23,7 +22,6 @@ export const HEALTH_STAGE7_CALC: Record<string, CalcTuple> = {
     fr: ["Prise de Poids et Calories de Grossesse (IOM)", "Calculez la prise de poids totale et hebdomadaire recommandée selon l'IMC pré-grossesse (simple ou jumeaux) et les calories par trimestre (+0 / +340 / +452 kcal)."],
     de: ["Gewichtszunahme & Kalorien in der Schwangerschaft (IOM)", "Berechnet empfohlene Gesamt- und Wochenzunahme nach Ausgangs-BMI (Einling oder Zwillinge) sowie zusätzliche Kalorien je Trimester (+0 / +340 / +452 kcal)."],
     pt: ["Ganho de Peso e Calorias na Gravidez (IOM)", "Calcule o ganho de peso total e semanal recomendado pelo IMC pré-gestacional (única ou gêmeos) e metas calóricas por trimestre (+0 / +340 / +452 kcal)."],
-    "pt-pt": ["Ganho de Peso e Calorias na Gravidez (IOM)", "Estime o aumento de peso total e semanal recomendado pelo IMC pré-gravidez (única ou gémeos) e calorias extra por trimestre (+0 / +340 / +452 kcal)."],
     tr: ["Gebelikte Kilo Alımı ve Kalori (IOM)", "Gebelik öncesi VKİ'ye göre önerilen toplam ve haftalık kilo alımını (tekil veya ikiz) ve trimester kalori artışını (+0 / +340 / +452 kcal) hesaplayın."],
     zh: ["孕期体重增长与热量计算器 (IOM)", "根据孕前 BMI（单胎或双胎）计算美国医学研究所 IOM 推荐总增重、每周增重与各孕期热量目标（+0 / +340 / +452 kcal）。"],
     ru: ["Набор веса и калории при беременности (IOM)", "Расчёт рекомендуемого общего и недельного набора веса по ИМТ до беременности (один плод или двойня) и калорий по триместрам (+0 / +340 / +452 ккал)."],
@@ -36,7 +34,6 @@ export const HEALTH_STAGE7_CALC: Record<string, CalcTuple> = {
     fr: ["Calories Post-Partum et Allaitement", "Calculez vos besoins sûrs en calories, protéines et hydratation en allaitement exclusif (+500 kcal) ou partiel (+300 kcal) pour préserver la lactation."],
     de: ["Kalorienbedarf nach Geburt & Stillzeit", "Berechnet sichere Tageskalorien, Protein und Trinkmenge bei vollem (+500 kcal) oder teilweisem Stillen (+300 kcal) mit Sicherheitsuntergrenze."],
     pt: ["Calorias Pós-Parto e Amamentação", "Calcule calorias seguras, proteínas e hidratação extra na amamentação exclusiva (+500 kcal) ou parcial (+300 kcal) protegendo a produção de leite."],
-    "pt-pt": ["Calorias Pós-Parto e Amamentação", "Estime calorias seguras, proteínas e hidratação extra em amamentação exclusiva (+500 kcal) ou parcial (+300 kcal) sem comprometer o leite."],
     tr: ["Doğum Sonrası ve Emzirme Kalori Hesaplayıcı", "Tam (+500 kcal) veya kısmi (+300 kcal) emzirme döneminde süt üretimini koruyan güvenli günlük kalori, protein ve su ihtiyacını hesaplayın."],
     zh: ["产后与哺乳期热量及饮水规划", "依据纯母乳（+500 kcal）、混合喂养（+300 kcal）或断奶恢复计算安全每日热量下限、蛋白质与补水目标。"],
     ru: ["Калории после родов и при грудном вскармливании", "Безопасная норма калорий, белка и воды при исключительном (+500 ккал) или смешанном (+300 ккал) ГВ с защитным минимумом."],
@@ -49,7 +46,6 @@ export const HEALTH_STAGE7_CALC: Record<string, CalcTuple> = {
     fr: ["Poids Fœtal et Percentile de Croissance", "Comparez le poids fœtal estimé à l'échographie aux percentiles 10, 50 et 90 (OMS/Hadlock) de la semaine 14 à 40 avec courbe de référence."],
     de: ["Fetales Gewicht & Wachstumsperzentile", "Vergleicht das geschätzte Ultraschallgewicht mit den WHO/Hadlock-Perzentilen (10., 50., 90.) von SSW 14 bis 40 samt Wachstumskurve."],
     pt: ["Peso Fetal e Percentil de Crescimento", "Compare o peso fetal estimado no ultrassom com os percentis 10, 50 e 90 (OMS/Hadlock) das semanas 14 a 40 com curva visual."],
-    "pt-pt": ["Peso Fetal e Percentil de Crescimento", "Compare o peso fetal estimado na ecografia com os percentis 10, 50 e 90 (OMS/Hadlock) entre as semanas 14 e 40."],
     tr: ["Fetal Ağırlık ve Gelişim Persentili", "Ultrason tahmini bebek kilosunu 14–40. haftalar arası DSÖ/Hadlock 10., 50. ve 90. persentil referans eğrisiyle karşılaştırın."],
     zh: ["胎儿体重估算与生长百分位（14–40周）", "将 B 超预估胎儿体重与 WHO/Hadlock 第10、50、90百分位标准进行对比，并附胎儿体重生长参考曲线。"],
     ru: ["Вес плода и процентиль роста", "Сравните вес плода по УЗИ с процентилями ВОЗ/Хэдлока (10, 50, 90) на 14–40 неделях с визуальной кривой роста."],
@@ -97,16 +93,6 @@ export const HEALTH_STAGE7_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
     baseCalories: "Calorias pré-gestacionais (kcal)",
     currentWeightKg: "Peso atual (kg)",
     nursingMode: "Status de amamentação",
-    postpartumGoal: "Objetivo atual",
-    estimatedWeightG: "Peso fetal estimado (g · 0 = médio)",
-  },
-  "pt-pt": {
-    calcMethod: "Método de cálculo",
-    gestWeek: "Semana de gravidez (4–40)",
-    pregnancyType: "Tipo de gravidez",
-    baseCalories: "Calorias pré-gravidez (kcal)",
-    currentWeightKg: "Peso atual (kg)",
-    nursingMode: "Estado de amamentação",
     postpartumGoal: "Objetivo atual",
     estimatedWeightG: "Peso fetal estimado (g · 0 = médio)",
   },
@@ -225,25 +211,25 @@ export const HEALTH_STAGE7_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE7_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Week": { es: "Semana", fr: "Semaine", de: "Woche", pt: "Semana", "pt-pt": "Semana", tr: "Hafta", zh: "孕周", ru: "Неделя", hi: "सप्ताह", ja: "週数", ko: "주수" },
-  "Size Comparison": { es: "Tamaño", fr: "Taille", de: "Größe", pt: "Tamanho", "pt-pt": "Tamanho", tr: "Boyut", zh: "大小对比", ru: "Размер", hi: "आकार तुलना", ja: "サイズ比較", ko: "크기 비교" },
-  "Length / Weight": { es: "Longitud / Peso", fr: "Taille / Poids", de: "Länge / Gewicht", pt: "Compr. / Peso", "pt-pt": "Compr. / Peso", tr: "Boy / Kilo", zh: "身长 / 体重", ru: "Длина / Вес", hi: "लंबाई / वज़न", ja: "身長 / 体重", ko: "키 / 체중" },
-  "Key Milestone": { es: "Hito clave", fr: "Étape clé", de: "Meilenstein", pt: "Marco", "pt-pt": "Marco", tr: "Gelişim", zh: "发育重点", ru: "Этап", hi: "प्रमुख विकास", ja: "主な発達", ko: "주요 발달" },
-  "Trimester": { es: "Trimestre", fr: "Trimestre", de: "Trimester", pt: "Trimestre", "pt-pt": "Trimestre", tr: "Trimester", zh: "孕期", ru: "Триместр", hi: "तिमाही", ja: "時期", ko: "임신 분기" },
-  "Extra Daily Calories": { es: "Calorías extra/día", fr: "Calories extra/j", de: "Extra Kal./Tag", pt: "Calorias extra/dia", "pt-pt": "Calorias extra/dia", tr: "Ek kalori/gün", zh: "每日增补热量", ru: "Доп. ккал/день", hi: "अतिरिक्त कैलोरी", ja: "追加カロリー", ko: "추가 칼로리" },
-  "Weekly Gain Target": { es: "Meta semanal", fr: "Objectif/sem.", de: "Wochenziel", pt: "Meta semanal", "pt-pt": "Meta semanal", tr: "Haftalık hedef", zh: "每周增重", ru: "Цель в неделю", hi: "साप्ताहिक लक्ष्य", ja: "週間増加目安", ko: "주간 증가 목표" },
-  "Nutrition Focus": { es: "Enfoque nutricional", fr: "Focus nutrition", de: "Nährstofffokus", pt: "Foco nutricional", "pt-pt": "Foco nutricional", tr: "Beslenme odağı", zh: "营养重点", ru: "Фокус питания", hi: "पोषण फोकस", ja: "栄養ポイント", ko: "영양 포인트" },
-  "Key Nutrient": { es: "Nutriente", fr: "Nutriment", de: "Nährstoff", pt: "Nutriente", "pt-pt": "Nutriente", tr: "Besin öğesi", zh: "关键营养", ru: "Нутриент", hi: "मुख्य पोषक", ja: "主要栄養", ko: "주요 영양소" },
-  "Daily Goal": { es: "Meta diaria", fr: "Objectif/j", de: "Tagesziel", pt: "Meta diária", "pt-pt": "Meta diária", tr: "Günlük hedef", zh: "每日目标", ru: "Норма/день", hi: "दैनिक लक्ष्य", ja: "1日の目標", ko: "일일 목표" },
-  "Postpartum Role": { es: "Función posparto", fr: "Rôle post-partum", de: "Wirkung", pt: "Papel pós-parto", "pt-pt": "Papel pós-parto", tr: "Rolü", zh: "产后作用", ru: "Роль", hi: "भूमिका", ja: "産後の役割", ko: "산후 역할" },
-  "10th %ile (g)": { es: "P10 (g)", fr: "P10 (g)", de: "10. Perz. (g)", pt: "P10 (g)", "pt-pt": "P10 (g)", tr: "P10 (g)", zh: "P10 (g)", ru: "P10 (г)", hi: "P10 (g)", ja: "10%ile (g)", ko: "10백분위 (g)" },
-  "50th %ile (Avg)": { es: "P50 (Media)", fr: "P50 (Moy.)", de: "50. Perz.", pt: "P50 (Média)", "pt-pt": "P50 (Média)", tr: "P50 (Ort.)", zh: "P50 (中位)", ru: "P50 (Средн.)", hi: "P50 (औसत)", ja: "50%ile (標準)", ko: "50백분위 (표준)" },
-  "90th %ile (g)": { es: "P90 (g)", fr: "P90 (g)", de: "90. Perz. (g)", pt: "P90 (g)", "pt-pt": "P90 (g)", tr: "P90 (g)", zh: "P90 (g)", ru: "P90 (г)", hi: "P90 (g)", ja: "90%ile (g)", ko: "90백분위 (g)" },
+  "Week": { es: "Semana", fr: "Semaine", de: "Woche", pt: "Semana", tr: "Hafta", zh: "孕周", ru: "Неделя", hi: "सप्ताह", ja: "週数", ko: "주수" },
+  "Size Comparison": { es: "Tamaño", fr: "Taille", de: "Größe", pt: "Tamanho", tr: "Boyut", zh: "大小对比", ru: "Размер", hi: "आकार तुलना", ja: "サイズ比較", ko: "크기 비교" },
+  "Length / Weight": { es: "Longitud / Peso", fr: "Taille / Poids", de: "Länge / Gewicht", pt: "Compr. / Peso", tr: "Boy / Kilo", zh: "身长 / 体重", ru: "Длина / Вес", hi: "लंबाई / वज़न", ja: "身長 / 体重", ko: "키 / 체중" },
+  "Key Milestone": { es: "Hito clave", fr: "Étape clé", de: "Meilenstein", pt: "Marco", tr: "Gelişim", zh: "发育重点", ru: "Этап", hi: "प्रमुख विकास", ja: "主な発達", ko: "주요 발달" },
+  "Trimester": { es: "Trimestre", fr: "Trimestre", de: "Trimester", pt: "Trimestre", tr: "Trimester", zh: "孕期", ru: "Триместр", hi: "तिमाही", ja: "時期", ko: "임신 분기" },
+  "Extra Daily Calories": { es: "Calorías extra/día", fr: "Calories extra/j", de: "Extra Kal./Tag", pt: "Calorias extra/dia", tr: "Ek kalori/gün", zh: "每日增补热量", ru: "Доп. ккал/день", hi: "अतिरिक्त कैलोरी", ja: "追加カロリー", ko: "추가 칼로리" },
+  "Weekly Gain Target": { es: "Meta semanal", fr: "Objectif/sem.", de: "Wochenziel", pt: "Meta semanal", tr: "Haftalık hedef", zh: "每周增重", ru: "Цель в неделю", hi: "साप्ताहिक लक्ष्य", ja: "週間増加目安", ko: "주간 증가 목표" },
+  "Nutrition Focus": { es: "Enfoque nutricional", fr: "Focus nutrition", de: "Nährstofffokus", pt: "Foco nutricional", tr: "Beslenme odağı", zh: "营养重点", ru: "Фокус питания", hi: "पोषण फोकस", ja: "栄養ポイント", ko: "영양 포인트" },
+  "Key Nutrient": { es: "Nutriente", fr: "Nutriment", de: "Nährstoff", pt: "Nutriente", tr: "Besin öğesi", zh: "关键营养", ru: "Нутриент", hi: "मुख्य पोषक", ja: "主要栄養", ko: "주요 영양소" },
+  "Daily Goal": { es: "Meta diaria", fr: "Objectif/j", de: "Tagesziel", pt: "Meta diária", tr: "Günlük hedef", zh: "每日目标", ru: "Норма/день", hi: "दैनिक लक्ष्य", ja: "1日の目標", ko: "일일 목표" },
+  "Postpartum Role": { es: "Función posparto", fr: "Rôle post-partum", de: "Wirkung", pt: "Papel pós-parto", tr: "Rolü", zh: "产后作用", ru: "Роль", hi: "भूमिका", ja: "産後の役割", ko: "산후 역할" },
+  "10th %ile (g)": { es: "P10 (g)", fr: "P10 (g)", de: "10. Perz. (g)", pt: "P10 (g)", tr: "P10 (g)", zh: "P10 (g)", ru: "P10 (г)", hi: "P10 (g)", ja: "10%ile (g)", ko: "10백분위 (g)" },
+  "50th %ile (Avg)": { es: "P50 (Media)", fr: "P50 (Moy.)", de: "50. Perz.", pt: "P50 (Média)", tr: "P50 (Ort.)", zh: "P50 (中位)", ru: "P50 (Средн.)", hi: "P50 (औसत)", ja: "50%ile (標準)", ko: "50백분위 (표준)" },
+  "90th %ile (g)": { es: "P90 (g)", fr: "P90 (g)", de: "90. Perz. (g)", pt: "P90 (g)", tr: "P90 (g)", zh: "P90 (g)", ru: "P90 (г)", hi: "P90 (g)", ja: "90%ile (g)", ko: "90백분위 (g)" },
 };
 
 export const HEALTH_STAGE7_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Completed Days": { es: "Días transcurridos", fr: "Jours écoulés", de: "Vergangene Tage", pt: "Dias concluídos", "pt-pt": "Dias concluídos", tr: "Tamamlanan gün", zh: "已过天数", ru: "Пройдено дней", hi: "पूर्ण दिन", ja: "経過日数", ko: "경과 일수" },
-  "Remaining Days": { es: "Días restantes", fr: "Jours restants", de: "Verbleibende Tage", pt: "Dias restantes", "pt-pt": "Dias restantes", tr: "Kalan gün", zh: "剩余天数", ru: "Осталось дней", hi: "शेष दिन", ja: "残り日数", ko: "남은 일수" },
-  "Baseline TDEE (kcal)": { es: "TDEE base (kcal)", fr: "DEJ de base (kcal)", de: "Basis-TDEE (kcal)", pt: "TDEE base (kcal)", "pt-pt": "TDEE base (kcal)", tr: "Temel TDEE (kcal)", zh: "基础 TDEE (kcal)", ru: "Базовый TDEE", hi: "आधार TDEE", ja: "基礎TDEE (kcal)", ko: "기초 TDEE (kcal)" },
-  "Nursing Bonus (kcal)": { es: "Extra lactancia", fr: "Bonus allaitement", de: "Still-Zuschlag", pt: "Bônus amamentação", "pt-pt": "Bónus amamentação", tr: "Emzirme eki", zh: "哺乳追加热量", ru: "Бонус ГВ", hi: "स्तनपान अतिरिक्त", ja: "授乳追加分", ko: "수유 추가분" },
+  "Completed Days": { es: "Días transcurridos", fr: "Jours écoulés", de: "Vergangene Tage", pt: "Dias concluídos", tr: "Tamamlanan gün", zh: "已过天数", ru: "Пройдено дней", hi: "पूर्ण दिन", ja: "経過日数", ko: "경과 일수" },
+  "Remaining Days": { es: "Días restantes", fr: "Jours restants", de: "Verbleibende Tage", pt: "Dias restantes", tr: "Kalan gün", zh: "剩余天数", ru: "Осталось дней", hi: "शेष दिन", ja: "残り日数", ko: "남은 일수" },
+  "Baseline TDEE (kcal)": { es: "TDEE base (kcal)", fr: "DEJ de base (kcal)", de: "Basis-TDEE (kcal)", pt: "TDEE base (kcal)", tr: "Temel TDEE (kcal)", zh: "基础 TDEE (kcal)", ru: "Базовый TDEE", hi: "आधार TDEE", ja: "基礎TDEE (kcal)", ko: "기초 TDEE (kcal)" },
+  "Nursing Bonus (kcal)": { es: "Extra lactancia", fr: "Bonus allaitement", de: "Still-Zuschlag", pt: "Bônus amamentação", tr: "Emzirme eki", zh: "哺乳追加热量", ru: "Бонус ГВ", hi: "स्तनपान अतिरिक्त", ja: "授乳追加分", ko: "수유 추가분" },
 };

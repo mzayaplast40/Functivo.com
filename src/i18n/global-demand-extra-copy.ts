@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const GLOBAL_DEMAND_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de ovulação e período fértil",
       "Estime seu dia de ovulação, janela fértil de 6 dias, dias de pico, próxima menstruação e calendário dos próximos ciclos.",
-    ],
-    "pt-pt": [
-      "Calculadora de ovulação e período fértil",
-      "Estime o dia de ovulação, a janela fértil de 6 dias, dias de pico, próxima menstruação e calendário dos próximos ciclos.",
     ],
     tr: [
       "Yumurtlama ve Doğurganlık Takvimi",
@@ -68,10 +64,6 @@ export const GLOBAL_DEMAND_EXTRA_CALC: Record<string, CalcTuple> = {
       "Quitação de dívidas: Bola de neve vs. Avalanche",
       "Compare as estratégias Avalanche (maior juros primeiro) e Bola de neve (menor saldo primeiro) para economizar juros e quitar mais rápido.",
     ],
-    "pt-pt": [
-      "Amortização de dívidas: Bola de neve vs. Avalanche",
-      "Compare as estratégias Avalanche (maior taxa primeiro) e Bola de neve (menor saldo primeiro) para poupar juros e liquidar mais depressa.",
-    ],
     tr: [
       "Borç Kapatma: Kartopu mu Çığ mı?",
       "En yüksek faiz öncelikli Çığ ve en düşük bakiye öncelikli Kartopu yöntemlerini karşılaştırarak toplam faiz tasarrufunu görün.",
@@ -113,10 +105,6 @@ export const GLOBAL_DEMAND_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de Zakat e Nisab",
       "Calcule seu Zakat anual de 2,5% sobre dinheiro, ouro, prata, investimentos e estoque menos dívidas, com Nisab de ouro ou prata.",
-    ],
-    "pt-pt": [
-      "Calculadora de Zakat e Nisab",
-      "Calcule o seu Zakat anual de 2,5% sobre dinheiro, ouro, prata, investimentos e existências menos dívidas, com Nisab de ouro ou prata.",
     ],
     tr: [
       "Zekât ve Nisap Hesaplayıcı",
@@ -248,32 +236,6 @@ export const GLOBAL_DEMAND_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string
     zkSilverGrams: "Prata possuída (gramas)",
     zkInvestments: "Ações, fundos e cripto",
     zkInventory: "Estoque comercial e recebíveis",
-    zkDebts: "Dívidas imediatas dedutíveis",
-  },
-  "pt-pt": {
-    ovLastPeriod: "1.º dia da última menstruação (YYYY-MM-DD)",
-    ovCycleLength: "Duração média do ciclo (dias)",
-    ovLutealDays: "Fase lútea (dias)",
-    ovCyclesCount: "Ciclos futuros a mostrar",
-    dpStrategy: "Estratégia de amortização",
-    dpExtra: "Pagamento mensal extra",
-    dpBal1: "Saldo Dívida 1 (cartão)",
-    dpApr1: "Taxa anual Dívida 1 (%)",
-    dpMin1: "Pagamento mínimo Dívida 1",
-    dpBal2: "Saldo Dívida 2 (empréstimo)",
-    dpApr2: "Taxa anual Dívida 2 (%)",
-    dpMin2: "Pagamento mínimo Dívida 2",
-    dpBal3: "Saldo Dívida 3 (outro)",
-    dpApr3: "Taxa anual Dívida 3 (%)",
-    dpMin3: "Pagamento mínimo Dívida 3",
-    zkStandard: "Referência de Nisab",
-    zkGoldPricePerG: "Preço do ouro 24k por grama",
-    zkSilverPricePerG: "Preço da prata por grama",
-    zkCash: "Dinheiro e contas bancárias",
-    zkGoldGrams: "Ouro detido (gramas 24k)",
-    zkSilverGrams: "Prata detida (gramas)",
-    zkInvestments: "Ações, fundos e cripto",
-    zkInventory: "Existências e recebimentos",
     zkDebts: "Dívidas imediatas dedutíveis",
   },
   tr: {
@@ -453,21 +415,21 @@ export const GLOBAL_DEMAND_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const GLOBAL_DEMAND_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Cycle: { es: "Ciclo", fr: "Cycle", de: "Zyklus", pt: "Ciclo", "pt-pt": "Ciclo", tr: "Döngü", zh: "周期", ru: "Цикл", hi: "चक्र", ja: "周期", ko: "주기" },
-  "Period Start": { es: "Inicio regla", fr: "Début règles", de: "Periodenbeginn", pt: "Início menstruação", "pt-pt": "Início menstruação", tr: "Adet Başlangıcı", zh: "经期开始", ru: "Начало цикла", hi: "माहवारी शुरू", ja: "生理開始", ko: "생리 시작" },
-  "Fertile Window": { es: "Ventana fértil", fr: "Période fertile", de: "Fruchtbares Fenster", pt: "Janela fértil", "pt-pt": "Janela fértil", tr: "Doğurgan Dönem", zh: "易孕窗口", ru: "Фертильное окно", hi: "उपजाऊ अवधि", ja: "妊娠しやすい期間", ko: "가임기" },
-  "Ovulation Day": { es: "Ovulación", fr: "Ovulation", de: "Eisprung", pt: "Ovulação", "pt-pt": "Ovulação", tr: "Yumurtlama", zh: "排卵日", ru: "Овуляция", hi: "ओव्यूलेशन दिन", ja: "排卵日", ko: "배란일" },
-  "Next Period": { es: "Próxima regla", fr: "Prochaines règles", de: "Nächste Periode", pt: "Próxima menstruação", "pt-pt": "Próxima menstruação", tr: "Sonraki Adet", zh: "下次经期", ru: "След. цикл", hi: "अगली माहवारी", ja: "次回生理", ko: "다음 생리" },
-  "Test Date": { es: "Fecha test", fr: "Date du test", de: "Testdatum", pt: "Data teste", "pt-pt": "Data teste", tr: "Test Tarihi", zh: "验孕日期", ru: "Дата теста", hi: "जाँच तिथि", ja: "検査推奨日", ko: "테스트 권장일" },
-  Period: { es: "Periodo", fr: "Période", de: "Zeitraum", pt: "Período", "pt-pt": "Período", tr: "Dönem", zh: "年份", ru: "Период", hi: "अवधि", ja: "期間", ko: "기간" },
-  "Minimums Balance": { es: "Saldo mínimo", fr: "Solde min.", de: "Min.-Saldo", pt: "Saldo mínimo", "pt-pt": "Saldo mínimo", tr: "Asgari Bakiye", zh: "最低还款余额", ru: "Мин. платежи", hi: "न्यूनतम बकाया", ja: "最低返済残高", ko: "최소 상환 잔액" },
-  "Snowball Balance": { es: "Saldo Bola nieve", fr: "Solde Boule neige", de: "Schneeball-Saldo", pt: "Saldo Bola neve", "pt-pt": "Saldo Bola neve", tr: "Kartopu Bakiye", zh: "雪球法余额", ru: "Снежный ком", hi: "स्नोबॉल बकाया", ja: "スノーボール残高", ko: "눈덩이 잔액" },
-  "Avalanche Balance": { es: "Saldo Avalancha", fr: "Solde Avalanche", de: "Lawinen-Saldo", pt: "Saldo Avalanche", "pt-pt": "Saldo Avalanche", tr: "Çığ Bakiye", zh: "雪崩法余额", ru: "Лавина", hi: "एवलांच बकाया", ja: "アバランチ残高", ko: "눈사태 잔액" },
-  "Interest (Selected)": { es: "Interés (Elegido)", fr: "Intérêts (Choix)", de: "Zinsen (Auswahl)", pt: "Juros (Seleção)", "pt-pt": "Juros (Seleção)", tr: "Faiz (Seçili)", zh: "累计利息(所选)", ru: "Проценты (выб.)", hi: "ब्याज (चयनित)", ja: "累計利息(選択)", ko: "누적 이자 (선택)" },
-  "Asset Class": { es: "Clase de activo", fr: "Type d’actif", de: "Vermögensart", pt: "Tipo de ativo", "pt-pt": "Tipo de ativo", tr: "Varlık Türü", zh: "资产类别", ru: "Тип актива", hi: "संपत्ति वर्ग", ja: "資産区分", ko: "자산 유형" },
-  "Gross Value": { es: "Valor bruto", fr: "Valeur brute", de: "Bruttowert", pt: "Valor bruto", "pt-pt": "Valor bruto", tr: "Brüt Değer", zh: "总价值", ru: "Сумма", hi: "कुल मूल्य", ja: "評価額", ko: "총 평가액" },
-  "Share of Assets": { es: "Proporción", fr: "Part (%)", de: "Anteil", pt: "Participação", "pt-pt": "Quota", tr: "Oran", zh: "占比", ru: "Доля", hi: "हिस्सा", ja: "構成比", ko: "비중" },
-  "Zakat (2.5%)": { es: "Zakat (2,5%)", fr: "Zakat (2,5 %)", de: "Zakat (2,5 %)", pt: "Zakat (2,5%)", "pt-pt": "Zakat (2,5%)", tr: "Zekât (%2,5)", zh: "天课 (2.5%)", ru: "Закят (2,5%)", hi: "ज़कात (2.5%)", ja: "ザカート (2.5%)", ko: "자카트 (2.5%)" },
+  Cycle: { es: "Ciclo", fr: "Cycle", de: "Zyklus", pt: "Ciclo", tr: "Döngü", zh: "周期", ru: "Цикл", hi: "चक्र", ja: "周期", ko: "주기" },
+  "Period Start": { es: "Inicio regla", fr: "Début règles", de: "Periodenbeginn", pt: "Início menstruação", tr: "Adet Başlangıcı", zh: "经期开始", ru: "Начало цикла", hi: "माहवारी शुरू", ja: "生理開始", ko: "생리 시작" },
+  "Fertile Window": { es: "Ventana fértil", fr: "Période fertile", de: "Fruchtbares Fenster", pt: "Janela fértil", tr: "Doğurgan Dönem", zh: "易孕窗口", ru: "Фертильное окно", hi: "उपजाऊ अवधि", ja: "妊娠しやすい期間", ko: "가임기" },
+  "Ovulation Day": { es: "Ovulación", fr: "Ovulation", de: "Eisprung", pt: "Ovulação", tr: "Yumurtlama", zh: "排卵日", ru: "Овуляция", hi: "ओव्यूलेशन दिन", ja: "排卵日", ko: "배란일" },
+  "Next Period": { es: "Próxima regla", fr: "Prochaines règles", de: "Nächste Periode", pt: "Próxima menstruação", tr: "Sonraki Adet", zh: "下次经期", ru: "След. цикл", hi: "अगली माहवारी", ja: "次回生理", ko: "다음 생리" },
+  "Test Date": { es: "Fecha test", fr: "Date du test", de: "Testdatum", pt: "Data teste", tr: "Test Tarihi", zh: "验孕日期", ru: "Дата теста", hi: "जाँच तिथि", ja: "検査推奨日", ko: "테스트 권장일" },
+  Period: { es: "Periodo", fr: "Période", de: "Zeitraum", pt: "Período", tr: "Dönem", zh: "年份", ru: "Период", hi: "अवधि", ja: "期間", ko: "기간" },
+  "Minimums Balance": { es: "Saldo mínimo", fr: "Solde min.", de: "Min.-Saldo", pt: "Saldo mínimo", tr: "Asgari Bakiye", zh: "最低还款余额", ru: "Мин. платежи", hi: "न्यूनतम बकाया", ja: "最低返済残高", ko: "최소 상환 잔액" },
+  "Snowball Balance": { es: "Saldo Bola nieve", fr: "Solde Boule neige", de: "Schneeball-Saldo", pt: "Saldo Bola neve", tr: "Kartopu Bakiye", zh: "雪球法余额", ru: "Снежный ком", hi: "स्नोबॉल बकाया", ja: "スノーボール残高", ko: "눈덩이 잔액" },
+  "Avalanche Balance": { es: "Saldo Avalancha", fr: "Solde Avalanche", de: "Lawinen-Saldo", pt: "Saldo Avalanche", tr: "Çığ Bakiye", zh: "雪崩法余额", ru: "Лавина", hi: "एवलांच बकाया", ja: "アバランチ残高", ko: "눈사태 잔액" },
+  "Interest (Selected)": { es: "Interés (Elegido)", fr: "Intérêts (Choix)", de: "Zinsen (Auswahl)", pt: "Juros (Seleção)", tr: "Faiz (Seçili)", zh: "累计利息(所选)", ru: "Проценты (выб.)", hi: "ब्याज (चयनित)", ja: "累計利息(選択)", ko: "누적 이자 (선택)" },
+  "Asset Class": { es: "Clase de activo", fr: "Type d’actif", de: "Vermögensart", pt: "Tipo de ativo", tr: "Varlık Türü", zh: "资产类别", ru: "Тип актива", hi: "संपत्ति वर्ग", ja: "資産区分", ko: "자산 유형" },
+  "Gross Value": { es: "Valor bruto", fr: "Valeur brute", de: "Bruttowert", pt: "Valor bruto", tr: "Brüt Değer", zh: "总价值", ru: "Сумма", hi: "कुल मूल्य", ja: "評価額", ko: "총 평가액" },
+  "Share of Assets": { es: "Proporción", fr: "Part (%)", de: "Anteil", pt: "Participação", tr: "Oran", zh: "占比", ru: "Доля", hi: "हिस्सा", ja: "構成比", ko: "비중" },
+  "Zakat (2.5%)": { es: "Zakat (2,5%)", fr: "Zakat (2,5 %)", de: "Zakat (2,5 %)", pt: "Zakat (2,5%)", tr: "Zekât (%2,5)", zh: "天课 (2.5%)", ru: "Закят (2,5%)", hi: "ज़कात (2.5%)", ja: "ザカート (2.5%)", ko: "자카트 (2.5%)" },
 };
 
 export const GLOBAL_DEMAND_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -482,12 +444,12 @@ export const GLOBAL_DEMAND_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const GLOBAL_DEMAND_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Follicular Phase (Days)": { es: "Fase folicular (días)", fr: "Phase folliculaire (j)", de: "Follikelphase (Tage)", pt: "Fase folicular (dias)", "pt-pt": "Fase folicular (dias)", tr: "Foliküler Faz (gün)", zh: "卵泡期（天）", ru: "Фоллик. фаза (дн.)", hi: "फॉलिक्यूलर चरण (दिन)", ja: "卵胞期（日）", ko: "난포기 (일)" },
-  "Fertile Window (Days)": { es: "Ventana fértil (días)", fr: "Fenêtre fertile (j)", de: "Fruchtbares Fenster (T.)", pt: "Janela fértil (dias)", "pt-pt": "Janela fértil (dias)", tr: "Doğurgan Pencere (gün)", zh: "易孕窗口（天）", ru: "Ферт. окно (дн.)", hi: "उपजाऊ अवधि (दिन)", ja: "妊娠しやすい期間（日）", ko: "가임기 (일)" },
-  "Luteal Phase (Days)": { es: "Fase lútea (días)", fr: "Phase lutéale (j)", de: "Lutealphase (Tage)", pt: "Fase lútea (dias)", "pt-pt": "Fase lútea (dias)", tr: "Luteal Faz (gün)", zh: "黄体期（天）", ru: "Лютеин. фаза (дн.)", hi: "ल्यूटियल चरण (दिन)", ja: "黄体期（日）", ko: "황체기 (일)" },
-  "Total Debt Principal": { es: "Capital adeudado", fr: "Capital total dû", de: "Schuldensumme", pt: "Principal da dívida", "pt-pt": "Capital em dívida", tr: "Toplam Anapara", zh: "债务本金总额", ru: "Основной долг", hi: "कुल मूलधन", ja: "借入元本合計", ko: "총 부채 원금" },
-  "Total Interest Paid": { es: "Intereses totales", fr: "Total des intérêts", de: "Gezahlte Zinsen", pt: "Juros totais pagos", "pt-pt": "Juros totais pagos", tr: "Toplam Faiz", zh: "支付总利息", ru: "Выплата процентов", hi: "कुल ब्याज भुगतान", ja: "支払利息合計", ko: "총 지급 이자" },
-  "Cash & Bank": { es: "Efectivo y banco", fr: "Liquidités et banque", de: "Bargeld & Bank", pt: "Dinheiro e banco", "pt-pt": "Dinheiro e banco", tr: "Nakit ve Banka", zh: "现金与银行", ru: "Наличные и банк", hi: "नकद व बैंक", ja: "現金・預金", ko: "현금·예금" },
-  "Gold & Silver": { es: "Oro y plata", fr: "Or et argent", de: "Gold & Silber", pt: "Ouro e prata", "pt-pt": "Ouro e prata", tr: "Altın ve Gümüş", zh: "黄金与白银", ru: "Золото и серебро", hi: "सोना व चाँदी", ja: "金・銀", ko: "금·은" },
-  "Investments & Trade": { es: "Inversiones y comercio", fr: "Placements et stocks", de: "Anlagen & Handel", pt: "Investimentos e comércio", "pt-pt": "Investimentos e comércio", tr: "Yatırım ve Ticaret", zh: "投资与贸易", ru: "Инвестиции и торговля", hi: "निवेश व व्यापार", ja: "投資・在庫", ko: "투자·재고" },
+  "Follicular Phase (Days)": { es: "Fase folicular (días)", fr: "Phase folliculaire (j)", de: "Follikelphase (Tage)", pt: "Fase folicular (dias)", tr: "Foliküler Faz (gün)", zh: "卵泡期（天）", ru: "Фоллик. фаза (дн.)", hi: "फॉलिक्यूलर चरण (दिन)", ja: "卵胞期（日）", ko: "난포기 (일)" },
+  "Fertile Window (Days)": { es: "Ventana fértil (días)", fr: "Fenêtre fertile (j)", de: "Fruchtbares Fenster (T.)", pt: "Janela fértil (dias)", tr: "Doğurgan Pencere (gün)", zh: "易孕窗口（天）", ru: "Ферт. окно (дн.)", hi: "उपजाऊ अवधि (दिन)", ja: "妊娠しやすい期間（日）", ko: "가임기 (일)" },
+  "Luteal Phase (Days)": { es: "Fase lútea (días)", fr: "Phase lutéale (j)", de: "Lutealphase (Tage)", pt: "Fase lútea (dias)", tr: "Luteal Faz (gün)", zh: "黄体期（天）", ru: "Лютеин. фаза (дн.)", hi: "ल्यूटियल चरण (दिन)", ja: "黄体期（日）", ko: "황체기 (일)" },
+  "Total Debt Principal": { es: "Capital adeudado", fr: "Capital total dû", de: "Schuldensumme", pt: "Principal da dívida", tr: "Toplam Anapara", zh: "债务本金总额", ru: "Основной долг", hi: "कुल मूलधन", ja: "借入元本合計", ko: "총 부채 원금" },
+  "Total Interest Paid": { es: "Intereses totales", fr: "Total des intérêts", de: "Gezahlte Zinsen", pt: "Juros totais pagos", tr: "Toplam Faiz", zh: "支付总利息", ru: "Выплата процентов", hi: "कुल ब्याज भुगतान", ja: "支払利息合計", ko: "총 지급 이자" },
+  "Cash & Bank": { es: "Efectivo y banco", fr: "Liquidités et banque", de: "Bargeld & Bank", pt: "Dinheiro e banco", tr: "Nakit ve Banka", zh: "现金与银行", ru: "Наличные и банк", hi: "नकद व बैंक", ja: "現金・預金", ko: "현금·예금" },
+  "Gold & Silver": { es: "Oro y plata", fr: "Or et argent", de: "Gold & Silber", pt: "Ouro e prata", tr: "Altın ve Gümüş", zh: "黄金与白银", ru: "Золото и серебро", hi: "सोना व चाँदी", ja: "金・銀", ko: "금·은" },
+  "Investments & Trade": { es: "Inversiones y comercio", fr: "Placements et stocks", de: "Anlagen & Handel", pt: "Investimentos e comércio", tr: "Yatırım ve Ticaret", zh: "投资与贸易", ru: "Инвестиции и торговля", hi: "निवेश व व्यापार", ja: "投資・在庫", ko: "투자·재고" },
 };

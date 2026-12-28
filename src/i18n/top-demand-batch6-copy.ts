@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH6_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de cubagem CBM e contêineres",
       "Calcule o volume total em CBM, pés cúbicos, peso cubado aéreo, frete LCL estimado e capacidade de caixas em contêineres 20ft, 40ft e 40HQ.",
-    ],
-    "pt-pt": [
-      "Calculadora de volume CBM e contentores",
-      "Calcule o volume total em CBM, pés cúbicos, peso volumétrico aéreo, frete LCL estimado e capacidade em contentores de 20ft, 40ft e 40HQ.",
     ],
     tr: [
       "CBM Navlun ve Konteyner Yükleme Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH6_CALC: Record<string, CalcTuple> = {
       "Calculadora de lúmens, lux e luminárias LED",
       "Calcule os lúmens totais necessários, iluminância em lux (EN 12464-1), quantidade de luminárias LED, W/m² e consumo anual de energia.",
     ],
-    "pt-pt": [
-      "Calculadora de lúmenes, lux e luminárias LED",
-      "Calcule os lúmenes totais necessários, iluminância em lux (EN 12464-1), número de luminárias LED, W/m² e consumo anual.",
-    ],
     tr: [
       "Oda Aydınlatma Lümen, Lüks ve LED Hesaplayıcı",
       "EN 12464-1 standardına göre gereken toplam lümen, hedef lüks, LED armatür sayısı, W/m² güç yoğunluğu ve yıllık tüketimi hesaplayın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH6_CALC: Record<string, CalcTuple> = {
       "Calculadora da lei dos gases ideais (PV = nRT)",
       "Resolva dinamicamente a equação de Clapeyron para pressão (kPa / atm / bar), volume (L), mols (n) ou temperatura (K / °C) com densidade.",
     ],
-    "pt-pt": [
-      "Calculadora da lei dos gases perfeitos (PV = nRT)",
-      "Resolva a lei dos gases perfeitos para pressão (kPa / atm / bar), volume (L), moles (n) ou temperatura (K / °C) com densidade.",
-    ],
     tr: [
       "İdeal Gaz Yasası Hesaplayıcı (PV = nRT)",
       "İdeal gaz denklemini basınç (kPa / atm / bar), hacim (L), mol sayısı (n) veya sıcaklık (K / °C) için gaz yoğunluğuyla birlikte çözün.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH6_CALC: Record<string, CalcTuple> = {
     pt: [
       "Conversor internacional de tamanhos de anel (US, UK, EU, JP)",
       "Converta tamanhos de anel entre EUA, Reino Unido, Europa (ISO 8653), Japão, diâmetro interno e circunferência em mm.",
-    ],
-    "pt-pt": [
-      "Conversor internacional de tamanhos de anel (US, UK, EU, JP)",
-      "Converta tamanhos de anel entre EUA, Reino Unido, Europa (ISO 8653), Japão, diâmetro interior e perímetro em mm.",
     ],
     tr: [
       "Uluslararası Yüzük Ölçüsü Dönüştürücü (US, UK, EU, JP)",
@@ -275,28 +259,6 @@ export const TOP_DEMAND_BATCH6_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     gasPressureKpa: "Pressão P (kPa)",
     gasVolumeL: "Volume V (L)",
     gasMoles: "Mols n (mol)",
-    gasTempC: "Temperatura T (°C)",
-    gasMolarMass: "Massa molar (g/mol)",
-    rsInputMode: "Tipo de medida",
-    rsValue: "Valor da medida",
-  },
-  "pt-pt": {
-    cbmLengthCm: "Comprimento caixa (cm)",
-    cbmWidthCm: "Largura caixa (cm)",
-    cbmHeightCm: "Altura caixa (cm)",
-    cbmCartons: "Número de caixas",
-    cbmCartonKg: "Peso por caixa (kg)",
-    cbmRatePerCbm: "Tarifa por CBM",
-    luxLengthM: "Comprimento (m)",
-    luxWidthM: "Largura (m)",
-    luxRoomType: "Tipo de divisão",
-    luxFixtureLumens: "Lúmenes por luminária",
-    luxFixtureWatts: "Watts por luminária",
-    luxHoursPerDay: "Horas de uso/dia",
-    gasSolveFor: "Variável a calcular",
-    gasPressureKpa: "Pressão P (kPa)",
-    gasVolumeL: "Volume V (L)",
-    gasMoles: "Moles n (mol)",
     gasTempC: "Temperatura T (°C)",
     gasMolarMass: "Massa molar (g/mol)",
     rsInputMode: "Tipo de medida",
@@ -455,21 +417,21 @@ export const TOP_DEMAND_BATCH6_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH6_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Container: { es: "Contenedor", fr: "Conteneur", de: "Container", pt: "Contêiner", "pt-pt": "Contentor", tr: "Konteyner", zh: "集装箱", ru: "Контейнер", hi: "कंटेनर", ja: "コンテナ", ko: "컨테이너" },
-  "Usable Volume": { es: "Cap. útil", fr: "Vol. utile", de: "Nutzvolumen", pt: "Vol. útil", "pt-pt": "Vol. útil", tr: "Kullanılabilir", zh: "可用容积", ru: "Полезн. V", hi: "उपयोगी आयतन", ja: "有効容積", ko: "유효 용적" },
-  "Max Cartons": { es: "Máx. cajas", fr: "Cartons max", de: "Max. Kartons", pt: "Máx. caixas", "pt-pt": "Máx. caixas", tr: "Maks. Koli", zh: "最大箱数", ru: "Макс. коробов", hi: "अधिकतम कार्टन", ja: "最大箱数", ko: "최대 박스 수" },
-  "Current Load %": { es: "Ocupación %", fr: "Taux remp. %", de: "Auslastung %", pt: "Ocupação %", "pt-pt": "Ocupação %", tr: "Doluluk %", zh: "装载率 %", ru: "Загрузка %", hi: "भराव %", ja: "積載率 %", ko: "적재율 %" },
-  "Room Type": { es: "Estancia", fr: "Pièce", de: "Raum", pt: "Ambiente", "pt-pt": "Divisão", tr: "Oda", zh: "空间", ru: "Помещение", hi: "कमरा", ja: "部屋", ko: "공간" },
-  "Target Lux": { es: "Lux obj.", fr: "Lux cible", de: "Ziel-Lux", pt: "Lux alvo", "pt-pt": "Lux alvo", tr: "Hedef Lüks", zh: "目标照度", ru: "Цель, лк", hi: "लक्ष्य लक्स", ja: "目標照度", ko: "목표 조도" },
-  "Required Lumens": { es: "Lúmenes req.", fr: "Lumens req.", de: "Lumen erf.", pt: "Lúmens nec.", "pt-pt": "Lúmenes nec.", tr: "Gerekli Lümen", zh: "所需流明", ru: "Нужно лм", hi: "आवश्यक lm", ja: "必要 lm", ko: "필요 lm" },
-  "Fixtures Needed": { es: "Luminarias", fr: "Luminaires", de: "Leuchten", pt: "Luminárias", "pt-pt": "Luminárias", tr: "Armatür", zh: "灯具数量", ru: "Светильников", hi: "लाइट संख्या", ja: "器具数", ko: "기구 수" },
-  Gas: { es: "Gas", fr: "Gaz", de: "Gas", pt: "Gás", "pt-pt": "Gás", tr: "Gaz", zh: "气体", ru: "Газ", hi: "गैस", ja: "気体", ko: "기체" },
-  "Mass at n": { es: "Masa (n)", fr: "Masse (n)", de: "Masse (n)", pt: "Massa (n)", "pt-pt": "Massa (n)", tr: "Kütle (n)", zh: "对应质量", ru: "Масса (n)", hi: "द्रव्यमान", ja: "質量", ko: "질량" },
-  "Density (g/L)": { es: "Densidad", fr: "Densité", de: "Dichte", pt: "Densidade", "pt-pt": "Densidade", tr: "Yoğunluk", zh: "密度", ru: "Плотность", hi: "घनत्व", ja: "密度", ko: "밀도" },
-  "US / CA": { es: "US / CA", fr: "US / CA", de: "US / CA", pt: "US / CA", "pt-pt": "US / CA", tr: "US / CA", zh: "美码", ru: "US / CA", hi: "US / CA", ja: "US", ko: "US" },
-  "UK / AU": { es: "UK / AU", fr: "UK / AU", de: "UK / AU", pt: "UK / AU", "pt-pt": "UK / AU", tr: "UK / AU", zh: "英码", ru: "UK / AU", hi: "UK / AU", ja: "UK", ko: "UK" },
-  "EU / JP": { es: "EU / JP", fr: "EU / JP", de: "EU / JP", pt: "EU / JP", "pt-pt": "EU / JP", tr: "EU / JP", zh: "欧码 / 日码", ru: "EU / JP", hi: "EU / JP", ja: "EU / 日本", ko: "EU / KR·JP" },
-  "Diameter (Circ.)": { es: "Diám. (Circ.)", fr: "Diam. (Circ.)", de: "Durchm. (Umf.)", pt: "Diâm. (Circ.)", "pt-pt": "Diâm. (Perím.)", tr: "Çap (Çevre)", zh: "内径 (周长)", ru: "Диам. (Окр.)", hi: "व्यास (परिधि)", ja: "内径 (内周)", ko: "안지름 (둘레)" },
+  Container: { es: "Contenedor", fr: "Conteneur", de: "Container", pt: "Contêiner", tr: "Konteyner", zh: "集装箱", ru: "Контейнер", hi: "कंटेनर", ja: "コンテナ", ko: "컨테이너" },
+  "Usable Volume": { es: "Cap. útil", fr: "Vol. utile", de: "Nutzvolumen", pt: "Vol. útil", tr: "Kullanılabilir", zh: "可用容积", ru: "Полезн. V", hi: "उपयोगी आयतन", ja: "有効容積", ko: "유효 용적" },
+  "Max Cartons": { es: "Máx. cajas", fr: "Cartons max", de: "Max. Kartons", pt: "Máx. caixas", tr: "Maks. Koli", zh: "最大箱数", ru: "Макс. коробов", hi: "अधिकतम कार्टन", ja: "最大箱数", ko: "최대 박스 수" },
+  "Current Load %": { es: "Ocupación %", fr: "Taux remp. %", de: "Auslastung %", pt: "Ocupação %", tr: "Doluluk %", zh: "装载率 %", ru: "Загрузка %", hi: "भराव %", ja: "積載率 %", ko: "적재율 %" },
+  "Room Type": { es: "Estancia", fr: "Pièce", de: "Raum", pt: "Ambiente", tr: "Oda", zh: "空间", ru: "Помещение", hi: "कमरा", ja: "部屋", ko: "공간" },
+  "Target Lux": { es: "Lux obj.", fr: "Lux cible", de: "Ziel-Lux", pt: "Lux alvo", tr: "Hedef Lüks", zh: "目标照度", ru: "Цель, лк", hi: "लक्ष्य लक्स", ja: "目標照度", ko: "목표 조도" },
+  "Required Lumens": { es: "Lúmenes req.", fr: "Lumens req.", de: "Lumen erf.", pt: "Lúmens nec.", tr: "Gerekli Lümen", zh: "所需流明", ru: "Нужно лм", hi: "आवश्यक lm", ja: "必要 lm", ko: "필요 lm" },
+  "Fixtures Needed": { es: "Luminarias", fr: "Luminaires", de: "Leuchten", pt: "Luminárias", tr: "Armatür", zh: "灯具数量", ru: "Светильников", hi: "लाइट संख्या", ja: "器具数", ko: "기구 수" },
+  Gas: { es: "Gas", fr: "Gaz", de: "Gas", pt: "Gás", tr: "Gaz", zh: "气体", ru: "Газ", hi: "गैस", ja: "気体", ko: "기체" },
+  "Mass at n": { es: "Masa (n)", fr: "Masse (n)", de: "Masse (n)", pt: "Massa (n)", tr: "Kütle (n)", zh: "对应质量", ru: "Масса (n)", hi: "द्रव्यमान", ja: "質量", ko: "질량" },
+  "Density (g/L)": { es: "Densidad", fr: "Densité", de: "Dichte", pt: "Densidade", tr: "Yoğunluk", zh: "密度", ru: "Плотность", hi: "घनत्व", ja: "密度", ko: "밀도" },
+  "US / CA": { es: "US / CA", fr: "US / CA", de: "US / CA", pt: "US / CA", tr: "US / CA", zh: "美码", ru: "US / CA", hi: "US / CA", ja: "US", ko: "US" },
+  "UK / AU": { es: "UK / AU", fr: "UK / AU", de: "UK / AU", pt: "UK / AU", tr: "UK / AU", zh: "英码", ru: "UK / AU", hi: "UK / AU", ja: "UK", ko: "UK" },
+  "EU / JP": { es: "EU / JP", fr: "EU / JP", de: "EU / JP", pt: "EU / JP", tr: "EU / JP", zh: "欧码 / 日码", ru: "EU / JP", hi: "EU / JP", ja: "EU / 日本", ko: "EU / KR·JP" },
+  "Diameter (Circ.)": { es: "Diám. (Circ.)", fr: "Diam. (Circ.)", de: "Durchm. (Umf.)", pt: "Diâm. (Circ.)", tr: "Çap (Çevre)", zh: "内径 (周长)", ru: "Диам. (Окр.)", hi: "व्यास (परिधि)", ja: "内径 (内周)", ko: "안지름 (둘레)" },
 };
 
 export const TOP_DEMAND_BATCH6_BREAKDOWN_AR: Record<string, string> = {
@@ -484,12 +446,12 @@ export const TOP_DEMAND_BATCH6_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH6_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Cargo Volume (m³)": { es: "Carga (m³)", fr: "Charge (m³)", de: "Fracht (m³)", pt: "Carga (m³)", "pt-pt": "Carga (m³)", tr: "Yük (m³)", zh: "货物体积", ru: "Груз (м³)", hi: "कार्गो (m³)", ja: "貨物容積", ko: "화물 부피" },
-  "Remaining 20ft Space (m³)": { es: "Libre 20ft", fr: "Libre 20ft", de: "Frei 20ft", pt: "Livre 20ft", "pt-pt": "Livre 20ft", tr: "Boş Alan", zh: "20ft 剩余", ru: "Свободно", hi: "शेष स्थान", ja: "空き容積", ko: "잔여 공간" },
-  "Useful Workplane Lumens": { es: "Lúmenes útiles", fr: "Lumens utiles", de: "Nutzlumen", pt: "Lúmens úteis", "pt-pt": "Lúmenes úteis", tr: "Faydalı Lümen", zh: "有效流明", ru: "Полезн. лм", hi: "उपयोगी lm", ja: "有効光束", ko: "유효 광속" },
-  "Loss & Maintenance Buffer": { es: "Margen pérdida", fr: "Marge pertes", de: "Verlustpuffer", pt: "Perda/manut.", "pt-pt": "Perda/manut.", tr: "Kayıp Payı", zh: "损耗余量", ru: "Запас потерь", hi: "हानि बफर", ja: "保守余裕", ko: "유지 여유분" },
-  "PV Work Energy (J)": { es: "Energía PV (J)", fr: "Énergie PV (J)", de: "PV-Arbeit (J)", pt: "Energia PV (J)", "pt-pt": "Energia PV (J)", tr: "PV Enerji (J)", zh: "PV 功 (J)", ru: "Работа PV (Дж)", hi: "PV ऊर्जा (J)", ja: "PV エネルギー", ko: "PV 에너지" },
-  "Gas Mass (g)": { es: "Masa gas (g)", fr: "Masse gaz (g)", de: "Gasmasse (g)", pt: "Massa gás (g)", "pt-pt": "Massa gás (g)", tr: "Gaz Kütlesi", zh: "气体质量", ru: "Масса газа", hi: "गैस द्रव्यमान", ja: "気体質量", ko: "기체 질량" },
-  "Inside Diameter (mm)": { es: "Diámetro (mm)", fr: "Diamètre (mm)", de: "Innendurchm.", pt: "Diâmetro (mm)", "pt-pt": "Diâmetro (mm)", tr: "İç Çap (mm)", zh: "内径 (mm)", ru: "Диаметр (мм)", hi: "आंतरिक व्यास", ja: "内径 (mm)", ko: "안지름 (mm)" },
-  "Remaining Circumference Gap": { es: "Diferencia circ.", fr: "Écart circ.", de: "Umfangsdifferenz", pt: "Dif. circ.", "pt-pt": "Dif. perím.", tr: "Çevre Farkı", zh: "周径差值", ru: "Разн. окр.", hi: "परिधि अंतर", ja: "円周差分", ko: "둘레 차이" },
+  "Cargo Volume (m³)": { es: "Carga (m³)", fr: "Charge (m³)", de: "Fracht (m³)", pt: "Carga (m³)", tr: "Yük (m³)", zh: "货物体积", ru: "Груз (м³)", hi: "कार्गो (m³)", ja: "貨物容積", ko: "화물 부피" },
+  "Remaining 20ft Space (m³)": { es: "Libre 20ft", fr: "Libre 20ft", de: "Frei 20ft", pt: "Livre 20ft", tr: "Boş Alan", zh: "20ft 剩余", ru: "Свободно", hi: "शेष स्थान", ja: "空き容積", ko: "잔여 공간" },
+  "Useful Workplane Lumens": { es: "Lúmenes útiles", fr: "Lumens utiles", de: "Nutzlumen", pt: "Lúmens úteis", tr: "Faydalı Lümen", zh: "有效流明", ru: "Полезн. лм", hi: "उपयोगी lm", ja: "有効光束", ko: "유효 광속" },
+  "Loss & Maintenance Buffer": { es: "Margen pérdida", fr: "Marge pertes", de: "Verlustpuffer", pt: "Perda/manut.", tr: "Kayıp Payı", zh: "损耗余量", ru: "Запас потерь", hi: "हानि बफर", ja: "保守余裕", ko: "유지 여유분" },
+  "PV Work Energy (J)": { es: "Energía PV (J)", fr: "Énergie PV (J)", de: "PV-Arbeit (J)", pt: "Energia PV (J)", tr: "PV Enerji (J)", zh: "PV 功 (J)", ru: "Работа PV (Дж)", hi: "PV ऊर्जा (J)", ja: "PV エネルギー", ko: "PV 에너지" },
+  "Gas Mass (g)": { es: "Masa gas (g)", fr: "Masse gaz (g)", de: "Gasmasse (g)", pt: "Massa gás (g)", tr: "Gaz Kütlesi", zh: "气体质量", ru: "Масса газа", hi: "गैस द्रव्यमान", ja: "気体質量", ko: "기체 질량" },
+  "Inside Diameter (mm)": { es: "Diámetro (mm)", fr: "Diamètre (mm)", de: "Innendurchm.", pt: "Diâmetro (mm)", tr: "İç Çap (mm)", zh: "内径 (mm)", ru: "Диаметр (мм)", hi: "आंतरिक व्यास", ja: "内径 (mm)", ko: "안지름 (mm)" },
+  "Remaining Circumference Gap": { es: "Diferencia circ.", fr: "Écart circ.", de: "Umfangsdifferenz", pt: "Dif. circ.", tr: "Çevre Farkı", zh: "周径差值", ru: "Разн. окр.", hi: "परिधि अंतर", ja: "円周差分", ko: "둘레 차이" },
 };

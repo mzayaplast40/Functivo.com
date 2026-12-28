@@ -144,6 +144,35 @@ export function getPhase3UiStrings(locale: LocaleCode): Phase3UiStrings {
     };
   }
 
+  if (locale === "ur") {
+    return {
+      methodologyHeading: "طریقہ کار اور معیارات",
+      methodologyBadge: "درست · براؤزر پر مبنی",
+      methodologyBasisTitle: "فارمولے کی بنیاد",
+      methodologyNoteLabel: "تصدیقی نوٹ",
+      methodologyRefsTitle: "معیارات اور حوالہ جات",
+      methodologyClientSideNote: "تیزی اور رازداری کے لیے تمام حسابات آپ کے براؤزر میں مقامی طور پر انجام پاتے ہیں۔",
+      searchEmptyPrompt: "کیلکولیٹر، پہیلیاں اور گیمز تلاش کرنے کے لیے لکھنا شروع کریں۔",
+      searchHistoryLabel: "حالیہ تلاشیں",
+      searchHistoryClear: "صاف کریں",
+      searchNoResults: "کوئی مماثل نتیجہ نہیں ملا۔",
+      embedModalTitle: "کیلکولیٹر ایمبیڈ کریں",
+      embedModalSubtitle: "تھیم، رنگ اور اونچائی اپنی مرضی کے مطابق ترتیب دیں، پھر iframe کوڈ کاپی کریں۔",
+      embedClose: "بند کریں",
+      embedThemeLabel: "تھیم",
+      embedThemeAuto: "خودکار",
+      embedThemeLight: "ہلکا",
+      embedThemeDark: "گہرا",
+      embedAccentLabel: "نمایاں رنگ",
+      embedHeightLabel: "اونچائی",
+      embedShowDescLabel: "تفصیل دکھائیں",
+      embedCodeLabel: "ایمبیڈ کوڈ",
+      embedCopyBtn: "کوڈ کاپی کریں",
+      embedCopiedToast: "ایمبیڈ کوڈ کاپی ہو گیا!",
+      embedPreviewLabel: "لائیو پیش نظارہ",
+    };
+  }
+
   return {
     methodologyHeading: "Methodology & Standards",
     methodologyBadge: "Deterministic · Client-Side",

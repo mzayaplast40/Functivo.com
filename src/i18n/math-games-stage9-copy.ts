@@ -1,6 +1,7 @@
 import { IT_STAGE9_UI } from "@/i18n/it-math-games-ui";
 import { BN_STAGE9_UI } from "@/i18n/bn-math-games-ui";
 import { ID_STAGE9_UI } from "@/i18n/id-math-games-ui";
+import { UR_STAGE9_UI } from "@/i18n/ur-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -70,13 +71,6 @@ export const MATH_GAMES_STAGE9_META: Partial<Record<LocaleCode, Record<string, G
     "counting-money-making-change": { title: "Contar Dinheiro e Dar Troco", category: "Jogos de Matemática", description: "Reúna notas e moedas para devolver o troco correto." },
     "length-mass-unit-converter-game": { title: "Conversor de Comprimento e Massa", category: "Jogos de Matemática", description: "Compare e converta metros, centímetros, quilogramas e gramas." },
     "capacity-temperature-lab": { title: "Laboratório de Capacidade e Temperatura", category: "Jogos de Matemática", description: "Meça litros, mililitros e leia o termômetro em °C." },
-  },
-  "pt-pt": {
-    "interactive-analog-digital-clock": { title: "Relógio Analógico e Digital", category: "Jogos de Matemática", description: "Ajusta os ponteiros do relógio para acertar na hora pedida." },
-    "elapsed-time-journey": { title: "Viagem do Tempo Decorrido", category: "Jogos de Matemática", description: "Calcula o tempo entre a hora de partida e de chegada." },
-    "counting-money-making-change": { title: "Contar Dinheiro e Dar Troco", category: "Jogos de Matemática", description: "Combina notas e moedas para entregar o troco exato." },
-    "length-mass-unit-converter-game": { title: "Conversor de Comprimento e Massa", category: "Jogos de Matemática", description: "Converte e compara metros, centímetros, quilos e gramas." },
-    "capacity-temperature-lab": { title: "Lab de Capacidade e Temperatura", category: "Jogos de Matemática", description: "Lê litros, mililitros e temperaturas no termómetro." },
   },
   tr: {
     "interactive-analog-digital-clock": { title: "Analog ve Dijital Saat", category: "Matematik Oyunları", description: "İstenen zamanı göstermek için akrep ve yelkovanı ayarlayın." },
@@ -155,6 +149,7 @@ export const MATH_GAMES_STAGE9_UI: Partial<Record<LocaleCode, MathGamesStage9Ui>
   it: IT_STAGE9_UI,
   bn: BN_STAGE9_UI,
   id: ID_STAGE9_UI,
+  ur: UR_STAGE9_UI,
   en: {
     stage9BannerTitle: "Interactive Math Games — Stages 1–9 (45 Math Games Live)",
     stage9BannerSub: "New in Stage 9: Analog Clock, Elapsed Time, Money & Change, Length & Mass Units, and Capacity & Temperature Lab.",
@@ -322,34 +317,6 @@ export const MATH_GAMES_STAGE9_UI: Partial<Record<LocaleCode, MathGamesStage9Ui>
     checkBtn: "Verificar",
     correctMsg: "Exato! Muito bem!",
     tryAgainMsg: "Confira a escala e tente novamente.",
-  },
-  "pt-pt": {
-    stage9BannerTitle: "Jogos de Matemática — Etapas 1–9 (Tempo, Dinheiro e Medidas)",
-    stage9BannerSub: "Novo na Etapa 9: Relógio, Tempo decorrido, Troco, Comprimento/Massa e Capacidade/Temperatura.",
-    clockPrompt: "Ajusta o relógio para:",
-    clockHour: "Hora",
-    clockMinute: "Min",
-    elapsedPrompt: "Quanto tempo passou?",
-    elapsedStart: "Início",
-    elapsedEnd: "Fim",
-    elapsedHoursUnit: "h",
-    elapsedMinsUnit: "m",
-    moneyPromptMake: "Prepara o troco exato:",
-    moneyPrice: "Preço",
-    moneyPaid: "Pago",
-    moneyTarget: "Troco",
-    moneyTray: "Bandeja",
-    moneyClear: "Limpar",
-    unitPromptConvert: "Converte para a unidade pedida:",
-    unitPromptCompare: "Compara as duas medidas:",
-    unitEqual: "Igual",
-    labPromptCapacity: "Lê o volume do líquido:",
-    labPromptTemp: "Lê a temperatura no termómetro:",
-    labPromptConvertCap: "Converte o volume:",
-    labReading: "Leitura",
-    checkBtn: "Confirmar",
-    correctMsg: "Exato! Excelente!",
-    tryAgainMsg: "Verifica a escala e tenta outra vez.",
   },
   tr: {
     stage9BannerTitle: "Matematik Oyunları — Aşama 1–9 (Zaman, Para ve Ölçme)",

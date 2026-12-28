@@ -209,6 +209,48 @@ export function getProductivityUiStrings(locale: LocaleCode): ProductivityUiStri
     };
   }
 
+  if (locale === "ur") {
+    return {
+      closeCompare: "موازنہ بند کریں",
+      compareDownloaded: "موازنے کی PNG تصویر ڈاؤن لوڈ ہو گئی",
+      compareExportFailed: "موازنہ برآمد نہیں ہو سکا",
+      compareExporting: "موازنہ برآمد کیا جا رہا ہے...",
+      compareFooterTagline: "Functivo کے ذریعے مقامی طور پر تیار کردہ",
+      compareScenario: "مناظر کا موازنہ کریں",
+      downloadComparePng: "موازنہ PNG ڈاؤن لوڈ کریں",
+      downloadReport: "رپورٹ PNG ڈاؤن لوڈ کریں",
+      instantCalcCopied: "کاپی ہو گیا!",
+      instantCalcCopy: "نتیجہ کاپی کریں",
+      instantCalcLabel: "فوری کیلکولیٹر",
+      quickCalcClear: "صاف کریں",
+      quickCalcClose: "بند کریں",
+      quickCalcCopied: "کاپی ہو گیا!",
+      quickCalcCopy: "کاپی",
+      quickCalcDeg: "DEG",
+      quickCalcError: "غلط ریاضیاتی عبارت",
+      quickCalcHint: "آزمائیں: 15% * 240، 2^10 یا sqrt(144)",
+      quickCalcHistory: "حالیہ تاریخچہ",
+      quickCalcOpen: "تیز کیلکولیٹر",
+      quickCalcRad: "RAD",
+      quickCalcTitle: "تیز کیلکولیٹر",
+      reportBreakdownHeading: "تفصیلی تقسیم",
+      reportDownloaded: "رپورٹ PNG ڈاؤن لوڈ ہو گئی",
+      reportExportFailed: "رپورٹ تیار نہیں ہو سکی",
+      reportExporting: "رپورٹ تیار کی جا رہی ہے...",
+      reportFormulaHeading: "فارمولا",
+      reportGeneratedOn: "تیاری کی تاریخ",
+      reportInputsHeading: "ان پٹ",
+      reportMoreRows: (shown, total) => `${total} میں سے ${shown} قطاریں دکھائی جا رہی ہیں`,
+      reportResultsHeading: "نتائج",
+      reportTableHeading: "جدول",
+      scenarioA: "منظرنامہ الف",
+      scenarioB: "منظرنامہ ب",
+      scenarioDiff: "فرق",
+      shareCopiedToast: "لنک کاپی ہو گیا!",
+      shareUnified: "شیئر کریں",
+    };
+  }
+
   return {
     closeCompare: "Close Compare",
     compareDownloaded: "Comparison PNG downloaded",

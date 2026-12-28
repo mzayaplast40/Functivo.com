@@ -1,6 +1,7 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import { getIndonesianMathGameGuide } from "@/i18n/id-math-games-guide-helper";
+import { getUrduMathGameGuide } from "@/i18n/ur-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
 
@@ -298,18 +299,6 @@ const COMPACT_PACKS: Partial<Record<LocaleCode, {
       "parallel-lines-transversals": { conceptHeading: "Paralelas", conceptBody: "Alternos iguais; suplementares 180°.", ex1L: "Alternos 65°", ex1D: "x=65°.", ex2L: "Supl. 115°", ex2D: "x=65°." },
     },
   },
-  "pt-pt": {
-    howToHeading: "Como jogar", examplesHeading: "Exemplos", faqHeading: "Perguntas frequentes",
-    howToSteps: ["Lê o objetivo.", "Constrói ou escolhe.", "Verifica.", "Completa 5 rondas."],
-    faq1Q: "Local?", faq1A: "Sim, no navegador.", faq2Q: "3 níveis?", faq2A: "Sim: Fácil, Médio e Difícil.",
-    games: {
-      "perimeter-area-grid-builder": { conceptHeading: "Área e Perímetro", conceptBody: "Área = interior; Perímetro = contorno.", ex1L: "3×4", ex1D: "A=12, P=14.", ex2L: "2×2", ex2D: "A=4, P=8." },
-      "triangle-circle-area-lab": { conceptHeading: "Triângulo e Círculo", conceptBody: "Triângulo: ½bh. Círculo: πr².", ex1L: "b=8, h=5", ex1D: "A=20.", ex2L: "r=2", ex2D: "A≈12.56." },
-      "volume-packer-3d": { conceptHeading: "Volume 3D", conceptBody: "Prisma: C×L×A. Cilindro: πr²h.", ex1L: "3×2×4", ex1D: "V=24 u³.", ex2L: "r=2, h=5", ex2D: "V≈62.8 u³." },
-      "pythagorean-theorem-visual": { conceptHeading: "Pitágoras", conceptBody: "a² + b² = c².", ex1L: "3,4 → 5", ex1D: "9+16=25.", ex2L: "6,8 → 10", ex2D: "36+64=100." },
-      "parallel-lines-transversals": { conceptHeading: "Paralelas", conceptBody: "Alternos iguais; suplementares 180°.", ex1L: "Alternos 65°", ex1D: "x=65°.", ex2L: "Supl. 115°", ex2D: "x=65°." },
-    },
-  },
   tr: {
     howToHeading: "Nasıl oynanır?", examplesHeading: "Örnekler", faqHeading: "SSS",
     howToSteps: ["Hedefi okuyun.", "Izgarayı boyayın veya seçin.", "Kontrol edin.", "5 turu bitirin."],
@@ -398,6 +387,10 @@ export function getMathGameStage8Guide(slug: string, locale: LocaleCode): MathGa
   if (locale === "id") {
     const id = getIndonesianMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
     if (id) return id;
+  }
+  if (locale === "ur") {
+    const ur = getUrduMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
+    if (ur) return ur;
   }
 
   if (locale === "ar" && AR[slug]) {

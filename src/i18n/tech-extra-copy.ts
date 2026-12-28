@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TECH_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Tempo de download e largura de banda",
       "Calcule o tempo exato para baixar ou enviar arquivos (MB/GB/TB) conforme a velocidade e eficiência.",
-    ],
-    "pt-pt": [
-      "Tempo de transferência e largura de banda",
-      "Calcule a duração exata de transferência (MB/GB/TB) segundo a velocidade (Mbps/Gbps) e eficiência.",
     ],
     tr: [
       "İndirme Süresi ve Bant Genişliği",
@@ -67,10 +63,6 @@ export const TECH_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Armazenamento CFTV e largura de banda",
       "Estime espaço em HD (TB), taxa em Mbps e discos conforme câmeras, resolução, FPS, codec e dias.",
-    ],
-    "pt-pt": [
-      "Armazenamento CCTV e largura de banda",
-      "Estime espaço em disco (TB), Mbps e número de discos conforme câmaras, resolução, FPS e codec.",
     ],
     tr: [
       "CCTV Depolama ve Bant Genişliği",
@@ -155,20 +147,6 @@ export const TECH_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, string>
     cctvMotionMode: "Agenda de gravação",
     cctvDays: "Dias de gravação",
     cctvDriveSizeTb: "Tamanho por disco (TB)",
-  },
-  "pt-pt": {
-    transferFileSize: "Tamanho do ficheiro",
-    transferSizeUnit: "Unidade de tamanho",
-    linkSpeedVal: "Velocidade de ligação",
-    linkSpeedUnit: "Unidade de velocidade",
-    networkEfficiencyPct: "Eficiência da rede (%)",
-    cctvCameraCount: "Número de câmaras",
-    cctvResolution: "Resolução de vídeo",
-    cctvFps: "Fotogramas por segundo (FPS)",
-    cctvCodec: "Codec de compressão",
-    cctvMotionMode: "Modo de gravação",
-    cctvDays: "Dias de retenção",
-    cctvDriveSizeTb: "Tamanho do disco (TB)",
   },
   tr: {
     transferFileSize: "Dosya Boyutu",
@@ -266,12 +244,12 @@ export const TECH_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TECH_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Link Speed": { es: "Velocidad", fr: "Débit", de: "Bandbreite", pt: "Velocidade", "pt-pt": "Velocidade", tr: "Bağlantı Hızı", zh: "带宽", ru: "Скорость", hi: "लिंक स्पीड", ja: "回線速度", ko: "회선 속도" },
-  "Effective MB/s": { es: "MB/s real", fr: "Mo/s réel", de: "Eff. MB/s", pt: "MB/s real", "pt-pt": "MB/s real", tr: "Gerçek MB/sn", zh: "实效 MB/s", ru: "Факт. МБ/с", hi: "वास्तविक MB/s", ja: "実効 MB/s", ko: "실효 MB/s" },
-  "Transfer Time": { es: "Tiempo", fr: "Durée", de: "Dauer", pt: "Tempo", "pt-pt": "Duração", tr: "Süre", zh: "耗时", ru: "Время", hi: "समय", ja: "転送時間", ko: "전송 시간" },
-  Seconds: { es: "Segundos", fr: "Secondes", de: "Sekunden", pt: "Segundos", "pt-pt": "Segundos", tr: "Saniye", zh: "秒数", ru: "Секунды", hi: "सेकंड", ja: "秒", ko: "초" },
-  Retention: { es: "Retención", fr: "Rétention", de: "Dauer", pt: "Retenção", "pt-pt": "Retenção", tr: "Saklama", zh: "保留天数", ru: "Хранение", hi: "अवधि", ja: "保存期間", ko: "보존 기간" },
-  "HDDs Needed": { es: "Discos req.", fr: "Disques", de: "Laufwerke", pt: "Discos", "pt-pt": "Discos", tr: "Disk Adedi", zh: "所需硬盘", ru: "Диски", hi: "HDD संख्या", ja: "必要台数", ko: "필요 HDD 수" },
+  "Link Speed": { es: "Velocidad", fr: "Débit", de: "Bandbreite", pt: "Velocidade", tr: "Bağlantı Hızı", zh: "带宽", ru: "Скорость", hi: "लिंक स्पीड", ja: "回線速度", ko: "회선 속도" },
+  "Effective MB/s": { es: "MB/s real", fr: "Mo/s réel", de: "Eff. MB/s", pt: "MB/s real", tr: "Gerçek MB/sn", zh: "实效 MB/s", ru: "Факт. МБ/с", hi: "वास्तविक MB/s", ja: "実効 MB/s", ko: "실효 MB/s" },
+  "Transfer Time": { es: "Tiempo", fr: "Durée", de: "Dauer", pt: "Tempo", tr: "Süre", zh: "耗时", ru: "Время", hi: "समय", ja: "転送時間", ko: "전송 시간" },
+  Seconds: { es: "Segundos", fr: "Secondes", de: "Sekunden", pt: "Segundos", tr: "Saniye", zh: "秒数", ru: "Секунды", hi: "सेकंड", ja: "秒", ko: "초" },
+  Retention: { es: "Retención", fr: "Rétention", de: "Dauer", pt: "Retenção", tr: "Saklama", zh: "保留天数", ru: "Хранение", hi: "अवधि", ja: "保存期間", ko: "보존 기간" },
+  "HDDs Needed": { es: "Discos req.", fr: "Disques", de: "Laufwerke", pt: "Discos", tr: "Disk Adedi", zh: "所需硬盘", ru: "Диски", hi: "HDD संख्या", ja: "必要台数", ko: "필요 HDD 수" },
 };
 
 export const TECH_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -282,8 +260,8 @@ export const TECH_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TECH_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Pure Transfer Time": { es: "Transferencia pura", fr: "Transfert pur", de: "Reine Transferzeit", pt: "Transferência pura", "pt-pt": "Transferência pura", tr: "Saf Aktarım", zh: "理论传输时间", ru: "Чистая загрузка", hi: "शुद्ध ट्रांसफ़र समय", ja: "理論転送時間", ko: "이론 전송 시간" },
-  "Network Overhead": { es: "Sobrecarga red", fr: "Surcharge réseau", de: "Netzwerk-Overhead", pt: "Sobrecarga rede", "pt-pt": "Sobrecarga rede", tr: "Ağ Kaybı", zh: "协议与网络损耗", ru: "Накладные расходы", hi: "नेटवर्क ओवरहेड", ja: "オーバーヘッド", ko: "네트워크 오버헤드" },
-  "Active Video Data": { es: "Datos de video", fr: "Données vidéo", de: "Videodaten", pt: "Dados de vídeo", "pt-pt": "Dados de vídeo", tr: "Video Verisi", zh: "录像实际容量", ru: "Видеоданные", hi: "वीडियो डेटा", ja: "録画データ", ko: "영상 데이터" },
-  "Safety Buffer (15%)": { es: "Margen (15%)", fr: "Marge (15 %)", de: "Puffer (15 %)", pt: "Margem (15%)", "pt-pt": "Margem (15%)", tr: "Güvenlik Payı (%15)", zh: "安全冗余 (15%)", ru: "Буфер (15%)", hi: "सुरक्षा बफ़र (15%)", ja: "予備容量 (15%)", ko: "안전 여유 (15%)" },
+  "Pure Transfer Time": { es: "Transferencia pura", fr: "Transfert pur", de: "Reine Transferzeit", pt: "Transferência pura", tr: "Saf Aktarım", zh: "理论传输时间", ru: "Чистая загрузка", hi: "शुद्ध ट्रांसफ़र समय", ja: "理論転送時間", ko: "이론 전송 시간" },
+  "Network Overhead": { es: "Sobrecarga red", fr: "Surcharge réseau", de: "Netzwerk-Overhead", pt: "Sobrecarga rede", tr: "Ağ Kaybı", zh: "协议与网络损耗", ru: "Накладные расходы", hi: "नेटवर्क ओवरहेड", ja: "オーバーヘッド", ko: "네트워크 오버헤드" },
+  "Active Video Data": { es: "Datos de video", fr: "Données vidéo", de: "Videodaten", pt: "Dados de vídeo", tr: "Video Verisi", zh: "录像实际容量", ru: "Видеоданные", hi: "वीडियो डेटा", ja: "録画データ", ko: "영상 데이터" },
+  "Safety Buffer (15%)": { es: "Margen (15%)", fr: "Marge (15 %)", de: "Puffer (15 %)", pt: "Margem (15%)", tr: "Güvenlik Payı (%15)", zh: "安全冗余 (15%)", ru: "Буфер (15%)", hi: "सुरक्षा बफ़र (15%)", ja: "予備容量 (15%)", ko: "안전 여유 (15%)" },
 };

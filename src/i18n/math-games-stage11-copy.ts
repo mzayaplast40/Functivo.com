@@ -1,6 +1,7 @@
 import { IT_STAGE11_UI } from "@/i18n/it-math-games-ui";
 import { BN_STAGE11_UI } from "@/i18n/bn-math-games-ui";
 import { ID_STAGE11_UI } from "@/i18n/id-math-games-ui";
+import { UR_STAGE11_UI } from "@/i18n/ur-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -71,13 +72,6 @@ export const MATH_GAMES_STAGE11_META: Partial<Record<LocaleCode, Record<string, 
     "inequalities-number-line": { title: "Inequações na Reta Numérica", category: "Jogos de Matemática", description: "Identifique círculos abertos/fechados e direção." },
     "coordinate-plane-slope-finder": { title: "Plano Cartesiano e Inclinação", category: "Jogos de Matemática", description: "Encontre coordenadas nos 4 quadrantes e a inclinação." },
   },
-  "pt-pt": {
-    "combining-like-terms": { title: "Agrupar Termos Semelhantes", category: "Jogos de Matemática", description: "Organiza e simplifica expressões algébricas." },
-    "one-step-equations-balance": { title: "Balança de Equações (1 Passo)", category: "Jogos de Matemática", description: "Equilibra os pratos para descobrir X." },
-    "multi-step-equations-solver": { title: "Equações de Vários Passos", category: "Jogos de Matemática", description: "Resolve equações passo a passo com dicas." },
-    "inequalities-number-line": { title: "Inequações na Reta", category: "Jogos de Matemática", description: "Lê círculos abertos/fechados e sentido da reta." },
-    "coordinate-plane-slope-finder": { title: "Coordenadas e Declive", category: "Jogos de Matemática", description: "Identifica pontos nos 4 quadrantes e calcula o declive." },
-  },
   tr: {
     "combining-like-terms": { title: "Benzer Terimleri Birleştirme", category: "Matematik Oyunları", description: "Cebirsel benzer terimleri gruplayıp sadeleştirin." },
     "one-step-equations-balance": { title: "Bir Adımlı Denklem Terazisi", category: "Matematik Oyunları", description: "Teraziyi dengede tutup X değerini bulun." },
@@ -142,6 +136,7 @@ export const MATH_GAMES_STAGE11_UI: Partial<Record<LocaleCode, MathGamesStage11U
   it: IT_STAGE11_UI,
   bn: BN_STAGE11_UI,
   id: ID_STAGE11_UI,
+  ur: UR_STAGE11_UI,
   en: {
     stage11BannerTitle: "Interactive Math Games — Stages 1–11 (55 Math Games Live)",
     stage11BannerSub: "New in Stage 11: Combining Like Terms, One-Step & Multi-Step Equations, Inequalities, and Coordinate Plane & Slope.",
@@ -231,21 +226,6 @@ export const MATH_GAMES_STAGE11_UI: Partial<Record<LocaleCode, MathGamesStage11U
     coordPromptSlope: "Calcule a inclinação (m = rise / run):",
     correctMsg: "Excelente! Exato!",
     tryAgainMsg: "Revise o sinal ou passo inverso.",
-  },
-  "pt-pt": {
-    stage11BannerTitle: "Jogos de Matemática — Etapas 1–11 (55 jogos ativos)",
-    stage11BannerSub: "Novo Etapa 11: Termos semelhantes, Equações, Inequações e Coordenadas/Declive.",
-    cltPrompt: "Simplifica juntando termos semelhantes:",
-    eq1Prompt: "Equilibra a balança e descobre x:",
-    eqMPrompt: "Resolve a equação em ordem a x:",
-    eqHintBtn: "Ver dica",
-    ineqPrompt: "Qual inequação corresponde à reta?",
-    ineqOpen: "Aberto (<, >)",
-    ineqClosed: "Fechado (≤, ≥)",
-    coordPromptPoint: "Indica as coordenadas do ponto:",
-    coordPromptSlope: "Calcula o declive (m = rise / run):",
-    correctMsg: "Exato! Excelente!",
-    tryAgainMsg: "Verifica o sinal ou operação inversa.",
   },
   tr: {
     stage11BannerTitle: "Matematik Oyunları — Aşama 1–11 (55 oyun yayında)",

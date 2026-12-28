@@ -3,6 +3,7 @@ import { GAMES_EXTRA } from "@/i18n/games-copy";
 import { IT_GAMES_ALL } from "@/i18n/it-games";
 import { BN_GAMES_ALL } from "@/i18n/bn-games";
 import { ID_GAMES_ALL } from "@/i18n/id-games";
+import { UR_GAMES_ALL } from "@/i18n/ur-games";
 import {
   MATH_GAMES_STAGE1_AR,
   MATH_GAMES_STAGE1_META,
@@ -876,6 +877,9 @@ export function getLocalizedGame(game: ArcadeGameMeta, locale: LocaleCode): Arca
   }
   if (locale === "id" && ID_GAMES_ALL[game.slug]) {
     return { ...game, ...ID_GAMES_ALL[game.slug] };
+  }
+  if (locale === "ur" && UR_GAMES_ALL[game.slug]) {
+    return { ...game, ...UR_GAMES_ALL[game.slug] };
   }
   const extra =
     MATH_GAMES_STAGE1_META[locale]?.[game.slug] ||

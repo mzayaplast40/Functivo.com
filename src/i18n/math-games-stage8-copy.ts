@@ -1,6 +1,7 @@
 import { IT_STAGE8_UI } from "@/i18n/it-math-games-ui";
 import { BN_STAGE8_UI } from "@/i18n/bn-math-games-ui";
 import { ID_STAGE8_UI } from "@/i18n/id-math-games-ui";
+import { UR_STAGE8_UI } from "@/i18n/ur-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -70,13 +71,6 @@ export const MATH_GAMES_STAGE8_META: Partial<Record<LocaleCode, Record<string, G
     "volume-packer-3d": { title: "Empacotador de Volume 3D", category: "Jogos de Matemática", description: "Empilhe cubos unitários para calcular o volume de prismas e cilindros." },
     "pythagorean-theorem-visual": { title: "Teorema de Pitágoras Visual", category: "Jogos de Matemática", description: "Explore quadrados visuais e encontre a hipotenusa do triângulo retângulo." },
     "parallel-lines-transversals": { title: "Paralelas e Transversal", category: "Jogos de Matemática", description: "Descubra ângulos alternos, correspondentes e suplementares." },
-  },
-  "pt-pt": {
-    "perimeter-area-grid-builder": { title: "Arquiteto de Área e Perímetro", category: "Jogos de Matemática", description: "Constrói figuras na grelha para atingir a área e perímetro pedidos." },
-    "triangle-circle-area-lab": { title: "Área do Triângulo e Círculo", category: "Jogos de Matemática", description: "Calcula áreas com base, altura e raio interativos." },
-    "volume-packer-3d": { title: "Volume 3D com Cubos", category: "Jogos de Matemática", description: "Preenche prismas e cilindros para calcular o volume." },
-    "pythagorean-theorem-visual": { title: "Teorema de Pitágoras Visual", category: "Jogos de Matemática", description: "Visualiza a² + b² = c² e calcula o lado desconhecido." },
-    "parallel-lines-transversals": { title: "Paralelas e Transversal", category: "Jogos de Matemática", description: "Identifica ângulos alternos, correspondentes e suplementares." },
   },
   tr: {
     "perimeter-area-grid-builder": { title: "Çevre ve Alan Mimarı", category: "Matematik Oyunları", description: "Kareli ızgarada hedef çevre ve alana sahip şekiller oluşturun." },
@@ -149,6 +143,7 @@ export const MATH_GAMES_STAGE8_UI: Partial<Record<LocaleCode, MathGamesStage8Ui>
   it: IT_STAGE8_UI,
   bn: BN_STAGE8_UI,
   id: ID_STAGE8_UI,
+  ur: UR_STAGE8_UI,
   en: {
     stage8BannerTitle: "Interactive Math Games — Stages 1–8 (40 Playable Games)",
     stage8BannerSub: "New in Stage 8: Perimeter & Area Grid, Triangle & Circle Area, 3D Volume Packer, Pythagorean Visual & Parallel Lines Angles.",
@@ -228,18 +223,6 @@ export const MATH_GAMES_STAGE8_UI: Partial<Record<LocaleCode, MathGamesStage8Ui>
     volPrompt: "Encontre o volume total (u³):", layersLabel: "camadas",
     pythPrompt: "Ache o lado usando a² + b² = c²:",
     transPrompt: "Encontre o ângulo x:",
-    altInterior: "Alternos internos (=)", corresponding: "Correspondentes (=)", supplementary: "Suplementares (180° − θ)",
-    checkLabel: "Verificar", clearLabel: "Limpar",
-  },
-  "pt-pt": {
-    stage8BannerTitle: "Jogos de Matemática — Etapas 1–8 (40 Jogos)",
-    stage8BannerSub: "Novo Etapa 8: Área/Perímetro, Triângulo e Círculo, Volume 3D, Pitágoras e Paralelas.",
-    paPrompt: "Pinta quadrados para obter:",
-    areaLabel: "Área", perimeterLabel: "Perímetro",
-    tcPrompt: "Calcula a área exata:",
-    volPrompt: "Calcula o volume total (u³):", layersLabel: "camadas",
-    pythPrompt: "Determina o lado com a² + b² = c²:",
-    transPrompt: "Encontra o ângulo x:",
     altInterior: "Alternos internos (=)", corresponding: "Correspondentes (=)", supplementary: "Suplementares (180° − θ)",
     checkLabel: "Verificar", clearLabel: "Limpar",
   },

@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -10,7 +10,6 @@ export const HEALTH_STAGE1_CALC: Record<string, CalcTuple> = {
     fr: ["Indice de Rondeur Corporelle (BRI)", "Calculez votre BRI (1–20), l'excentricité et le ratio taille/hauteur pour évaluer la graisse viscérale."],
     de: ["Körperrundungsindex (BRI-Rechner)", "Berechnet BRI (1–20), Exzentrizität und Taille-Höhe-Verhältnis für präzises Viszeralfett-Screening."],
     pt: ["Índice de Redondez Corporal (BRI)", "Calcule o BRI (1–20), excentricidade e razão cintura-altura para avaliar gordura visceral."],
-    "pt-pt": ["Índice de Redondez Corporal (BRI)", "Calcule o BRI (1–20), excentricidade e rácio cintura-altura para avaliar gordura visceral."],
     tr: ["Vücut Yuvarlaklık Endeksi (BRI)", "İç organ yağlanmasını ve sağlık riskini değerlendirmek için BRI (1–20) ve bel-boy oranını hesaplayın."],
     zh: ["身体圆度指数计算器 (BRI)", "计算 BRI 指数（1–20）、偏心率与腰高比，比 BMI 更精准地评估内脏脂肪风险。"],
     ru: ["Индекс округлости тела (BRI)", "Рассчитайте индекс BRI (1–20), эксцентриситет и отношение талии к росту для оценки висцерального жира."],
@@ -23,7 +22,6 @@ export const HEALTH_STAGE1_CALC: Record<string, CalcTuple> = {
     fr: ["Indice Pondéral (Corpulence / Rohrer)", "Mesurez la corpulence 3D (P/T³) chez l'adulte et le nouveau-né sans biais de taille."],
     de: ["Ponderal-Index (Rohrer-Index)", "Misst die 3D-Körperproportion (G/L³) für Erwachsene und Neugeborene genauer als der BMI."],
     pt: ["Índice Ponderal (Corpulência / Rohrer)", "Avalie a proporção 3D (P/A³) em adultos e recém-nascidos com menor distorção pela altura."],
-    "pt-pt": ["Índice Ponderal (Rohrer)", "Avalie a proporcionalidade 3D (P/A³) em adultos e recém-nascidos reduzindo o viés da altura."],
     tr: ["Ponderal İndeks (Rohrer Endeksi)", "Yetişkinler ve yenidoğanlar için 3B vücut oranı (A/B³) ile daha dengeli kilo değerlendirmesi."],
     zh: ["庞德尔指数计算器 (Ponderal Index)", "采用三维比例公式 W/H³ 评估成人与新生儿体格匀称度，减少身高对 BMI 的偏差。"],
     ru: ["Пондераловый индекс (Рорера)", "Трёхмерная оценка телосложения (M/H³) для взрослых и новорождённых с меньшим искажением роста."],
@@ -36,7 +34,6 @@ export const HEALTH_STAGE1_CALC: Record<string, CalcTuple> = {
     fr: ["Calculateur d'Âge Métabolique", "Comparez votre métabolisme de base (Mifflin-St Jeor) aux références de votre âge."],
     de: ["Stoffwechselalter-Rechner", "Vergleicht Ihren Grundumsatz (Mifflin-St Jeor) und Aktivität mit dem Altersdurchschnitt."],
     pt: ["Calculadora de Idade Metabólica", "Compare sua TMB (Mifflin-St Jeor) e atividade com a média populacional da sua idade."],
-    "pt-pt": ["Calculadora de Idade Metabólica", "Compare o metabolismo basal (Mifflin-St Jeor) e atividade com os valores médios da idade."],
     tr: ["Metabolik Yaş Hesaplayıcı", "Bazal metabolizma hızınızı (Mifflin-St Jeor) ve aktivite düzeyinizi yaş ortalamasıyla karşılaştırın."],
     zh: ["代谢年龄计算器", "基于 Mifflin-St Jeor 基础代谢率与活动水平，对比同龄人群评估您的代谢年龄。"],
     ru: ["Калькулятор метаболического возраста", "Сравните ваш базовый обмен (Миффлина–Сан Жеора) с возрастной нормой."],
@@ -49,7 +46,6 @@ export const HEALTH_STAGE1_CALC: Record<string, CalcTuple> = {
     fr: ["Indice d'Adiposité Corporelle (BAI & ABSI)", "Estimez votre % de graisse grâce aux hanches et à la taille (Bergman) plus le score ABSI."],
     de: ["Körperfett-Adipositas-Index (BAI & ABSI)", "Schätzt den Körperfettanteil ohne Waage über Hüfte & Größe sowie das ABSI-Risiko."],
     pt: ["Índice de Adiposidade Corporal (BAI & ABSI)", "Estime o % de gordura apenas com quadril e altura (Bergman) junto ao índice ABSI."],
-    "pt-pt": ["Índice de Adiposidade Corporal (BAI & ABSI)", "Estime a massa gorda através da anca e altura (Bergman) e consulte o risco ABSI."],
     tr: ["Vücut Yağlanma Endeksi (BAI & ABSI)", "Tartısız olarak kalça ve boy ölçüsüyle yağ oranını (BAI) ve ABSI riskini hesaplayın."],
     zh: ["身体肥胖指数计算器 (BAI & ABSI)", "无需体重秤，仅通过臀围与身高估算体脂率（BAI），并评估 ABSI 腹型肥胖风险。"],
     ru: ["Индекс ожирения тела (BAI и ABSI)", "Оценка процента жира по обхвату бёдер и росту без весов, плюс индекс риска ABSI."],
@@ -64,7 +60,6 @@ export const HEALTH_STAGE1_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
   fr: { unitSystem: "Système d'unités", waistCm: "Tour de taille (optionnel, 0 = ignorer)", mode: "Mode d'évaluation", age: "Âge (ans)", hipCm: "Tour de hanches (cm)", heightCm: "Taille (cm / po)", weightKg: "Poids (kg / lb)", activityLevel: "Niveau d'activité" },
   de: { unitSystem: "Maßeinheiten", waistCm: "Taillenumfang (optional, 0 = überspringen)", mode: "Bewertungsmodus", age: "Alter (Jahre)", hipCm: "Hüftumfang (cm)", heightCm: "Größe (cm / Zoll)", weightKg: "Gewicht (kg / lb)", activityLevel: "Aktivitätslevel" },
   pt: { unitSystem: "Sistema de unidades", waistCm: "Cintura (opcional, 0 para pular)", mode: "Modo de avaliação", age: "Idade (anos)", hipCm: "Circunferência do quadril (cm)", heightCm: "Altura (cm / pol)", weightKg: "Peso (kg / lb)", activityLevel: "Nível de atividade" },
-  "pt-pt": { unitSystem: "Sistema de unidades", waistCm: "Cintura (opcional, 0 = ignorar)", mode: "Modo de avaliação", age: "Idade (anos)", hipCm: "Perímetro da anca (cm)", heightCm: "Altura (cm / pol)", weightKg: "Peso (kg / lb)", activityLevel: "Nível de atividade" },
   tr: { unitSystem: "Ölçü birimi", waistCm: "Bel çevresi (isteğe bağlı, 0 = atla)", mode: "Değerlendirme modu", age: "Yaş (yıl)", hipCm: "Kalça çevresi (cm)", heightCm: "Boy (cm / inç)", weightKg: "Kilo (kg / lb)", activityLevel: "Aktivite düzeyi" },
   zh: { unitSystem: "计量单位", waistCm: "腰围（可选，填 0 跳过）", mode: "评估模式", age: "年龄（岁）", hipCm: "臀围 (cm)", heightCm: "身高 (cm / in)", weightKg: "体重 (kg / lb)", activityLevel: "活动强度" },
   ru: { unitSystem: "Единицы измерения", waistCm: "Талия (необязательно, 0 — пропустить)", mode: "Режим оценки", age: "Возраст (лет)", hipCm: "Обхват бёдер (см)", heightCm: "Рост (см / дюйм)", weightKg: "Вес (кг / фунт)", activityLevel: "Уровень активности" },
@@ -130,13 +125,13 @@ export const HEALTH_STAGE1_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE1_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "WHO Category": { es: "Categoría OMS", fr: "Catégorie OMS", de: "WHO-Kategorie", pt: "Categoria OMS", "pt-pt": "Categoria OMS", tr: "DSÖ Kategorisi", zh: "WHO 分类", ru: "Категория ВОЗ", hi: "WHO श्रेणी", ja: "WHO分類", ko: "WHO 분류" },
-  "Risk Status": { es: "Riesgo", fr: "Risque", de: "Risikostatus", pt: "Risco", "pt-pt": "Risco", tr: "Risk Durumu", zh: "风险等级", ru: "Уровень риска", hi: "जोखिम स्तर", ja: "リスク区分", ko: "위험 수준" },
-  "BRI Range": { es: "Rango BRI", fr: "Plage BRI", de: "BRI-Bereich", pt: "Faixa BRI", "pt-pt": "Intervalo BRI", tr: "BRI Aralığı", zh: "BRI 范围", ru: "Диапазон BRI", hi: "BRI सीमा", ja: "BRI範囲", ko: "BRI 범위" },
-  "Age Group": { es: "Grupo de edad", fr: "Tranche d'âge", de: "Altersgruppe", pt: "Faixa etária", "pt-pt": "Faixa etária", tr: "Yaş Grubu", zh: "年龄段", ru: "Возраст", hi: "आयु वर्ग", ja: "年齢層", ko: "연령대" },
+  "WHO Category": { es: "Categoría OMS", fr: "Catégorie OMS", de: "WHO-Kategorie", pt: "Categoria OMS", tr: "DSÖ Kategorisi", zh: "WHO 分类", ru: "Категория ВОЗ", hi: "WHO श्रेणी", ja: "WHO分類", ko: "WHO 분류" },
+  "Risk Status": { es: "Riesgo", fr: "Risque", de: "Risikostatus", pt: "Risco", tr: "Risk Durumu", zh: "风险等级", ru: "Уровень риска", hi: "जोखिम स्तर", ja: "リスク区分", ko: "위험 수준" },
+  "BRI Range": { es: "Rango BRI", fr: "Plage BRI", de: "BRI-Bereich", pt: "Faixa BRI", tr: "BRI Aralığı", zh: "BRI 范围", ru: "Диапазон BRI", hi: "BRI सीमा", ja: "BRI範囲", ko: "BRI 범위" },
+  "Age Group": { es: "Grupo de edad", fr: "Tranche d'âge", de: "Altersgruppe", pt: "Faixa etária", tr: "Yaş Grubu", zh: "年龄段", ru: "Возраст", hi: "आयु वर्ग", ja: "年齢層", ko: "연령대" },
 };
 
 export const HEALTH_STAGE1_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Current BRI": { es: "BRI actual", fr: "BRI actuel", de: "Aktueller BRI", pt: "BRI atual", "pt-pt": "BRI atual", tr: "Mevcut BRI", zh: "当前 BRI", ru: "Текущий BRI", hi: "वर्तमान BRI", ja: "現在のBRI", ko: "현재 BRI" },
-  "Activity Burn": { es: "Gasto por actividad", fr: "Dépense d'activité", de: "Aktivitätsverbrauch", pt: "Gasto por atividade", "pt-pt": "Gasto por atividade", tr: "Aktivite Harcaması", zh: "活动消耗", ru: "Расход на активность", hi: "गतिविधि खर्च", ja: "活動消費", ko: "활동 소비" },
+  "Current BRI": { es: "BRI actual", fr: "BRI actuel", de: "Aktueller BRI", pt: "BRI atual", tr: "Mevcut BRI", zh: "当前 BRI", ru: "Текущий BRI", hi: "वर्तमान BRI", ja: "現在のBRI", ko: "현재 BRI" },
+  "Activity Burn": { es: "Gasto por actividad", fr: "Dépense d'activité", de: "Aktivitätsverbrauch", pt: "Gasto por atividade", tr: "Aktivite Harcaması", zh: "活动消耗", ru: "Расход на активность", hi: "गतिविधि खर्च", ja: "活動消費", ko: "활동 소비" },
 };

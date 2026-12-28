@@ -1,6 +1,7 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import { getIndonesianMathGameGuide } from "@/i18n/id-math-games-guide-helper";
+import { getUrduMathGameGuide } from "@/i18n/ur-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
 
@@ -298,18 +299,6 @@ const SHORT_LOCALES: Partial<Record<LocaleCode, {
       "fractions-of-a-group": { concept: "Divida pelo denominador e multiplique pelo numerador.", ex1: ["1/4 de 12 = 3", "12÷4 = 3."], ex2: ["2/3 de 9 = 6", "3×2 = 6."], a1: "Apenas o total selecionado importa." },
     },
   },
-  "pt-pt": {
-    conceptH: "Conceito matemático", howH: "Como jogar", exH: "Exemplos", faqH: "Perguntas frequentes",
-    steps: ["Observa o modelo visual.", "Escolhe Fácil, Médio ou Difícil.", "Toca nas fatias ou resposta.", "Conclui 5 rondas para 3 estrelas."],
-    faqQ1: "Qual é a regra essencial?", faqQ2: "Funciona no navegador?", faqA2: "Sim, localmente com reinício e cronómetro opcional.",
-    entries: {
-      "visual-equivalent-fractions": { concept: "Frações equivalentes representam a mesma área do todo.", ex1: ["1/2 = 3/6", "Metade exata."], ex2: ["2/3 = 4/6", "Mesma área."], a1: "Multiplica numerador e denominador pelo mesmo número." },
-      "comparing-ordering-fractions": { concept: "Cada fração entre 0 e 1 ocupa uma marca exata na reta.", ex1: ["1/4 < 1/2 < 3/4", "Quartos iguais."], ex2: ["2/3 > 1/2", "À direita de 1/2."], a1: "O ponto médio exato é 1/2." },
-      "adding-subtracting-fractions": { concept: "Com igual denominador somam-se ou subtraem-se só os numeradores.", ex1: ["2/5 + 1/5 = 3/5", "2+1 = 3."], ex2: ["5/6 − 2/6 = 3/6", "5−2 = 3."], a1: "O denominador mantém-se igual." },
-      "mixed-improper-fractions": { concept: "Converte fazendo inteiro × denominador + numerador.", ex1: ["1 3/4 = 7/4", "4+3 = 7."], ex2: ["2 1/3 = 7/3", "6+1 = 7."], a1: "Uma fração imprópria é ≥ 1." },
-      "fractions-of-a-group": { concept: "Divide pelo denominador e multiplica pelo numerador.", ex1: ["1/4 de 12 = 3", "12÷4 = 3."], ex2: ["2/3 de 9 = 6", "3×2 = 6."], a1: "Só conta a quantidade exata selecionada." },
-    },
-  },
   tr: {
     conceptH: "Matematik Kavramı", howH: "Nasıl Oynanır", exH: "Örnekler", faqH: "Sıkça Sorulan Sorular",
     steps: ["Görsel modeli incele.", "Kolay, Orta veya Zor seç.", "Dilimleri veya yanıtı seç.", "3 yıldız için 5 turu bitir."],
@@ -398,6 +387,10 @@ export function getMathGameStage5Guide(slug: string, locale: LocaleCode): MathGa
   if (locale === "id") {
     const id = getIndonesianMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
     if (id) return id;
+  }
+  if (locale === "ur") {
+    const ur = getUrduMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
+    if (ur) return ur;
   }
   if (locale === "ar" && AR[slug]) return { ...AR[slug], ...rel };
   if (locale === "en" && EN[slug]) return { ...EN[slug], ...rel };

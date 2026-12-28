@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -10,7 +10,6 @@ export const HEALTH_STAGE4_CALC: Record<string, CalcTuple> = {
     fr: ["Calculateur de Densité Nutritionnelle (pour 100 kcal)", "Évaluez la qualité nutritionnelle pour 100 kcal via un score NRF comparant protéines, fibres et micronutriments aux graisses saturées, sucre et sodium."],
     de: ["Nährstoffdichte-Rechner (pro 100 kcal)", "Bewertet die Lebensmittelqualität pro 100 kcal anhand eines NRF-Scores aus Protein, Ballaststoffen und Mikronährstoffen vs. Fett, Zucker und Natrium."],
     pt: ["Calculadora de Densidade de Nutrientes (por 100 kcal)", "Avalie a qualidade nutricional por 100 kcal usando um índice NRF que pondera proteína, fibras e micronutrientes contra gordura saturada, açúcar e sódio."],
-    "pt-pt": ["Calculadora de Densidade Nutricional (por 100 kcal)", "Avalie o valor nutricional por 100 kcal com um índice NRF que compara proteína, fibra e micronutrientes face a gordura saturada, açúcar e sódio."],
     tr: ["Besin Yoğunluğu Hesaplayıcı (100 kcal başına)", "Protein, lif ve vitamin/mineralleri doymuş yağ, ilave şeker ve sodyumla kıyaslayarak 100 kcal başına besin kalitesini ölçün."],
     zh: ["营养密度计算器（每 100 千卡）", "基于 NRF 营养密度指数，综合蛋白质、膳食纤维与微量营养素扣除饱和脂肪、添加糖与钠，评估每 100 kcal 的食物营养价值。"],
     ru: ["Калькулятор нутриентной плотности (на 100 ккал)", "Оценка качества пищи на 100 ккал по индексу NRF: белок, клетчатка и витамины против насыщенных жиров, сахара и натрия."],
@@ -23,7 +22,6 @@ export const HEALTH_STAGE4_CALC: Record<string, CalcTuple> = {
     fr: ["Calculateur de Charge Glycémique (CG)", "Estimez l'impact réel d'un repas sur la glycémie (CG = IG × Glucides nets ÷ 100) avec aliments intégrés et soustraction des fibres."],
     de: ["Glykämische Last (GL) Rechner", "Berechnet die tatsächliche Blutzuckerwirkung einer Mahlzeit (GL = GI × Nettokohlenhydrate ÷ 100) mit Lebensmittelliste und Ballaststoffabzug."],
     pt: ["Calculadora de Carga Glicêmica (CG)", "Calcule o impacto real de uma refeição na glicemia (CG = IG × Carboidratos líquidos ÷ 100) com opções prontas e desconto de fibras."],
-    "pt-pt": ["Calculadora de Carga Glicémica (CG)", "Calcule o impacto real de uma refeição na glicemia (CG = IG × Hidratos líquidos ÷ 100) com alimentos predefinidos."],
     tr: ["Glisemik Yük (GL) Hesaplayıcı", "Hazır besinler ve otomatik lif düşümüyle öğünün kan şekerine gerçek etkisini (GL = GI × Net Karb ÷ 100) hesaplayın."],
     zh: ["血糖负荷 (GL) 计算器", "通过公式 GL = GI × 净碳水 ÷ 100 测算每餐对血糖的真实影响，内置常见食物预设并自动扣除膳食纤维。"],
     ru: ["Калькулятор гликемической нагрузки (ГН)", "Оценка реального влияния еды на сахар в крови (ГН = ГИ × чистые углеводы ÷ 100) с пресетами продуктов и вычетом клетчатки."],
@@ -36,7 +34,6 @@ export const HEALTH_STAGE4_CALC: Record<string, CalcTuple> = {
     fr: ["Calculateur de Demi-Vie de la Caféine", "Suivez la caféine restante dans le sang heure par heure avec courbe de décroissance, heure idéale de sommeil (<50 mg) et seuil sûr."],
     de: ["Koffein-Halbwertszeit & Abbau-Rechner", "Verfolgen Sie den Koffeinspiegel im Blut stündlich per Abbau-Kurve inkl. schlaffreundlicher Uhrzeit (<50 mg) und Tageslimit-Check."],
     pt: ["Calculadora de Meia-Vida da Cafeína", "Acompanhe a cafeína restante no sangue hora a hora com gráfico de decaimento, horário seguro para dormir (<50 mg) e limite diário."],
-    "pt-pt": ["Calculadora de Semivida da Cafeína", "Acompanhe a cafeína restante no sangue hora a hora com gráfico de decaimento, hora segura para dormir (<50 mg) e limite diário."],
     tr: ["Kafein Yarı Ömrü ve Azalma Grafiği", "Kandaki kafeinin saat saat azalışını grafikle izleyin; uyku için güvenli saati (<50 mg) ve günlük limit durumunu görün."],
     zh: ["咖啡因半衰期与代谢曲线计算器", "通过指数衰减曲线逐小时追踪血液中剩余咖啡因，精准提示安全入睡时间（<50 mg）并核验每日安全上限。"],
     ru: ["Калькулятор периода полувыведения кофеина", "Почасовой график снижения кофеина в крови, расчёт безопасного времени для сна (<50 мг) и проверка дневной нормы."],
@@ -49,7 +46,6 @@ export const HEALTH_STAGE4_CALC: Record<string, CalcTuple> = {
     fr: ["Limite de Sodium et Ratio Na:K (OMS / AHA)", "Comparez votre apport en sodium et potassium aux seuils OMS (<2 000 mg Na / ≥3 510 mg K) et AHA pour la santé cardiovasculaire."],
     de: ["Tägliches Natriumlimit & Na:K-Verhältnis", "Vergleicht Natrium- und Kaliumaufnahme mit WHO- (<2.000 mg Na / ≥3.510 mg K) und AHA-Zielen für einen gesunden Blutdruck."],
     pt: ["Limite de Sódio e Relação Na:K (OMS / AHA)", "Compare a ingestão diária de sódio e potássio às metas da OMS (<2.000 mg Na / ≥3.510 mg K) e AHA para a saúde arterial."],
-    "pt-pt": ["Limite de Sódio e Rácio Na:K (OMS / AHA)", "Compare o consumo diário de sódio e potássio com as metas da OMS (<2.000 mg Na / ≥3.510 mg K) e AHA."],
     tr: ["Günlük Sodyum Sınırı ve Na:K Oranı (DSÖ / AHA)", "Günlük sodyum ve potasyum alımınızı DSÖ (<2.000 mg Na / ≥3.510 mg K) ve AHA hedefleriyle karşılaştırın."],
     zh: ["每日钠上限与钠钾比 (WHO / AHA)", "对比每日钠与钾摄入量与世卫组织（钠<2,000 mg / 钾≥3,510 mg）及 AHA 标准，科学管理血压健康。"],
     ru: ["Норма натрия и баланс Na:K (ВОЗ / AHA)", "Сравните суточное потребление натрия и калия со стандартами ВОЗ (<2 000 мг Na / ≥3 510 мг K) и AHA для контроля давления."],
@@ -135,25 +131,6 @@ export const HEALTH_STAGE4_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
     safetyLimit: "Limite diário seguro",
     potassiumMg: "Potássio diário (mg)",
     sodiumProfile: "Diretriz de referência",
-  },
-  "pt-pt": {
-    group: "Perfil etário",
-    foodCalories: "Calorias da dose (kcal)",
-    proteinG: "Proteína (g)",
-    fiberG: "Fibra alimentar (g)",
-    micronutrientDv: "Vitaminas e minerais (soma %VRN)",
-    satFatG: "Gordura saturada (g)",
-    addedSugarG: "Açúcar adicionado (g)",
-    sodiumMg: "Sódio (mg)",
-    foodPreset: "Alimento predefinido",
-    glycemicIndex: "Índice glicémico (IG: 0–100)",
-    totalCarbsG: "Hidratos totais (g)",
-    caffeineMg: "Dose de cafeína (mg)",
-    intakeHour: "Hora de consumo (24 h)",
-    halfLifeProfile: "Metabolismo / semivida",
-    safetyLimit: "Limite diário seguro",
-    potassiumMg: "Potássio diário (mg)",
-    sodiumProfile: "Norma de referência",
   },
   tr: {
     group: "Yaş profili",
@@ -327,26 +304,26 @@ export const HEALTH_STAGE4_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE4_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Score Range": { es: "Rango", fr: "Plage", de: "Bereich", pt: "Faixa", "pt-pt": "Intervalo", tr: "Puan Aralığı", zh: "评分范围", ru: "Диапазон", hi: "स्कोर सीमा", ja: "スコア範囲", ko: "점수 범위" },
-  "Density Tier": { es: "Nivel", fr: "Niveau", de: "Stufe", pt: "Nível", "pt-pt": "Nível", tr: "Seviye", zh: "密度等级", ru: "Уровень", hi: "घनत्व स्तर", ja: "密度区分", ko: "밀도 등급" },
-  "Food Examples": { es: "Ejemplos", fr: "Exemples", de: "Beispiele", pt: "Exemplos", "pt-pt": "Exemplos", tr: "Örnek Besinler", zh: "食物示例", ru: "Примеры", hi: "उदाहरण", ja: "食品例", ko: "음식 예시" },
-  "GL Range": { es: "Rango GL", fr: "Plage CG", de: "GL-Bereich", pt: "Faixa CG", "pt-pt": "Intervalo CG", tr: "GL Aralığı", zh: "GL 范围", ru: "Диапазон ГН", hi: "GL सीमा", ja: "GL範囲", ko: "GL 범위" },
-  "Blood Sugar Impact": { es: "Impacto glucémico", fr: "Impact glycémique", de: "Blutzuckerwirkung", pt: "Impacto glicêmico", "pt-pt": "Impacto glicémico", tr: "Kan şekeri etkisi", zh: "血糖影响", ru: "Влияние на сахар", hi: "ब्लड शुगर प्रभाव", ja: "血糖への影響", ko: "혈당 영향" },
-  "Practical Tip": { es: "Consejo práctico", fr: "Conseil pratique", de: "Praxis-Tipp", pt: "Dica prática", "pt-pt": "Dica prática", tr: "Pratik öneri", zh: "实用建议", ru: "Совет", hi: "व्यावहारिक सुझाव", ja: "アドバイス", ko: "실천 팁" },
-  "Clock Time": { es: "Hora", fr: "Heure", de: "Uhrzeit", pt: "Horário", "pt-pt": "Hora", tr: "Saat", zh: "时间", ru: "Время", hi: "समय", ja: "時刻", ko: "시각" },
-  "Elapsed": { es: "Transcurrido", fr: "Écoulé", de: "Vergangen", pt: "Decorrido", "pt-pt": "Decorrido", tr: "Geçen süre", zh: "经过时间", ru: "Прошло", hi: "बीता समय", ja: "経過", ko: "경과" },
-  "Caffeine Left": { es: "Cafeína restante", fr: "Caféine restante", de: "Restkoffein", pt: "Cafeína restante", "pt-pt": "Cafeína restante", tr: "Kalan kafein", zh: "剩余咖啡因", ru: "Остаток кофеина", hi: "शेष कैफीन", ja: "残存カフェイン", ko: "잔존 카페인" },
-  "Sleep Impact": { es: "Impacto en sueño", fr: "Impact sommeil", de: "Schlafwirkung", pt: "Impacto no sono", "pt-pt": "Impacto no sono", tr: "Uyku etkisi", zh: "睡眠影响", ru: "Влияние на сон", hi: "नींद पर प्रभाव", ja: "睡眠への影響", ko: "수면 영향" },
-  "Sodium Limit": { es: "Límite de sodio", fr: "Limite sodium", de: "Natriumlimit", pt: "Limite de sódio", "pt-pt": "Limite de sódio", tr: "Sodyum sınırı", zh: "钠上限", ru: "Лимит натрия", hi: "सोडियम सीमा", ja: "ナトリウム上限", ko: "나트륨 상한" },
-  "Salt Equivalent": { es: "Equivalente sal", fr: "Équivalent sel", de: "Salzäquivalent", pt: "Equivalente sal", "pt-pt": "Equivalente sal", tr: "Tuz karşılığı", zh: "等量食盐", ru: "Эквивалент соли", hi: "नमक समतुल्य", ja: "食塩相当量", ko: "소금 환산량" },
-  "Potassium Goal": { es: "Meta potasio", fr: "Objectif potassium", de: "Kaliumziel", pt: "Meta potássio", "pt-pt": "Meta potássio", tr: "Potasyum hedefi", zh: "钾目标", ru: "Цель калия", hi: "पोटैशियम लक्ष्य", ja: "カリウム目標", ko: "칼륨 목표" },
+  "Score Range": { es: "Rango", fr: "Plage", de: "Bereich", pt: "Faixa", tr: "Puan Aralığı", zh: "评分范围", ru: "Диапазон", hi: "स्कोर सीमा", ja: "スコア範囲", ko: "점수 범위" },
+  "Density Tier": { es: "Nivel", fr: "Niveau", de: "Stufe", pt: "Nível", tr: "Seviye", zh: "密度等级", ru: "Уровень", hi: "घनत्व स्तर", ja: "密度区分", ko: "밀도 등급" },
+  "Food Examples": { es: "Ejemplos", fr: "Exemples", de: "Beispiele", pt: "Exemplos", tr: "Örnek Besinler", zh: "食物示例", ru: "Примеры", hi: "उदाहरण", ja: "食品例", ko: "음식 예시" },
+  "GL Range": { es: "Rango GL", fr: "Plage CG", de: "GL-Bereich", pt: "Faixa CG", tr: "GL Aralığı", zh: "GL 范围", ru: "Диапазон ГН", hi: "GL सीमा", ja: "GL範囲", ko: "GL 범위" },
+  "Blood Sugar Impact": { es: "Impacto glucémico", fr: "Impact glycémique", de: "Blutzuckerwirkung", pt: "Impacto glicêmico", tr: "Kan şekeri etkisi", zh: "血糖影响", ru: "Влияние на сахар", hi: "ब्लड शुगर प्रभाव", ja: "血糖への影響", ko: "혈당 영향" },
+  "Practical Tip": { es: "Consejo práctico", fr: "Conseil pratique", de: "Praxis-Tipp", pt: "Dica prática", tr: "Pratik öneri", zh: "实用建议", ru: "Совет", hi: "व्यावहारिक सुझाव", ja: "アドバイス", ko: "실천 팁" },
+  "Clock Time": { es: "Hora", fr: "Heure", de: "Uhrzeit", pt: "Horário", tr: "Saat", zh: "时间", ru: "Время", hi: "समय", ja: "時刻", ko: "시각" },
+  "Elapsed": { es: "Transcurrido", fr: "Écoulé", de: "Vergangen", pt: "Decorrido", tr: "Geçen süre", zh: "经过时间", ru: "Прошло", hi: "बीता समय", ja: "経過", ko: "경과" },
+  "Caffeine Left": { es: "Cafeína restante", fr: "Caféine restante", de: "Restkoffein", pt: "Cafeína restante", tr: "Kalan kafein", zh: "剩余咖啡因", ru: "Остаток кофеина", hi: "शेष कैफीन", ja: "残存カフェイン", ko: "잔존 카페인" },
+  "Sleep Impact": { es: "Impacto en sueño", fr: "Impact sommeil", de: "Schlafwirkung", pt: "Impacto no sono", tr: "Uyku etkisi", zh: "睡眠影响", ru: "Влияние на сон", hi: "नींद पर प्रभाव", ja: "睡眠への影響", ko: "수면 영향" },
+  "Sodium Limit": { es: "Límite de sodio", fr: "Limite sodium", de: "Natriumlimit", pt: "Limite de sódio", tr: "Sodyum sınırı", zh: "钠上限", ru: "Лимит натрия", hi: "सोडियम सीमा", ja: "ナトリウム上限", ko: "나트륨 상한" },
+  "Salt Equivalent": { es: "Equivalente sal", fr: "Équivalent sel", de: "Salzäquivalent", pt: "Equivalente sal", tr: "Tuz karşılığı", zh: "等量食盐", ru: "Эквивалент соли", hi: "नमक समतुल्य", ja: "食塩相当量", ko: "소금 환산량" },
+  "Potassium Goal": { es: "Meta potasio", fr: "Objectif potassium", de: "Kaliumziel", pt: "Meta potássio", tr: "Potasyum hedefi", zh: "钾目标", ru: "Цель калия", hi: "पोटैशियम लक्ष्य", ja: "カリウム目標", ko: "칼륨 목표" },
 };
 
 export const HEALTH_STAGE4_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Beneficial Nutrients (%DV)": { es: "Nutrientes positivos (%VD)", fr: "Nutriments bénéfiques (%VQ)", de: "Positive Nährstoffe (%DV)", pt: "Nutrientes benéficos (%VD)", "pt-pt": "Nutrientes benéficos (%VRN)", tr: "Faydalı besinler (%GD)", zh: "有益营养素 (%DV)", ru: "Полезные нутриенты (%СН)", hi: "लाभकारी पोषक (%DV)", ja: "有益栄養素 (%DV)", ko: "유익 영양소 (%DV)" },
-  "Limit Nutrients (%DV)": { es: "Nutrientes a limitar (%VD)", fr: "Nutriments à limiter (%VQ)", de: "Zu begrenzende (%DV)", pt: "Nutrientes a limitar (%VD)", "pt-pt": "Nutrientes a limitar (%VRN)", tr: "Sınırlanacak öğeler (%GD)", zh: "需限制营养素 (%DV)", ru: "Ограничиваемые (%СН)", hi: "सीमित पोषक (%DV)", ja: "制限栄養素 (%DV)", ko: "제한 영양소 (%DV)" },
-  "Net Digestible Carbs (g)": { es: "Carbohidratos netos (g)", fr: "Glucides nets (g)", de: "Nettokohlenhydrate (g)", pt: "Carboidratos líquidos (g)", "pt-pt": "Hidratos líquidos (g)", tr: "Net karbonhidrat (g)", zh: "净碳水化合物 (g)", ru: "Чистые углеводы (г)", hi: "नेट कार्ब्स (ग्राम)", ja: "正味糖質 (g)", ko: "순 소화 탄수화물 (g)" },
-  "Dietary Fiber (g)": { es: "Fibra dietética (g)", fr: "Fibres alimentaires (g)", de: "Ballaststoffe (g)", pt: "Fibras (g)", "pt-pt": "Fibra (g)", tr: "Diyet lifi (g)", zh: "膳食纤维 (g)", ru: "Клетчатка (г)", hi: "आहार फाइबर (ग्राम)", ja: "食物繊維 (g)", ko: "식이섬유 (g)" },
-  "Sodium (mg)": { es: "Sodio (mg)", fr: "Sodium (mg)", de: "Natrium (mg)", pt: "Sódio (mg)", "pt-pt": "Sódio (mg)", tr: "Sodyum (mg)", zh: "钠 (mg)", ru: "Натрий (мг)", hi: "सोडियम (मिग्रा)", ja: "ナトリウム (mg)", ko: "나트륨 (mg)" },
-  "Potassium (mg)": { es: "Potasio (mg)", fr: "Potassium (mg)", de: "Kalium (mg)", pt: "Potássio (mg)", "pt-pt": "Potássio (mg)", tr: "Potasyum (mg)", zh: "钾 (mg)", ru: "Калий (мг)", hi: "पोटैशियम (मिग्रा)", ja: "カリウム (mg)", ko: "칼륨 (mg)" },
+  "Beneficial Nutrients (%DV)": { es: "Nutrientes positivos (%VD)", fr: "Nutriments bénéfiques (%VQ)", de: "Positive Nährstoffe (%DV)", pt: "Nutrientes benéficos (%VD)", tr: "Faydalı besinler (%GD)", zh: "有益营养素 (%DV)", ru: "Полезные нутриенты (%СН)", hi: "लाभकारी पोषक (%DV)", ja: "有益栄養素 (%DV)", ko: "유익 영양소 (%DV)" },
+  "Limit Nutrients (%DV)": { es: "Nutrientes a limitar (%VD)", fr: "Nutriments à limiter (%VQ)", de: "Zu begrenzende (%DV)", pt: "Nutrientes a limitar (%VD)", tr: "Sınırlanacak öğeler (%GD)", zh: "需限制营养素 (%DV)", ru: "Ограничиваемые (%СН)", hi: "सीमित पोषक (%DV)", ja: "制限栄養素 (%DV)", ko: "제한 영양소 (%DV)" },
+  "Net Digestible Carbs (g)": { es: "Carbohidratos netos (g)", fr: "Glucides nets (g)", de: "Nettokohlenhydrate (g)", pt: "Carboidratos líquidos (g)", tr: "Net karbonhidrat (g)", zh: "净碳水化合物 (g)", ru: "Чистые углеводы (г)", hi: "नेट कार्ब्स (ग्राम)", ja: "正味糖質 (g)", ko: "순 소화 탄수화물 (g)" },
+  "Dietary Fiber (g)": { es: "Fibra dietética (g)", fr: "Fibres alimentaires (g)", de: "Ballaststoffe (g)", pt: "Fibras (g)", tr: "Diyet lifi (g)", zh: "膳食纤维 (g)", ru: "Клетчатка (г)", hi: "आहार फाइबर (ग्राम)", ja: "食物繊維 (g)", ko: "식이섬유 (g)" },
+  "Sodium (mg)": { es: "Sodio (mg)", fr: "Sodium (mg)", de: "Natrium (mg)", pt: "Sódio (mg)", tr: "Sodyum (mg)", zh: "钠 (mg)", ru: "Натрий (мг)", hi: "सोडियम (मिग्रा)", ja: "ナトリウム (mg)", ko: "나트륨 (mg)" },
+  "Potassium (mg)": { es: "Potasio (mg)", fr: "Potassium (mg)", de: "Kalium (mg)", pt: "Potássio (mg)", tr: "Potasyum (mg)", zh: "钾 (mg)", ru: "Калий (мг)", hi: "पोटैशियम (मिग्रा)", ja: "カリウム (mg)", ko: "칼륨 (mg)" },
 };

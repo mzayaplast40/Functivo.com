@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH8_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de permissões Linux chmod (octal e simbólico)",
       "Converta permissões POSIX de dono, grupo e outros entre octal (755, 644), simbólico (rwxr-xr-x), bits especiais e comando chmod pronto.",
-    ],
-    "pt-pt": [
-      "Calculadora de permissões Linux chmod (octal e simbólico)",
-      "Converta permissões POSIX entre formato octal (755, 644), simbólico (rwxr-xr-x), bits especiais e comando chmod pronto a copiar.",
     ],
     tr: [
       "Linux chmod Dosya İzinleri Hesaplayıcı (Sayısal ve Sembolik)",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH8_CALC: Record<string, CalcTuple> = {
       "Calculadora de materiais para cerca de madeira",
       "Estime seções, postes, travessas, tábuas, sacos de concreto, parafusos e orçamento total para cercas de jardim ou privacidade.",
     ],
-    "pt-pt": [
-      "Calculadora de materiais para vedação de madeira",
-      "Estime secções, postes, travessas, tábuas, sacos de betão, parafusos e custo total para vedações de jardim ou privacidade.",
-    ],
     tr: [
       "Ahşap Çit Malzeme Hesaplayıcı (Direk, Kayıt, Tahta)",
       "Bahçe veya mahremiyet çiti için direk, yatay kayıt, çit tahtası, beton torbası, vida adedi ve toplam malzeme maliyetini hesaplayın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH8_CALC: Record<string, CalcTuple> = {
       "Calculadora de delay e reverb por BPM (ms / Hz)",
       "Converta o andamento (BPM) em tempos de delay (ms) e frequências LFO (Hz) para notas normais, pontuadas, tercinas e cauda de reverb.",
     ],
-    "pt-pt": [
-      "Calculadora de delay e reverb por BPM (ms / Hz)",
-      "Converta o andamento (BPM) em tempos de delay (ms) e frequências LFO (Hz) para notas normais, com ponto, tercinas e reverb.",
-    ],
     tr: [
       "BPM Delay ve Reverb Süresi Hesaplayıcı (ms / Hz)",
       "Şarkı temposunu (BPM) düz, noktalı ve üçleme notalar için milisaniye (ms) delay, LFO Hz ve reverb pre-delay/decay süresine çevirin.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH8_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de fases da Lua, iluminação e idade lunar",
       "Calcule a fase exata da Lua, a porcentagem iluminada, a idade lunar (de 29,53 dias) e as próximas datas de Lua nova, quartos e cheia.",
-    ],
-    "pt-pt": [
-      "Calculadora de fases da Lua, iluminação e idade lunar",
-      "Calcule a fase exata da Lua, a percentagem iluminada, a idade lunar (de 29,53 dias) e as próximas datas lunares.",
     ],
     tr: [
       "Ay Evresi, Aydınlanma Oranı ve Ay Yaşı Hesaplayıcı",
@@ -260,25 +244,6 @@ export const TOP_DEMAND_BATCH8_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     fnPostSpacingM: "Espaço postes (m)",
     fnPicketWidthCm: "Largura tábua (cm)",
     fnPicketGapCm: "Vão entre tábuas (cm)",
-    fnUnitCostPicket: "Preço por tábua",
-    bpmTempo: "Andamento (BPM)",
-    bpmBarsReverb: "Cauda reverb (compassos)",
-    bpmSwingPct: "Swing (%)",
-    mpYear: "Ano",
-    mpMonth: "Mês",
-    mpDay: "Dia",
-  },
-  "pt-pt": {
-    chOwner: "Proprietário (Owner)",
-    chGroup: "Grupo (Group)",
-    chPublic: "Público (Others)",
-    chSpecial: "Bit especial",
-    chTargetPath: "Ficheiro / pasta",
-    fnLengthM: "Comprimento total (m)",
-    fnHeightM: "Altura (m)",
-    fnPostSpacingM: "Espaçamento postes (m)",
-    fnPicketWidthCm: "Largura tábua (cm)",
-    fnPicketGapCm: "Espaço entre tábuas (cm)",
     fnUnitCostPicket: "Preço por tábua",
     bpmTempo: "Andamento (BPM)",
     bpmBarsReverb: "Cauda reverb (compassos)",
@@ -423,22 +388,22 @@ export const TOP_DEMAND_BATCH8_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH8_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Octal: { es: "Octal", fr: "Octal", de: "Oktal", pt: "Octal", "pt-pt": "Octal", tr: "Octal", zh: "八进制", ru: "Код", hi: "ऑक्टल", ja: "8進数", ko: "8진수" },
-  Symbolic: { es: "Simbólico", fr: "Symbolique", de: "Symbolisch", pt: "Simbólico", "pt-pt": "Simbólico", tr: "Sembolik", zh: "符号", ru: "Символы", hi: "सिंबॉलिक", ja: "記号", ko: "기호" },
-  "Common Use": { es: "Uso habitual", fr: "Usage courant", de: "Verwendung", pt: "Uso comum", "pt-pt": "Uso comum", tr: "Kullanım", zh: "常见用途", ru: "Назначение", hi: "उपयोग", ja: "主な用途", ko: "주요 용도" },
-  Command: { es: "Comando", fr: "Commande", de: "Befehl", pt: "Comando", "pt-pt": "Comando", tr: "Komut", zh: "命令", ru: "Команда", hi: "कमांड", ja: "コマンド", ko: "명령어" },
-  Material: { es: "Material", fr: "Matériau", de: "Material", pt: "Material", "pt-pt": "Material", tr: "Malzeme", zh: "材料", ru: "Материал", hi: "सामग्री", ja: "資材", ko: "자재" },
-  Quantity: { es: "Cantidad", fr: "Quantité", de: "Menge", pt: "Quantidade", "pt-pt": "Quantidade", tr: "Adet", zh: "数量", ru: "Кол-во", hi: "मात्रा", ja: "数量", ko: "수량" },
-  "Spec / Rate": { es: "Detalle", fr: "Détail", de: "Einheit", pt: "Detalhe", "pt-pt": "Detalhe", tr: "Ölçü", zh: "规格", ru: "Норма", hi: "मानक", ja: "仕様", ko: "규격" },
-  "Est. Cost": { es: "Costo est.", fr: "Coût est.", de: "Kosten", pt: "Custo est.", "pt-pt": "Custo est.", tr: "Tahm. Tutar", zh: "预估费用", ru: "Сумма", hi: "लागत", ja: "概算", ko: "예상 비용" },
-  "Note Division": { es: "Figura", fr: "Note", de: "Notenwert", pt: "Nota", "pt-pt": "Nota", tr: "Nota", zh: "音符时值", ru: "Длительность", hi: "नोट मान", ja: "音符", ko: "음표" },
-  Straight: { es: "Directa", fr: "Droite", de: "Gerade", pt: "Simples", "pt-pt": "Simples", tr: "Düz", zh: "标准", ru: "Прямая", hi: "सामान्य", ja: "通常", ko: "정박" },
-  Dotted: { es: "Puntillo", fr: "Pointée", de: "Punktiert", pt: "Pontuada", "pt-pt": "Com ponto", tr: "Noktalı", zh: "附点", ru: "С точкой", hi: "डॉटेड", ja: "付点", ko: "점음표" },
-  Triplet: { es: "Tresillo", fr: "Triolet", de: "Triole", pt: "Tercina", "pt-pt": "Tercina", tr: "Üçleme", zh: "三连音", ru: "Триоль", hi: "ट्रिपलेट", ja: "三連符", ko: "셋잇단" },
-  "Lunar Milestone": { es: "Fase lunar", fr: "Phase", de: "Mondphase", pt: "Fase lunar", "pt-pt": "Fase lunar", tr: "Ay Evresi", zh: "月相节点", ru: "Фаза", hi: "चंद्र चरण", ja: "月相", ko: "달 위상" },
-  "Approx. Date (UTC)": { es: "Fecha (UTC)", fr: "Date (UTC)", de: "Datum (UTC)", pt: "Data (UTC)", "pt-pt": "Data (UTC)", tr: "Tarih (UTC)", zh: "预计日期", ru: "Дата (UTC)", hi: "तिथि (UTC)", ja: "日付 (UTC)", ko: "날짜 (UTC)" },
-  "Days Away": { es: "Días", fr: "Jours", de: "In Tagen", pt: "Dias", "pt-pt": "Dias", tr: "Kalan Gün", zh: "距今天数", ru: "Дней", hi: "शेष दिन", ja: "あと日数", ko: "남은 일수" },
-  "Lit %": { es: "Ilum. %", fr: "Éclairé %", de: "Licht %", pt: "Ilum. %", "pt-pt": "Ilum. %", tr: "Aydınlık %", zh: "照明 %", ru: "Свет %", hi: "रोशनी %", ja: "輝面 %", ko: "조도 %" },
+  Octal: { es: "Octal", fr: "Octal", de: "Oktal", pt: "Octal", tr: "Octal", zh: "八进制", ru: "Код", hi: "ऑक्टल", ja: "8進数", ko: "8진수" },
+  Symbolic: { es: "Simbólico", fr: "Symbolique", de: "Symbolisch", pt: "Simbólico", tr: "Sembolik", zh: "符号", ru: "Символы", hi: "सिंबॉलिक", ja: "記号", ko: "기호" },
+  "Common Use": { es: "Uso habitual", fr: "Usage courant", de: "Verwendung", pt: "Uso comum", tr: "Kullanım", zh: "常见用途", ru: "Назначение", hi: "उपयोग", ja: "主な用途", ko: "주요 용도" },
+  Command: { es: "Comando", fr: "Commande", de: "Befehl", pt: "Comando", tr: "Komut", zh: "命令", ru: "Команда", hi: "कमांड", ja: "コマンド", ko: "명령어" },
+  Material: { es: "Material", fr: "Matériau", de: "Material", pt: "Material", tr: "Malzeme", zh: "材料", ru: "Материал", hi: "सामग्री", ja: "資材", ko: "자재" },
+  Quantity: { es: "Cantidad", fr: "Quantité", de: "Menge", pt: "Quantidade", tr: "Adet", zh: "数量", ru: "Кол-во", hi: "मात्रा", ja: "数量", ko: "수량" },
+  "Spec / Rate": { es: "Detalle", fr: "Détail", de: "Einheit", pt: "Detalhe", tr: "Ölçü", zh: "规格", ru: "Норма", hi: "मानक", ja: "仕様", ko: "규격" },
+  "Est. Cost": { es: "Costo est.", fr: "Coût est.", de: "Kosten", pt: "Custo est.", tr: "Tahm. Tutar", zh: "预估费用", ru: "Сумма", hi: "लागत", ja: "概算", ko: "예상 비용" },
+  "Note Division": { es: "Figura", fr: "Note", de: "Notenwert", pt: "Nota", tr: "Nota", zh: "音符时值", ru: "Длительность", hi: "नोट मान", ja: "音符", ko: "음표" },
+  Straight: { es: "Directa", fr: "Droite", de: "Gerade", pt: "Simples", tr: "Düz", zh: "标准", ru: "Прямая", hi: "सामान्य", ja: "通常", ko: "정박" },
+  Dotted: { es: "Puntillo", fr: "Pointée", de: "Punktiert", pt: "Pontuada", tr: "Noktalı", zh: "附点", ru: "С точкой", hi: "डॉटेड", ja: "付点", ko: "점음표" },
+  Triplet: { es: "Tresillo", fr: "Triolet", de: "Triole", pt: "Tercina", tr: "Üçleme", zh: "三连音", ru: "Триоль", hi: "ट्रिपलेट", ja: "三連符", ko: "셋잇단" },
+  "Lunar Milestone": { es: "Fase lunar", fr: "Phase", de: "Mondphase", pt: "Fase lunar", tr: "Ay Evresi", zh: "月相节点", ru: "Фаза", hi: "चंद्र चरण", ja: "月相", ko: "달 위상" },
+  "Approx. Date (UTC)": { es: "Fecha (UTC)", fr: "Date (UTC)", de: "Datum (UTC)", pt: "Data (UTC)", tr: "Tarih (UTC)", zh: "预计日期", ru: "Дата (UTC)", hi: "तिथि (UTC)", ja: "日付 (UTC)", ko: "날짜 (UTC)" },
+  "Days Away": { es: "Días", fr: "Jours", de: "In Tagen", pt: "Dias", tr: "Kalan Gün", zh: "距今天数", ru: "Дней", hi: "शेष दिन", ja: "あと日数", ko: "남은 일수" },
+  "Lit %": { es: "Ilum. %", fr: "Éclairé %", de: "Licht %", pt: "Ilum. %", tr: "Aydınlık %", zh: "照明 %", ru: "Свет %", hi: "रोशनी %", ja: "輝面 %", ko: "조도 %" },
 };
 
 export const TOP_DEMAND_BATCH8_BREAKDOWN_AR: Record<string, string> = {
@@ -454,13 +419,13 @@ export const TOP_DEMAND_BATCH8_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH8_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Granted Permission Bits": { es: "Activos", fr: "Accordés", de: "Erteilt", pt: "Ativos", "pt-pt": "Ativos", tr: "Açık İzin", zh: "已授予", ru: "Разрешено", hi: "अनुमत", ja: "許可ビット", ko: "허용 비트" },
-  "Restricted Permission Bits": { es: "Bloqueados", fr: "Bloqués", de: "Gesperrt", pt: "Bloqueados", "pt-pt": "Bloqueados", tr: "Kapalı İzin", zh: "已限制", ru: "Запрещено", hi: "प्रतिबंधित", ja: "制限ビット", ko: "제한 비트" },
-  "Pickets & Boards Cost": { es: "Tablones", fr: "Lames", de: "Latten", pt: "Tábuas", "pt-pt": "Tábuas", tr: "Tahtalar", zh: "木板费用", ru: "Доски", hi: "पट्टियाँ", ja: "板材費", ko: "판재 비용" },
-  "Posts & Rails Timber": { es: "Postes/vigas", fr: "Poteaux", de: "Pfosten", pt: "Postes", "pt-pt": "Postes", tr: "Direk/Kayıt", zh: "柱与横梁", ru: "Столбы/лаги", hi: "खंभे/रेल", ja: "支柱・桟", ko: "기둥·가로대" },
-  "Concrete Footings": { es: "Cemento", fr: "Béton", de: "Beton", pt: "Concreto", "pt-pt": "Betão", tr: "Beton", zh: "混凝土", ru: "Бетон", hi: "कंक्रीट", ja: "モルタル", ko: "콘크리트 기초" },
-  "Reverb Pre-Delay (ms)": { es: "Pre-delay", fr: "Pré-délai", de: "Pre-Delay", pt: "Pre-delay", "pt-pt": "Pre-delay", tr: "Pre-Delay", zh: "预延迟", ru: "Пре-дилей", hi: "प्री-डिले", ja: "プリディレイ", ko: "프리딜레이" },
-  "Reverb Decay Tail (ms)": { es: "Cola reverb", fr: "Decay", de: "Decay", pt: "Decay", "pt-pt": "Decay", tr: "Decay", zh: "混响衰减", ru: "Затухание", hi: "डिके", ja: "ディケイ", ko: "디케이" },
-  "Illuminated Face (%)": { es: "Iluminado", fr: "Éclairé", de: "Beleuchtet", pt: "Iluminado", "pt-pt": "Iluminado", tr: "Aydınlık", zh: "受光面", ru: "Светлая", hi: "प्रकाशित", ja: "明部", ko: "밝은 면" },
-  "Shadowed Face (%)": { es: "En sombra", fr: "Dans l'ombre", de: "Schatten", pt: "Sombra", "pt-pt": "Sombra", tr: "Karanlık", zh: "阴影面", ru: "Тёмная", hi: "छाया", ja: "暗部", ko: "어두운 면" },
+  "Granted Permission Bits": { es: "Activos", fr: "Accordés", de: "Erteilt", pt: "Ativos", tr: "Açık İzin", zh: "已授予", ru: "Разрешено", hi: "अनुमत", ja: "許可ビット", ko: "허용 비트" },
+  "Restricted Permission Bits": { es: "Bloqueados", fr: "Bloqués", de: "Gesperrt", pt: "Bloqueados", tr: "Kapalı İzin", zh: "已限制", ru: "Запрещено", hi: "प्रतिबंधित", ja: "制限ビット", ko: "제한 비트" },
+  "Pickets & Boards Cost": { es: "Tablones", fr: "Lames", de: "Latten", pt: "Tábuas", tr: "Tahtalar", zh: "木板费用", ru: "Доски", hi: "पट्टियाँ", ja: "板材費", ko: "판재 비용" },
+  "Posts & Rails Timber": { es: "Postes/vigas", fr: "Poteaux", de: "Pfosten", pt: "Postes", tr: "Direk/Kayıt", zh: "柱与横梁", ru: "Столбы/лаги", hi: "खंभे/रेल", ja: "支柱・桟", ko: "기둥·가로대" },
+  "Concrete Footings": { es: "Cemento", fr: "Béton", de: "Beton", pt: "Concreto", tr: "Beton", zh: "混凝土", ru: "Бетон", hi: "कंक्रीट", ja: "モルタル", ko: "콘크리트 기초" },
+  "Reverb Pre-Delay (ms)": { es: "Pre-delay", fr: "Pré-délai", de: "Pre-Delay", pt: "Pre-delay", tr: "Pre-Delay", zh: "预延迟", ru: "Пре-дилей", hi: "प्री-डिले", ja: "プリディレイ", ko: "프리딜레이" },
+  "Reverb Decay Tail (ms)": { es: "Cola reverb", fr: "Decay", de: "Decay", pt: "Decay", tr: "Decay", zh: "混响衰减", ru: "Затухание", hi: "डिके", ja: "ディケイ", ko: "디케이" },
+  "Illuminated Face (%)": { es: "Iluminado", fr: "Éclairé", de: "Beleuchtet", pt: "Iluminado", tr: "Aydınlık", zh: "受光面", ru: "Светлая", hi: "प्रकाशित", ja: "明部", ko: "밝은 면" },
+  "Shadowed Face (%)": { es: "En sombra", fr: "Dans l'ombre", de: "Schatten", pt: "Sombra", tr: "Karanlık", zh: "阴影面", ru: "Тёмная", hi: "छाया", ja: "暗部", ko: "어두운 면" },
 };

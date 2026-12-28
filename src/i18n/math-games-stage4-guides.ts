@@ -1,6 +1,7 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import { getIndonesianMathGameGuide } from "@/i18n/id-math-games-guide-helper";
+import { getUrduMathGameGuide } from "@/i18n/ur-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
 
@@ -304,18 +305,6 @@ const SHORT_LOCALES: Partial<Record<LocaleCode, {
       "factors-multiples-primes": { concept: "Fatores dividem sem resto; primos têm apenas dois divisores.", ex1: ["Primos: 2, 3, 5, 7", "2 é o único primo par."], ex2: ["Fatores de 12", "1, 2, 3, 4, 6, 12."], a1: "O número 1 não é primo." },
     },
   },
-  "pt-pt": {
-    conceptH: "Conceito matemático", howH: "Como jogar", exH: "Exemplos", faqH: "Perguntas frequentes",
-    steps: ["Lê o desafio no ecrã.", "Escolhe Fácil, Médio ou Difícil.", "Usa os botões grandes.", "Conclui 5 rondas para 3 estrelas."],
-    faqQ1: "Qual é a regra essencial?", faqQ2: "Funciona diretamente no navegador?", faqA2: "Sim, localmente, com reinício e cronómetro opcional.",
-    entries: {
-      "arrays-repeated-addition": { concept: "Linhas e colunas ligam a adição repetida à multiplicação.", ex1: ["3 × 4 = 12", "4 + 4 + 4 = 12."], ex2: ["2 × 5 = 10", "5 + 5 = 10."], a1: "3×4 e 4×3 têm sempre o mesmo produto." },
-      "multiplication-arena": { concept: "A tabuada rápida apoia divisões e frações.", ex1: ["7 × 8 = 56", "Liga operação e resultado."], ex2: ["6 × 9 = 54", "60 − 6 = 54."], a1: "Ativa o cronómetro opcional para medir o tempo." },
-      "equal-sharing-division": { concept: "Dividir reparte um total em partes iguais pelos cestos.", ex1: ["12 ÷ 3 = 4", "4 por cesto."], ex2: ["20 ÷ 4 = 5", "4 × 5 = 20."], a1: "A divisão é a operação inversa da multiplicação." },
-      "division-with-remainders": { concept: "A sobra após agrupar igualmente chama-se resto (R).", ex1: ["14 ÷ 4 = 3 R 2", "4×3 = 12, resto 2."], ex2: ["17 ÷ 5 = 3 R 2", "5×3 = 15, resto 2."], a1: "O resto é sempre menor do que o divisor." },
-      "factors-multiples-primes": { concept: "Fatores dividem exato; primos têm só dois divisores.", ex1: ["Primos: 2, 3, 5, 7", "2 é o único primo par."], ex2: ["Fatores de 12", "1, 2, 3, 4, 6, 12."], a1: "O 1 não é primo." },
-    },
-  },
   tr: {
     conceptH: "Matematik Kavramı", howH: "Nasıl Oynanır", exH: "Örnekler", faqH: "Sıkça Sorulan Sorular",
     steps: ["Ekrandaki görevi oku.", "Kolay, Orta veya Zor seç.", "Büyük düğmeleri kullan.", "3 yıldız için 5 turu bitir."],
@@ -404,6 +393,10 @@ export function getMathGameStage4Guide(slug: string, locale: LocaleCode): MathGa
   if (locale === "id") {
     const id = getIndonesianMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
     if (id) return id;
+  }
+  if (locale === "ur") {
+    const ur = getUrduMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
+    if (ur) return ur;
   }
   if (locale === "ar" && AR[slug]) return { ...AR[slug], ...rel };
   if (locale === "en" && EN[slug]) return { ...EN[slug], ...rel };

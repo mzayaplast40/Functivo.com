@@ -1,6 +1,7 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import { getIndonesianMathGameGuide } from "@/i18n/id-math-games-guide-helper";
+import { getUrduMathGameGuide } from "@/i18n/ur-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameStage1Slug } from "@/i18n/math-games-stage1-copy";
 
@@ -26,7 +27,6 @@ const SECTION_LABELS: Record<LocaleCode, { c: string; h: string; e: string; f: s
   fr: { c: "Notion mathématique", h: "Comment jouer", e: "Exemples", f: "Questions fréquentes" },
   de: { c: "Mathe-Konzept", h: "Spielanleitung", e: "Beispiele", f: "Häufige Fragen" },
   pt: { c: "Conceito matemático", h: "Como jogar", e: "Exemplos", f: "Perguntas frequentes" },
-  "pt-pt": { c: "Conceito matemático", h: "Como jogar", e: "Exemplos", f: "Perguntas frequentes" },
   tr: { c: "Matematik Kavramı", h: "Nasıl Oynanır", e: "Örnekler", f: "Sıkça Sorulan Sorular" },
   zh: { c: "数学概念", h: "玩法说明", e: "示例", f: "常见问题" },
   ru: { c: "Математическая идея", h: "Как играть", e: "Примеры", f: "Частые вопросы" },
@@ -36,6 +36,7 @@ const SECTION_LABELS: Record<LocaleCode, { c: string; h: string; e: string; f: s
   it: { c: "Concetto matematico", h: "Come si gioca", e: "Esempi", f: "Domande frequenti" },
   bn: { c: "গাণিতিক ধারণা", h: "খেলার নিয়ম", e: "উদাহরণ", f: "সাধারণ প্রশ্নাবলি" },
   id: { c: "Konsep Matematika", h: "Cara Bermain", e: "Contoh", f: "Pertanyaan Umum" },
+  ur: { c: "ریاضیاتی تصور", h: "کھیلنے کا طریقہ", e: "مثالیں", f: "عام سوالات" },
 };
 
 const RELATED_CALCS_MAP: Record<MathGameStage1Slug, string[]> = {
@@ -357,38 +358,6 @@ const GUIDES_BY_LOCALE: Partial<Record<LocaleCode, LocalizedCore>> & { en: Local
       faqs: [{ q: "Onde usamos ordinais?", a: "Em datas, andares, filas e classificações." }, { q: "Posso rever a corrida?", a: "Sim, toque em Correr de novo." }],
     },
   },
-  "pt-pt": {
-    "counting-basket-20": {
-      concept: "A correspondência um a um e o quadro de dez reforçam a contagem até 20 em grupos de 5 e 10.",
-      steps: ["Escolhe 1–5, 1–10 ou 1–20.", "Arrasta ou toca nos objetos para o cesto.", "Observa o quadro de dez e verifica."],
-      examples: [{ label: "Objetivo 7", detail: "5 em cima + 2 em baixo = 7." }, { label: "Objetivo 14", detail: "1 quadro de 10 + 4 = 14." }],
-      faqs: [{ q: "Porquê o quadro de dez?", a: "Prepara a soma e o cálculo mental." }, { q: "Funciona no telemóvel?", a: "Sim, arrastar ou tocar funcionam." }],
-    },
-    "number-sequence-path-120": {
-      concept: "Contar até 120 consolida a passagem das dezenas e da centena (99→100→101).",
-      steps: ["Escolhe 1–30, 1–60 ou 1–120.", "Procura a pedra dourada com ?.", "Toca no número em falta."],
-      examples: [{ label: "Passagem dos 40", detail: "38, 39, [40], 41, 42." }, { label: "Depois de 100", detail: "99, 100, [101], 102, 103." }],
-      faqs: [{ q: "Porquê até 120?", a: "Mostra que 101–120 espelham 1–20." }, { q: "Diferença para o jogo clássico?", a: "Este foca na contagem visual até 120." }],
-    },
-    "skip-counting-hopper": {
-      concept: "Contar de 2, 5 e 10 em 10 prepara para a tabuada, o relógio e o dinheiro.",
-      steps: ["Escolhe +2, +5 ou +10.", "Lê a regra de salto.", "Toca no nenúfar seguinte."],
-      examples: [{ label: "De 2 em 2", detail: "2 → 4 → 6 → 8 → 10." }, { label: "De 5 em 5", detail: "15 → 20 → 25 → 30." }],
-      faqs: [{ q: "Que competências trabalha?", a: "Multiplicação e cálculo mental rápido." }, { q: "O modo Difícil mistura saltos?", a: "Sim, com números iniciais maiores." }],
-    },
-    "number-crocodile-compare": {
-      concept: "Os sinais <, = e > comparam números: a boca abre-se sempre para o maior.",
-      steps: ["Escolhe 1–10, 1–20 ou 1–100.", "Compara pontos ou barras de dezenas.", "Coloca <, = ou > no centro."],
-      examples: [{ label: "8 > 3", detail: "A boca vira para o 8." }, { label: "45 < 54", detail: "4 dezenas são menos que 5." }],
-      faqs: [{ q: "Como recordar < e >?", a: "O lado aberto aponta sempre ao maior número." }, { q: "E até 100?", a: "Mostra barras de 10 e cubos de 1." }],
-    },
-    "ordinal-numbers-race": {
-      concept: "Os números ordinais (1.º ao 10.º) indicam a ordem de chegada.",
-      steps: ["Escolhe 5, 8 ou 10 corredores.", "Inicia a corrida.", "Toca no corredor do lugar pedido."],
-      examples: [{ label: "1.º vs 3.º", detail: "O mais perto da meta é 1.º." }, { label: "Cardinal vs ordinal", detail: "10 corredores; o último é 10.º." }],
-      faqs: [{ q: "Onde se usam ordinais?", a: "Datas, andares e classificações." }, { q: "Posso repetir a corrida?", a: "Sim, carrega em Correr novamente." }],
-    },
-  },
   tr: {
     "counting-basket-20": {
       concept: "Bire bir sayma ve onluk çerçeve, 20'ye kadar sayıları 5'li ve 10'lu gruplar hâlinde kavramayı sağlar.",
@@ -600,6 +569,10 @@ export function getMathGameGuide(
   if (locale === "id") {
     const id = getIndonesianMathGameGuide(slug, RELATED_CALCS_MAP[typedSlug], RELATED_GAMES_MAP[typedSlug]);
     if (id) return id;
+  }
+  if (locale === "ur") {
+    const ur = getUrduMathGameGuide(slug, RELATED_CALCS_MAP[typedSlug], RELATED_GAMES_MAP[typedSlug]);
+    if (ur) return ur;
   }
   const core = GUIDES_BY_LOCALE[locale]?.[typedSlug] || GUIDES_BY_LOCALE.en[typedSlug];
   const labels = SECTION_LABELS[locale] || SECTION_LABELS.en;

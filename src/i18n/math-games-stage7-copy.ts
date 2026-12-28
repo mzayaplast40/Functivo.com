@@ -1,6 +1,7 @@
 import { IT_STAGE7_UI } from "@/i18n/it-math-games-ui";
 import { BN_STAGE7_UI } from "@/i18n/bn-math-games-ui";
 import { ID_STAGE7_UI } from "@/i18n/id-math-games-ui";
+import { UR_STAGE7_UI } from "@/i18n/ur-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -70,13 +71,6 @@ export const MATH_GAMES_STAGE7_META: Partial<Record<LocaleCode, Record<string, G
     "interactive-protractor-angles": { title: "Transferidor Interativo de Ângulos", category: "Jogos de Matemática", description: "Mova o ponteiro para medir e criar ângulos agudos, retos e obtusos." },
     "symmetry-mirror-grid": { title: "Espelho de Simetria", category: "Jogos de Matemática", description: "Complete a metade espelhada na grade seguindo o eixo de simetria." },
     "triangles-quadrilaterals-sorter": { title: "Classificar Triângulos e Quadriláteros", category: "Jogos de Matemática", description: "Separe triângulos e quadriláteros pelos lados e ângulos." },
-  },
-  "pt-pt": {
-    "shape-monsters-2d": { title: "Monstros das Formas 2D", category: "Jogos de Matemática", description: "Associa figuras planas ao nome e ao número correto de lados." },
-    "solids-explorer-3d": { title: "Explorador de Sólidos 3D", category: "Jogos de Matemática", description: "Liga cubos, cilindros, cones e pirâmides às respetivas planificações." },
-    "interactive-protractor-angles": { title: "Transferidor de Ângulos", category: "Jogos de Matemática", description: "Ajusta o raio do transferidor para formar ângulos agudos, retos e obtusos." },
-    "symmetry-mirror-grid": { title: "Espelho de Simetria", category: "Jogos de Matemática", description: "Completa a metade simétrica da figura sobre a grelha." },
-    "triangles-quadrilaterals-sorter": { title: "Classificar Triângulos e Quadriláteros", category: "Jogos de Matemática", description: "Ordena triângulos e quadriláteros conforme lados e ângulos." },
   },
   tr: {
     "shape-monsters-2d": { title: "2B Şekil Canavarları", category: "Matematik Oyunları", description: "Geometrik şekilleri adlarına ve kenar sayılarına göre eşleştirin." },
@@ -177,6 +171,7 @@ export const MATH_GAMES_STAGE7_UI: Partial<Record<LocaleCode, MathGamesStage7Ui>
   it: IT_STAGE7_UI,
   bn: BN_STAGE7_UI,
   id: ID_STAGE7_UI,
+  ur: UR_STAGE7_UI,
   en: {
     stage7BannerTitle: "Interactive Math Games — Stages 1–7 (35 Playable Games)",
     stage7BannerSub: "New in Stage 7: 2D Shape Monsters, 3D Solids & Nets, Interactive Protractor, Symmetry Mirror & Triangle/Quadrilateral Sorter.",
@@ -313,25 +308,6 @@ export const MATH_GAMES_STAGE7_UI: Partial<Record<LocaleCode, MathGamesStage7Ui>
     clearLabel: "Limpar",
     symmetryPrompt: "Espelhe o padrão azul na grade:",
     classifyPrompt: "Classifique este polígono:",
-    classes: { rightTri: "T. Retângulo", acuteTri: "T. Acutângulo", obtuseTri: "T. Obtusângulo", equilateralTri: "Equilátero", isoscelesTri: "Isósceles", scaleneTri: "Escaleno", squareQuad: "Quadrado", rectQuad: "Retângulo", rhombusQuad: "Losango", trapezoidQuad: "Trapézio", parallelogramQuad: "Paralelogramo" },
-  },
-  "pt-pt": {
-    stage7BannerTitle: "Jogos de Matemática — Etapas 1–7 (35 Jogos)",
-    stage7BannerSub: "Novo Etapa 7: Formas 2D, Sólidos 3D, Transferidor, Simetria e Triângulos/Quadriláteros.",
-    shapePromptSides: "Escolhe o monstro com:",
-    sidesWord: "lados",
-    shapes: { triangle: "Triângulo", square: "Quadrado", rectangle: "Retângulo", pentagon: "Pentágono", hexagon: "Hexágono", heptagon: "Heptágono", octagon: "Octógono", circle: "Círculo" },
-    solidPrompt: "Que sólido 3D se forma com esta planificação?",
-    solids: { cube: "Cubo", cylinder: "Cilindro", cone: "Cone", pyramid: "Pirâmide" },
-    anglePrompt: "Ajusta o transferidor para:",
-    acuteLabel: "Agudo (< 90°)",
-    rightLabel: "Reto (90°)",
-    obtuseLabel: "Obtuso (> 90°)",
-    straightLabel: "Raso (180°)",
-    checkLabel: "Verificar",
-    clearLabel: "Limpar",
-    symmetryPrompt: "Reflete o padrão azul no eixo:",
-    classifyPrompt: "Classifica este polígono:",
     classes: { rightTri: "T. Retângulo", acuteTri: "T. Acutângulo", obtuseTri: "T. Obtusângulo", equilateralTri: "Equilátero", isoscelesTri: "Isósceles", scaleneTri: "Escaleno", squareQuad: "Quadrado", rectQuad: "Retângulo", rhombusQuad: "Losango", trapezoidQuad: "Trapézio", parallelogramQuad: "Paralelogramo" },
   },
   tr: {

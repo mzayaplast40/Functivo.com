@@ -1,6 +1,7 @@
 import { IT_STAGE10_UI } from "@/i18n/it-math-games-ui";
 import { BN_STAGE10_UI } from "@/i18n/bn-math-games-ui";
 import { ID_STAGE10_UI } from "@/i18n/id-math-games-ui";
+import { UR_STAGE10_UI } from "@/i18n/ur-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -71,13 +72,6 @@ export const MATH_GAMES_STAGE10_META: Partial<Record<LocaleCode, Record<string, 
     "order-of-operations-pemdas": { title: "Ponte PEMDAS das Operações", category: "Jogos de Matemática", description: "Resolva parênteses, potências, multiplicação e soma na ordem." },
     "scientific-notation-rocket": { title: "Foguete da Notação Científica", category: "Jogos de Matemática", description: "Converta números muito grandes e pequenos para notação científica." },
   },
-  "pt-pt": {
-    "negative-numbers-submarine": { title: "Submarino dos Números Negativos", category: "Jogos de Matemática", description: "Navega acima e abaixo do nível do mar na reta numérica." },
-    "absolute-value-distance": { title: "Distância e Valor Absoluto", category: "Jogos de Matemática", description: "Mede a distância ao zero e compara módulos." },
-    "exponents-square-roots-tower": { title: "Torre de Potências e Raízes", category: "Jogos de Matemática", description: "Calcula potências, raízes quadradas e cúbicas." },
-    "order-of-operations-pemdas": { title: "Ponte da Prioridade PEMDAS", category: "Jogos de Matemática", description: "Resolve expressões respeitando a prioridade das operações." },
-    "scientific-notation-rocket": { title: "Foguetão da Notação Científica", category: "Jogos de Matemática", description: "Transforma números enormes e minúsculos em notação científica." },
-  },
   tr: {
     "negative-numbers-submarine": { title: "Negatif Sayılar Denizaltısı", category: "Matematik Oyunları", description: "Deniz seviyesinin üstünde ve altında sayı doğrusunda ilerleyin." },
     "absolute-value-distance": { title: "Mutlak Değer Uzaklığı", category: "Matematik Oyunları", description: "Sıfıra olan uzaklığı ölçün ve mutlak değerleri karşılaştırın." },
@@ -144,6 +138,7 @@ export const MATH_GAMES_STAGE10_UI: Partial<Record<LocaleCode, MathGamesStage10U
   it: IT_STAGE10_UI,
   bn: BN_STAGE10_UI,
   id: ID_STAGE10_UI,
+  ur: UR_STAGE10_UI,
   en: {
     stage10BannerTitle: "Interactive Math Games — Stages 1–10 (50 Math Games Live)",
     stage10BannerSub: "New in Stage 10: Negative Numbers Submarine, Absolute Value, Exponents & Roots, PEMDAS Bridge, and Scientific Notation Rocket.",
@@ -245,23 +240,6 @@ export const MATH_GAMES_STAGE10_UI: Partial<Record<LocaleCode, MathGamesStage10U
     sciPrompt: "Converta para notação científica:",
     correctMsg: "Perfeito! Muito bem!",
     tryAgainMsg: "Revise o sinal ou a regra.",
-  },
-  "pt-pt": {
-    stage10BannerTitle: "Jogos de Matemática — Etapas 1–10 (50 jogos ativos)",
-    stage10BannerSub: "Novo Etapa 10: Negativos, Valor absoluto, Potências/Raízes, PEMDAS e Notação científica.",
-    subPrompt: "Onde fica o submarino?",
-    subStart: "Início",
-    subMove: "Movimento",
-    subDepth: "Posição",
-    subSeaLevel: "Nível do mar",
-    absPromptDist: "Encontra a distância ao 0:",
-    absPromptCompare: "Compara os valores absolutos:",
-    expPrompt: "Calcula a potência ou raiz:",
-    pemdasPrompt: "Resolve com prioridade PEMDAS:",
-    pemdasHint: "( ) → x² → × ÷ → + −",
-    sciPrompt: "Converte para notação científica:",
-    correctMsg: "Exato! Excelente!",
-    tryAgainMsg: "Verifica o sinal ou a prioridade.",
   },
   tr: {
     stage10BannerTitle: "Matematik Oyunları — Aşama 1–10 (50 oyun yayında)",

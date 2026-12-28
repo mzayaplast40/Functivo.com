@@ -11,7 +11,6 @@ const SCROLL_TOP_LABELS: Record<LocaleCode, string> = {
   fr: "Haut de page",
   de: "Nach oben",
   pt: "Voltar ao topo",
-  "pt-pt": "Voltar ao topo",
   tr: "Yukarı çık",
   zh: "返回顶部",
   ru: "Наверх",
@@ -21,6 +20,7 @@ const SCROLL_TOP_LABELS: Record<LocaleCode, string> = {
   it: "Torna su",
   bn: "উপরে ফিরে যান",
   id: "Kembali ke atas",
+  ur: "اوپر واپس جائیں",
 };
 
 function detectLocaleFromPath(pathname: string | null): LocaleCode {

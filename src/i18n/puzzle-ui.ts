@@ -99,6 +99,26 @@ export function getPuzzleUiStrings(locale: LocaleCode): PuzzleUiStrings {
     };
   }
 
+  if (locale === "ur") {
+    return {
+      difficulty: { easy: "آسان", medium: "درمیانہ", hard: "مشکل" },
+      solvedBadge: "حل ہو گیا ✓",
+      challengeMode: "چیلنج موڈ",
+      modeStopwatch: "اسٹاپ واچ",
+      modeCountdown: "الٹی گنتی",
+      stopChallenge: "روکیں",
+      restartTimer: "ٹائمر دوبارہ شروع کریں",
+      timesUp: "وقت ختم ہو گیا!",
+      solvedInLabel: "حل کرنے کا وقت",
+      bestTimeLabel: "بہترین وقت",
+      newBestBadge: "نیا ریکارڈ!",
+      shareAchievement: "کامیابی شیئر کریں",
+      achievementCopied: "کامیابی کا پیغام کاپی ہو گیا!",
+      shareMessageWithTime: 'میں نے Functivo پر "{title}" پہیلی {time} میں حل کی! {url}',
+      shareMessageNoTime: 'میں نے Functivo پر "{title}" پہیلی حل کی! {url}',
+    };
+  }
+
   return {
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
     solvedBadge: "Solved ✓",

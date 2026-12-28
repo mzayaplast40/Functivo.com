@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TRAVEL_TECH_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Dimensões de bagagem e excesso de peso",
       "Calcule medidas lineares em cm/pol, compare com mão ou despachada e estime a taxa por quilo excedente.",
-    ],
-    "pt-pt": [
-      "Dimensões de bagagem e excesso de peso",
-      "Calcule medidas lineares em cm/pol, valide bagagem de cabine/porão e estime a taxa por quilo extra.",
     ],
     tr: [
       "Bagaj Boyutu ve Ekstra Ağırlık Ücreti",
@@ -67,10 +63,6 @@ export const TRAVEL_TECH_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Tempo de carga de bateria e power bank",
       "Calcule horas e minutos para carregar baterias ou power banks com base em mAh/Wh, potência (W) e eficiência.",
-    ],
-    "pt-pt": [
-      "Tempo de carga de bateria e power bank",
-      "Estime horas e minutos para carregar baterias ou power banks segundo mAh/Wh, potência (W) e eficiência.",
     ],
     tr: [
       "Batarya ve Powerbank Şarj Süresi",
@@ -165,23 +157,6 @@ export const TRAVEL_TECH_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     btVoltage: "Tensão nominal (V)",
     btCurrentPct: "Carga atual (%)",
     btTargetPct: "Carga desejada (%)",
-    btChargerWatts: "Potência do carregador (W)",
-    btEfficiencyPct: "Eficiência de carga (%)",
-  },
-  "pt-pt": {
-    lgLength: "Comprimento (L)",
-    lgWidth: "Largura (W)",
-    lgHeight: "Altura / Prof. (H)",
-    lgDimUnit: "Unidade de medida",
-    lgAllowedKg: "Peso permitido (kg)",
-    lgActualKg: "Peso real (kg)",
-    lgFeePerKg: "Taxa por kg extra",
-    lgBags: "Número de malas",
-    btCapacityVal: "Capacidade da bateria",
-    btCapacityUnit: "Unidade de capacidade",
-    btVoltage: "Tensão nominal (V)",
-    btCurrentPct: "Carga atual (%)",
-    btTargetPct: "Carga alvo (%)",
     btChargerWatts: "Potência do carregador (W)",
     btEfficiencyPct: "Eficiência de carga (%)",
   },
@@ -301,14 +276,14 @@ export const TRAVEL_TECH_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TRAVEL_TECH_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Bag Category": { es: "Categoría", fr: "Catégorie", de: "Kategorie", pt: "Categoria", "pt-pt": "Categoria", tr: "Kategori", zh: "行李标准", ru: "Категория", hi: "बैग प्रकार", ja: "区分", ko: "수하물 구분" },
-  "Max Linear (cm)": { es: "Máx (cm)", fr: "Max (cm)", de: "Max. (cm)", pt: "Máx (cm)", "pt-pt": "Máx (cm)", tr: "Maks. (cm)", zh: "上限 (cm)", ru: "Макс. (см)", hi: "अधिकतम (cm)", ja: "上限(cm)", ko: "최대 합 (cm)" },
-  "Max Linear (in)": { es: "Máx (in)", fr: "Max (po)", de: "Max. (Zoll)", pt: "Máx (pol)", "pt-pt": "Máx (pol)", tr: "Maks. (inç)", zh: "上限 (英寸)", ru: "Макс. (дюйм)", hi: "अधिकतम (in)", ja: "上限(インチ)", ko: "최대 합 (in)" },
-  "Fit Status": { es: "Estado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Durum", zh: "是否符合", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "적합 여부" },
-  "Charger Power": { es: "Cargador", fr: "Chargeur", de: "Ladegerät", pt: "Carregador", "pt-pt": "Carregador", tr: "Şarj Gücü", zh: "充电器功率", ru: "Зарядка", hi: "चार्जर पावर", ja: "充電器", ko: "충전기 출력" },
-  "Effective Watts": { es: "Vatios reales", fr: "Watts réels", de: "Eff. Watt", pt: "Watts reais", "pt-pt": "Watts reais", tr: "Etkin Watt", zh: "实际功率", ru: "Эфф. Вт", hi: "प्रभावी W", ja: "実効W", ko: "실효 와트" },
-  "Charge Time": { es: "Tiempo", fr: "Durée", de: "Ladezeit", pt: "Tempo", "pt-pt": "Duração", tr: "Süre", zh: "耗时", ru: "Время", hi: "समय", ja: "充電時間", ko: "충전 시간" },
-  Minutes: { es: "Minutos", fr: "Minutes", de: "Minuten", pt: "Minutos", "pt-pt": "Minutos", tr: "Dakika", zh: "分钟", ru: "Минуты", hi: "मिनट", ja: "分", ko: "분" },
+  "Bag Category": { es: "Categoría", fr: "Catégorie", de: "Kategorie", pt: "Categoria", tr: "Kategori", zh: "行李标准", ru: "Категория", hi: "बैग प्रकार", ja: "区分", ko: "수하물 구분" },
+  "Max Linear (cm)": { es: "Máx (cm)", fr: "Max (cm)", de: "Max. (cm)", pt: "Máx (cm)", tr: "Maks. (cm)", zh: "上限 (cm)", ru: "Макс. (см)", hi: "अधिकतम (cm)", ja: "上限(cm)", ko: "최대 합 (cm)" },
+  "Max Linear (in)": { es: "Máx (in)", fr: "Max (po)", de: "Max. (Zoll)", pt: "Máx (pol)", tr: "Maks. (inç)", zh: "上限 (英寸)", ru: "Макс. (дюйм)", hi: "अधिकतम (in)", ja: "上限(インチ)", ko: "최대 합 (in)" },
+  "Fit Status": { es: "Estado", fr: "Statut", de: "Status", pt: "Status", tr: "Durum", zh: "是否符合", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "적합 여부" },
+  "Charger Power": { es: "Cargador", fr: "Chargeur", de: "Ladegerät", pt: "Carregador", tr: "Şarj Gücü", zh: "充电器功率", ru: "Зарядка", hi: "चार्जर पावर", ja: "充電器", ko: "충전기 출력" },
+  "Effective Watts": { es: "Vatios reales", fr: "Watts réels", de: "Eff. Watt", pt: "Watts reais", tr: "Etkin Watt", zh: "实际功率", ru: "Эфф. Вт", hi: "प्रभावी W", ja: "実効W", ko: "실효 와트" },
+  "Charge Time": { es: "Tiempo", fr: "Durée", de: "Ladezeit", pt: "Tempo", tr: "Süre", zh: "耗时", ru: "Время", hi: "समय", ja: "充電時間", ko: "충전 시간" },
+  Minutes: { es: "Minutos", fr: "Minutes", de: "Minuten", pt: "Minutos", tr: "Dakika", zh: "分钟", ru: "Минуты", hi: "मिनट", ja: "分", ko: "분" },
 };
 
 export const TRAVEL_TECH_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -319,8 +294,8 @@ export const TRAVEL_TECH_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TRAVEL_TECH_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Allowed Weight": { es: "Peso incluido", fr: "Poids inclus", de: "Inkl. Gewicht", pt: "Peso incluído", "pt-pt": "Peso incluído", tr: "Hak Edilen", zh: "免费额度", ru: "В норме", hi: "अनुमत वजन", ja: "許容重量", ko: "허용 중량" },
-  "Excess Weight": { es: "Sobrepeso", fr: "Excédent", de: "Übergepäck", pt: "Excesso", "pt-pt": "Excesso", tr: "Fazla Ağırlık", zh: "超重部分", ru: "Перевес", hi: "अतिरिक्त वजन", ja: "超過重量", ko: "초과 중량" },
-  "Stored Energy": { es: "Energía útil", fr: "Énergie stockée", de: "Gespeichert", pt: "Energia útil", "pt-pt": "Energia útil", tr: "Depolanan", zh: "充入电量", ru: "В батарею", hi: "संचित ऊर्जा", ja: "充電エネルギー", ko: "충전 에너지" },
-  "Heat Loss": { es: "Pérdida térmica", fr: "Pertes chaleur", de: "Wärmeverlust", pt: "Perda térmica", "pt-pt": "Perda térmica", tr: "Isı Kaybı", zh: "发热损耗", ru: "Потери тепла", hi: "ऊष्मा हानि", ja: "発熱ロス", ko: "발열 손실" },
+  "Allowed Weight": { es: "Peso incluido", fr: "Poids inclus", de: "Inkl. Gewicht", pt: "Peso incluído", tr: "Hak Edilen", zh: "免费额度", ru: "В норме", hi: "अनुमत वजन", ja: "許容重量", ko: "허용 중량" },
+  "Excess Weight": { es: "Sobrepeso", fr: "Excédent", de: "Übergepäck", pt: "Excesso", tr: "Fazla Ağırlık", zh: "超重部分", ru: "Перевес", hi: "अतिरिक्त वजन", ja: "超過重量", ko: "초과 중량" },
+  "Stored Energy": { es: "Energía útil", fr: "Énergie stockée", de: "Gespeichert", pt: "Energia útil", tr: "Depolanan", zh: "充入电量", ru: "В батарею", hi: "संचित ऊर्जा", ja: "充電エネルギー", ko: "충전 에너지" },
+  "Heat Loss": { es: "Pérdida térmica", fr: "Pertes chaleur", de: "Wärmeverlust", pt: "Perda térmica", tr: "Isı Kaybı", zh: "发热损耗", ru: "Потери тепла", hi: "ऊष्मा हानि", ja: "発熱ロス", ko: "발열 손실" },
 };

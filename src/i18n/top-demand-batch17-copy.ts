@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH17_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de quitação de cartão de crédito",
       "Calcule os meses exatos para zerar a fatura, juros totais e a economia em tempo e dinheiro frente ao pagamento mínimo.",
-    ],
-    "pt-pt": [
-      "Calculadora de amortização de cartão de crédito",
-      "Calcule os meses necessários para liquidar o cartão, juros totais e a poupança face ao pagamento mínimo.",
     ],
     tr: [
       "Kredi Kartı Borç Kapatma ve Asgari Ödeme Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH17_CALC: Record<string, CalcTuple> = {
       "Conversor de APR para APY (taxa efetiva anual)",
       "Converta entre taxa nominal (APR) e rendimento anual efetivo (APY) em capitalização diária, mensal, trimestral, anual ou contínua.",
     ],
-    "pt-pt": [
-      "Conversor de APR para APY (taxa efetiva anual)",
-      "Converta facilmente entre APR nominal e APY efetivo para todas as frequências de capitalização.",
-    ],
     tr: [
       "APR – APY Efektif Yıllık Faiz Dönüştürücü",
       "Günlük, aylık, çeyreklik, yıllık veya sürekli bileşik faizde nominal APR ve efektif APY arasında anında dönüşüm yapın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH17_CALC: Record<string, CalcTuple> = {
       "Calculadora da regra dos 72 (tempo para dobrar)",
       "Estime em quanto tempo seu dinheiro dobra usando a regra dos 72, regra dos 69,3 e cálculo logarítmico exato.",
     ],
-    "pt-pt": [
-      "Calculadora da regra dos 72 (duplicar capital)",
-      "Calcule em quantos anos duplica o investimento através da regra dos 72, regra dos 69,3 e cálculo composto exato.",
-    ],
     tr: [
       "72 Kuralı ve Parayı İkiye Katlama Hesaplayıcı",
       "Yatırımınızın 72 kuralı, 69,3 kuralı ve tam logaritmik bileşik faizle kaç yılda ikiye katlanacağını hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH17_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de depósito a prazo / CDB / CD",
       "Calcule o valor líquido no vencimento, juros brutos e após imposto, APY efetivo e multa por resgate antecipado.",
-    ],
-    "pt-pt": [
-      "Calculadora de depósito a prazo fixo (CD)",
-      "Calcule o montante no vencimento, juros brutos e líquidos após imposto, APY efetivo e penalização de mobilização.",
     ],
     tr: [
       "Vadeli Mevduat ve Sertifika (CD) Getiri Hesaplayıcı",
@@ -271,26 +255,6 @@ export const TOP_DEMAND_BATCH17_FIELD_LABELS: Record<ExtraLocale, Record<string,
     cdFreq: "Capitalização",
     cdTaxPct: "Imposto juros (%)",
     cdPenaltyMonths: "Multa (meses)",
-  },
-  "pt-pt": {
-    ccBalance: "Saldo atual",
-    ccAprPct: "TAEG anual (%)",
-    ccMonthlyPay: "Pagamento mensal",
-    ccMinPct: "Mínimo (%)",
-    aaDirection: "Direção",
-    aaRatePct: "Taxa (%)",
-    aaFreq: "Capitalização",
-    aaPrincipal: "Montante / Depósito",
-    r72Mode: "Modo",
-    r72RatePct: "Retorno anual (%)",
-    r72Years: "Anos alvo",
-    r72InitialAmt: "Investimento inicial",
-    cdPrincipal: "Depósito inicial",
-    cdAprPct: "Taxa anual (%)",
-    cdMonths: "Prazo (meses)",
-    cdFreq: "Capitalização",
-    cdTaxPct: "Imposto juros (%)",
-    cdPenaltyMonths: "Penalização (meses)",
   },
   tr: {
     ccBalance: "Mevcut Bakiye",
@@ -434,22 +398,22 @@ export const TOP_DEMAND_BATCH17_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH17_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Plan: { es: "Plan", fr: "Plan", de: "Plan", pt: "Plano", "pt-pt": "Plano", tr: "Plan", zh: "方案", ru: "План", hi: "योजना", ja: "プラン", ko: "플랜" },
-  "Monthly Pay": { es: "Pago/mes", fr: "Mensualité", de: "Rate/Mon.", pt: "Parcela", "pt-pt": "Prestação", tr: "Aylık", zh: "月供", ru: "Платёж", hi: "मासिक", ja: "毎月額", ko: "월 납입" },
-  "Payoff Time": { es: "Plazo", fr: "Durée", de: "Laufzeit", pt: "Prazo", "pt-pt": "Prazo", tr: "Süre", zh: "时长", ru: "Срок", hi: "अवधि", ja: "期間", ko: "기간" },
-  "Total Interest": { es: "Interés", fr: "Intérêts", de: "Zinsen", pt: "Juros", "pt-pt": "Juros", tr: "Top. Faiz", zh: "总利息", ru: "Проценты", hi: "कुल ब्याज", ja: "総利息", ko: "총 이자" },
-  Frequency: { es: "Frecuencia", fr: "Fréq.", de: "Intervall", pt: "Frequência", "pt-pt": "Frequência", tr: "Sıklık", zh: "频率", ru: "Частота", hi: "आवृत्ति", ja: "頻度", ko: "주기" },
-  APR: { es: "APR", fr: "APR", de: "APR", pt: "APR", "pt-pt": "APR", tr: "APR", zh: "APR", ru: "APR", hi: "APR", ja: "APR", ko: "APR" },
-  APY: { es: "APY", fr: "APY", de: "APY", pt: "APY", "pt-pt": "APY", tr: "APY", zh: "APY", ru: "APY", hi: "APY", ja: "APY", ko: "APY" },
-  "1-Yr Interest": { es: "Interés 1a", fr: "Int. 1 an", de: "1-J.-Zins", pt: "Juros 1a", "pt-pt": "Juros 1a", tr: "1 Yıl Faiz", zh: "首年息", ru: "За 1 год", hi: "1-वर्ष ब्याज", ja: "1年利息", ko: "1년 이자" },
-  "Return Rate": { es: "Tasa", fr: "Taux", de: "Rendite", pt: "Taxa", "pt-pt": "Taxa", tr: "Getiri", zh: "回报率", ru: "Ставка", hi: "दर", ja: "利回り", ko: "수익률" },
-  "Rule of 72": { es: "Regla 72", fr: "Règle 72", de: "72er-Reg.", pt: "Regra 72", "pt-pt": "Regra 72", tr: "72 Kuralı", zh: "72法则", ru: "Прав. 72", hi: "नियम 72", ja: "72法則", ko: "72 법칙" },
-  "Exact Time": { es: "Exacto", fr: "Exact", de: "Exakt", pt: "Exato", "pt-pt": "Exato", tr: "Tam Süre", zh: "精确值", ru: "Точно", hi: "सटीक", ja: "正確値", ko: "정확값" },
-  "Triple (3×)": { es: "Triple 3×", fr: "Triple 3×", de: "3× Zeit", pt: "Triplo 3×", "pt-pt": "Triplo 3×", tr: "3 Katı", zh: "3倍时间", ru: "×3 срок", hi: "तिगुना", ja: "3倍年数", ko: "3배 연수" },
-  Term: { es: "Plazo", fr: "Durée", de: "Laufzeit", pt: "Prazo", "pt-pt": "Prazo", tr: "Vade", zh: "存期", ru: "Срок", hi: "अवधि", ja: "期間", ko: "기간" },
-  "Gross Maturity": { es: "Bruto", fr: "Brut final", de: "Brutto", pt: "Bruto", "pt-pt": "Bruto", tr: "Brüt Vade", zh: "税前本息", ru: "Брутто", hi: "सकल", ja: "税引前", ko: "세전 만기" },
-  "Gross Interest": { es: "Int. bruto", fr: "Int. bruts", de: "Bruttozins", pt: "J. bruto", "pt-pt": "J. bruto", tr: "Brüt Faiz", zh: "税前息", ru: "Проц. до", hi: "सकल ब्याज", ja: "前利息", ko: "세전 이자" },
-  "Net Interest": { es: "Int. neto", fr: "Int. nets", de: "Nettozins", pt: "J. líq.", "pt-pt": "J. líq.", tr: "Net Faiz", zh: "税后息", ru: "Чист. %", hi: "शुद्ध ब्याज", ja: "後利息", ko: "세후 이자" },
+  Plan: { es: "Plan", fr: "Plan", de: "Plan", pt: "Plano", tr: "Plan", zh: "方案", ru: "План", hi: "योजना", ja: "プラン", ko: "플랜" },
+  "Monthly Pay": { es: "Pago/mes", fr: "Mensualité", de: "Rate/Mon.", pt: "Parcela", tr: "Aylık", zh: "月供", ru: "Платёж", hi: "मासिक", ja: "毎月額", ko: "월 납입" },
+  "Payoff Time": { es: "Plazo", fr: "Durée", de: "Laufzeit", pt: "Prazo", tr: "Süre", zh: "时长", ru: "Срок", hi: "अवधि", ja: "期間", ko: "기간" },
+  "Total Interest": { es: "Interés", fr: "Intérêts", de: "Zinsen", pt: "Juros", tr: "Top. Faiz", zh: "总利息", ru: "Проценты", hi: "कुल ब्याज", ja: "総利息", ko: "총 이자" },
+  Frequency: { es: "Frecuencia", fr: "Fréq.", de: "Intervall", pt: "Frequência", tr: "Sıklık", zh: "频率", ru: "Частота", hi: "आवृत्ति", ja: "頻度", ko: "주기" },
+  APR: { es: "APR", fr: "APR", de: "APR", pt: "APR", tr: "APR", zh: "APR", ru: "APR", hi: "APR", ja: "APR", ko: "APR" },
+  APY: { es: "APY", fr: "APY", de: "APY", pt: "APY", tr: "APY", zh: "APY", ru: "APY", hi: "APY", ja: "APY", ko: "APY" },
+  "1-Yr Interest": { es: "Interés 1a", fr: "Int. 1 an", de: "1-J.-Zins", pt: "Juros 1a", tr: "1 Yıl Faiz", zh: "首年息", ru: "За 1 год", hi: "1-वर्ष ब्याज", ja: "1年利息", ko: "1년 이자" },
+  "Return Rate": { es: "Tasa", fr: "Taux", de: "Rendite", pt: "Taxa", tr: "Getiri", zh: "回报率", ru: "Ставка", hi: "दर", ja: "利回り", ko: "수익률" },
+  "Rule of 72": { es: "Regla 72", fr: "Règle 72", de: "72er-Reg.", pt: "Regra 72", tr: "72 Kuralı", zh: "72法则", ru: "Прав. 72", hi: "नियम 72", ja: "72法則", ko: "72 법칙" },
+  "Exact Time": { es: "Exacto", fr: "Exact", de: "Exakt", pt: "Exato", tr: "Tam Süre", zh: "精确值", ru: "Точно", hi: "सटीक", ja: "正確値", ko: "정확값" },
+  "Triple (3×)": { es: "Triple 3×", fr: "Triple 3×", de: "3× Zeit", pt: "Triplo 3×", tr: "3 Katı", zh: "3倍时间", ru: "×3 срок", hi: "तिगुना", ja: "3倍年数", ko: "3배 연수" },
+  Term: { es: "Plazo", fr: "Durée", de: "Laufzeit", pt: "Prazo", tr: "Vade", zh: "存期", ru: "Срок", hi: "अवधि", ja: "期間", ko: "기간" },
+  "Gross Maturity": { es: "Bruto", fr: "Brut final", de: "Brutto", pt: "Bruto", tr: "Brüt Vade", zh: "税前本息", ru: "Брутто", hi: "सकल", ja: "税引前", ko: "세전 만기" },
+  "Gross Interest": { es: "Int. bruto", fr: "Int. bruts", de: "Bruttozins", pt: "J. bruto", tr: "Brüt Faiz", zh: "税前息", ru: "Проц. до", hi: "सकल ब्याज", ja: "前利息", ko: "세전 이자" },
+  "Net Interest": { es: "Int. neto", fr: "Int. nets", de: "Nettozins", pt: "J. líq.", tr: "Net Faiz", zh: "税后息", ru: "Чист. %", hi: "शुद्ध ब्याज", ja: "後利息", ko: "세후 이자" },
 };
 
 export const TOP_DEMAND_BATCH17_BREAKDOWN_AR: Record<string, string> = {
@@ -465,13 +429,13 @@ export const TOP_DEMAND_BATCH17_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH17_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Principal Balance": { es: "Capital", fr: "Principal", de: "Saldo", pt: "Principal", "pt-pt": "Capital", tr: "Anapara", zh: "本金", ru: "Долг", hi: "मूलधन", ja: "元本", ko: "원금" },
-  "Total Interest Cost": { es: "Intereses", fr: "Intérêts", de: "Zinsen", pt: "Juros", "pt-pt": "Juros", tr: "Faiz", zh: "总利息", ru: "Проценты", hi: "ब्याज", ja: "利息", ko: "이자" },
-  "Simple Nominal Return (yr 1)": { es: "Nominal", fr: "Nominal", de: "Nominal", pt: "Nominal", "pt-pt": "Nominal", tr: "Nominal", zh: "名义息", ru: "Номин.", hi: "नाममात्र", ja: "名目分", ko: "명목분" },
-  "Extra Compounding Bonus": { es: "Compuesto", fr: "Bonus comp.", de: "Zinseszins", pt: "Composto", "pt-pt": "Composto", tr: "Bileşik", zh: "复利差", ru: "Капит.", hi: "चक्रवृद्धि", ja: "複利増", ko: "복리 추가" },
-  "Doubling (2×) Years": { es: "2× años", fr: "2× ans", de: "2× Jahre", pt: "2× anos", "pt-pt": "2× anos", tr: "2× Yıl", zh: "2倍年", ru: "2× лет", hi: "2× वर्ष", ja: "2倍年数", ko: "2배 연수" },
-  "Extra to Quadruple (4×)": { es: "Extra 4×", fr: "Vers 4×", de: "Bis 4×", pt: "Extra 4×", "pt-pt": "Extra 4×", tr: "4× Ek", zh: "至4倍", ru: "До 4×", hi: "4× अतिरिक्त", ja: "4倍まで", ko: "4배까지" },
-  "Principal Deposit": { es: "Depósito", fr: "Capital", de: "Einlage", pt: "Aplicação", "pt-pt": "Depósito", tr: "Ana Para", zh: "本金", ru: "Вклад", hi: "जमा", ja: "元本", ko: "원금" },
-  "Net Interest Earned": { es: "Int. neto", fr: "Int. nets", de: "Nettozins", pt: "J. líq.", "pt-pt": "J. líq.", tr: "Net Faiz", zh: "净利息", ru: "Чист. %", hi: "शुद्ध ब्याज", ja: "手取息", ko: "세후 이자" },
-  "Interest Tax": { es: "Impuesto", fr: "Impôt", de: "Steuer", pt: "Imposto", "pt-pt": "Imposto", tr: "Vergi", zh: "税款", ru: "Налог", hi: "कर", ja: "税金", ko: "세금" },
+  "Principal Balance": { es: "Capital", fr: "Principal", de: "Saldo", pt: "Principal", tr: "Anapara", zh: "本金", ru: "Долг", hi: "मूलधन", ja: "元本", ko: "원금" },
+  "Total Interest Cost": { es: "Intereses", fr: "Intérêts", de: "Zinsen", pt: "Juros", tr: "Faiz", zh: "总利息", ru: "Проценты", hi: "ब्याज", ja: "利息", ko: "이자" },
+  "Simple Nominal Return (yr 1)": { es: "Nominal", fr: "Nominal", de: "Nominal", pt: "Nominal", tr: "Nominal", zh: "名义息", ru: "Номин.", hi: "नाममात्र", ja: "名目分", ko: "명목분" },
+  "Extra Compounding Bonus": { es: "Compuesto", fr: "Bonus comp.", de: "Zinseszins", pt: "Composto", tr: "Bileşik", zh: "复利差", ru: "Капит.", hi: "चक्रवृद्धि", ja: "複利増", ko: "복리 추가" },
+  "Doubling (2×) Years": { es: "2× años", fr: "2× ans", de: "2× Jahre", pt: "2× anos", tr: "2× Yıl", zh: "2倍年", ru: "2× лет", hi: "2× वर्ष", ja: "2倍年数", ko: "2배 연수" },
+  "Extra to Quadruple (4×)": { es: "Extra 4×", fr: "Vers 4×", de: "Bis 4×", pt: "Extra 4×", tr: "4× Ek", zh: "至4倍", ru: "До 4×", hi: "4× अतिरिक्त", ja: "4倍まで", ko: "4배까지" },
+  "Principal Deposit": { es: "Depósito", fr: "Capital", de: "Einlage", pt: "Aplicação", tr: "Ana Para", zh: "本金", ru: "Вклад", hi: "जमा", ja: "元本", ko: "원금" },
+  "Net Interest Earned": { es: "Int. neto", fr: "Int. nets", de: "Nettozins", pt: "J. líq.", tr: "Net Faiz", zh: "净利息", ru: "Чист. %", hi: "शुद्ध ब्याज", ja: "手取息", ko: "세후 이자" },
+  "Interest Tax": { es: "Impuesto", fr: "Impôt", de: "Steuer", pt: "Imposto", tr: "Vergi", zh: "税款", ru: "Налог", hi: "कर", ja: "税金", ko: "세금" },
 };

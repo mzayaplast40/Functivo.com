@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -10,7 +10,6 @@ export const HEALTH_STAGE9_CALC: Record<string, CalcTuple> = {
     fr: ["Capacité Pulmonaire (CVF/VEMS) et SpO2", "Estimez la capacité vitale pulmonaire (CVF) et le VEMS selon âge, sexe et taille, et interprétez votre taux d'oxygène SpO2 (%) avec alerte médicale."],
     de: ["Lungenkapazität (FVC/FEV1) & SpO2-Bewertung", "Schätzt die erwartete Vitalkapazität (FVC) und FEV1 nach Alter, Geschlecht und Größe inkl. Einordnung der Sauerstoffsättigung (SpO2 %)."],
     pt: ["Capacidade Pulmonar (CVF/VEF1) e SpO2", "Estime a capacidade vital pulmonar (CVF) e VEF1 por idade, sexo e altura e interprete a saturação de oxigênio (SpO2 %) com alerta clínico."],
-    "pt-pt": ["Capacidade Pulmonar (CVF/VEF1) e SpO2", "Estime a capacidade vital pulmonar (CVF) e VEF1 por idade, sexo e altura e avalie a saturação SpO2 (%) com aviso médico."],
     tr: ["Akciğer Kapasitesi (FVC/FEV1) ve SpO2", "Yaş, cinsiyet ve boya göre beklenen akciğer kapasitesini (FVC/FEV1) hesaplayın ve kan oksijen satürasyonu (SpO2 %) değerinizi değerlendirin."],
     zh: ["肺活量 (FVC/FEV1) 与血氧饱和度 (SpO2) 评估", "依据年龄、性别与身高估算预测肺活量 (FVC) 与 FEV1，结合血氧仪 SpO2 (%) 读数提供分级医疗警示。"],
     ru: ["Объём лёгких (FVC/FEV1) и оценка SpO2", "Оценка ожидаемой жизненной ёмкости лёгких (FVC), ОФВ1 по возрасту, полу и росту и расшифровка уровня кислорода SpO2 (%)."],
@@ -23,7 +22,6 @@ export const HEALTH_STAGE9_CALC: Record<string, CalcTuple> = {
     fr: ["Ratios de Cholestérol et Risque Cardiaque", "Analysez vos rapports Total/HDL, LDL/HDL, TG/HDL et cholestérol non-HDL (mg/dL ou mmol/L) selon les seuils préventifs AHA/ESC."],
     de: ["Cholesterin-Verhältnisse & Herzrisiko-Check", "Analysiert Gesamt/HDL, LDL/HDL, TG/HDL sowie Non-HDL-Cholesterin (mg/dL oder mmol/L) anhand der AHA/ESC-Zielwerte."],
     pt: ["Relações de Colesterol e Risco Cardíaco", "Analise Total/HDL, LDL/HDL, TG/HDL e colesterol não-HDL (mg/dL ou mmol/L) segundo as metas preventivas da AHA/ESC."],
-    "pt-pt": ["Rácios de Colesterol e Risco Cardíaco", "Avalie os rácios Total/HDL, LDL/HDL, TG/HDL e colesterol não-HDL (mg/dL ou mmol/L) face às metas AHA/ESC."],
     tr: ["Kolesterol Oranları ve Kalp Riski Analizi", "Total/HDL, LDL/HDL, TG/HDL ve Non-HDL kolesterol değerlerinizi (mg/dL veya mmol/L) AHA/ESC koruyucu hedefleriyle karşılaştırın."],
     zh: ["血脂胆固醇比值与心血管风险筛查", "分析总胆固醇/HDL、LDL/HDL、甘油三酯/HDL 及非 HDL 胆固醇（支持 mg/dL 与 mmol/L 切换），对照 AHA 目标。"],
     ru: ["Индексы холестерина и риск для сердца", "Анализ соотношений ОХ/ЛПВП, ЛПНП/ЛПВП, ТГ/ЛПВП и не-ЛПВП холестерина (мг/дл или ммоль/л) по нормам AHA/ESC."],
@@ -36,7 +34,6 @@ export const HEALTH_STAGE9_CALC: Record<string, CalcTuple> = {
     fr: ["Récupération Cardiaque (HRR) et Forme", "Mesurez la baisse de fréquence cardiaque à 1 et 2 minutes après l'effort (HRR) pour évaluer votre tonus vagal et votre forme cardiovasculaire."],
     de: ["Herzfrequenz-Erholung (HRR) & Fitness-Score", "Misst den Pulsabfall 1 und 2 Minuten nach Belastung (HRR) zur Bewertung von Vagus-Tonus, Herzfitness und Erholungskurve."],
     pt: ["Recuperação da Frequência Cardíaca (HRR)", "Avalie a queda do pulso em 1 e 2 minutos após o treino (HRR) para medir o tônus vagal, condicionamento cardíaco e curva de retorno."],
-    "pt-pt": ["Recuperação da Frequência Cardíaca (HRR)", "Calcule a descida do pulso 1 e 2 minutos após exercício (HRR) para avaliar recuperação vagal e forma cardiovascular."],
     tr: ["Kalp Atış Hızı Toparlanma (HRR) Skoru", "Egzersiz sonrası 1. ve 2. dakikadaki nabız düşüşünü (HRR) ölçerek kalp sağlığı, vagal tonus ve toparlanma eğrisini değerlendirin."],
     zh: ["运动后心率恢复率 (HRR) 与心脏体能评分", "计算运动结束 1 分钟与 2 分钟的心率下降值 (HRR)，评估迷走神经张力、心血管恢复能力并绘制恢复曲线。"],
     ru: ["Восстановление пульса (HRR) и индекс сердца", "Оценка снижения ЧСС через 1 и 2 минуты после нагрузки (HRR) для анализа тонуса блуждающего нерва и кривой восстановления."],
@@ -49,7 +46,6 @@ export const HEALTH_STAGE9_CALC: Record<string, CalcTuple> = {
     fr: ["Fréquence Respiratoire et Rythme de Respiration", "Évaluez vos cycles par minute au repos selon l'âge, le volume courant et la ventilation minute, avec ondes cohérence cardiaque, carré et 4-7-8."],
     de: ["Atemfrequenz, Atemvolumen & Atem-Pacer", "Bewertet Atemzüge pro Minute nach Alter, schätzt Atemzug- und Minutenvolumen und zeigt entspannende Atemrhythmen (Box, Kohärent, 4-7-8)."],
     pt: ["Frequência Respiratória e Ritmo de Respiração", "Avalie respirações por minuto em repouso por idade, volume corrente e ventilação minuto, com ondas de respiração quadrada e 4-7-8."],
-    "pt-pt": ["Frequência Respiratória e Ritmo de Respiração", "Avalie respirações por minuto por idade, volume corrente e ventilação minuto com padrões de relaxamento (Box e 4-7-8)."],
     tr: ["Solunum Hızı ve Nefes Ritmi Hesaplayıcı", "Yaşa göre dinlenme solunum hızını, tahmini soluk hacmini ve dakika ventilasyonunu hesaplayın; kutu ve 4-7-8 nefes dalgasını görün."],
     zh: ["呼吸频率、分钟通气量与减压呼吸节律", "按年龄评估静息呼吸频率，估算潮气量与分钟通气量 (L/min)，并展示共振呼吸、方块呼吸与 4-7-8 节律波。"],
     ru: ["Частота дыхания, вентиляция и ритм дыхания", "Оценка дыхания в покое по возрасту, дыхательного объёма и минутной вентиляции с графиком практик (квадратное, когерентное, 4-7-8)."],
@@ -115,20 +111,6 @@ export const HEALTH_STAGE9_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
     hr2Min: "FC após 2 minutos (bpm)",
     breathsPerMin: "Respirações / min em repouso",
     breathGoal: "Padrão de respiração",
-  },
-  "pt-pt": {
-    spo2Pct: "Oxigénio no sangue SpO2 (%)",
-    measuredFvcL: "CVF medida (L · 0 = omitir)",
-    lipidUnit: "Unidade de análise",
-    totalChol: "Colesterol total",
-    hdlChol: "Colesterol HDL (bom)",
-    ldlChol: "Colesterol LDL (mau)",
-    triglycerides: "Triglicéridos (TG)",
-    peakHr: "FC máxima no esforço (bpm)",
-    hr1Min: "FC após 1 minuto (bpm)",
-    hr2Min: "FC após 2 minutos (bpm)",
-    breathsPerMin: "Respirações / min em repouso",
-    breathGoal: "Padrão respiratório",
   },
   tr: {
     spo2Pct: "Kan Oksijeni SpO2 (%)",
@@ -256,18 +238,18 @@ export const HEALTH_STAGE9_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE9_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "SpO2 Range": { es: "Rango SpO2", fr: "Plage SpO2", de: "SpO2-Bereich", pt: "Faixa SpO2", "pt-pt": "Intervalo SpO2", tr: "SpO2 Aralığı", zh: "SpO2 范围", ru: "Диапазон SpO2", hi: "SpO2 सीमा", ja: "SpO2範囲", ko: "SpO2 범위" },
-  "Clinical Interpretation": { es: "Interpretación", fr: "Interprétation", de: "Bewertung", pt: "Interpretação", "pt-pt": "Interpretação", tr: "Yorum", zh: "临床解读", ru: "Оценка", hi: "व्याख्या", ja: "解釈", ko: "임상 해석" },
-  "Recommended Action": { es: "Acción sugerida", fr: "Action conseillée", de: "Empfehlung", pt: "Ação sugerida", "pt-pt": "Ação recomendada", tr: "Öneri", zh: "建议处理", ru: "Действие", hi: "सुझाया कदम", ja: "推奨対応", ko: "권장 조치" },
-  "Lipid Metric": { es: "Métrica", fr: "Indice", de: "Kennzahl", pt: "Métrica", "pt-pt": "Indicador", tr: "Ölçüt", zh: "血脂指标", ru: "Показатель", hi: "मापदंड", ja: "指標", ko: "지표" },
-  "Your Result": { es: "Tu resultado", fr: "Votre valeur", de: "Ihr Wert", pt: "Seu resultado", "pt-pt": "Seu resultado", tr: "Sonucunuz", zh: "您的结果", ru: "Результат", hi: "आपका मान", ja: "結果", ko: "측정 결과" },
-  "Optimal Target": { es: "Objetivo ideal", fr: "Cible idéale", de: "Zielwert", pt: "Meta ideal", "pt-pt": "Meta ideal", tr: "İdeal hedef", zh: "理想目标", ru: "Норма", hi: "आदर्श लक्ष्य", ja: "理想目標", ko: "이상적 목표" },
-  "HRR-1 Drop (bpm)": { es: "Bajada 1 min", fr: "Baisse 1 min", de: "Abfall 1 Min.", pt: "Queda 1 min", "pt-pt": "Descida 1 min", tr: "1 dk düşüş", zh: "1分钟降幅", ru: "Спад за 1 мин", hi: "1 मिनट गिरावट", ja: "1分低下量", ko: "1분 감소량" },
-  "Recovery Tier": { es: "Nivel", fr: "Niveau", de: "Stufe", pt: "Nível", "pt-pt": "Nível", tr: "Seviye", zh: "恢复等级", ru: "Уровень", hi: "स्तर", ja: "ランク", ko: "회복 등급" },
-  "Clinical Note": { es: "Nota clínica", fr: "Note clinique", de: "Hinweis", pt: "Nota clínica", "pt-pt": "Nota clínica", tr: "Klinik not", zh: "医学说明", ru: "Примечание", hi: "चिकित्सीय नोट", ja: "補足", ko: "참고 사항" },
-  "Age Group": { es: "Grupo de edad", fr: "Âge", de: "Altersgruppe", pt: "Faixa etária", "pt-pt": "Grupo etário", tr: "Yaş grubu", zh: "年龄段", ru: "Возраст", hi: "आयु वर्ग", ja: "年齢層", ko: "연령대" },
-  "Normal Breaths / Min": { es: "Normal / min", fr: "Normal / min", de: "Normal / Min.", pt: "Normal / min", "pt-pt": "Normal / min", tr: "Normal / dk", zh: "正常 (次/分)", ru: "Норма / мин", hi: "सामान्य / मि.", ja: "正常 (回/分)", ko: "정상 (회/분)" },
-  "Notes": { es: "Notas", fr: "Notes", de: "Hinweise", pt: "Notas", "pt-pt": "Notas", tr: "Notlar", zh: "说明", ru: "Заметки", hi: "नोट्स", ja: "備考", ko: "비고" },
+  "SpO2 Range": { es: "Rango SpO2", fr: "Plage SpO2", de: "SpO2-Bereich", pt: "Faixa SpO2", tr: "SpO2 Aralığı", zh: "SpO2 范围", ru: "Диапазон SpO2", hi: "SpO2 सीमा", ja: "SpO2範囲", ko: "SpO2 범위" },
+  "Clinical Interpretation": { es: "Interpretación", fr: "Interprétation", de: "Bewertung", pt: "Interpretação", tr: "Yorum", zh: "临床解读", ru: "Оценка", hi: "व्याख्या", ja: "解釈", ko: "임상 해석" },
+  "Recommended Action": { es: "Acción sugerida", fr: "Action conseillée", de: "Empfehlung", pt: "Ação sugerida", tr: "Öneri", zh: "建议处理", ru: "Действие", hi: "सुझाया कदम", ja: "推奨対応", ko: "권장 조치" },
+  "Lipid Metric": { es: "Métrica", fr: "Indice", de: "Kennzahl", pt: "Métrica", tr: "Ölçüt", zh: "血脂指标", ru: "Показатель", hi: "मापदंड", ja: "指標", ko: "지표" },
+  "Your Result": { es: "Tu resultado", fr: "Votre valeur", de: "Ihr Wert", pt: "Seu resultado", tr: "Sonucunuz", zh: "您的结果", ru: "Результат", hi: "आपका मान", ja: "結果", ko: "측정 결과" },
+  "Optimal Target": { es: "Objetivo ideal", fr: "Cible idéale", de: "Zielwert", pt: "Meta ideal", tr: "İdeal hedef", zh: "理想目标", ru: "Норма", hi: "आदर्श लक्ष्य", ja: "理想目標", ko: "이상적 목표" },
+  "HRR-1 Drop (bpm)": { es: "Bajada 1 min", fr: "Baisse 1 min", de: "Abfall 1 Min.", pt: "Queda 1 min", tr: "1 dk düşüş", zh: "1分钟降幅", ru: "Спад за 1 мин", hi: "1 मिनट गिरावट", ja: "1分低下量", ko: "1분 감소량" },
+  "Recovery Tier": { es: "Nivel", fr: "Niveau", de: "Stufe", pt: "Nível", tr: "Seviye", zh: "恢复等级", ru: "Уровень", hi: "स्तर", ja: "ランク", ko: "회복 등급" },
+  "Clinical Note": { es: "Nota clínica", fr: "Note clinique", de: "Hinweis", pt: "Nota clínica", tr: "Klinik not", zh: "医学说明", ru: "Примечание", hi: "चिकित्सीय नोट", ja: "補足", ko: "참고 사항" },
+  "Age Group": { es: "Grupo de edad", fr: "Âge", de: "Altersgruppe", pt: "Faixa etária", tr: "Yaş grubu", zh: "年龄段", ru: "Возраст", hi: "आयु वर्ग", ja: "年齢層", ko: "연령대" },
+  "Normal Breaths / Min": { es: "Normal / min", fr: "Normal / min", de: "Normal / Min.", pt: "Normal / min", tr: "Normal / dk", zh: "正常 (次/分)", ru: "Норма / мин", hi: "सामान्य / मि.", ja: "正常 (回/分)", ko: "정상 (회/분)" },
+  "Notes": { es: "Notas", fr: "Notes", de: "Hinweise", pt: "Notas", tr: "Notlar", zh: "说明", ru: "Заметки", hi: "नोट्स", ja: "備考", ko: "비고" },
 };
 
 export const HEALTH_STAGE9_BREAKDOWN_AR: Record<string, string> = {
@@ -276,6 +258,6 @@ export const HEALTH_STAGE9_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE9_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "HDL (Good)": { es: "HDL (bueno)", fr: "HDL (bon)", de: "HDL (gut)", pt: "HDL (bom)", "pt-pt": "HDL (bom)", tr: "HDL (iyi)", zh: "HDL (好胆固醇)", ru: "ЛПВП", hi: "HDL (अच्छा)", ja: "HDL（善玉）", ko: "HDL (좋은 콜레스테롤)" },
-  "Non-HDL (Atherogenic)": { es: "No-HDL", fr: "Non-HDL", de: "Non-HDL", pt: "Não-HDL", "pt-pt": "Não-HDL", tr: "Non-HDL", zh: "非 HDL 胆固醇", ru: "Не-ЛПВП", hi: "Non-HDL", ja: "Non-HDL", ko: "Non-HDL" },
+  "HDL (Good)": { es: "HDL (bueno)", fr: "HDL (bon)", de: "HDL (gut)", pt: "HDL (bom)", tr: "HDL (iyi)", zh: "HDL (好胆固醇)", ru: "ЛПВП", hi: "HDL (अच्छा)", ja: "HDL（善玉）", ko: "HDL (좋은 콜레스테롤)" },
+  "Non-HDL (Atherogenic)": { es: "No-HDL", fr: "Non-HDL", de: "Non-HDL", pt: "Não-HDL", tr: "Non-HDL", zh: "非 HDL 胆固醇", ru: "Не-ЛПВП", hi: "Non-HDL", ja: "Non-HDL", ko: "Non-HDL" },
 };

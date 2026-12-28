@@ -1,6 +1,7 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import { getIndonesianMathGameGuide } from "@/i18n/id-math-games-guide-helper";
+import { getUrduMathGameGuide } from "@/i18n/ur-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
 
@@ -314,19 +315,6 @@ const COMPACT_PACKS: Partial<Record<LocaleCode, {
       "triangles-quadrilaterals-sorter": { conceptHeading: "Conceito: Classificação", conceptBody: "Identifique pelos ângulos e lados iguais.", ex1L: "Triângulo retângulo", ex1D: "Tem ângulo de 90°.", ex2L: "Losango", ex2D: "4 lados iguais." },
     },
   },
-  "pt-pt": {
-    howToHeading: "Como jogar", examplesHeading: "Exemplos", faqHeading: "Perguntas frequentes",
-    howToSteps: ["Lê o desafio geométrico.", "Interage com a figura ou transferidor.", "Verifica a resposta.", "Completa 5 rondas."],
-    faq1Q: "Funciona no navegador?", faq1A: "Sim, totalmente local.",
-    faq2Q: "Tem 3 níveis?", faq2A: "Sim: Fácil, Médio e Difícil.",
-    games: {
-      "shape-monsters-2d": { conceptHeading: "Conceito: Polígonos 2D", conceptBody: "Nomeia-se cada polígono pelo número de lados.", ex1L: "Pentágono = 5", ex1D: "5 lados.", ex2L: "Hexágono = 6", ex2D: "6 lados." },
-      "solids-explorer-3d": { conceptHeading: "Conceito: Planificações", conceptBody: "Ao dobrar a planificação obtém-se um sólido 3D.", ex1L: "6 quadrados → Cubo", ex1D: "Faces quadradas.", ex2L: "2 círculos + retângulo → Cilindro", ex2D: "Duas bases circulares." },
-      "interactive-protractor-angles": { conceptHeading: "Conceito: Ângulos", conceptBody: "Agudo < 90°, reto = 90°, obtuso > 90°.", ex1L: "45° = Agudo", ex1D: "Metade de 90°.", ex2L: "135° = Obtuso", ex2D: "Maior que 90°." },
-      "symmetry-mirror-grid": { conceptHeading: "Conceito: Simetria", conceptBody: "Mantém a distância igual ao eixo de simetria.", ex1L: "1 col. esq. → 1 dir.", ex1D: "Junto ao eixo.", ex2L: "3 col. esq. → 3 dir.", ex2D: "Bordo oposto." },
-      "triangles-quadrilaterals-sorter": { conceptHeading: "Conceito: Classificação", conceptBody: "Classifica por lados e ângulos.", ex1L: "Triângulo retângulo", ex1D: "Ângulo reto.", ex2L: "Losango", ex2D: "4 lados iguais." },
-    },
-  },
   tr: {
     howToHeading: "Nasıl oynanır?", examplesHeading: "Örnekler", faqHeading: "Sıkça Sorulan Sorular",
     howToSteps: ["Hedefi okuyun.", "Şekil, açınım veya iletkiyle etkileşime geçin.", "Yanıtı kontrol edin.", "5 turda 3 yıldız kazanın."],
@@ -421,6 +409,10 @@ export function getMathGameStage7Guide(slug: string, locale: LocaleCode): MathGa
   if (locale === "id") {
     const id = getIndonesianMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
     if (id) return id;
+  }
+  if (locale === "ur") {
+    const ur = getUrduMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
+    if (ur) return ur;
   }
 
   if (locale === "ar" && AR[slug]) {

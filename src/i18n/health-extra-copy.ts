@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const HEALTH_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora inteligente de hidratação e água",
       "Usa a fórmula de peso (30–35 ml/kg), exercício, clima, cafeína, tamanho da garrafa e cronograma diário.",
-    ],
-    "pt-pt": [
-      "Calculadora inteligente de hidratação",
-      "Aplica a regra de peso (30–35 ml/kg), exercício, calor, tamanho da garrafa e plano diário acumulado.",
     ],
     tr: [
       "Akıllı Su ve Hidrasyon Hesaplayıcı",
@@ -67,10 +63,6 @@ export const HEALTH_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Zonas de frequência cardíaca (Karvonen)",
       "Calcule faixas ideais de batimentos para queima de gordura, cardio e pico com a fórmula Karvonen.",
-    ],
-    "pt-pt": [
-      "Zonas de frequência cardíaca (Karvonen)",
-      "Calcule os intervalos de batimentos para queima de gordura, cardio e esforço máximo pela idade.",
     ],
     tr: [
       "Hedef Kalp Atış Hızı Bölgeleri",
@@ -143,17 +135,6 @@ export const HEALTH_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, strin
     restingHr: "Batimentos em repouso (bpm)",
     hrMaxFormula: "Fórmula de FC máx.",
     trainingGoal: "Objetivo do treino",
-  },
-  "pt-pt": {
-    bodyWeightKg: "Peso corporal (kg)",
-    activityLevel: "Nível de atividade",
-    exerciseMinutes: "Exercício diário (min)",
-    weatherClimate: "Clima / temperatura",
-    coffeeCups: "Chávenas de café / chá por dia",
-    hrAge: "Idade (anos)",
-    restingHr: "Batimentos em repouso (bpm)",
-    hrMaxFormula: "Fórmula de FC máx.",
-    trainingGoal: "Objetivo de treino",
   },
   tr: {
     bodyWeightKg: "Vücut Ağırlığı (kg)",
@@ -233,12 +214,12 @@ export const HEALTH_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const HEALTH_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Volume (ml)": { es: "Volumen (ml)", fr: "Volume (ml)", de: "Menge (ml)", pt: "Volume (ml)", "pt-pt": "Volume (ml)", tr: "Miktar (ml)", zh: "饮水量 (ml)", ru: "Объём (мл)", hi: "मात्रा (ml)", ja: "量 (ml)", ko: "섭취량 (ml)" },
-  Zone: { es: "Zona", fr: "Zone", de: "Zone", pt: "Zona", "pt-pt": "Zona", tr: "Bölge", zh: "区间", ru: "Зона", hi: "ज़ोन", ja: "ゾーン", ko: "구간" },
-  Intensity: { es: "Intensidad", fr: "Intensité", de: "Intensität", pt: "Intensidade", "pt-pt": "Intensidade", tr: "Yoğunluk", zh: "强度", ru: "Интенсивность", hi: "तीव्रता", ja: "強度", ko: "강도" },
-  "Min BPM": { es: "BPM mín.", fr: "BPM min", de: "Min. BPM", pt: "BPM mín.", "pt-pt": "BPM mín.", tr: "Min. Nabız", zh: "最低心率", ru: "Мин. ЧСС", hi: "न्यूनतम BPM", ja: "下限BPM", ko: "최소 BPM" },
-  "Max BPM": { es: "BPM máx.", fr: "BPM max", de: "Max. BPM", pt: "BPM máx.", "pt-pt": "BPM máx.", tr: "Maks. Nabız", zh: "最高心率", ru: "Макс. ЧСС", hi: "अधिकतम BPM", ja: "上限BPM", ko: "최대 BPM" },
-  Focus: { es: "Enfoque", fr: "Objectif", de: "Fokus", pt: "Foco", "pt-pt": "Foco", tr: "Odak", zh: "训练重点", ru: "Цель", hi: "फ़ोकस", ja: "効果", ko: "운동 효과" },
+  "Volume (ml)": { es: "Volumen (ml)", fr: "Volume (ml)", de: "Menge (ml)", pt: "Volume (ml)", tr: "Miktar (ml)", zh: "饮水量 (ml)", ru: "Объём (мл)", hi: "मात्रा (ml)", ja: "量 (ml)", ko: "섭취량 (ml)" },
+  Zone: { es: "Zona", fr: "Zone", de: "Zone", pt: "Zona", tr: "Bölge", zh: "区间", ru: "Зона", hi: "ज़ोन", ja: "ゾーン", ko: "구간" },
+  Intensity: { es: "Intensidad", fr: "Intensité", de: "Intensität", pt: "Intensidade", tr: "Yoğunluk", zh: "强度", ru: "Интенсивность", hi: "तीव्रता", ja: "強度", ko: "강도" },
+  "Min BPM": { es: "BPM mín.", fr: "BPM min", de: "Min. BPM", pt: "BPM mín.", tr: "Min. Nabız", zh: "最低心率", ru: "Мин. ЧСС", hi: "न्यूनतम BPM", ja: "下限BPM", ko: "최소 BPM" },
+  "Max BPM": { es: "BPM máx.", fr: "BPM max", de: "Max. BPM", pt: "BPM máx.", tr: "Maks. Nabız", zh: "最高心率", ru: "Макс. ЧСС", hi: "अधिकतम BPM", ja: "上限BPM", ko: "최대 BPM" },
+  Focus: { es: "Enfoque", fr: "Objectif", de: "Fokus", pt: "Foco", tr: "Odak", zh: "训练重点", ru: "Цель", hi: "फ़ोकस", ja: "効果", ko: "운동 효과" },
 };
 
 export const HEALTH_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -253,12 +234,12 @@ export const HEALTH_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Activity & Exercise": { es: "Actividad y ejercicio", fr: "Activité et sport", de: "Aktivität & Training", pt: "Atividade e treino", "pt-pt": "Atividade e treino", tr: "Aktivite ve Egzersiz", zh: "活动与运动补充", ru: "Активность и спорт", hi: "गतिविधि और व्यायाम", ja: "活動・運動分", ko: "활동·운동" },
-  "Climate Adjustment": { es: "Ajuste climático", fr: "Climat", de: "Klimaausgleich", pt: "Ajuste climático", "pt-pt": "Ajuste climático", tr: "İklim Payı", zh: "气候高温调节", ru: "Поправка на климат", hi: "जलवायु समायोजन", ja: "気候補正", ko: "기후 보정" },
-  "Caffeine Offset": { es: "Compensación cafeína", fr: "Caféine", de: "Koffein-Ausgleich", pt: "Compensação cafeína", "pt-pt": "Compensação cafeína", tr: "Kafein Dengesi", zh: "咖啡因补偿", ru: "Компенсация кофеина", hi: "कैफीन संतुलन", ja: "カフェイン補正", ko: "카페인 보정" },
-  "Resting Base": { es: "Base en reposo", fr: "Base repos", de: "Ruhepuls-Basis", pt: "Base em repouso", "pt-pt": "Base em repouso", tr: "Dinlenik Taban", zh: "静息心率基础", ru: "База покоя", hi: "विश्राम आधार", ja: "安静時ベース", ko: "안정 시 기본" },
-  "Warm-Up Band": { es: "Calentamiento", fr: "Échauffement", de: "Aufwärmzone", pt: "Aquecimento", "pt-pt": "Aquecimento", tr: "Isınma Bandı", zh: "热身区间", ru: "Разминка", hi: "वॉर्म-अप बैंड", ja: "ウォームアップ", ko: "워밍업 구간" },
-  "Fat Burn Band": { es: "Quema grasa", fr: "Brûle-graisse", de: "Fettverbrennung", pt: "Queima gordura", "pt-pt": "Queima gordura", tr: "Yağ Yakım Bandı", zh: "燃脂区间", ru: "Жиросжигание", hi: "फ़ैट बर्न बैंड", ja: "脂肪燃焼", ko: "지방 연소 구간" },
-  "Cardio Band": { es: "Cardio aeróbico", fr: "Cardio", de: "Ausdauerzone", pt: "Cardio aeróbico", "pt-pt": "Cardio aeróbico", tr: "Kardiyo Bandı", zh: "有氧区间", ru: "Кардио", hi: "कार्डियो बैंड", ja: "有酸素", ko: "유산소 구간" },
-  "Threshold & Peak": { es: "Umbral y pico", fr: "Seuil et pic", de: "Schwelle & Peak", pt: "Limiar e pico", "pt-pt": "Limiar e pico", tr: "Eşik ve Zirve", zh: "阈值与极限", ru: "Порог и пик", hi: "थ्रेशोल्ड व पीक", ja: "閾値・ピーク", ko: "역치·최대 구간" },
+  "Activity & Exercise": { es: "Actividad y ejercicio", fr: "Activité et sport", de: "Aktivität & Training", pt: "Atividade e treino", tr: "Aktivite ve Egzersiz", zh: "活动与运动补充", ru: "Активность и спорт", hi: "गतिविधि और व्यायाम", ja: "活動・運動分", ko: "활동·운동" },
+  "Climate Adjustment": { es: "Ajuste climático", fr: "Climat", de: "Klimaausgleich", pt: "Ajuste climático", tr: "İklim Payı", zh: "气候高温调节", ru: "Поправка на климат", hi: "जलवायु समायोजन", ja: "気候補正", ko: "기후 보정" },
+  "Caffeine Offset": { es: "Compensación cafeína", fr: "Caféine", de: "Koffein-Ausgleich", pt: "Compensação cafeína", tr: "Kafein Dengesi", zh: "咖啡因补偿", ru: "Компенсация кофеина", hi: "कैफीन संतुलन", ja: "カフェイン補正", ko: "카페인 보정" },
+  "Resting Base": { es: "Base en reposo", fr: "Base repos", de: "Ruhepuls-Basis", pt: "Base em repouso", tr: "Dinlenik Taban", zh: "静息心率基础", ru: "База покоя", hi: "विश्राम आधार", ja: "安静時ベース", ko: "안정 시 기본" },
+  "Warm-Up Band": { es: "Calentamiento", fr: "Échauffement", de: "Aufwärmzone", pt: "Aquecimento", tr: "Isınma Bandı", zh: "热身区间", ru: "Разминка", hi: "वॉर्म-अप बैंड", ja: "ウォームアップ", ko: "워밍업 구간" },
+  "Fat Burn Band": { es: "Quema grasa", fr: "Brûle-graisse", de: "Fettverbrennung", pt: "Queima gordura", tr: "Yağ Yakım Bandı", zh: "燃脂区间", ru: "Жиросжигание", hi: "फ़ैट बर्न बैंड", ja: "脂肪燃焼", ko: "지방 연소 구간" },
+  "Cardio Band": { es: "Cardio aeróbico", fr: "Cardio", de: "Ausdauerzone", pt: "Cardio aeróbico", tr: "Kardiyo Bandı", zh: "有氧区间", ru: "Кардио", hi: "कार्डियो बैंड", ja: "有酸素", ko: "유산소 구간" },
+  "Threshold & Peak": { es: "Umbral y pico", fr: "Seuil et pic", de: "Schwelle & Peak", pt: "Limiar e pico", tr: "Eşik ve Zirve", zh: "阈值与极限", ru: "Порог и пик", hi: "थ्रेशोल्ड व पीक", ja: "閾値・ピーク", ko: "역치·최대 구간" },
 };

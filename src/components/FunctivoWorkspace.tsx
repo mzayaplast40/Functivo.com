@@ -190,17 +190,19 @@ export function FunctivoWorkspace({
                 value={query}
                 onChange={setQuery}
                 placeholder={
-                  isRtl
+                  locale === "ar"
                     ? "ابحث عن حاسبة، لغز، لعبة، أو اكتب عملية حسابية..."
-                    : locale === "it"
-                      ? "Cerca calcolatrici, enigmi, giochi o scrivi 15% * 240..."
-                      : locale === "bn"
-                        ? "ক্যালকুলেটর, ধাঁধা, গেম খুঁজুন বা লিখুন 15% * 240..."
-                        : locale === "id"
-                          ? "Cari kalkulator, teka-teki, permainan, atau ketik 15% * 240..."
-                          : "Search calculators, puzzles, games, or type 15% * 240..."
+                    : locale === "ur"
+                      ? "کیلکولیٹر، پہیلی یا گیم تلاش کریں، یا 15% * 240 لکھیں..."
+                      : locale === "it"
+                        ? "Cerca calcolatrici, enigmi, giochi o scrivi 15% * 240..."
+                        : locale === "bn"
+                          ? "ক্যালকুলেটর, ধাঁধা, গেম খুঁজুন বা লিখুন 15% * 240..."
+                          : locale === "id"
+                            ? "Cari kalkulator, teka-teki, permainan, atau ketik 15% * 240..."
+                            : "Search calculators, puzzles, games, or type 15% * 240..."
                 }
-                clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
+                clearLabel={locale === "ar" ? "مسح" : locale === "ur" ? "صاف کریں" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
               />
               {instantMath && (
                 <div className="mt-3 flex items-center justify-between rounded-xl border border-amber-500/40 bg-amber-50/90 px-4 py-2.5 text-sm dark:border-amber-400/40 dark:bg-amber-500/10">
@@ -255,17 +257,19 @@ export function FunctivoWorkspace({
                     value={query}
                     onChange={setQuery}
                     placeholder={
-                      isRtl
+                      locale === "ar"
                         ? "تصفية الحاسبات..."
-                        : locale === "it"
-                          ? "Filtra calcolatrici..."
-                          : locale === "bn"
-                            ? "ক্যালকুলেটর ফিল্টার করুন..."
-                            : locale === "id"
-                              ? "Saring kalkulator..."
-                              : "Filter calculators..."
+                        : locale === "ur"
+                          ? "کیلکولیٹر فلٹر کریں..."
+                          : locale === "it"
+                            ? "Filtra calcolatrici..."
+                            : locale === "bn"
+                              ? "ক্যালকুলেটর ফিল্টার করুন..."
+                              : locale === "id"
+                                ? "Saring kalkulator..."
+                                : "Filter calculators..."
                     }
-                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
+                    clearLabel={locale === "ar" ? "مسح" : locale === "ur" ? "صاف کریں" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
                   />
                 </div>
               )}
@@ -336,7 +340,7 @@ export function FunctivoWorkspace({
                   href={`/${locale}/calculators`}
                   className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0d1924] dark:text-slate-100 dark:hover:bg-slate-800"
                 >
-                  {dict.nav.calculators} ({GLOBAL_CALCULATORS.length}) →
+                  {dict.nav.calculators} ({GLOBAL_CALCULATORS.length}) {isRtl ? "←" : "→"}
                 </Link>
               </div>
             )}
@@ -362,17 +366,19 @@ export function FunctivoWorkspace({
                     value={query}
                     onChange={setQuery}
                     placeholder={
-                      isRtl
+                      locale === "ar"
                         ? "ابحث في الألعاب..."
-                        : locale === "it"
-                          ? "Cerca giochi..."
-                          : locale === "bn"
-                            ? "গেমস খুঁজুন..."
-                            : locale === "id"
-                              ? "Cari permainan..."
-                              : "Search games..."
+                        : locale === "ur"
+                          ? "گیمز تلاش کریں..."
+                          : locale === "it"
+                            ? "Cerca giochi..."
+                            : locale === "bn"
+                              ? "গেমস খুঁজুন..."
+                              : locale === "id"
+                                ? "Cari permainan..."
+                                : "Search games..."
                     }
-                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
+                    clearLabel={locale === "ar" ? "مسح" : locale === "ur" ? "صاف کریں" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
                   />
                 </div>
               )}
@@ -415,7 +421,7 @@ export function FunctivoWorkspace({
                   href={`/${locale}/games`}
                   className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0d1924] dark:text-slate-100 dark:hover:bg-slate-800"
                 >
-                  {dict.nav.games} ({ARCADE_CATALOG.length}) →
+                  {dict.nav.games} ({ARCADE_CATALOG.length}) {isRtl ? "←" : "→"}
                 </Link>
               </div>
             )}
@@ -439,17 +445,19 @@ export function FunctivoWorkspace({
                     value={query}
                     onChange={setQuery}
                     placeholder={
-                      isRtl
+                      locale === "ar"
                         ? "ابحث في الألغاز..."
-                        : locale === "it"
-                          ? "Cerca enigmi..."
-                          : locale === "bn"
-                            ? "ধাঁধা খুঁজুন..."
-                            : locale === "id"
-                              ? "Cari teka-teki..."
-                              : "Search puzzles..."
+                        : locale === "ur"
+                          ? "پہیلیاں تلاش کریں..."
+                          : locale === "it"
+                            ? "Cerca enigmi..."
+                            : locale === "bn"
+                              ? "ধাঁধা খুঁজুন..."
+                              : locale === "id"
+                                ? "Cari teka-teki..."
+                                : "Search puzzles..."
                     }
-                    clearLabel={isRtl ? "مسح" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
+                    clearLabel={locale === "ar" ? "مسح" : locale === "ur" ? "صاف کریں" : locale === "it" ? "Cancella" : locale === "bn" ? "মুছুন" : locale === "id" ? "Hapus" : "Clear"}
                   />
                 </div>
               )}
@@ -495,7 +503,7 @@ export function FunctivoWorkspace({
                   href={`/${locale}/puzzles`}
                   className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-[#0d1924] dark:text-slate-100 dark:hover:bg-slate-800"
                 >
-                  {dict.nav.puzzles} ({PUZZLES_CATALOG.length}) →
+                  {dict.nav.puzzles} ({PUZZLES_CATALOG.length}) {isRtl ? "←" : "→"}
                 </Link>
               </div>
             )}
@@ -516,7 +524,7 @@ export function FunctivoWorkspace({
                   onClick={handleClearSnapshots}
                   className="rounded-lg border border-rose-300 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/40"
                 >
-                  {isRtl ? "مسح الكل" : locale === "it" ? "Cancella tutto" : locale === "bn" ? "সব মুছে ফেলুন" : locale === "id" ? "Hapus Semua" : "Clear All"}
+                  {locale === "ar" ? "مسح الكل" : locale === "ur" ? "سب صاف کریں" : locale === "it" ? "Cancella tutto" : locale === "bn" ? "সব মুছে ফেলুন" : locale === "id" ? "Hapus Semua" : "Clear All"}
                 </button>
               )}
             </div>

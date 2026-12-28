@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH11_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de sensação térmica pelo vento",
       "Calcule o wind chill em °C e °F pela fórmula oficial NOAA, risco de congelamento e sensibilidade à velocidade do vento.",
-    ],
-    "pt-pt": [
-      "Calculadora de arrefecimento pelo vento (wind chill)",
-      "Calcule a temperatura sentida em °C e °F pela fórmula NOAA, o risco de congelação e a tabela por velocidade do vento.",
     ],
     tr: [
       "Rüzgar Soğuğu (Wind Chill) Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH11_CALC: Record<string, CalcTuple> = {
       "Calculadora de distância aérea e rumo (Haversine)",
       "Calcule a distância geodésica exata (km, milhas, NM), rumo inicial, tempo de voo e CO₂ estimado entre duas coordenadas.",
     ],
-    "pt-pt": [
-      "Calculadora de distância aérea e rumo (Haversine)",
-      "Calcule a distância ortodrómica exata (km, mi, NM), rumo inicial, duração do voo e CO₂ estimado entre duas coordenadas.",
-    ],
     tr: [
       "Uçuş Mesafesi ve Rota Açısı (Haversine)",
       "İki koordinat arasındaki en kısa büyük daire mesafesini (km, mil, NM), yön açısını, uçuş süresini ve CO₂ değerini hesaplayın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH11_CALC: Record<string, CalcTuple> = {
       "Calculadora de tamanho de vídeo e bitrate",
       "Calcule o tamanho exato (MB, GB, GiB), armazenamento por hora, tempo de upload e compare presets de 720p a 4K.",
     ],
-    "pt-pt": [
-      "Calculadora de tamanho de vídeo e bitrate",
-      "Calcule o tamanho exato do ficheiro (MB, GB, GiB), espaço por hora, tempo de carregamento e compare 720p a 4K.",
-    ],
     tr: [
       "Video Dosya Boyutu ve Bitrate Hesaplayıcı",
       "Kesin video boyutunu (MB, GB, GiB), saatlik depolama ihtiyacını ve yükleme süresini 720p–4K ayarlarıyla hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH11_CALC: Record<string, CalcTuple> = {
     pt: [
       "Conversor de formas e ajuste de receitas",
       "Adapte receitas de bolo, brownie e travessas entre formas redondas, quadradas e retangulares usando a área exata.",
-    ],
-    "pt-pt": [
-      "Conversor de formas e escala de receitas",
-      "Adapte receitas de bolos e tabuleiros entre formas redondas, quadradas e retangulares com base na área exata.",
     ],
     tr: [
       "Fırın Kalıbı Ölçü ve Tarif Oranlayıcı",
@@ -267,25 +251,6 @@ export const TOP_DEMAND_BATCH11_FIELD_LABELS: Record<ExtraLocale, Record<string,
     cpNewShape: "Novo formato",
     cpNewA: "Diâmetro / Comp. novo (cm)",
     cpNewB: "Largura nova (cm)",
-  },
-  "pt-pt": {
-    wcTempC: "Temperatura do ar (°C)",
-    wcWindKmh: "Velocidade do vento (km/h)",
-    gcLat1: "Latitude origem (°)",
-    gcLon1: "Longitude origem (°)",
-    gcLat2: "Latitude destino (°)",
-    gcLon2: "Longitude destino (°)",
-    gcCruiseKmh: "Velocidade cruzeiro (km/h)",
-    vbDurationMin: "Duração (min)",
-    vbVideoMbps: "Bitrate vídeo (Mbps)",
-    vbAudioKbps: "Bitrate áudio (kbps)",
-    vbUploadMbps: "Velocidade envio (Mbps)",
-    cpOrigShape: "Forma original",
-    cpOrigA: "Diâmetro / Comp. orig. (cm)",
-    cpOrigB: "Largura orig. (cm)",
-    cpNewShape: "Forma destino",
-    cpNewA: "Diâmetro / Comp. dest. (cm)",
-    cpNewB: "Largura dest. (cm)",
   },
   tr: {
     wcTempC: "Hava Sıcaklığı (°C)",
@@ -421,20 +386,20 @@ export const TOP_DEMAND_BATCH11_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH11_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Wind Speed": { es: "Viento", fr: "Vent", de: "Wind", pt: "Vento", "pt-pt": "Vento", tr: "Rüzgar", zh: "风速", ru: "Ветер", hi: "हवा", ja: "風速", ko: "풍속" },
-  "Wind Chill (°C)": { es: "Sens. (°C)", fr: "Ressenti °C", de: "Gefühlt °C", pt: "Sens. (°C)", "pt-pt": "Sens. (°C)", tr: "Hissed. °C", zh: "体感 °C", ru: "Ощущ. °C", hi: "विंड चिल °C", ja: "体感 °C", ko: "체감 °C" },
-  "Wind Chill (°F)": { es: "Sens. (°F)", fr: "Ressenti °F", de: "Gefühlt °F", pt: "Sens. (°F)", "pt-pt": "Sens. (°F)", tr: "Hissed. °F", zh: "体感 °F", ru: "Ощущ. °F", hi: "विंड चिल °F", ja: "体感 °F", ko: "체감 °F" },
-  "Frostbite Time": { es: "Congelación", fr: "Engelure", de: "Erfrierung", pt: "Congel.", "pt-pt": "Congel.", tr: "Donma Süresi", zh: "冻伤时间", ru: "Обморожение", hi: "शीतदंश समय", ja: "凍傷時間", ko: "동상 시간" },
-  "Transport Mode": { es: "Medio", fr: "Mode", de: "Verkehr", pt: "Meio", "pt-pt": "Meio", tr: "Araç", zh: "交通方式", ru: "Транспорт", hi: "माध्यम", ja: "移動手段", ko: "이동 수단" },
-  "Est. Duration": { es: "Duración", fr: "Durée est.", de: "Dauer", pt: "Duração", "pt-pt": "Duração", tr: "Süre", zh: "预计时长", ru: "Время", hi: "अवधि", ja: "所要時間", ko: "소요 시간" },
-  Category: { es: "Tipo", fr: "Catégorie", de: "Kategorie", pt: "Categoria", "pt-pt": "Categoria", tr: "Kategori", zh: "类别", ru: "Тип", hi: "श्रेणी", ja: "区分", ko: "구분" },
-  Preset: { es: "Perfil", fr: "Profil", de: "Preset", pt: "Perfil", "pt-pt": "Perfil", tr: "Profil", zh: "预设", ru: "Пресет", hi: "प्रीसेट", ja: "プリセット", ko: "프리셋" },
-  "Video Bitrate": { es: "Bitrate", fr: "Débit", de: "Bitrate", pt: "Bitrate", "pt-pt": "Bitrate", tr: "Bitrate", zh: "码率", ru: "Битрейт", hi: "बिटरेट", ja: "ビットレート", ko: "비트레이트" },
-  "File Size": { es: "Tamaño", fr: "Taille", de: "Größe", pt: "Tamanho", "pt-pt": "Tamanho", tr: "Boyut", zh: "文件大小", ru: "Размер", hi: "आकार", ja: "サイズ", ko: "크기" },
-  "Per Hour": { es: "Por hora", fr: "Par heure", de: "Pro Std.", pt: "Por hora", "pt-pt": "Por hora", tr: "Saatlik", zh: "每小时", ru: "За час", hi: "प्रति घंटा", ja: "1時間", ko: "1시간" },
-  "Pan Size": { es: "Molde", fr: "Moule", de: "Form", pt: "Forma", "pt-pt": "Forma", tr: "Kalıp", zh: "烤盘规格", ru: "Форма", hi: "पैन आकार", ja: "型サイズ", ko: "팬 크기" },
-  "Area (cm²)": { es: "Área (cm²)", fr: "Surface", de: "Fläche", pt: "Área (cm²)", "pt-pt": "Área (cm²)", tr: "Alan (cm²)", zh: "面积(cm²)", ru: "Площадь", hi: "क्षेत्र", ja: "面積", ko: "면적" },
-  "Scale vs Original": { es: "Escala", fr: "Ratio", de: "Faktor", pt: "Escala", "pt-pt": "Escala", tr: "Oran", zh: "倍率", ru: "Коэф.", hi: "अनुपात", ja: "倍率", ko: "배율" },
+  "Wind Speed": { es: "Viento", fr: "Vent", de: "Wind", pt: "Vento", tr: "Rüzgar", zh: "风速", ru: "Ветер", hi: "हवा", ja: "風速", ko: "풍속" },
+  "Wind Chill (°C)": { es: "Sens. (°C)", fr: "Ressenti °C", de: "Gefühlt °C", pt: "Sens. (°C)", tr: "Hissed. °C", zh: "体感 °C", ru: "Ощущ. °C", hi: "विंड चिल °C", ja: "体感 °C", ko: "체감 °C" },
+  "Wind Chill (°F)": { es: "Sens. (°F)", fr: "Ressenti °F", de: "Gefühlt °F", pt: "Sens. (°F)", tr: "Hissed. °F", zh: "体感 °F", ru: "Ощущ. °F", hi: "विंड चिल °F", ja: "体感 °F", ko: "체감 °F" },
+  "Frostbite Time": { es: "Congelación", fr: "Engelure", de: "Erfrierung", pt: "Congel.", tr: "Donma Süresi", zh: "冻伤时间", ru: "Обморожение", hi: "शीतदंश समय", ja: "凍傷時間", ko: "동상 시간" },
+  "Transport Mode": { es: "Medio", fr: "Mode", de: "Verkehr", pt: "Meio", tr: "Araç", zh: "交通方式", ru: "Транспорт", hi: "माध्यम", ja: "移動手段", ko: "이동 수단" },
+  "Est. Duration": { es: "Duración", fr: "Durée est.", de: "Dauer", pt: "Duração", tr: "Süre", zh: "预计时长", ru: "Время", hi: "अवधि", ja: "所要時間", ko: "소요 시간" },
+  Category: { es: "Tipo", fr: "Catégorie", de: "Kategorie", pt: "Categoria", tr: "Kategori", zh: "类别", ru: "Тип", hi: "श्रेणी", ja: "区分", ko: "구분" },
+  Preset: { es: "Perfil", fr: "Profil", de: "Preset", pt: "Perfil", tr: "Profil", zh: "预设", ru: "Пресет", hi: "प्रीसेट", ja: "プリセット", ko: "프리셋" },
+  "Video Bitrate": { es: "Bitrate", fr: "Débit", de: "Bitrate", pt: "Bitrate", tr: "Bitrate", zh: "码率", ru: "Битрейт", hi: "बिटरेट", ja: "ビットレート", ko: "비트레이트" },
+  "File Size": { es: "Tamaño", fr: "Taille", de: "Größe", pt: "Tamanho", tr: "Boyut", zh: "文件大小", ru: "Размер", hi: "आकार", ja: "サイズ", ko: "크기" },
+  "Per Hour": { es: "Por hora", fr: "Par heure", de: "Pro Std.", pt: "Por hora", tr: "Saatlik", zh: "每小时", ru: "За час", hi: "प्रति घंटा", ja: "1時間", ko: "1시간" },
+  "Pan Size": { es: "Molde", fr: "Moule", de: "Form", pt: "Forma", tr: "Kalıp", zh: "烤盘规格", ru: "Форма", hi: "पैन आकार", ja: "型サイズ", ko: "팬 크기" },
+  "Area (cm²)": { es: "Área (cm²)", fr: "Surface", de: "Fläche", pt: "Área (cm²)", tr: "Alan (cm²)", zh: "面积(cm²)", ru: "Площадь", hi: "क्षेत्र", ja: "面積", ko: "면적" },
+  "Scale vs Original": { es: "Escala", fr: "Ratio", de: "Faktor", pt: "Escala", tr: "Oran", zh: "倍率", ru: "Коэф.", hi: "अनुपात", ja: "倍率", ko: "배율" },
 };
 
 export const TOP_DEMAND_BATCH11_BREAKDOWN_AR: Record<string, string> = {
@@ -449,12 +414,12 @@ export const TOP_DEMAND_BATCH11_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH11_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Actual Air Chill Below 10°C": { es: "Frío aire", fr: "Froid air", de: "Luftkälte", pt: "Frio do ar", "pt-pt": "Frio do ar", tr: "Hava Soğuğu", zh: "空气低温", ru: "Холод возд.", hi: "वायु ठंड", ja: "気温低下", ko: "기온 하강" },
-  "Extra Drop From Wind": { es: "Caída viento", fr: "Effet vent", de: "Windeffekt", pt: "Efeito vento", "pt-pt": "Efeito vento", tr: "Rüzgar Etkisi", zh: "风速降温", ru: "Охл. ветром", hi: "हवा प्रभाव", ja: "風による低下", ko: "바람 하강" },
-  "Pure Cruise Time (min)": { es: "Crucero (min)", fr: "Croisière", de: "Reisezeit", pt: "Cruzeiro", "pt-pt": "Cruzeiro", tr: "Seyir (dk)", zh: "巡航(分)", ru: "Полёт (мин)", hi: "क्रूज़ (मिनट)", ja: "巡航時間", ko: "순항 시간" },
-  "Taxi / Climb Overhead (min)": { es: "Rodaje/asc.", fr: "Roulage", de: "Rollzeit", pt: "Solo/sub.", "pt-pt": "Solo/sub.", tr: "Taksi/Tırm.", zh: "滑行/爬升", ru: "Руление", hi: "टैक्सी समय", ja: "地上/上昇", ko: "지상/상승" },
-  "Video Track (MB)": { es: "Video (MB)", fr: "Vidéo (Mo)", de: "Video (MB)", pt: "Vídeo (MB)", "pt-pt": "Vídeo (MB)", tr: "Video (MB)", zh: "视频轨", ru: "Видео (МБ)", hi: "वीडियो", ja: "映像", ko: "영상" },
-  "Audio Track (MB)": { es: "Audio (MB)", fr: "Audio (Mo)", de: "Audio (MB)", pt: "Áudio (MB)", "pt-pt": "Áudio (MB)", tr: "Ses (MB)", zh: "音频轨", ru: "Аудио (МБ)", hi: "ऑडियो", ja: "音声", ko: "오디오" },
-  "Original Pan Area (cm²)": { es: "Área orig.", fr: "Surface orig.", de: "Fläche orig.", pt: "Área orig.", "pt-pt": "Área orig.", tr: "Eski Alan", zh: "原面积", ru: "Исх. площ.", hi: "मूल क्षेत्र", ja: "元の面積", ko: "기존 면적" },
-  "Target Pan Area (cm²)": { es: "Área nueva", fr: "Surface cible", de: "Fläche neu", pt: "Área nova", "pt-pt": "Área nova", tr: "Yeni Alan", zh: "新面积", ru: "Нов. площ.", hi: "नया क्षेत्र", ja: "新しい面積", ko: "변경 면적" },
+  "Actual Air Chill Below 10°C": { es: "Frío aire", fr: "Froid air", de: "Luftkälte", pt: "Frio do ar", tr: "Hava Soğuğu", zh: "空气低温", ru: "Холод возд.", hi: "वायु ठंड", ja: "気温低下", ko: "기온 하강" },
+  "Extra Drop From Wind": { es: "Caída viento", fr: "Effet vent", de: "Windeffekt", pt: "Efeito vento", tr: "Rüzgar Etkisi", zh: "风速降温", ru: "Охл. ветром", hi: "हवा प्रभाव", ja: "風による低下", ko: "바람 하강" },
+  "Pure Cruise Time (min)": { es: "Crucero (min)", fr: "Croisière", de: "Reisezeit", pt: "Cruzeiro", tr: "Seyir (dk)", zh: "巡航(分)", ru: "Полёт (мин)", hi: "क्रूज़ (मिनट)", ja: "巡航時間", ko: "순항 시간" },
+  "Taxi / Climb Overhead (min)": { es: "Rodaje/asc.", fr: "Roulage", de: "Rollzeit", pt: "Solo/sub.", tr: "Taksi/Tırm.", zh: "滑行/爬升", ru: "Руление", hi: "टैक्सी समय", ja: "地上/上昇", ko: "지상/상승" },
+  "Video Track (MB)": { es: "Video (MB)", fr: "Vidéo (Mo)", de: "Video (MB)", pt: "Vídeo (MB)", tr: "Video (MB)", zh: "视频轨", ru: "Видео (МБ)", hi: "वीडियो", ja: "映像", ko: "영상" },
+  "Audio Track (MB)": { es: "Audio (MB)", fr: "Audio (Mo)", de: "Audio (MB)", pt: "Áudio (MB)", tr: "Ses (MB)", zh: "音频轨", ru: "Аудио (МБ)", hi: "ऑडियो", ja: "音声", ko: "오디오" },
+  "Original Pan Area (cm²)": { es: "Área orig.", fr: "Surface orig.", de: "Fläche orig.", pt: "Área orig.", tr: "Eski Alan", zh: "原面积", ru: "Исх. площ.", hi: "मूल क्षेत्र", ja: "元の面積", ko: "기존 면적" },
+  "Target Pan Area (cm²)": { es: "Área nueva", fr: "Surface cible", de: "Fläche neu", pt: "Área nova", tr: "Yeni Alan", zh: "新面积", ru: "Нов. площ.", hi: "नया क्षेत्र", ja: "新しい面積", ko: "변경 면적" },
 };

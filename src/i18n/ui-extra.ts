@@ -224,15 +224,63 @@ const ID_DAILY: DailyUiCopy = {
   ],
 };
 
-function fillLocales<T>(en: T, ar: T, it: T, bn: T, id: T): Record<LocaleCode, T> {
+const UR_FAV: FavoriteUiCopy = { add: "پسندیدہ میں شامل کریں", added: "پسندیدہ میں محفوظ" };
+
+const UR_GLOBE: GlobeUiCopy = {
+  selectorLabel: "زبان اور کرنسی",
+  dialogLabel: "زبان اور کرنسی منتخب کریں",
+  heading: "زبان اور کرنسی",
+  reset: "کرنسی ری سیٹ کریں",
+  placeholder: "زبان، ملک یا کرنسی تلاش کریں...",
+  empty: "کوئی مماثل زبان یا کرنسی نہیں ملی۔",
+  primaryHeading: "ویب سائٹ کی زبانیں",
+  worldHeading: "اضافی کرنسیاں",
+};
+
+const UR_DAILY: DailyUiCopy = {
+  title: "روزانہ چیلنج",
+  defaultPlayer: "کھلاڑی 1",
+  points: "پوائنٹس",
+  streak: "تسلسل",
+  daySuffix: " دن",
+  enterResult: "نتیجہ درج کریں",
+  submitLabel: (left) => `جمع کروائیں (${left} باقی)`,
+  solvedPrefix: (explanation) => `شاباش! حل ہو گیا: ${explanation}`,
+  lostPrefix: (explanation) => `کل دوبارہ کوشش کریں! ${explanation}`,
+  player: "کھلاڑی",
+  addPlayer: "کھلاڑی شامل کریں",
+  questionOfDay: "آج کی پہیلی",
+  hideAnswer: "جواب چھپائیں",
+  revealAnswer: "جواب دکھائیں",
+  leaderboard: "لیڈر بورڈ",
+  ptsUnit: "پوائنٹس",
+  pctPrompt: (pct, base) => `${base} کا ${pct}% کتنا ہوتا ہے؟`,
+  riddles: [
+    { q: "کس کے ہاتھ ہیں مگر وہ تالی نہیں بجا سکتا؟", a: "گھڑی۔" },
+    { q: "وہ کون سا ایک ہندسے والا عدد ہے جسے کسی بھی عدد سے ضرب دیں تو جواب ہمیشہ صفر آتا ہے؟", a: "صفر (0)۔" },
+    { q: "کون سے تین مسلسل اعداد کا مجموعہ 6 ہے؟", a: "1، 2 اور 3۔" },
+  ],
+};
+
+function fillLocales<T>(en: T, ar: T, it: T, bn: T, id: T, ur: T): Record<LocaleCode, T> {
   const out = {} as Record<LocaleCode, T>;
   for (const code of LOCALE_CODES) {
     out[code] =
-      code === "ar" ? ar : code === "it" ? it : code === "bn" ? bn : code === "id" ? id : en;
+      code === "ar"
+        ? ar
+        : code === "it"
+          ? it
+          : code === "bn"
+            ? bn
+            : code === "id"
+              ? id
+              : code === "ur"
+                ? ur
+                : en;
   }
   return out;
 }
 
-export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV, BN_FAV, ID_FAV);
-export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE, BN_GLOBE, ID_GLOBE);
-export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY, BN_DAILY, ID_DAILY);
+export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV, BN_FAV, ID_FAV, UR_FAV);
+export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE, BN_GLOBE, ID_GLOBE, UR_GLOBE);
+export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY, BN_DAILY, ID_DAILY, UR_DAILY);

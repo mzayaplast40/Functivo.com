@@ -1,6 +1,7 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import { getIndonesianMathGameGuide } from "@/i18n/id-math-games-guide-helper";
+import { getUrduMathGameGuide } from "@/i18n/ur-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
 
@@ -324,23 +325,6 @@ const COMPACT_PACKS: Partial<Record<LocaleCode, {
       "percent-change-discounts-shop": { conceptHeading: "Conceito: Descontos e Aumentos %", conceptBody: "Subtraia no desconto e some no acréscimo.", ex1L: "$80 - 25% = $60", ex1D: "Desconto de $20.", ex2L: "$50 + 20% = $60", ex2D: "Aumento de $10." },
     },
   },
-  "pt-pt": {
-    howToHeading: "Como jogar",
-    examplesHeading: "Exemplos",
-    faqHeading: "Perguntas frequentes",
-    howToSteps: ["Lê o objetivo.", "Interage com a grelha, barra ou botões.", "Verifica a resposta.", "Completa 5 rondas para 3 estrelas."],
-    faq1Q: "Funciona no navegador?",
-    faq1A: "Sim, totalmente local e sem registo.",
-    faq2Q: "Tem 3 níveis?",
-    faq2A: "Sim: Fácil, Médio e Difícil com cronómetro opcional.",
-    games: {
-      "decimals-grid-rounding": { conceptHeading: "Conceito: Decimais", conceptBody: "Uma coluna vale 0,1 e cada quadrado 0,01.", ex1L: "0.45 ≈ 0.5", ex1D: "5 arredonda para cima.", ex2L: "0.32 ≈ 0.3", ex2D: "2 arredonda para baixo." },
-      "fractions-decimals-percents-match": { conceptHeading: "Conceito: Equivalência", conceptBody: "Fração, decimal e percentagem são três formas do mesmo número.", ex1L: "3/4 = 0.75 = 75%", ex1D: "3 ÷ 4 = 0,75.", ex2L: "1/5 = 0.2 = 20%", ex2D: "20 de 100." },
-      "ratios-proportions-balance": { conceptHeading: "Conceito: Proporções", conceptBody: "Multiplica ambos os termos pelo mesmo fator.", ex1L: "2:3 = 6:9", ex1D: "Fator ×3.", ex2L: "4:5 = 16:20", ex2D: "Fator ×4." },
-      "percent-of-a-number-hunt": { conceptHeading: "Conceito: Percentagem", conceptBody: "Usa 10%, 25% e 50% como referência visual.", ex1L: "25% de 80 = 20", ex1D: "Um quarto de 80.", ex2L: "10% de 250 = 25", ex2D: "Divide por 10." },
-      "percent-change-discounts-shop": { conceptHeading: "Conceito: Descontos %", conceptBody: "Subtrai nos descontos e soma nos aumentos.", ex1L: "$80 - 25% = $60", ex1D: "Menos $20.", ex2L: "$50 + 20% = $60", ex2D: "Mais $10." },
-    },
-  },
   tr: {
     howToHeading: "Nasıl oynanır?",
     examplesHeading: "Örnekler",
@@ -459,6 +443,10 @@ export function getMathGameStage6Guide(slug: string, locale: LocaleCode): MathGa
   if (locale === "id") {
     const id = getIndonesianMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
     if (id) return id;
+  }
+  if (locale === "ur") {
+    const ur = getUrduMathGameGuide(slug, rel.relatedCalcs, rel.relatedGames);
+    if (ur) return ur;
   }
 
   if (locale === "ar" && AR[slug]) {

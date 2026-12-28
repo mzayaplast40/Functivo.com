@@ -1,6 +1,7 @@
 import { IT_STAGE12_UI } from "@/i18n/it-math-games-ui";
 import { BN_STAGE12_UI } from "@/i18n/bn-math-games-ui";
 import { ID_STAGE12_UI } from "@/i18n/id-math-games-ui";
+import { UR_STAGE12_UI } from "@/i18n/ur-math-games-ui";
 import type { LocaleCode } from "@/i18n/translations";
 import type { GameTranslation } from "@/i18n/games-copy";
 
@@ -70,13 +71,6 @@ export const MATH_GAMES_STAGE12_META: Partial<Record<LocaleCode, Record<string, 
     "probability-spinner-dice": { title: "Roleta de Probabilidade e Dados", category: "Jogos de Matemática", description: "Simule sorteios e calcule probabilidades com precisão." },
     "permutations-combinations-vault": { title: "Cofre de Permutações e Combinações", category: "Jogos de Matemática", description: "Use nPr e nCr para descobrir quantas senhas existem." },
     "unit-circle-trigonometry-explorer": { title: "Círculo Unitário e Trigonometria", category: "Jogos de Matemática", description: "Gire o ângulo no círculo para explorar seno, cosseno e tangente." },
-  },
-  "pt-pt": {
-    "bar-graphs-line-plots-explorer": { title: "Gráficos de Barras e Linhas", category: "Jogos de Matemática", description: "Lê dados e constrói barras interativas para comparar categorias." },
-    "mean-median-mode-lab": { title: "Laboratório Média, Mediana e Moda", category: "Jogos de Matemática", description: "Move pontos de dados e observa as medidas de tendência central." },
-    "probability-spinner-dice": { title: "Roleta de Probabilidade e Dados", category: "Jogos de Matemática", description: "Simula experiências aleatórias e calcula probabilidades." },
-    "permutations-combinations-vault": { title: "Cofre de Arranjos e Combinações", category: "Jogos de Matemática", description: "Calcula nPr e nCr consoante a ordem importe ou não." },
-    "unit-circle-trigonometry-explorer": { title: "Círculo Trigonométrico", category: "Jogos de Matemática", description: "Move o ângulo no círculo para descobrir sen, cos e tg." },
   },
   tr: {
     "bar-graphs-line-plots-explorer": { title: "Sütun ve Çizgi Grafik Atölyesi", category: "Matematik Oyunları", description: "Verileri okuyun ve etkileşimli sütun grafikleri oluşturun." },
@@ -150,6 +144,7 @@ export const MATH_GAMES_STAGE12_UI: Partial<Record<LocaleCode, MathGamesStage12U
   it: IT_STAGE12_UI,
   bn: BN_STAGE12_UI,
   id: ID_STAGE12_UI,
+  ur: UR_STAGE12_UI,
   en: {
     stage12BannerTitle: "Interactive Math Games — Complete Collection (60 Math Games Live!)",
     stage12BannerSub: "Stage 12 Finale: Bar Graphs & Line Plots, Mean/Median/Mode Lab, Probability Spinner & Dice, Permutations & Combinations Vault, and Unit Circle & Trigonometry.",
@@ -287,29 +282,6 @@ export const MATH_GAMES_STAGE12_UI: Partial<Record<LocaleCode, MathGamesStage12U
     unitDragHint: "Use o controle para explorar sen θ, cos θ e tg θ.",
     correctMsg: "Brilhante! Exato!",
     tryAgainMsg: "Confira os valores e tente novamente.",
-  },
-  "pt-pt": {
-    stage12BannerTitle: "Jogos de Matemática — Coleção Completa (60 jogos ativos!)",
-    stage12BannerSub: "Etapa 12 Final: Gráficos, Média/Mediana/Moda, Probabilidade, Arranjos e Círculo Trigonométrico.",
-    barBuildPrompt: "Ajusta a altura de cada barra conforme a tabela:",
-    barReadPrompt: "Lê o gráfico e responde:",
-    checkBtn: "Confirmar",
-    mmmTargetMean: "Média",
-    mmmTargetMedian: "Mediana",
-    mmmTargetMode: "Moda",
-    mmmReadPrompt: "Move os pontos (+ / −) para atingir o objetivo:",
-    probSpinBtn: "Rodar roleta",
-    probRollBtn: "Lançar dados",
-    probPrompt: "Qual é a probabilidade teórica exata?",
-    probSimLabel: "Ensaios simulados",
-    permOrderMatters: "Ordem interessa (nPr)",
-    permOrderNoMatter: "Ordem não interessa (nCr)",
-    permPrompt: "Quantas formas abrem o cofre?",
-    unitAngleLabel: "Ângulo θ",
-    unitPrompt: "Move o ângulo no círculo ou escolhe o valor exato:",
-    unitDragHint: "Usa o cursor para explorar sen θ, cos θ e tg θ.",
-    correctMsg: "Excelente! Exato!",
-    tryAgainMsg: "Verifica os valores e tenta outra vez.",
   },
   tr: {
     stage12BannerTitle: "Matematik Oyunları — Tam Koleksiyon (60 oyun yayında!)",

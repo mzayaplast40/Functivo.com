@@ -7,7 +7,6 @@ export const LOCALE_CODES = [
   "fr",
   "de",
   "pt",
-  "pt-pt",
   "tr",
   "zh",
   "ru",
@@ -17,6 +16,7 @@ export const LOCALE_CODES = [
   "it",
   "bn",
   "id",
+  "ur",
 ] as const;
 
 export type LocaleCode = (typeof LOCALE_CODES)[number];
@@ -36,7 +36,6 @@ export const LOCALES: Record<LocaleCode, LocaleMeta> = {
   fr: { label: "Français", dir: "ltr", intlTag: "fr-FR", defaultCurrency: "EUR" },
   de: { label: "Deutsch", dir: "ltr", intlTag: "de-DE", defaultCurrency: "EUR" },
   pt: { label: "Português (BR)", dir: "ltr", intlTag: "pt-BR", defaultCurrency: "BRL" },
-  "pt-pt": { label: "Português (PT)", dir: "ltr", intlTag: "pt-PT", defaultCurrency: "EUR" },
   tr: { label: "Türkçe", dir: "ltr", intlTag: "tr-TR", defaultCurrency: "TRY" },
   zh: { label: "中文", dir: "ltr", intlTag: "zh-CN", defaultCurrency: "CNY" },
   ru: { label: "Русский", dir: "ltr", intlTag: "ru-RU", defaultCurrency: "RUB" },
@@ -46,6 +45,7 @@ export const LOCALES: Record<LocaleCode, LocaleMeta> = {
   it: { label: "Italiano", dir: "ltr", intlTag: "it-IT", defaultCurrency: "EUR" },
   bn: { label: "বাংলা", dir: "ltr", intlTag: "bn-BD", defaultCurrency: "BDT" },
   id: { label: "Bahasa Indonesia", dir: "ltr", intlTag: "id-ID", defaultCurrency: "IDR" },
+  ur: { label: "اردو", dir: "rtl", intlTag: "ur-PK", defaultCurrency: "PKR" },
 };
 
 export interface UIDictionary {
@@ -340,12 +340,6 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
     nav: { calculators: "Calculadoras", puzzles: "Desafios", games: "Jogos", saved: "Salvos", searchButton: "Buscar" },
     games: { title: "Jogos e Matemática", subtitle: "Jogos interativos de lógica, estratégia e matemática.", score: "Pontos", moves: "Jogadas", reset: "Reiniciar" },
     puzzles: { title: "Desafios Matemáticos", subtitle: "Enigmas clássicos com dicas e soluções passo a passo.", yourAnswer: "Sua resposta", check: "Verificar", correct: "Correto!", incorrect: "Tente novamente.", showHint: "Dica", hideHint: "Ocultar dica", showSolution: "Solução", hideSolution: "Ocultar solução" },
-    footer: { about: "Sobre", privacy: "Privacidade", terms: "Termos" },
-  }),
-  "pt-pt": makeDict({
-    nav: { calculators: "Calculadoras", puzzles: "Desafios", games: "Jogos", saved: "Guardados", searchButton: "Pesquisar" },
-    games: { title: "Jogos e Matemática", subtitle: "Jogos interativos de lógica, estratégia e matemática.", score: "Pontos", moves: "Jogadas", reset: "Reiniciar" },
-    puzzles: { title: "Desafios Matemáticos", subtitle: "Enigmas clássicos com pistas e soluções.", yourAnswer: "A sua resposta", check: "Verificar", correct: "Correto!", incorrect: "Tente novamente.", showHint: "Pista", hideHint: "Ocultar pista", showSolution: "Solução", hideSolution: "Ocultar solução" },
     footer: { about: "Sobre", privacy: "Privacidade", terms: "Termos" },
   }),
   tr: makeDict({
@@ -670,6 +664,102 @@ export const TRANSLATIONS: Record<LocaleCode, UIDictionary> = {
       about: "Tentang Kami",
       privacy: "Privasi",
       terms: "Ketentuan",
+    },
+  },
+  ur: {
+    nav: {
+      calculators: "کیلکولیٹر",
+      puzzles: "پہیلیاں",
+      games: "گیمز",
+      saved: "محفوظ شدہ",
+      searchButton: "تلاش",
+    },
+    hero: {
+      title: "درست کیلکولیٹر، منطقی پہیلیاں اور انٹرایکٹو ریاضی کے گیمز",
+      subtitle:
+        "مالیات، صحت، سائنس، کرنسی، انجینئرنگ اور بہت سے شعبوں کے لیے تیز اور محفوظ براؤزر پر مبنی کیلکولیٹر — 16 زبانوں میں کلاسک پہیلیوں اور انٹرایکٹو گیمز کے ساتھ۔",
+    },
+    categories: {
+      all: "تمام زمرے",
+      finance: "مالیات اور سرمایہ کاری",
+      ecommerce: "ای کامرس",
+      energy: "توانائی",
+      publishing: "اشاعت اور پرنٹنگ",
+      tech: "ٹیکنالوجی اور ڈیولپمنٹ",
+      education: "تعلیم",
+      practical: "عملی کیلکولیٹر",
+      currency: "کرنسی",
+      travel: "سفر",
+      scientific: "سائنسی اور انجینئرنگ",
+      construction: "تعمیرات اور مواد",
+      health: "صحت اور فٹنس",
+      datetime: "تاریخ اور وقت",
+      trending: "مقبول ترین",
+    },
+    workspace: {
+      inputs: "ان پٹ",
+      liveOutput: "فوری نتائج",
+      formula: "فارمولا",
+      breakdown: "تفصیلی تقسیم",
+      schedule: "جدول",
+      workedExamples: "حل شدہ مثالیں",
+      reset: "ری سیٹ",
+      copyLink: "لنک کاپی کریں",
+      copiedToast: "لنک کلپ بورڈ پر کاپی ہو گیا",
+      saveSnapshot: "موازنہ کے لیے محفوظ کریں",
+      savedToast: "نتیجہ محفوظ شدہ فہرست میں شامل ہو گیا",
+      compareTitle: "محفوظ شدہ موازنے",
+      compareEmpty:
+        "ابھی تک کوئی نتیجہ محفوظ نہیں کیا گیا۔ کسی بھی کیلکولیٹر کو کھولیں اور نتائج کا آمنے سامنے موازنہ کرنے کے لیے محفوظ کریں پر کلک کریں۔",
+      exportCsv: "CSV برآمد کریں",
+      embedCode: "ایمبیڈ",
+      openStandalone: "مکمل صفحہ کھولیں",
+      disclaimer:
+        "تمام حسابات صرف معلوماتی اور تعلیمی مقاصد کے لیے آپ کے براؤزر میں مقامی طور پر انجام پاتے ہیں اور مالی، طبی یا قانونی مشورے کا متبادل نہیں ہیں۔",
+    },
+    games: {
+      title: "آرکیڈ اور ریاضی کے گیمز",
+      subtitle:
+        "اپنے براؤزر میں براہِ راست منطق، حکمتِ عملی، کھیلوں اور انٹرایکٹو ریاضی کے گیمز کھیلیں۔",
+      score: "اسکور",
+      moves: "چالیں",
+      reset: "دوبارہ شروع کریں",
+    },
+    puzzles: {
+      title: "ریاضی اور منطقی پہیلیاں",
+      subtitle:
+        "اشاروں، تفصیلی حل اور وقت کے چیلنجز کے ساتھ کلاسک ریاضیاتی پہیلیوں سے اپنی ذہانت آزمائیں۔",
+      yourAnswer: "آپ کا جواب",
+      check: "جانچیں",
+      correct: "درست جواب!",
+      incorrect: "درست نہیں — دوبارہ کوشش کریں یا اشارہ دیکھیں۔",
+      showHint: "اشارہ دکھائیں",
+      hideHint: "اشارہ چھپائیں",
+      showSolution: "حل دکھائیں",
+      hideSolution: "حل چھپائیں",
+    },
+    faq: {
+      items: [
+        {
+          q: "کیا میرے حسابات کسی سرور پر بھیجے جاتے ہیں؟",
+          a: "نہیں۔ تمام کیلکولیٹر فارمولے، محفوظ شدہ نتائج، پسندیدہ فہرست اور پہیلیوں کی پیشرفت صرف آپ کے براؤزر میں مقامی طور پر محفوظ رہتی ہے۔",
+        },
+        {
+          q: "کیا میں Functivo کو مختلف زبانوں اور کرنسیوں میں استعمال کر سکتا ہوں؟",
+          a: "جی ہاں۔ کسی بھی وقت 16 زبانوں اور عالمی کرنسیوں کے درمیان سوئچ کرنے کے لیے اوپری بار میں گلوب آئیکن کا استعمال کریں۔",
+        },
+        {
+          q: "کیا Functivo مکمل طور پر مفت ہے؟",
+          a: "جی ہاں۔ تمام کیلکولیٹر، حل شدہ مثالیں، پہیلیاں اور انٹرایکٹو گیمز بغیر کسی اکاؤنٹ کے مکمل طور پر مفت ہیں۔",
+        },
+      ],
+    },
+    footer: {
+      tagline:
+        "درست کیلکولیٹر، بصری پہیلیاں اور انٹرایکٹو ریاضی کے گیمز جو آپ کے براؤزر میں تیزی اور مکمل رازداری کے ساتھ چلتے ہیں۔",
+      about: "ہمارے بارے میں",
+      privacy: "رازداری",
+      terms: "شرائط",
     },
   },
 };

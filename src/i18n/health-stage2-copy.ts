@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -10,7 +10,6 @@ export const HEALTH_STAGE2_CALC: Record<string, CalcTuple> = {
     fr: ["Masse Maigre (LBM — 3 Formules)", "Estimez votre masse non grasse via Boer, James et Hume, la masse grasse et les besoins en protéines."],
     de: ["Magermasse (LBM — 3 Formeln)", "Berechnet die fettfreie Körpermasse nach Boer, James und Hume inkl. Fettmasse und Proteinziel."],
     pt: ["Massa Corporal Magra (LBM — 3 Fórmulas)", "Estime a massa livre de gordura com Boer, James e Hume, massa gorda e meta diária de proteína."],
-    "pt-pt": ["Massa Corporal Magra (LBM)", "Estime a massa magra com Boer, James e Hume, massa gorda e referência diária de proteína."],
     tr: ["Yağsız Vücut Kütlesi (LBM — 3 Formül)", "Boer, James ve Hume formülleriyle yağsız kütle, yağ oranı ve günlük protein hedefini hesaplayın."],
     zh: ["瘦体重计算器 (LBM 三公式)", "使用 Boer、James 和 Hume 三种临床公式估算去脂体重、脂肪重量与每日蛋白质参考值。"],
     ru: ["Тощая масса тела (LBM — 3 формулы)", "Оценка безжировой массы по Boer, James и Hume, жировой массы и нормы белка в день."],
@@ -23,7 +22,6 @@ export const HEALTH_STAGE2_CALC: Record<string, CalcTuple> = {
     fr: ["Indice de Masse Maigre (FFMI)", "Calculez le FFMI normalisé à 1,80 m pour suivre votre développement musculaire sans biais adipeux."],
     de: ["Fettfreie-Masse-Index (FFMI)", "Berechnet den auf 1,80 m normierten FFMI zur Bewertung des Muskelaufbaus unabhängig vom Körperfett."],
     pt: ["Índice de Massa Livre de Gordura (FFMI)", "Calcule o FFMI normalizado para 1,80 m e acompanhe o desenvolvimento muscular com precisão."],
-    "pt-pt": ["Índice de Massa Magra (FFMI)", "Calcule o FFMI normalizado a 1,80 m para avaliar o desenvolvimento muscular com rigor."],
     tr: ["Yağsız Kütle Endeksi (FFMI)", "Kas gelişiminizi yağ oranından bağımsız ölçmek için 1,80 m'ye normalize edilmiş FFMI hesaplayın."],
     zh: ["去脂体重指数计算器 (FFMI)", "根据身高、体重与体脂率计算标准及 1.8 米归一化 FFMI，科学评估肌肉发展水平。"],
     ru: ["Индекс тощей массы (FFMI)", "Рассчитайте нормированный на 1,80 м индекс FFMI для оценки мышечного развития без учёта жира."],
@@ -36,7 +34,6 @@ export const HEALTH_STAGE2_CALC: Record<string, CalcTuple> = {
     fr: ["Gabarit Osseux (Tour de Poignet)", "Déterminez votre morphologie osseuse (petite, moyenne ou large) et le poids idéal ajusté."],
     de: ["Körperbau-Größe (Handgelenkumfang)", "Bestimmt anhand von Körpergröße und Handgelenk einen zierlichen, mittleren oder kräftigen Knochenbau."],
     pt: ["Porte Físico / Estrutura Óssea", "Descubra se sua estrutura é pequena, média ou grande pela razão entre altura e punho."],
-    "pt-pt": ["Estrutura Óssea (Pulso e Altura)", "Determine se a sua estrutura corporal é pequena, média ou grande e veja o peso ideal ajustado."],
     tr: ["Vücut Çerçeve Boyutu (Bilek Ölçüsü)", "Boy ve bilek çevresi oranıyla kemik yapınızın küçük, orta veya büyük olduğunu belirleyin."],
     zh: ["骨架大小测试计算器（腕围法）", "通过身高与手腕围度的比值判定小、中、大骨架类型，并给出调整后的理想体重范围。"],
     ru: ["Размер телосложения (по запястью)", "Определите тип скелета (тонкокостный, нормостеник, ширококостный) по росту и обхвату запястья."],
@@ -49,7 +46,6 @@ export const HEALTH_STAGE2_CALC: Record<string, CalcTuple> = {
     fr: ["Comparateur Métabolisme Basal (4 Formules)", "Comparez Mifflin-St Jeor, Harris-Benedict, Katch-McArdle et Cunningham côte à côte."],
     de: ["Grundumsatz-Vergleich (4 Formeln)", "Vergleicht Mifflin-St Jeor, Harris-Benedict, Katch-McArdle und Cunningham direkt nebeneinander."],
     pt: ["Comparador de TMB / RMR (4 Fórmulas)", "Compare Mifflin-St Jeor, Harris-Benedict, Katch-McArdle e Cunningham lado a lado."],
-    "pt-pt": ["Comparação de Metabolismo Basal (4 Fórmulas)", "Compare Mifflin-St Jeor, Harris-Benedict, Katch-McArdle e Cunningham em paralelo."],
     tr: ["Bazal Metabolizma Karşılaştırma (4 Formül)", "Mifflin-St Jeor, Harris-Benedict, Katch-McArdle ve Cunningham denklemlerini yan yana karşılaştırın."],
     zh: ["基础代谢率 4 公式对比 (RMR / BMR)", "并行对比 Mifflin-St Jeor、Harris-Benedict、Katch-McArdle 与 Cunningham 四大权威代谢公式。"],
     ru: ["Сравнение BMR / RMR (4 формулы)", "Сравните уравнения Миффлина–Сан Жеора, Харриса–Бенедикта, Кэтча–МакАрдла и Каннингема."],
@@ -64,7 +60,6 @@ export const HEALTH_STAGE2_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
   fr: { bodyFatPct: "Masse grasse (%)", wristCm: "Tour de poignet (cm)" },
   de: { bodyFatPct: "Körperfettanteil (%)", wristCm: "Handgelenkumfang (cm)" },
   pt: { bodyFatPct: "Gordura corporal (%)", wristCm: "Circunferência do punho (cm)" },
-  "pt-pt": { bodyFatPct: "Massa gorda (%)", wristCm: "Perímetro do pulso (cm)" },
   tr: { bodyFatPct: "Vücut yağ oranı (%)", wristCm: "Bilek çevresi (cm)" },
   zh: { bodyFatPct: "体脂率 (%)", wristCm: "手腕围度 (cm)" },
   ru: { bodyFatPct: "Процент жира (%)", wristCm: "Обхват запястья (см)" },
@@ -134,14 +129,14 @@ export const HEALTH_STAGE2_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE2_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Clinical Formula": { es: "Fórmula clínica", fr: "Formule clinique", de: "Klinische Formel", pt: "Fórmula clínica", "pt-pt": "Fórmula clínica", tr: "Klinik Formül", zh: "临床公式", ru: "Клиническая формула", hi: "क्लिनिकल सूत्र", ja: "臨床計算式", ko: "임상 공식" },
-  "Primary Use": { es: "Uso principal", fr: "Usage principal", de: "Hauptanwendung", pt: "Uso principal", "pt-pt": "Uso principal", tr: "Ana Kullanım", zh: "主要用途", ru: "Основное применение", hi: "मुख्य उपयोग", ja: "主な用途", ko: "주요 용도" },
-  "FFMI Range": { es: "Rango FFMI", fr: "Plage FFMI", de: "FFMI-Bereich", pt: "Faixa FFMI", "pt-pt": "Intervalo FFMI", tr: "FFMI Aralığı", zh: "FFMI 范围", ru: "Диапазон FFMI", hi: "FFMI सीमा", ja: "FFMI範囲", ko: "FFMI 범위" },
-  "Muscle Classification": { es: "Clasificación muscular", fr: "Catégorie musculaire", de: "Muskelklassifizierung", pt: "Classificação muscular", "pt-pt": "Classificação muscular", tr: "Kas Sınıfı", zh: "肌肉分级", ru: "Уровень мускулатуры", hi: "मांसपेशी श्रेणी", ja: "筋肉区分", ko: "근육 등급" },
-  "Frame Size": { es: "Complexión", fr: "Gabarit", de: "Körperbau", pt: "Porte físico", "pt-pt": "Estrutura", tr: "Kemik Yapısı", zh: "骨架大小", ru: "Телосложение", hi: "शरीर ढांचा", ja: "骨格サイズ", ko: "골격 크기" },
-  "Equation": { es: "Ecuación", fr: "Équation", de: "Gleichung", pt: "Equação", "pt-pt": "Equação", tr: "Denklem", zh: "方程", ru: "Формула", hi: "समीकरण", ja: "方程式", ko: "계산식" },
+  "Clinical Formula": { es: "Fórmula clínica", fr: "Formule clinique", de: "Klinische Formel", pt: "Fórmula clínica", tr: "Klinik Formül", zh: "临床公式", ru: "Клиническая формула", hi: "क्लिनिकल सूत्र", ja: "臨床計算式", ko: "임상 공식" },
+  "Primary Use": { es: "Uso principal", fr: "Usage principal", de: "Hauptanwendung", pt: "Uso principal", tr: "Ana Kullanım", zh: "主要用途", ru: "Основное применение", hi: "मुख्य उपयोग", ja: "主な用途", ko: "주요 용도" },
+  "FFMI Range": { es: "Rango FFMI", fr: "Plage FFMI", de: "FFMI-Bereich", pt: "Faixa FFMI", tr: "FFMI Aralığı", zh: "FFMI 范围", ru: "Диапазон FFMI", hi: "FFMI सीमा", ja: "FFMI範囲", ko: "FFMI 범위" },
+  "Muscle Classification": { es: "Clasificación muscular", fr: "Catégorie musculaire", de: "Muskelklassifizierung", pt: "Classificação muscular", tr: "Kas Sınıfı", zh: "肌肉分级", ru: "Уровень мускулатуры", hi: "मांसपेशी श्रेणी", ja: "筋肉区分", ko: "근육 등급" },
+  "Frame Size": { es: "Complexión", fr: "Gabarit", de: "Körperbau", pt: "Porte físico", tr: "Kemik Yapısı", zh: "骨架大小", ru: "Телосложение", hi: "शरीर ढांचा", ja: "骨格サイズ", ko: "골격 크기" },
+  "Equation": { es: "Ecuación", fr: "Équation", de: "Gleichung", pt: "Equação", tr: "Denklem", zh: "方程", ru: "Формула", hi: "समीकरण", ja: "方程式", ko: "계산식" },
 };
 
 export const HEALTH_STAGE2_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Lean Body Mass (kg)": { es: "Masa magra (kg)", fr: "Masse maigre (kg)", de: "Magermasse (kg)", pt: "Massa magra (kg)", "pt-pt": "Massa magra (kg)", tr: "Yağsız kütle (kg)", zh: "瘦体重 (kg)", ru: "Тощая масса (кг)", hi: "लीन बॉडी मास (किग्रा)", ja: "除脂肪体重 (kg)", ko: "제지방량 (kg)" },
+  "Lean Body Mass (kg)": { es: "Masa magra (kg)", fr: "Masse maigre (kg)", de: "Magermasse (kg)", pt: "Massa magra (kg)", tr: "Yağsız kütle (kg)", zh: "瘦体重 (kg)", ru: "Тощая масса (кг)", hi: "लीन बॉडी मास (किग्रा)", ja: "除脂肪体重 (kg)", ko: "제지방량 (kg)" },
 };

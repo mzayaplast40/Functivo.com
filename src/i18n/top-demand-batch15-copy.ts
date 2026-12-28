@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH15_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de lombada e capa completa de livro",
       "Calcule a espessura exata da lombada (mm e pol.), dimensões da capa com sangria e se permite texto na lombada.",
-    ],
-    "pt-pt": [
-      "Calculadora de lombada e capa completa de livro",
-      "Calcule a espessura exata da lombada (mm e pol.), o tamanho total da capa com sangria e elegibilidade de texto.",
     ],
     tr: [
       "Kitap Sırt Kalınlığı ve Tam Kapak Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH15_CALC: Record<string, CalcTuple> = {
       "Calculadora de permutações e combinações (nPr / nCr)",
       "Calcule exatamente nPr, nCr, fatoriais (n!) e probabilidades com ou sem repetição usando precisão BigInt.",
     ],
-    "pt-pt": [
-      "Calculadora de permutações e combinações (nPr / nCr)",
-      "Calcule exatamente nPr, nCr, fatoriais (n!) e probabilidades com ou sem repetição com precisão exata.",
-    ],
     tr: [
       "Permütasyon ve Kombinasyon Hesaplayıcı (nPr / nCr)",
       "Tekrarlı veya tekrarsız olarak tam nPr, nCr, faktöriyel (n!) ve tek seçim olasılığını hassas BigInt ile hesaplayın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH15_CALC: Record<string, CalcTuple> = {
       "Calculadora de volume, peso e termostato de aquário",
       "Calcule volume líquido (L e galões), peso total cheio, potência do aquecedor e vazão ideal do filtro.",
     ],
-    "pt-pt": [
-      "Calculadora de volume, peso e termostato de aquário",
-      "Calcule o volume líquido (L e galões), peso cheio, potência do aquecedor e débito de filtragem recomendado.",
-    ],
     tr: [
       "Akvaryum Hacmi, Ağırlığı ve Isıtıcı Hesaplayıcı",
       "Dikdörtgen, silindir veya bombeli akvaryumlar için net hacim (L/galon), dolu ağırlık, ısıtıcı gücü ve filtre debisini hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH15_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de toxicidade de chocolate para cães",
       "Calcule a dose exata de teobromina e cafeína (mg/kg) conforme peso do cão, tipo e quantidade, com tabela de risco.",
-    ],
-    "pt-pt": [
-      "Calculadora de toxicidade do chocolate para cães",
-      "Calcule a dose exata de teobromina e cafeína (mg/kg) segundo o peso do cão, tipo e quantidade com níveis de risco.",
     ],
     tr: [
       "Köpekler İçin Çikolata Zehirlenmesi Hesaplayıcı",
@@ -268,26 +252,6 @@ export const TOP_DEMAND_BATCH15_FIELD_LABELS: Record<ExtraLocale, Record<string,
     aqHeightCm: "Altura (cm)",
     aqFillPct: "Enchimento real (%)",
     aqTargetDeltaC: "Acima do ambiente (°C)",
-    dcWeightKg: "Peso do cão (kg)",
-    dcType: "Tipo de chocolate",
-    dcAmountG: "Quantidade (g)",
-  },
-  "pt-pt": {
-    bkPages: "Número de páginas",
-    bkPaperType: "Papel interior",
-    bkBinding: "Encadernação",
-    bkTrimWIn: "Largura final (pol.)",
-    bkTrimHIn: "Altura final (pol.)",
-    bkBleedIn: "Sangria (pol.)",
-    pcN: "Total de elementos (n)",
-    pcR: "Escolhidos (r)",
-    pcMode: "Permitir repetição?",
-    aqShape: "Formato do aquário",
-    aqLenCm: "Comprimento / Diâm. (cm)",
-    aqWidCm: "Largura (cm)",
-    aqHeightCm: "Altura (cm)",
-    aqFillPct: "Enchimento (%)",
-    aqTargetDeltaC: "Acima da sala (°C)",
     dcWeightKg: "Peso do cão (kg)",
     dcType: "Tipo de chocolate",
     dcAmountG: "Quantidade (g)",
@@ -434,22 +398,22 @@ export const TOP_DEMAND_BATCH15_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH15_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Paper Stock": { es: "Papel", fr: "Papier", de: "Papier", pt: "Papel", "pt-pt": "Papel", tr: "Kağıt", zh: "纸张", ru: "Бумага", hi: "पेपर", ja: "用紙", ko: "용지" },
-  "Spine (mm)": { es: "Lomo (mm)", fr: "Dos (mm)", de: "Rücken mm", pt: "Lomb. mm", "pt-pt": "Lomb. mm", tr: "Sırt (mm)", zh: "书脊 mm", ru: "Кореш. мм", hi: "स्पाइन mm", ja: "背幅 mm", ko: "책등 mm" },
-  "Spine (in)": { es: "Lomo (in)", fr: "Dos (po)", de: "Rücken in", pt: "Lomb. in", "pt-pt": "Lomb. in", tr: "Sırt (in)", zh: "书脊 in", ru: "Кореш. in", hi: "स्पाइन in", ja: "背幅 in", ko: "책등 in" },
-  "Cover W (mm)": { es: "Port. mm", fr: "Couv. mm", de: "Cover mm", pt: "Capa mm", "pt-pt": "Capa mm", tr: "Kapak mm", zh: "封面 mm", ru: "Обл. мм", hi: "कवर mm", ja: "表紙 mm", ko: "표지 mm" },
-  "Order?": { es: "¿Orden?", fr: "Ordre ?", de: "Reihenf.?", pt: "Ordem?", "pt-pt": "Ordem?", tr: "Sıra?", zh: "有序？", ru: "Порядок?", hi: "क्रम?", ja: "順序?", ko: "순서?" },
-  "Repeat?": { es: "¿Rep.?", fr: "Rép. ?", de: "Wdh.?", pt: "Rep.?", "pt-pt": "Rep.?", tr: "Tekrar?", zh: "重复？", ru: "Повтор?", hi: "दोहराव?", ja: "重複?", ko: "중복?" },
-  Formula: { es: "Fórmula", fr: "Formule", de: "Formel", pt: "Fórmula", "pt-pt": "Fórmula", tr: "Formül", zh: "公式", ru: "Формула", hi: "सूत्र", ja: "式", ko: "공식" },
-  Result: { es: "Resultado", fr: "Résultat", de: "Ergebnis", pt: "Resultado", "pt-pt": "Resultado", tr: "Sonuç", zh: "结果", ru: "Ответ", hi: "परिणाम", ja: "結果", ko: "결과" },
-  Biome: { es: "Tipo", fr: "Type", de: "Typ", pt: "Tipo", "pt-pt": "Tipo", tr: "Tür", zh: "生态", ru: "Тип", hi: "प्रकार", ja: "種類", ko: "종류" },
-  "Filter Flow": { es: "Caudal", fr: "Débit", de: "Filter", pt: "Vazão", "pt-pt": "Débito", tr: "Debi", zh: "流量", ru: "Поток", hi: "प्रवाह", ja: "流量", ko: "유량" },
-  Heater: { es: "Calent.", fr: "Chauff.", de: "Heizer", pt: "Aquec.", "pt-pt": "Aquec.", tr: "Isıtıcı", zh: "加热", ru: "Грелка", hi: "हीटर", ja: "ヒーター", ko: "히터" },
-  Turnover: { es: "Rotación", fr: "Brassage", de: "Umwälz.", pt: "Troca", "pt-pt": "Troca", tr: "Devir", zh: "换水率", ru: "Оборот", hi: "चक्र", ja: "回転", ko: "순환" },
-  "Chocolate Type": { es: "Chocolate", fr: "Chocolat", de: "Schoko", pt: "Chocolate", "pt-pt": "Chocolate", tr: "Çikolata", zh: "种类", ru: "Шоколад", hi: "चॉकलेट", ja: "種類", ko: "종류" },
-  "Mild (20 mg/kg)": { es: "Leve (20)", fr: "Léger (20)", de: "Leicht (20)", pt: "Leve (20)", "pt-pt": "Leve (20)", tr: "Hafif (20)", zh: "轻度(20)", ru: "Лёгк.(20)", hi: "हल्का(20)", ja: "軽度(20)", ko: "경미(20)" },
-  "Severe (40)": { es: "Grave (40)", fr: "Sévère(40)", de: "Stark (40)", pt: "Grave (40)", "pt-pt": "Grave (40)", tr: "Ağır (40)", zh: "严重(40)", ru: "Опас.(40)", hi: "गंभीर(40)", ja: "重度(40)", ko: "중증(40)" },
-  "Critical (60)": { es: "Crítico(60)", fr: "Critiq.(60)", de: "Kritisch", pt: "Crít. (60)", "pt-pt": "Crít. (60)", tr: "Kritik(60)", zh: "危急(60)", ru: "Крит.(60)", hi: "घातक(60)", ja: "危険(60)", ko: "위험(60)" },
+  "Paper Stock": { es: "Papel", fr: "Papier", de: "Papier", pt: "Papel", tr: "Kağıt", zh: "纸张", ru: "Бумага", hi: "पेपर", ja: "用紙", ko: "용지" },
+  "Spine (mm)": { es: "Lomo (mm)", fr: "Dos (mm)", de: "Rücken mm", pt: "Lomb. mm", tr: "Sırt (mm)", zh: "书脊 mm", ru: "Кореш. мм", hi: "स्पाइन mm", ja: "背幅 mm", ko: "책등 mm" },
+  "Spine (in)": { es: "Lomo (in)", fr: "Dos (po)", de: "Rücken in", pt: "Lomb. in", tr: "Sırt (in)", zh: "书脊 in", ru: "Кореш. in", hi: "स्पाइन in", ja: "背幅 in", ko: "책등 in" },
+  "Cover W (mm)": { es: "Port. mm", fr: "Couv. mm", de: "Cover mm", pt: "Capa mm", tr: "Kapak mm", zh: "封面 mm", ru: "Обл. мм", hi: "कवर mm", ja: "表紙 mm", ko: "표지 mm" },
+  "Order?": { es: "¿Orden?", fr: "Ordre ?", de: "Reihenf.?", pt: "Ordem?", tr: "Sıra?", zh: "有序？", ru: "Порядок?", hi: "क्रम?", ja: "順序?", ko: "순서?" },
+  "Repeat?": { es: "¿Rep.?", fr: "Rép. ?", de: "Wdh.?", pt: "Rep.?", tr: "Tekrar?", zh: "重复？", ru: "Повтор?", hi: "दोहराव?", ja: "重複?", ko: "중복?" },
+  Formula: { es: "Fórmula", fr: "Formule", de: "Formel", pt: "Fórmula", tr: "Formül", zh: "公式", ru: "Формула", hi: "सूत्र", ja: "式", ko: "공식" },
+  Result: { es: "Resultado", fr: "Résultat", de: "Ergebnis", pt: "Resultado", tr: "Sonuç", zh: "结果", ru: "Ответ", hi: "परिणाम", ja: "結果", ko: "결과" },
+  Biome: { es: "Tipo", fr: "Type", de: "Typ", pt: "Tipo", tr: "Tür", zh: "生态", ru: "Тип", hi: "प्रकार", ja: "種類", ko: "종류" },
+  "Filter Flow": { es: "Caudal", fr: "Débit", de: "Filter", pt: "Vazão", tr: "Debi", zh: "流量", ru: "Поток", hi: "प्रवाह", ja: "流量", ko: "유량" },
+  Heater: { es: "Calent.", fr: "Chauff.", de: "Heizer", pt: "Aquec.", tr: "Isıtıcı", zh: "加热", ru: "Грелка", hi: "हीटर", ja: "ヒーター", ko: "히터" },
+  Turnover: { es: "Rotación", fr: "Brassage", de: "Umwälz.", pt: "Troca", tr: "Devir", zh: "换水率", ru: "Оборот", hi: "चक्र", ja: "回転", ko: "순환" },
+  "Chocolate Type": { es: "Chocolate", fr: "Chocolat", de: "Schoko", pt: "Chocolate", tr: "Çikolata", zh: "种类", ru: "Шоколад", hi: "चॉकलेट", ja: "種類", ko: "종류" },
+  "Mild (20 mg/kg)": { es: "Leve (20)", fr: "Léger (20)", de: "Leicht (20)", pt: "Leve (20)", tr: "Hafif (20)", zh: "轻度(20)", ru: "Лёгк.(20)", hi: "हल्का(20)", ja: "軽度(20)", ko: "경미(20)" },
+  "Severe (40)": { es: "Grave (40)", fr: "Sévère(40)", de: "Stark (40)", pt: "Grave (40)", tr: "Ağır (40)", zh: "严重(40)", ru: "Опас.(40)", hi: "गंभीर(40)", ja: "重度(40)", ko: "중증(40)" },
+  "Critical (60)": { es: "Crítico(60)", fr: "Critiq.(60)", de: "Kritisch", pt: "Crít. (60)", tr: "Kritik(60)", zh: "危急(60)", ru: "Крит.(60)", hi: "घातक(60)", ja: "危険(60)", ko: "위험(60)" },
 };
 
 export const TOP_DEMAND_BATCH15_BREAKDOWN_AR: Record<string, string> = {
@@ -465,13 +429,13 @@ export const TOP_DEMAND_BATCH15_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH15_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Front Cover Width (mm)": { es: "Portada", fr: "Face av.", de: "Vorderseite", pt: "Frente", "pt-pt": "Frente", tr: "Ön Kapak", zh: "封一宽", ru: "Лиц. обл.", hi: "सामने", ja: "表表紙", ko: "앞표지" },
-  "Spine Width (mm)": { es: "Lomo", fr: "Dos", de: "Rücken", pt: "Lombada", "pt-pt": "Lombada", tr: "Sırt", zh: "书脊宽", ru: "Корешок", hi: "स्पाइन", ja: "背表紙", ko: "책등" },
-  "Back Cover Width (mm)": { es: "Contra.", fr: "Dos arr.", de: "Rückseite", pt: "Verso", "pt-pt": "Verso", tr: "Arka Kapak", zh: "封四宽", ru: "Зад. обл.", hi: "पीछे", ja: "裏表紙", ko: "뒤표지" },
-  "Ordered Ratio (log₁₀)": { es: "nPr (log)", fr: "nPr (log)", de: "nPr (log)", pt: "nPr (log)", "pt-pt": "nPr (log)", tr: "nPr (log)", zh: "排列 log", ru: "nPr (log)", hi: "nPr (log)", ja: "順列 log", ko: "순열 log" },
-  "Unordered Ratio (log₁₀)": { es: "nCr (log)", fr: "nCr (log)", de: "nCr (log)", pt: "nCr (log)", "pt-pt": "nCr (log)", tr: "nCr (log)", zh: "组合 log", ru: "nCr (log)", hi: "nCr (log)", ja: "組合 log", ko: "조합 log" },
-  "Water Weight (kg)": { es: "Agua (kg)", fr: "Eau (kg)", de: "Wasser kg", pt: "Água (kg)", "pt-pt": "Água (kg)", tr: "Su (kg)", zh: "水重 kg", ru: "Вода кг", hi: "जल (kg)", ja: "水重量", ko: "물 무게" },
-  "Glass & Substrate Est. (kg)": { es: "Vidrio/grava", fr: "Verre/sol", de: "Glas/Kies", pt: "Vidro/solo", "pt-pt": "Vidro/solo", tr: "Cam/Kum", zh: "缸与底砂", ru: "Стекло/гр.", hi: "कांच/रेत", ja: "水槽他", ko: "어항/바닥재" },
-  "Theobromine (mg)": { es: "Teobrom.", fr: "Théobrom.", de: "Theobrom.", pt: "Teobrom.", "pt-pt": "Teobrom.", tr: "Teobromin", zh: "可可碱", ru: "Теобром.", hi: "थियोब्रो.", ja: "テオブロ.", ko: "테오브로민" },
-  "Caffeine (mg)": { es: "Cafeína", fr: "Caféine", de: "Koffein", pt: "Cafeína", "pt-pt": "Cafeína", tr: "Kafein", zh: "咖啡因", ru: "Кофеин", hi: "कैफ़ीन", ja: "カフェイン", ko: "카페인" },
+  "Front Cover Width (mm)": { es: "Portada", fr: "Face av.", de: "Vorderseite", pt: "Frente", tr: "Ön Kapak", zh: "封一宽", ru: "Лиц. обл.", hi: "सामने", ja: "表表紙", ko: "앞표지" },
+  "Spine Width (mm)": { es: "Lomo", fr: "Dos", de: "Rücken", pt: "Lombada", tr: "Sırt", zh: "书脊宽", ru: "Корешок", hi: "स्पाइन", ja: "背表紙", ko: "책등" },
+  "Back Cover Width (mm)": { es: "Contra.", fr: "Dos arr.", de: "Rückseite", pt: "Verso", tr: "Arka Kapak", zh: "封四宽", ru: "Зад. обл.", hi: "पीछे", ja: "裏表紙", ko: "뒤표지" },
+  "Ordered Ratio (log₁₀)": { es: "nPr (log)", fr: "nPr (log)", de: "nPr (log)", pt: "nPr (log)", tr: "nPr (log)", zh: "排列 log", ru: "nPr (log)", hi: "nPr (log)", ja: "順列 log", ko: "순열 log" },
+  "Unordered Ratio (log₁₀)": { es: "nCr (log)", fr: "nCr (log)", de: "nCr (log)", pt: "nCr (log)", tr: "nCr (log)", zh: "组合 log", ru: "nCr (log)", hi: "nCr (log)", ja: "組合 log", ko: "조합 log" },
+  "Water Weight (kg)": { es: "Agua (kg)", fr: "Eau (kg)", de: "Wasser kg", pt: "Água (kg)", tr: "Su (kg)", zh: "水重 kg", ru: "Вода кг", hi: "जल (kg)", ja: "水重量", ko: "물 무게" },
+  "Glass & Substrate Est. (kg)": { es: "Vidrio/grava", fr: "Verre/sol", de: "Glas/Kies", pt: "Vidro/solo", tr: "Cam/Kum", zh: "缸与底砂", ru: "Стекло/гр.", hi: "कांच/रेत", ja: "水槽他", ko: "어항/바닥재" },
+  "Theobromine (mg)": { es: "Teobrom.", fr: "Théobrom.", de: "Theobrom.", pt: "Teobrom.", tr: "Teobromin", zh: "可可碱", ru: "Теобром.", hi: "थियोब्रो.", ja: "テオブロ.", ko: "테오브로민" },
+  "Caffeine (mg)": { es: "Cafeína", fr: "Caféine", de: "Koffein", pt: "Cafeína", tr: "Kafein", zh: "咖啡因", ru: "Кофеин", hi: "कैफ़ीन", ja: "カフェイン", ko: "카페인" },
 };

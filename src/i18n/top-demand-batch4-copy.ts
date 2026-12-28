@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH4_CALC: Record<string, CalcTuple> = {
     pt: [
       "Classificação da pressão arterial e PAM",
       "Classifique sua pressão sistólica/diastólica pela AHA/ACC e calcule a pressão arterial média (PAM), pressão de pulso e índice cardíaco.",
-    ],
-    "pt-pt": [
-      "Classificação da pressão arterial e PAM",
-      "Classifique a sua pressão sistólica/diastólica pela AHA/ACC e calcule a pressão arterial média (PAM) e a pressão de pulso.",
     ],
     tr: [
       "Tansiyon Sınıflandırma ve OAB Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH4_CALC: Record<string, CalcTuple> = {
       "Código de cores de resistores (4 faixas)",
       "Decodifique resistores IEC 60062 de 4 faixas para Ω, kΩ e MΩ, com tolerância, faixa mín./máx. e corrente em 5V e 12V.",
     ],
-    "pt-pt": [
-      "Código de cores de resistências (4 bandas)",
-      "Descodifique resistências IEC 60062 de 4 bandas para Ω, kΩ e MΩ, com tolerância, gama mín./máx. e corrente em 5V e 12V.",
-    ],
     tr: [
       "Direnç Renk Kodu Hesaplayıcı (4 Bant)",
       "IEC 60062 4 bantlı dirençlerin Ω/kΩ/MΩ değerini, toleransını, alt-üst sınırını ve 5V/12V akım-güç değerlerini çözün.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH4_CALC: Record<string, CalcTuple> = {
       "Empréstimo pessoal e APR / CET real",
       "Calcule parcela mensal, impacto da tarifa de abertura, valor líquido recebido, custo total e taxa efetiva real com tabela anual.",
     ],
-    "pt-pt": [
-      "Crédito pessoal e TAEG / APR real",
-      "Calcule prestação mensal, impacto das comissões, valor líquido recebido, custo total e taxa efetiva real com plano anual.",
-    ],
     tr: [
       "İhtiyaç Kredisi ve Gerçek APR Hesaplayıcı",
       "Aylık taksiti, dosya masrafı etkisini, ele geçen net tutarı, toplam maliyeti ve gerçek efektif faiz oranını (APR) hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH4_CALC: Record<string, CalcTuple> = {
     pt: [
       "Conversor de algarismos romanos e anos",
       "Converta entre números decimais (1–3.999) e algarismos romanos (I–MMMCMXCIX) com tabela detalhada passo a passo.",
-    ],
-    "pt-pt": [
-      "Conversor de numeração romana e anos",
-      "Converta entre números decimais (1–3.999) e numeração romana (I–MMMCMXCIX) com tabela detalhada passo a passo.",
     ],
     tr: [
       "Roma Rakamı ve Yıl Dönüştürücü",
@@ -254,22 +238,6 @@ export const TOP_DEMAND_BATCH4_FIELD_LABELS: Record<ExtraLocale, Record<string, 
     plFeePct: "Tarifa de abertura (%)",
     plFeeMode: "Forma de cobrança",
     rnMode: "Direção da conversão",
-    rnInput: "Valor (ex. 2026 ou MCMXCIV)",
-  },
-  "pt-pt": {
-    bpSystolic: "Sistólica (mmHg)",
-    bpDiastolic: "Diastólica (mmHg)",
-    bpHeartRate: "Frequência cardíaca (bpm)",
-    rcBand1: "Banda 1 (1.º dígito)",
-    rcBand2: "Banda 2 (2.º dígito)",
-    rcMult: "Banda 3 (Multiplicador)",
-    rcTol: "Banda 4 (Tolerância)",
-    plAmount: "Montante do empréstimo",
-    plRate: "Taxa nominal anual (%)",
-    plMonths: "Prazo (meses)",
-    plFeePct: "Comissão inicial (%)",
-    plFeeMode: "Aplicação da comissão",
-    rnMode: "Sentido da conversão",
     rnInput: "Valor (ex. 2026 ou MCMXCIV)",
   },
   tr: {
@@ -390,22 +358,22 @@ export const TOP_DEMAND_BATCH4_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH4_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Category: { es: "Categoría", fr: "Catégorie", de: "Kategorie", pt: "Categoria", "pt-pt": "Categoria", tr: "Kategori", zh: "分类", ru: "Категория", hi: "श्रेणी", ja: "区分", ko: "구분" },
-  "Systolic (mmHg)": { es: "Sistólica", fr: "Systolique", de: "Systolisch", pt: "Sistólica", "pt-pt": "Sistólica", tr: "Büyük", zh: "收缩压", ru: "Систол.", hi: "सिस्टोलिक", ja: "収縮期", ko: "수축기" },
-  "Diastolic (mmHg)": { es: "Diastólica", fr: "Diastolique", de: "Diastolisch", pt: "Diastólica", "pt-pt": "Diastólica", tr: "Küçük", zh: "舒张压", ru: "Диастол.", hi: "डायस्टोलिक", ja: "拡張期", ko: "이완기" },
-  Status: { es: "Estado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Durum", zh: "状态", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "판정" },
-  "Band Role": { es: "Banda", fr: "Anneau", de: "Ring", pt: "Faixa", "pt-pt": "Banda", tr: "Bant", zh: "色环作用", ru: "Полоса", hi: "बैंड भूमिका", ja: "色帯の役割", ko: "색 띠 역할" },
-  Color: { es: "Color", fr: "Couleur", de: "Farbe", pt: "Cor", "pt-pt": "Cor", tr: "Renk", zh: "颜色", ru: "Цвет", hi: "रंग", ja: "色", ko: "색상" },
-  "Code Value": { es: "Código", fr: "Code", de: "Codewert", pt: "Código", "pt-pt": "Código", tr: "Kod", zh: "代码值", ru: "Код", hi: "कोड मान", ja: "コード値", ko: "코드값" },
-  Contribution: { es: "Efecto", fr: "Effet", de: "Beitrag", pt: "Efeito", "pt-pt": "Efeito", tr: "Katkı", zh: "数值贡献", ru: "Вклад", hi: "योगदान", ja: "反映値", ko: "반영값" },
-  Year: { es: "Año", fr: "Année", de: "Jahr", pt: "Ano", "pt-pt": "Ano", tr: "Yıl", zh: "年份", ru: "Год", hi: "वर्ष", ja: "年", ko: "연차" },
-  "Principal Paid": { es: "Capital", fr: "Capital", de: "Tilgung", pt: "Principal", "pt-pt": "Capital", tr: "Anapara", zh: "偿还本金", ru: "Осн. долг", hi: "मूलधन", ja: "元本返済", ko: "원금 상환" },
-  "Interest Paid": { es: "Interés", fr: "Intérêts", de: "Zinsen", pt: "Juros", "pt-pt": "Juros", tr: "Faiz", zh: "支付利息", ru: "Проценты", hi: "ब्याज", ja: "支払利息", ko: "지급 이자" },
-  "Ending Balance": { es: "Saldo final", fr: "Solde restant", de: "Restschuld", pt: "Saldo final", "pt-pt": "Saldo final", tr: "Kalan Borç", zh: "期末余额", ru: "Остаток", hi: "शेष राशि", ja: "期末残高", ko: "기말 잔액" },
-  Step: { es: "Paso", fr: "Étape", de: "Schritt", pt: "Passo", "pt-pt": "Passo", tr: "Adım", zh: "步骤", ru: "Шаг", hi: "चरण", ja: "手順", ko: "단계" },
-  Symbol: { es: "Símbolo", fr: "Symbole", de: "Symbol", pt: "Símbolo", "pt-pt": "Símbolo", tr: "Sembol", zh: "符号", ru: "Символ", hi: "प्रतीक", ja: "記号", ko: "기호" },
-  Value: { es: "Valor", fr: "Valeur", de: "Wert", pt: "Valor", "pt-pt": "Valor", tr: "Değer", zh: "数值", ru: "Знач.", hi: "मान", ja: "値", ko: "값" },
-  "Running Total": { es: "Acumulado", fr: "Cumul", de: "Zwischensumme", pt: "Acumulado", "pt-pt": "Acumulado", tr: "Kümülatif", zh: "累计值", ru: "Итого", hi: "संचयी योग", ja: "累計", ko: "누적" },
+  Category: { es: "Categoría", fr: "Catégorie", de: "Kategorie", pt: "Categoria", tr: "Kategori", zh: "分类", ru: "Категория", hi: "श्रेणी", ja: "区分", ko: "구분" },
+  "Systolic (mmHg)": { es: "Sistólica", fr: "Systolique", de: "Systolisch", pt: "Sistólica", tr: "Büyük", zh: "收缩压", ru: "Систол.", hi: "सिस्टोलिक", ja: "収縮期", ko: "수축기" },
+  "Diastolic (mmHg)": { es: "Diastólica", fr: "Diastolique", de: "Diastolisch", pt: "Diastólica", tr: "Küçük", zh: "舒张压", ru: "Диастол.", hi: "डायस्टोलिक", ja: "拡張期", ko: "이완기" },
+  Status: { es: "Estado", fr: "Statut", de: "Status", pt: "Status", tr: "Durum", zh: "状态", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "판정" },
+  "Band Role": { es: "Banda", fr: "Anneau", de: "Ring", pt: "Faixa", tr: "Bant", zh: "色环作用", ru: "Полоса", hi: "बैंड भूमिका", ja: "色帯の役割", ko: "색 띠 역할" },
+  Color: { es: "Color", fr: "Couleur", de: "Farbe", pt: "Cor", tr: "Renk", zh: "颜色", ru: "Цвет", hi: "रंग", ja: "色", ko: "색상" },
+  "Code Value": { es: "Código", fr: "Code", de: "Codewert", pt: "Código", tr: "Kod", zh: "代码值", ru: "Код", hi: "कोड मान", ja: "コード値", ko: "코드값" },
+  Contribution: { es: "Efecto", fr: "Effet", de: "Beitrag", pt: "Efeito", tr: "Katkı", zh: "数值贡献", ru: "Вклад", hi: "योगदान", ja: "反映値", ko: "반영값" },
+  Year: { es: "Año", fr: "Année", de: "Jahr", pt: "Ano", tr: "Yıl", zh: "年份", ru: "Год", hi: "वर्ष", ja: "年", ko: "연차" },
+  "Principal Paid": { es: "Capital", fr: "Capital", de: "Tilgung", pt: "Principal", tr: "Anapara", zh: "偿还本金", ru: "Осн. долг", hi: "मूलधन", ja: "元本返済", ko: "원금 상환" },
+  "Interest Paid": { es: "Interés", fr: "Intérêts", de: "Zinsen", pt: "Juros", tr: "Faiz", zh: "支付利息", ru: "Проценты", hi: "ब्याज", ja: "支払利息", ko: "지급 이자" },
+  "Ending Balance": { es: "Saldo final", fr: "Solde restant", de: "Restschuld", pt: "Saldo final", tr: "Kalan Borç", zh: "期末余额", ru: "Остаток", hi: "शेष राशि", ja: "期末残高", ko: "기말 잔액" },
+  Step: { es: "Paso", fr: "Étape", de: "Schritt", pt: "Passo", tr: "Adım", zh: "步骤", ru: "Шаг", hi: "चरण", ja: "手順", ko: "단계" },
+  Symbol: { es: "Símbolo", fr: "Symbole", de: "Symbol", pt: "Símbolo", tr: "Sembol", zh: "符号", ru: "Символ", hi: "प्रतीक", ja: "記号", ko: "기호" },
+  Value: { es: "Valor", fr: "Valeur", de: "Wert", pt: "Valor", tr: "Değer", zh: "数值", ru: "Знач.", hi: "मान", ja: "値", ko: "값" },
+  "Running Total": { es: "Acumulado", fr: "Cumul", de: "Zwischensumme", pt: "Acumulado", tr: "Kümülatif", zh: "累计值", ru: "Итого", hi: "संचयी योग", ja: "累計", ko: "누적" },
 };
 
 export const TOP_DEMAND_BATCH4_BREAKDOWN_AR: Record<string, string> = {
@@ -422,14 +390,14 @@ export const TOP_DEMAND_BATCH4_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH4_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Diastolic Base (mmHg)": { es: "Diastólica (mmHg)", fr: "Diastolique (mmHg)", de: "Diastolisch (mmHg)", pt: "Diastólica (mmHg)", "pt-pt": "Diastólica (mmHg)", tr: "Diyastolik (mmHg)", zh: "舒张压基底", ru: "Диастола", hi: "डायस्टोलिक आधार", ja: "拡張期ベース", ko: "이완기 기준" },
-  "Pulse Pressure (mmHg)": { es: "Presión pulso", fr: "Pression pulsée", de: "Pulsdruck", pt: "Pressão pulso", "pt-pt": "Pressão pulso", tr: "Nabız basıncı", zh: "脉压差", ru: "Пульс. давл.", hi: "पल्स प्रेशर", ja: "脈圧", ko: "맥압" },
-  "Minimum Safe Ω": { es: "Mínimo Ω", fr: "Minimum Ω", de: "Minimum Ω", pt: "Mínimo Ω", "pt-pt": "Mínimo Ω", tr: "Min. Ω", zh: "最小安全阻值", ru: "Мин. Ω", hi: "न्यूनतम Ω", ja: "最小抵抗 Ω", ko: "최소 저항 Ω" },
-  "Tolerance Window Ω": { es: "Margen Ω", fr: "Plage tol. Ω", de: "Toleranz Ω", pt: "Faixa tol. Ω", "pt-pt": "Margem Ω", tr: "Tolerans Ω", zh: "误差范围 Ω", ru: "Допуск Ω", hi: "टॉलरेंस Ω", ja: "許容幅 Ω", ko: "허용 폭 Ω" },
-  "Net Cash Received": { es: "Neto recibido", fr: "Net perçu", de: "Auszahlung", pt: "Líquido recebido", "pt-pt": "Líquido recebido", tr: "Net Tutar", zh: "实收净额", ru: "На руки", hi: "प्राप्त राशि", ja: "実質受取額", ko: "실수령액" },
-  "Total Interest Paid": { es: "Interés total", fr: "Total intérêts", de: "Gesamtzins", pt: "Juros totais", "pt-pt": "Juros totais", tr: "Toplam Faiz", zh: "总利息", ru: "Проценты", hi: "कुल ब्याज", ja: "利息合計", ko: "총 이자" },
-  "Origination Fee": { es: "Comisión inicial", fr: "Frais dossier", de: "Gebühr", pt: "Tarifa inicial", "pt-pt": "Comissão", tr: "Dosya Masrafı", zh: "开户手续费", ru: "Комиссия", hi: "प्रोसेसिंग शुल्क", ja: "事務手数料", ko: "취급 수수료" },
-  "Thousands & Hundreds": { es: "Miles y centenas", fr: "Milliers & cent.", de: "Taus. & Hund.", pt: "Milhares/cent.", "pt-pt": "Milhares/cent.", tr: "Binler ve Yüzler", zh: "千位与百位", ru: "Тысячи/сотни", hi: "हज़ार व सैकड़ा", ja: "千・百の位", ko: "천·백의 자리" },
-  "Tens (X, L)": { es: "Decenas (X, L)", fr: "Dizaines (X, L)", de: "Zehner (X, L)", pt: "Dezenas (X, L)", "pt-pt": "Dezenas (X, L)", tr: "Onlar (X, L)", zh: "十位 (X, L)", ru: "Десятки (X, L)", hi: "दहाई (X, L)", ja: "十の位 (X, L)", ko: "십의 자리 (X, L)" },
-  "Ones (I, V)": { es: "Unidades (I, V)", fr: "Unités (I, V)", de: "Einer (I, V)", pt: "Unidades (I, V)", "pt-pt": "Unidades (I, V)", tr: "Birler (I, V)", zh: "个位 (I, V)", ru: "Единицы (I, V)", hi: "इकाई (I, V)", ja: "一の位 (I, V)", ko: "일의 자리 (I, V)" },
+  "Diastolic Base (mmHg)": { es: "Diastólica (mmHg)", fr: "Diastolique (mmHg)", de: "Diastolisch (mmHg)", pt: "Diastólica (mmHg)", tr: "Diyastolik (mmHg)", zh: "舒张压基底", ru: "Диастола", hi: "डायस्टोलिक आधार", ja: "拡張期ベース", ko: "이완기 기준" },
+  "Pulse Pressure (mmHg)": { es: "Presión pulso", fr: "Pression pulsée", de: "Pulsdruck", pt: "Pressão pulso", tr: "Nabız basıncı", zh: "脉压差", ru: "Пульс. давл.", hi: "पल्स प्रेशर", ja: "脈圧", ko: "맥압" },
+  "Minimum Safe Ω": { es: "Mínimo Ω", fr: "Minimum Ω", de: "Minimum Ω", pt: "Mínimo Ω", tr: "Min. Ω", zh: "最小安全阻值", ru: "Мин. Ω", hi: "न्यूनतम Ω", ja: "最小抵抗 Ω", ko: "최소 저항 Ω" },
+  "Tolerance Window Ω": { es: "Margen Ω", fr: "Plage tol. Ω", de: "Toleranz Ω", pt: "Faixa tol. Ω", tr: "Tolerans Ω", zh: "误差范围 Ω", ru: "Допуск Ω", hi: "टॉलरेंस Ω", ja: "許容幅 Ω", ko: "허용 폭 Ω" },
+  "Net Cash Received": { es: "Neto recibido", fr: "Net perçu", de: "Auszahlung", pt: "Líquido recebido", tr: "Net Tutar", zh: "实收净额", ru: "На руки", hi: "प्राप्त राशि", ja: "実質受取額", ko: "실수령액" },
+  "Total Interest Paid": { es: "Interés total", fr: "Total intérêts", de: "Gesamtzins", pt: "Juros totais", tr: "Toplam Faiz", zh: "总利息", ru: "Проценты", hi: "कुल ब्याज", ja: "利息合計", ko: "총 이자" },
+  "Origination Fee": { es: "Comisión inicial", fr: "Frais dossier", de: "Gebühr", pt: "Tarifa inicial", tr: "Dosya Masrafı", zh: "开户手续费", ru: "Комиссия", hi: "प्रोसेसिंग शुल्क", ja: "事務手数料", ko: "취급 수수료" },
+  "Thousands & Hundreds": { es: "Miles y centenas", fr: "Milliers & cent.", de: "Taus. & Hund.", pt: "Milhares/cent.", tr: "Binler ve Yüzler", zh: "千位与百位", ru: "Тысячи/сотни", hi: "हज़ार व सैकड़ा", ja: "千・百の位", ko: "천·백의 자리" },
+  "Tens (X, L)": { es: "Decenas (X, L)", fr: "Dizaines (X, L)", de: "Zehner (X, L)", pt: "Dezenas (X, L)", tr: "Onlar (X, L)", zh: "十位 (X, L)", ru: "Десятки (X, L)", hi: "दहाई (X, L)", ja: "十の位 (X, L)", ko: "십의 자리 (X, L)" },
+  "Ones (I, V)": { es: "Unidades (I, V)", fr: "Unités (I, V)", de: "Einer (I, V)", pt: "Unidades (I, V)", tr: "Birler (I, V)", zh: "个位 (I, V)", ru: "Единицы (I, V)", hi: "इकाई (I, V)", ja: "一の位 (I, V)", ko: "일의 자리 (I, V)" },
 };

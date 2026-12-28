@@ -25,6 +25,11 @@ export function getHomeUiStrings(locale: LocaleCode): HomeUiStrings {
       relatedToolsTitle: "Kalkulator Terkait",
     };
   }
+  if (locale === "ur") {
+    return {
+      relatedToolsTitle: "متعلقہ کیلکولیٹر",
+    };
+  }
   return {
     relatedToolsTitle: "Related Calculators",
   };

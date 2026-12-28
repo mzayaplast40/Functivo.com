@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const PHASE2_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Contraste de cores WCAG e acessibilidade",
       "Calcule a taxa de contraste WCAG 2.1 entre texto e fundo (HEX/RGB), verifique AA/AAA e obtenha uma cor acessível sugerida.",
-    ],
-    "pt-pt": [
-      "Contraste de cores WCAG e acessibilidade",
-      "Calcule o rácio de contraste WCAG 2.1 entre texto e fundo (HEX/RGB), valide AA/AAA e obtenha uma cor acessível sugerida.",
     ],
     tr: [
       "WCAG Renk Kontrastı ve Erişilebilirlik",
@@ -65,10 +61,6 @@ export const PHASE2_EXTRA_CALC: Record<string, CalcTuple> = {
       "Berechnet Gewicht (kg und Tonnen), kg/m, Oberfläche und Gesamtkosten für Rund-, Vierkant-, Rechteckrohre und Winkelprofile.",
     ],
     pt: [
-      "Peso de tubos de aço e perfis metálicos",
-      "Calcule o peso (kg e toneladas), kg/m, área superficial e custo total de tubos redondos, quadrados, retangulares e cantoneiras.",
-    ],
-    "pt-pt": [
       "Peso de tubos de aço e perfis metálicos",
       "Calcule o peso (kg e toneladas), kg/m, área superficial e custo total de tubos redondos, quadrados, retangulares e cantoneiras.",
     ],
@@ -113,10 +105,6 @@ export const PHASE2_EXTRA_CALC: Record<string, CalcTuple> = {
     pt: [
       "Duração do dia e meio-dia solar",
       "Calcule nascer e pôr do sol, meio-dia solar, duração do dia e noite, elevação solar e janela de jejum para qualquer latitude e data.",
-    ],
-    "pt-pt": [
-      "Duração do dia e meio-dia solar",
-      "Calcule nascer e pôr do sol, meio-dia solar, duração do dia e noite, elevação solar e horas de jejum para qualquer latitude e data.",
     ],
     tr: [
       "Gün Işığı Süresi ve Öğle Güneşi Hesaplayıcı",
@@ -215,24 +203,6 @@ export const PHASE2_EXTRA_FIELD_LABELS: Record<ExtraLocale, Record<string, strin
     mpPricePerKg: "Preço por kg",
     dnLatitude: "Latitude (°N+, °S−)",
     dnLongitude: "Longitude (°L+, °O−)",
-    dnTimezone: "Fuso horário (UTC±)",
-    dnDate: "Data (YYYY-MM-DD)",
-  },
-  "pt-pt": {
-    wcagFg: "Cor do texto (HEX ou RGB)",
-    wcagBg: "Cor de fundo (HEX ou RGB)",
-    wcagTextSize: "Tipo de elemento / tamanho",
-    wcagTargetLevel: "Nível alvo WCAG",
-    mpProfile: "Formato do perfil metálico",
-    mpMaterial: "Tipo de metal / liga",
-    mpDimA: "Diâmetro ext. / Largura A (mm)",
-    mpDimB: "Altura B (mm) [retang. / cantoneira]",
-    mpThickness: "Espessura da parede t (mm)",
-    mpLength: "Comprimento por peça (m)",
-    mpQty: "Quantidade (peças)",
-    mpPricePerKg: "Preço por kg",
-    dnLatitude: "Latitude (°N+, °S−)",
-    dnLongitude: "Longitude (°E+, °W−)",
     dnTimezone: "Fuso horário (UTC±)",
     dnDate: "Data (YYYY-MM-DD)",
   },
@@ -363,19 +333,19 @@ export const PHASE2_EXTRA_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const PHASE2_EXTRA_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "WCAG Standard": { es: "Estándar WCAG", fr: "Norme WCAG", de: "WCAG-Standard", pt: "Padrão WCAG", "pt-pt": "Norma WCAG", tr: "WCAG Standardı", zh: "WCAG 标准", ru: "Стандарт WCAG", hi: "WCAG मानक", ja: "WCAG 基準", ko: "WCAG 기준" },
-  "Minimum Ratio": { es: "Ratio mínimo", fr: "Ratio minimal", de: "Mindestverhältnis", pt: "Taxa mínima", "pt-pt": "Rácio mínimo", tr: "Minimum Oran", zh: "最低比例", ru: "Мин. контраст", hi: "न्यूनतम अनुपात", ja: "最低比率", ko: "최소 명암비" },
-  "Your Ratio": { es: "Tu ratio", fr: "Votre ratio", de: "Ihr Verhältnis", pt: "Sua taxa", "pt-pt": "O seu rácio", tr: "Oranınız", zh: "当前比例", ru: "Ваш контраст", hi: "आपका अनुपात", ja: "現在の比率", ko: "현재 명암비" },
-  Status: { es: "Estado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Durum", zh: "状态", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "판정" },
-  Material: { es: "Material", fr: "Matériau", de: "Material", pt: "Material", "pt-pt": "Material", tr: "Malzeme", zh: "材质", ru: "Материал", hi: "धातु", ja: "材質", ko: "재질" },
-  "Density (kg/m³)": { es: "Densidad (kg/m³)", fr: "Densité (kg/m³)", de: "Dichte (kg/m³)", pt: "Densidade (kg/m³)", "pt-pt": "Densidade (kg/m³)", tr: "Yoğunluk (kg/m³)", zh: "密度 (kg/m³)", ru: "Плотность (кг/м³)", hi: "घनत्व (kg/m³)", ja: "密度 (kg/m³)", ko: "밀도 (kg/m³)" },
-  "Weight / m": { es: "Peso / m", fr: "Poids / m", de: "Gewicht / m", pt: "Peso / m", "pt-pt": "Peso / m", tr: "Ağırlık / m", zh: "米重", ru: "Вес / м", hi: "वज़न / मी", ja: "単位重量/m", ko: "m당 중량" },
-  "Total Weight (kg)": { es: "Peso total (kg)", fr: "Poids total (kg)", de: "Gesamtgewicht (kg)", pt: "Peso total (kg)", "pt-pt": "Peso total (kg)", tr: "Toplam Ağırlık (kg)", zh: "总重 (kg)", ru: "Общий вес (кг)", hi: "कुल वज़न (kg)", ja: "総重量 (kg)", ko: "총 중량 (kg)" },
-  "Milestone Date": { es: "Fecha clave", fr: "Date clé", de: "Stichtag", pt: "Data marco", "pt-pt": "Data marco", tr: "Dönüm Tarihi", zh: "关键日期", ru: "Дата", hi: "प्रमुख तिथि", ja: "節目日付", ko: "기준 날짜" },
-  Sunrise: { es: "Amanecer", fr: "Lever", de: "Aufgang", pt: "Nascer", "pt-pt": "Nascer", tr: "Gün Doğumu", zh: "日出", ru: "Восход", hi: "सूर्योदय", ja: "日の出", ko: "일출" },
-  "Solar Noon": { es: "Mediodía solar", fr: "Midi solaire", de: "Sonnenmittag", pt: "Meio-dia solar", "pt-pt": "Meio-dia solar", tr: "Güneş Öğlesi", zh: "太阳正午", ru: "Полдень", hi: "सौर दोपहर", ja: "南中時刻", ko: "태양 남중" },
-  Sunset: { es: "Atardecer", fr: "Coucher", de: "Untergang", pt: "Pôr do sol", "pt-pt": "Pôr do sol", tr: "Gün Batımı", zh: "日落", ru: "Закат", hi: "सूर्यास्त", ja: "日の入り", ko: "일몰" },
-  Daylight: { es: "Luz diurna", fr: "Durée du jour", de: "Tageslänge", pt: "Luz do dia", "pt-pt": "Luz do dia", tr: "Gündüz", zh: "日照", ru: "Свет. день", hi: "दिन अवधि", ja: "昼の長さ", ko: "일조 시간" },
+  "WCAG Standard": { es: "Estándar WCAG", fr: "Norme WCAG", de: "WCAG-Standard", pt: "Padrão WCAG", tr: "WCAG Standardı", zh: "WCAG 标准", ru: "Стандарт WCAG", hi: "WCAG मानक", ja: "WCAG 基準", ko: "WCAG 기준" },
+  "Minimum Ratio": { es: "Ratio mínimo", fr: "Ratio minimal", de: "Mindestverhältnis", pt: "Taxa mínima", tr: "Minimum Oran", zh: "最低比例", ru: "Мин. контраст", hi: "न्यूनतम अनुपात", ja: "最低比率", ko: "최소 명암비" },
+  "Your Ratio": { es: "Tu ratio", fr: "Votre ratio", de: "Ihr Verhältnis", pt: "Sua taxa", tr: "Oranınız", zh: "当前比例", ru: "Ваш контраст", hi: "आपका अनुपात", ja: "現在の比率", ko: "현재 명암비" },
+  Status: { es: "Estado", fr: "Statut", de: "Status", pt: "Status", tr: "Durum", zh: "状态", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "판정" },
+  Material: { es: "Material", fr: "Matériau", de: "Material", pt: "Material", tr: "Malzeme", zh: "材质", ru: "Материал", hi: "धातु", ja: "材質", ko: "재질" },
+  "Density (kg/m³)": { es: "Densidad (kg/m³)", fr: "Densité (kg/m³)", de: "Dichte (kg/m³)", pt: "Densidade (kg/m³)", tr: "Yoğunluk (kg/m³)", zh: "密度 (kg/m³)", ru: "Плотность (кг/м³)", hi: "घनत्व (kg/m³)", ja: "密度 (kg/m³)", ko: "밀도 (kg/m³)" },
+  "Weight / m": { es: "Peso / m", fr: "Poids / m", de: "Gewicht / m", pt: "Peso / m", tr: "Ağırlık / m", zh: "米重", ru: "Вес / м", hi: "वज़न / मी", ja: "単位重量/m", ko: "m당 중량" },
+  "Total Weight (kg)": { es: "Peso total (kg)", fr: "Poids total (kg)", de: "Gesamtgewicht (kg)", pt: "Peso total (kg)", tr: "Toplam Ağırlık (kg)", zh: "总重 (kg)", ru: "Общий вес (кг)", hi: "कुल वज़न (kg)", ja: "総重量 (kg)", ko: "총 중량 (kg)" },
+  "Milestone Date": { es: "Fecha clave", fr: "Date clé", de: "Stichtag", pt: "Data marco", tr: "Dönüm Tarihi", zh: "关键日期", ru: "Дата", hi: "प्रमुख तिथि", ja: "節目日付", ko: "기준 날짜" },
+  Sunrise: { es: "Amanecer", fr: "Lever", de: "Aufgang", pt: "Nascer", tr: "Gün Doğumu", zh: "日出", ru: "Восход", hi: "सूर्योदय", ja: "日の出", ko: "일출" },
+  "Solar Noon": { es: "Mediodía solar", fr: "Midi solaire", de: "Sonnenmittag", pt: "Meio-dia solar", tr: "Güneş Öğlesi", zh: "太阳正午", ru: "Полдень", hi: "सौर दोपहर", ja: "南中時刻", ko: "태양 남중" },
+  Sunset: { es: "Atardecer", fr: "Coucher", de: "Untergang", pt: "Pôr do sol", tr: "Gün Batımı", zh: "日落", ru: "Закат", hi: "सूर्यास्त", ja: "日の入り", ko: "일몰" },
+  Daylight: { es: "Luz diurna", fr: "Durée du jour", de: "Tageslänge", pt: "Luz do dia", tr: "Gündüz", zh: "日照", ru: "Свет. день", hi: "दिन अवधि", ja: "昼の長さ", ko: "일조 시간" },
 };
 
 export const PHASE2_EXTRA_BREAKDOWN_AR: Record<string, string> = {
@@ -389,11 +359,11 @@ export const PHASE2_EXTRA_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const PHASE2_EXTRA_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Text Luminance (%)": { es: "Luminancia texto (%)", fr: "Luminance texte (%)", de: "Text-Leuchtdichte (%)", pt: "Luminância texto (%)", "pt-pt": "Luminância texto (%)", tr: "Metin Parlaklığı (%)", zh: "文字亮度 (%)", ru: "Яркость текста (%)", hi: "टेक्स्ट चमक (%)", ja: "文字輝度 (%)", ko: "텍스트 휘도 (%)" },
-  "Background Luminance (%)": { es: "Luminancia fondo (%)", fr: "Luminance fond (%)", de: "Hintergrund-Leuchtdichte (%)", pt: "Luminância fundo (%)", "pt-pt": "Luminância fundo (%)", tr: "Arka Plan Parlaklığı (%)", zh: "背景亮度 (%)", ru: "Яркость фона (%)", hi: "बैकग्राउंड चमक (%)", ja: "背景輝度 (%)", ko: "배경 휘도 (%)" },
-  "Luminance Gap (%)": { es: "Brecha luminancia (%)", fr: "Écart luminance (%)", de: "Helligkeitsdifferenz (%)", pt: "Diferença luminância (%)", "pt-pt": "Diferença luminância (%)", tr: "Parlaklık Farkı (%)", zh: "亮度差 (%)", ru: "Разница яркости (%)", hi: "चमक अंतर (%)", ja: "輝度差 (%)", ko: "휘도 차이 (%)" },
-  "Solid Metal Area (mm²)": { es: "Área metálica (mm²)", fr: "Section métal (mm²)", de: "Metallfläche (mm²)", pt: "Área metálica (mm²)", "pt-pt": "Área metálica (mm²)", tr: "Metal Kesit Alanı (mm²)", zh: "实体金属截面 (mm²)", ru: "Площадь металла (мм²)", hi: "ठोस धातु क्षेत्र (mm²)", ja: "金属断面積 (mm²)", ko: "금속 단면적 (mm²)" },
-  "Hollow / Open Cavity (mm²)": { es: "Cavidad hueca (mm²)", fr: "Cavité creuse (mm²)", de: "Hohlraum (mm²)", pt: "Cavidade oca (mm²)", "pt-pt": "Cavidade oca (mm²)", tr: "Boşluk Alanı (mm²)", zh: "中空面积 (mm²)", ru: "Пустота профиля (мм²)", hi: "खोखला भाग (mm²)", ja: "中空部面積 (mm²)", ko: "중공 면적 (mm²)" },
-  "Daylight Hours": { es: "Horas de día", fr: "Heures de jour", de: "Tagesstunden", pt: "Horas de dia", "pt-pt": "Horas de dia", tr: "Gündüz Saatleri", zh: "白昼时长", ru: "Дневные часы", hi: "दिन के घंटे", ja: "昼時間", ko: "낮 시간" },
-  "Night Hours": { es: "Horas de noche", fr: "Heures de nuit", de: "Nachtstunden", pt: "Horas de noite", "pt-pt": "Horas de noite", tr: "Gece Saatleri", zh: "黑夜时长", ru: "Ночные часы", hi: "रात के घंटे", ja: "夜時間", ko: "밤 시간" },
+  "Text Luminance (%)": { es: "Luminancia texto (%)", fr: "Luminance texte (%)", de: "Text-Leuchtdichte (%)", pt: "Luminância texto (%)", tr: "Metin Parlaklığı (%)", zh: "文字亮度 (%)", ru: "Яркость текста (%)", hi: "टेक्स्ट चमक (%)", ja: "文字輝度 (%)", ko: "텍스트 휘도 (%)" },
+  "Background Luminance (%)": { es: "Luminancia fondo (%)", fr: "Luminance fond (%)", de: "Hintergrund-Leuchtdichte (%)", pt: "Luminância fundo (%)", tr: "Arka Plan Parlaklığı (%)", zh: "背景亮度 (%)", ru: "Яркость фона (%)", hi: "बैकग्राउंड चमक (%)", ja: "背景輝度 (%)", ko: "배경 휘도 (%)" },
+  "Luminance Gap (%)": { es: "Brecha luminancia (%)", fr: "Écart luminance (%)", de: "Helligkeitsdifferenz (%)", pt: "Diferença luminância (%)", tr: "Parlaklık Farkı (%)", zh: "亮度差 (%)", ru: "Разница яркости (%)", hi: "चमक अंतर (%)", ja: "輝度差 (%)", ko: "휘도 차이 (%)" },
+  "Solid Metal Area (mm²)": { es: "Área metálica (mm²)", fr: "Section métal (mm²)", de: "Metallfläche (mm²)", pt: "Área metálica (mm²)", tr: "Metal Kesit Alanı (mm²)", zh: "实体金属截面 (mm²)", ru: "Площадь металла (мм²)", hi: "ठोस धातु क्षेत्र (mm²)", ja: "金属断面積 (mm²)", ko: "금속 단면적 (mm²)" },
+  "Hollow / Open Cavity (mm²)": { es: "Cavidad hueca (mm²)", fr: "Cavité creuse (mm²)", de: "Hohlraum (mm²)", pt: "Cavidade oca (mm²)", tr: "Boşluk Alanı (mm²)", zh: "中空面积 (mm²)", ru: "Пустота профиля (мм²)", hi: "खोखला भाग (mm²)", ja: "中空部面積 (mm²)", ko: "중공 면적 (mm²)" },
+  "Daylight Hours": { es: "Horas de día", fr: "Heures de jour", de: "Tagesstunden", pt: "Horas de dia", tr: "Gündüz Saatleri", zh: "白昼时长", ru: "Дневные часы", hi: "दिन के घंटे", ja: "昼時間", ko: "낮 시간" },
+  "Night Hours": { es: "Horas de noche", fr: "Heures de nuit", de: "Nachtstunden", pt: "Horas de noite", tr: "Gece Saatleri", zh: "黑夜时长", ru: "Ночные часы", hi: "रात के घंटे", ja: "夜時間", ko: "밤 시간" },
 };

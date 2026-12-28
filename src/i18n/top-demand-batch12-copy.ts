@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH12_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de taxas de pagamento (PayPal / Stripe)",
       "Calcule o valor líquido recebido ou quanto cobrar exatamente para ficar com a quantia desejada após taxas percentuais e fixas.",
-    ],
-    "pt-pt": [
-      "Calculadora de comissões de pagamento (PayPal / Stripe)",
-      "Calcule o valor líquido recebido ou quanto faturar para garantir exatamente o valor desejado após comissões.",
     ],
     tr: [
       "Ödeme Komisyonu Hesaplayıcı (PayPal / Stripe)",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH12_CALC: Record<string, CalcTuple> = {
       "Calculadora de pés tabulares (Board Foot) e madeira",
       "Calcule board feet (BF), metros cúbicos (m³), área e custo total com margem de perda para marcenaria e obra.",
     ],
-    "pt-pt": [
-      "Calculadora de pés tabulares (Board Foot) e madeira",
-      "Calcule board feet (BF), metros cúbicos (m³), área e custo total com margem de desperdício para carpintaria.",
-    ],
     tr: [
       "Kereste Hacmi (Board Foot) ve Maliyet Hesaplayıcı",
       "Marangozluk ve inşaat için board foot (BF), metreküp (m³), yüzey alanı ve fire dahil toplam kereste maliyetini hesaplayın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH12_CALC: Record<string, CalcTuple> = {
       "Calculadora de escore Z e distribuição normal",
       "Calcule o z-score, probabilidades acumuladas esquerda/direita, p-valor bicaudal e percentil na curva normal.",
     ],
-    "pt-pt": [
-      "Calculadora de z-score e distribuição normal",
-      "Calcule o z-score, probabilidades acumuladas esquerda/direita, valor p bilateral e percentil na curva normal.",
-    ],
     tr: [
       "Z-Skoru ve Normal Dağılım Olasılık Hesaplayıcı",
       "Standart z-skorunu, sol/sağ kuyruk olasılıklarını, çift yönlü p-değerini ve yüzdelik dilimi hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH12_CALC: Record<string, CalcTuple> = {
     pt: [
       "Conversor de gramatura de papel (GSM ↔ lb)",
       "Converta gramatura (g/m²) para Bond, Text, Cover, Index e Bristol e calcule o peso exato da folha e da resma.",
-    ],
-    "pt-pt": [
-      "Conversor de gramagem de papel (GSM ↔ lb)",
-      "Converta g/m² para equivalentes Bond, Text, Cover, Index e Bristol e calcule o peso total de folhas e resmas.",
     ],
     tr: [
       "Kağıt Gramajı Dönüştürücü (GSM ↔ lb)",
@@ -264,25 +248,6 @@ export const TOP_DEMAND_BATCH12_FIELD_LABELS: Record<ExtraLocale, Record<string,
     zsMean: "Média (μ)",
     zsStdDev: "Desvio padrão (σ)",
     pwGsm: "Gramatura (g/m²)",
-    pwWidthCm: "Largura folha (cm)",
-    pwHeightCm: "Altura folha (cm)",
-    pwSheets: "Folhas por resma",
-  },
-  "pt-pt": {
-    pfMode: "Modo de cálculo",
-    pfAmount: "Montante / Líquido alvo",
-    pfPctFee: "Comissão (%)",
-    pfFixedFee: "Taxa fixa",
-    bfThickIn: "Espessura (pol.)",
-    bfWidthIn: "Largura (pol.)",
-    bfLengthFt: "Comprimento (pés)",
-    bfQty: "N.º de tábuas",
-    bfPricePerBf: "Preço por Board Foot",
-    bfWastePct: "Desperdício (%)",
-    zsValue: "Valor bruto (x)",
-    zsMean: "Média (μ)",
-    zsStdDev: "Desvio padrão (σ)",
-    pwGsm: "Gramagem (g/m²)",
     pwWidthCm: "Largura folha (cm)",
     pwHeightCm: "Altura folha (cm)",
     pwSheets: "Folhas por resma",
@@ -422,21 +387,21 @@ export const TOP_DEMAND_BATCH12_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH12_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Processor: { es: "Pasarela", fr: "Service", de: "Anbieter", pt: "Operadora", "pt-pt": "Operador", tr: "Sağlayıcı", zh: "渠道", ru: "Сервис", hi: "प्रदाता", ja: "決済", ko: "결제사" },
-  Rate: { es: "Tarifa", fr: "Taux", de: "Gebühr", pt: "Taxa", "pt-pt": "Taxa", tr: "Oran", zh: "费率", ru: "Ставка", hi: "दर", ja: "料率", ko: "요율" },
-  Fee: { es: "Comisión", fr: "Frais", de: "Abzug", pt: "Taxa", "pt-pt": "Comissão", tr: "Kesinti", zh: "费用", ru: "Комиссия", hi: "शुल्क", ja: "手数料", ko: "수수료" },
-  "Net / Gross": { es: "Neto/Bruto", fr: "Net/Brut", de: "Netto/Brutto", pt: "Líq./Bruto", "pt-pt": "Líq./Bruto", tr: "Net/Brüt", zh: "实得/应收", ru: "Нетто/Брутто", hi: "शुद्ध/कुल", ja: "手取/請求", ko: "실수령/청구" },
-  "Line Item": { es: "Concepto", fr: "Poste", de: "Position", pt: "Item", "pt-pt": "Item", tr: "Kalem", zh: "项目", ru: "Позиция", hi: "मद", ja: "項目", ko: "항목" },
-  "Board Feet": { es: "Board Feet", fr: "Pieds-pl.", de: "Board Feet", pt: "Board Feet", "pt-pt": "Board Feet", tr: "Board Foot", zh: "板尺", ru: "Доск. футы", hi: "बोर्ड फ़ुट", ja: "BF", ko: "BF" },
-  "Length / m³": { es: "Largo/m³", fr: "Long./m³", de: "Länge/m³", pt: "Comp./m³", "pt-pt": "Comp./m³", tr: "Boy/m³", zh: "长度/m³", ru: "Длина/м³", hi: "लंबाई/m³", ja: "長さ/m³", ko: "길이/m³" },
-  Cost: { es: "Costo", fr: "Coût", de: "Kosten", pt: "Custo", "pt-pt": "Custo", tr: "Maliyet", zh: "费用", ru: "Сумма", hi: "लागत", ja: "費用", ko: "비용" },
-  "Z Marker": { es: "Marca Z", fr: "Repère Z", de: "Z-Marke", pt: "Marca Z", "pt-pt": "Marca Z", tr: "Z Noktası", zh: "Z 标尺", ru: "Метка Z", hi: "Z चिह्न", ja: "Z値", ko: "Z값" },
-  "Raw Value (x)": { es: "Valor x", fr: "Valeur x", de: "Wert x", pt: "Valor x", "pt-pt": "Valor x", tr: "Değer x", zh: "原值 x", ru: "Знач. x", hi: "मान x", ja: "実値 x", ko: "실제값 x" },
-  "Left Tail": { es: "Cola izq.", fr: "Gauche", de: "Links", pt: "Cauda esq.", "pt-pt": "Cauda esq.", tr: "Sol Kuyruk", zh: "左尾", ru: "Левый хв.", hi: "बायाँ भाग", ja: "左裾", ko: "좌측 꼬리" },
-  "Right Tail": { es: "Cola der.", fr: "Droite", de: "Rechts", pt: "Cauda dir.", "pt-pt": "Cauda dir.", tr: "Sağ Kuyruk", zh: "右尾", ru: "Правый хв.", hi: "दायाँ भाग", ja: "右裾", ko: "우측 꼬리" },
-  "Paper Grade": { es: "Tipo papel", fr: "Catégorie", de: "Papiersorte", pt: "Tipo papel", "pt-pt": "Tipo papel", tr: "Kağıt Türü", zh: "纸张品类", ru: "Тип бумаги", hi: "कागज़ ग्रेड", ja: "規格", ko: "규격" },
-  "Equivalent Weight": { es: "Peso equiv.", fr: "Équivalent", de: "Äquivalent", pt: "Peso equiv.", "pt-pt": "Peso equiv.", tr: "Eşdeğer", zh: "折算磅重", ru: "Эквивалент", hi: "समतुल्य", ja: "換算値", ko: "환산값" },
-  "Typical Use": { es: "Uso típico", fr: "Usage", de: "Verwendung", pt: "Uso típico", "pt-pt": "Uso típico", tr: "Kullanım", zh: "常见用途", ru: "Применение", hi: "उपयोग", ja: "用途", ko: "용도" },
+  Processor: { es: "Pasarela", fr: "Service", de: "Anbieter", pt: "Operadora", tr: "Sağlayıcı", zh: "渠道", ru: "Сервис", hi: "प्रदाता", ja: "決済", ko: "결제사" },
+  Rate: { es: "Tarifa", fr: "Taux", de: "Gebühr", pt: "Taxa", tr: "Oran", zh: "费率", ru: "Ставка", hi: "दर", ja: "料率", ko: "요율" },
+  Fee: { es: "Comisión", fr: "Frais", de: "Abzug", pt: "Taxa", tr: "Kesinti", zh: "费用", ru: "Комиссия", hi: "शुल्क", ja: "手数料", ko: "수수료" },
+  "Net / Gross": { es: "Neto/Bruto", fr: "Net/Brut", de: "Netto/Brutto", pt: "Líq./Bruto", tr: "Net/Brüt", zh: "实得/应收", ru: "Нетто/Брутто", hi: "शुद्ध/कुल", ja: "手取/請求", ko: "실수령/청구" },
+  "Line Item": { es: "Concepto", fr: "Poste", de: "Position", pt: "Item", tr: "Kalem", zh: "项目", ru: "Позиция", hi: "मद", ja: "項目", ko: "항목" },
+  "Board Feet": { es: "Board Feet", fr: "Pieds-pl.", de: "Board Feet", pt: "Board Feet", tr: "Board Foot", zh: "板尺", ru: "Доск. футы", hi: "बोर्ड फ़ुट", ja: "BF", ko: "BF" },
+  "Length / m³": { es: "Largo/m³", fr: "Long./m³", de: "Länge/m³", pt: "Comp./m³", tr: "Boy/m³", zh: "长度/m³", ru: "Длина/м³", hi: "लंबाई/m³", ja: "長さ/m³", ko: "길이/m³" },
+  Cost: { es: "Costo", fr: "Coût", de: "Kosten", pt: "Custo", tr: "Maliyet", zh: "费用", ru: "Сумма", hi: "लागत", ja: "費用", ko: "비용" },
+  "Z Marker": { es: "Marca Z", fr: "Repère Z", de: "Z-Marke", pt: "Marca Z", tr: "Z Noktası", zh: "Z 标尺", ru: "Метка Z", hi: "Z चिह्न", ja: "Z値", ko: "Z값" },
+  "Raw Value (x)": { es: "Valor x", fr: "Valeur x", de: "Wert x", pt: "Valor x", tr: "Değer x", zh: "原值 x", ru: "Знач. x", hi: "मान x", ja: "実値 x", ko: "실제값 x" },
+  "Left Tail": { es: "Cola izq.", fr: "Gauche", de: "Links", pt: "Cauda esq.", tr: "Sol Kuyruk", zh: "左尾", ru: "Левый хв.", hi: "बायाँ भाग", ja: "左裾", ko: "좌측 꼬리" },
+  "Right Tail": { es: "Cola der.", fr: "Droite", de: "Rechts", pt: "Cauda dir.", tr: "Sağ Kuyruk", zh: "右尾", ru: "Правый хв.", hi: "दायाँ भाग", ja: "右裾", ko: "우측 꼬리" },
+  "Paper Grade": { es: "Tipo papel", fr: "Catégorie", de: "Papiersorte", pt: "Tipo papel", tr: "Kağıt Türü", zh: "纸张品类", ru: "Тип бумаги", hi: "कागज़ ग्रेड", ja: "規格", ko: "규격" },
+  "Equivalent Weight": { es: "Peso equiv.", fr: "Équivalent", de: "Äquivalent", pt: "Peso equiv.", tr: "Eşdeğer", zh: "折算磅重", ru: "Эквивалент", hi: "समतुल्य", ja: "換算値", ko: "환산값" },
+  "Typical Use": { es: "Uso típico", fr: "Usage", de: "Verwendung", pt: "Uso típico", tr: "Kullanım", zh: "常见用途", ru: "Применение", hi: "उपयोग", ja: "用途", ko: "용도" },
 };
 
 export const TOP_DEMAND_BATCH12_BREAKDOWN_AR: Record<string, string> = {
@@ -453,14 +418,14 @@ export const TOP_DEMAND_BATCH12_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH12_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Net Payout": { es: "Neto", fr: "Net perçu", de: "Netto", pt: "Líquido", "pt-pt": "Líquido", tr: "Net", zh: "实收净额", ru: "Чистыми", hi: "शुद्ध", ja: "純受取", ko: "순 수령액" },
-  "Percentage Fee": { es: "Com. %", fr: "Frais %", de: "%-Gebühr", pt: "Taxa %", "pt-pt": "Taxa %", tr: "% Kesinti", zh: "比例费", ru: "% комиссия", hi: "% शुल्क", ja: "料率分", ko: "비율 수수료" },
-  "Fixed Fee": { es: "Fija", fr: "Fixe", de: "Fixgebühr", pt: "Fixa", "pt-pt": "Fixa", tr: "Sabit", zh: "固定费", ru: "Фикс.", hi: "स्थिर", ja: "固定分", ko: "고정 수수료" },
-  "Base Lumber (BF)": { es: "Madera neta", fr: "Bois net", de: "Nettoholz", pt: "Madeira líq.", "pt-pt": "Madeira líq.", tr: "Net Kereste", zh: "净用量", ru: "Базовый лес", hi: "शुद्ध लकड़ी", ja: "正味BF", ko: "순 BF" },
-  "Waste Allowance (BF)": { es: "Desperdicio", fr: "Chute", de: "Verschnitt", pt: "Perda", "pt-pt": "Desperdício", tr: "Fire", zh: "损耗", ru: "Запас", hi: "अपव्यय", ja: "ロス", ko: "여유분" },
-  "Left-Tail Area (%)": { es: "Área izq.", fr: "Aire gauche", de: "Linksfläche", pt: "Área esq.", "pt-pt": "Área esq.", tr: "Sol Alan", zh: "左尾面积", ru: "Лев. хв.", hi: "बायाँ क्षेत्र", ja: "左裾%", ko: "좌측 %" },
-  "Right-Tail Area (%)": { es: "Área der.", fr: "Aire droite", de: "Rechtsfläche", pt: "Área dir.", "pt-pt": "Área dir.", tr: "Sağ Alan", zh: "右尾面积", ru: "Прав. хв.", hi: "दायाँ क्षेत्र", ja: "右裾%", ko: "우측 %" },
-  "Bond Basis (lb)": { es: "Bond (lb)", fr: "Bond (lb)", de: "Bond (lb)", pt: "Bond (lb)", "pt-pt": "Bond (lb)", tr: "Bond (lb)", zh: "Bond 磅", ru: "Bond (lb)", hi: "Bond", ja: "Bond", ko: "Bond" },
-  "Cover Basis (lb)": { es: "Cover (lb)", fr: "Cover (lb)", de: "Cover (lb)", pt: "Cover (lb)", "pt-pt": "Cover (lb)", tr: "Cover (lb)", zh: "Cover 磅", ru: "Cover (lb)", hi: "Cover", ja: "Cover", ko: "Cover" },
-  "Text Basis (lb)": { es: "Text (lb)", fr: "Text (lb)", de: "Text (lb)", pt: "Text (lb)", "pt-pt": "Text (lb)", tr: "Text (lb)", zh: "Text 磅", ru: "Text (lb)", hi: "Text", ja: "Text", ko: "Text" },
+  "Net Payout": { es: "Neto", fr: "Net perçu", de: "Netto", pt: "Líquido", tr: "Net", zh: "实收净额", ru: "Чистыми", hi: "शुद्ध", ja: "純受取", ko: "순 수령액" },
+  "Percentage Fee": { es: "Com. %", fr: "Frais %", de: "%-Gebühr", pt: "Taxa %", tr: "% Kesinti", zh: "比例费", ru: "% комиссия", hi: "% शुल्क", ja: "料率分", ko: "비율 수수료" },
+  "Fixed Fee": { es: "Fija", fr: "Fixe", de: "Fixgebühr", pt: "Fixa", tr: "Sabit", zh: "固定费", ru: "Фикс.", hi: "स्थिर", ja: "固定分", ko: "고정 수수료" },
+  "Base Lumber (BF)": { es: "Madera neta", fr: "Bois net", de: "Nettoholz", pt: "Madeira líq.", tr: "Net Kereste", zh: "净用量", ru: "Базовый лес", hi: "शुद्ध लकड़ी", ja: "正味BF", ko: "순 BF" },
+  "Waste Allowance (BF)": { es: "Desperdicio", fr: "Chute", de: "Verschnitt", pt: "Perda", tr: "Fire", zh: "损耗", ru: "Запас", hi: "अपव्यय", ja: "ロス", ko: "여유분" },
+  "Left-Tail Area (%)": { es: "Área izq.", fr: "Aire gauche", de: "Linksfläche", pt: "Área esq.", tr: "Sol Alan", zh: "左尾面积", ru: "Лев. хв.", hi: "बायाँ क्षेत्र", ja: "左裾%", ko: "좌측 %" },
+  "Right-Tail Area (%)": { es: "Área der.", fr: "Aire droite", de: "Rechtsfläche", pt: "Área dir.", tr: "Sağ Alan", zh: "右尾面积", ru: "Прав. хв.", hi: "दायाँ क्षेत्र", ja: "右裾%", ko: "우측 %" },
+  "Bond Basis (lb)": { es: "Bond (lb)", fr: "Bond (lb)", de: "Bond (lb)", pt: "Bond (lb)", tr: "Bond (lb)", zh: "Bond 磅", ru: "Bond (lb)", hi: "Bond", ja: "Bond", ko: "Bond" },
+  "Cover Basis (lb)": { es: "Cover (lb)", fr: "Cover (lb)", de: "Cover (lb)", pt: "Cover (lb)", tr: "Cover (lb)", zh: "Cover 磅", ru: "Cover (lb)", hi: "Cover", ja: "Cover", ko: "Cover" },
+  "Text Basis (lb)": { es: "Text (lb)", fr: "Text (lb)", de: "Text (lb)", pt: "Text (lb)", tr: "Text (lb)", zh: "Text 磅", ru: "Text (lb)", hi: "Text", ja: "Text", ko: "Text" },
 };

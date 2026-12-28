@@ -29,6 +29,16 @@ const ID_CALCS_ALL: Record<string, [name: string, description: string]> = {
   ...ID_CALCS_B,
   ...ID_CALCS_C,
 };
+import { UR_CALCS_A } from "@/i18n/ur-calcs-a";
+import { UR_CALCS_B } from "@/i18n/ur-calcs-b";
+import { UR_CALCS_C } from "@/i18n/ur-calcs-c";
+import { translateCalcLabelToUrdu } from "@/i18n/ur-calc-labels";
+
+const UR_CALCS_ALL: Record<string, [name: string, description: string]> = {
+  ...UR_CALCS_A,
+  ...UR_CALCS_B,
+  ...UR_CALCS_C,
+};
 import {
   TECH_BREAKDOWN_LABELS_AR,
   TECH_CALC_DESCRIPTIONS,
@@ -428,7 +438,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Intérêts Composés et Inflation",
     de: "Zinseszins & Inflationsrechner",
     pt: "Juros Compostos e Inflação",
-    "pt-pt": "Juros Compostos e Inflação",
     tr: "Bileşik Faiz ve Enflasyon",
     zh: "复利与通胀收益计算器",
     ru: "Сложный процент и инфляция",
@@ -443,7 +452,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Amortissement de Prêt Immobilier",
     de: "Hypotheken- & Tilgungsrechner",
     pt: "Amortização de Financiamento",
-    "pt-pt": "Amortização de Crédito Habitação",
     tr: "Konut Kredisi ve Erken Ödeme",
     zh: "房贷摊销与提前还款",
     ru: "Ипотечный калькулятор",
@@ -458,7 +466,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Analyseur VAN et TRI (NPV / IRR)",
     de: "Kapitalwert (NPV) & IRR-Rechner",
     pt: "Analisador de VPL e TIR",
-    "pt-pt": "Analisador de VAL e TIR",
     tr: "NPV ve IRR Yatırım Analizi",
     zh: "净现值 (NPV) 与内部收益率 (IRR)",
     ru: "Анализатор NPV и IRR",
@@ -473,7 +480,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Planificateur Retraite et FIRE",
     de: "Ruhestands- & FIRE-Planer",
     pt: "Planejador de Aposentadoria e FIRE",
-    "pt-pt": "Planeador de Reforma e FIRE",
     tr: "Emeklilik ve FIRE Planlayıcı",
     zh: "退休规划与 FIRE 财务自由",
     ru: "Пенсионный план и FIRE",
@@ -488,7 +494,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculatrice Mondiale de TVA",
     de: "Globaler MwSt.- & Umsatzsteuerrechner",
     pt: "Calculadora Global de Impostos (IVA)",
-    "pt-pt": "Calculadora Global de IVA",
     tr: "Küresel KDV / GST Hesaplayıcı",
     zh: "全球增值税 (VAT/GST) 计算器",
     ru: "Калькулятор НДС (VAT / GST)",
@@ -503,7 +508,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Simulateur d'Impôt Progressif",
     de: "Progressiver Einkommensteuerrechner",
     pt: "Estimador de Imposto Progressivo",
-    "pt-pt": "Simulador de Imposto Progressivo",
     tr: "Artan Oranlı Gelir Vergisi",
     zh: "累进个人所得税估算器",
     ru: "Прогрессивный подоходный налог",
@@ -518,7 +522,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Convertisseur de Devises et Frais",
     de: "Währungsrechner & Bankgebühren",
     pt: "Conversor de Moedas e Spread",
-    "pt-pt": "Conversor de Moedas e Comissões",
     tr: "Küresel Döviz ve Makas Hesaplayıcı",
     zh: "全球汇率与银行点差换算器",
     ru: "Конвертер валют и спреда",
@@ -533,7 +536,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Taille de Position Forex et Pip",
     de: "Forex-Positionsgröße & Pip-Wert",
     pt: "Tamanho de Posição Forex e Pip",
-    "pt-pt": "Tamanho de Posição Forex e Pip",
     tr: "Forex Lot, Pip ve Teminat",
     zh: "外汇仓位、点值与保证金",
     ru: "Размер позиции Форекс и пипс",
@@ -548,7 +550,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Fonctions Scientifiques et Trigonométrie",
     de: "Wissenschaftliche & Trig-Funktionen",
     pt: "Funções Científicas e Trigonometria",
-    "pt-pt": "Funções Científicas e Trigonometria",
     tr: "Bilimsel ve Trigonometrik Fonksiyonlar",
     zh: "科学计算与三角函数引擎",
     ru: "Научные и тригонометрические функции",
@@ -563,7 +564,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Analyse Statistique et Écart-Type",
     de: "Statistik & Standardabweichung",
     pt: "Analisador Estatístico e Desvio Padrão",
-    "pt-pt": "Analisador Estatístico e Desvio-Padrão",
     tr: "İstatistik ve Standart Sapma",
     zh: "统计学与标准差分析器",
     ru: "Статистика и стандартное отклонение",
@@ -578,7 +578,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Convertisseur Métrique ↔ Impérial",
     de: "Metrisch ↔ Imperial Einheitenrechner",
     pt: "Conversor Métrico ↔ Imperial",
-    "pt-pt": "Conversor Métrico ↔ Imperial",
     tr: "Metrik ↔ Emperyal Birim Dönüştürücü",
     zh: "公制与英制单位换算器",
     ru: "Конвертер метрических и имперских единиц",
@@ -593,7 +592,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Planificateur de Recharge et Trajet VE",
     de: "E-Auto Lade- & Reisekostenplaner",
     pt: "Planejador de Viagem e Recarga EV",
-    "pt-pt": "Planeador de Carregamento e Viagem EV",
     tr: "Elektrikli Araç Şarj ve Yol Planı",
     zh: "电动车续航充电与行程费用",
     ru: "Планировщик зарядки и поездок электромобиля",
@@ -608,7 +606,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculateur de Volume de Béton",
     de: "Betonvolumen- & Sackrechner",
     pt: "Calculadora de Volume de Concreto",
-    "pt-pt": "Calculadora de Volume de Betão",
     tr: "Beton Hacmi ve Torba Hesaplayıcı",
     zh: "混凝土方量与水泥袋数估算",
     ru: "Калькулятор объёма бетона",
@@ -623,7 +620,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Dimensionnement Solaire PV",
     de: "Solar-PV Auslegung & Amortisation",
     pt: "Dimensionamento Solar Fotovoltaico",
-    "pt-pt": "Dimensionamento Solar Fotovoltaico",
     tr: "Güneş Enerjisi Sistemi ve Geri Dönüş",
     zh: "光伏太阳能装机容量与回本周期",
     ru: "Расчёт солнечной электростанции",
@@ -638,7 +634,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculateur MB, DEJ et Objectifs Caloriques",
     de: "Mifflin-St Jeor BMR, TDEE & Kalorienziel-Planer",
     pt: "Calculadora TMB, TDEE e Metas Calóricas",
-    "pt-pt": "Calculadora TMB, TDEE e Metas Calóricas",
     tr: "Mifflin-St Jeor BMR, TDEE ve Kalori Hedefi",
     zh: "基础代谢 BMR、TDEE 与增减重热量规划",
     ru: "BMR, TDEE (Миффлин) и план калорий",
@@ -653,7 +648,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculateur ROI et TCAC (CAGR)",
     de: "ROI- & CAGR-Wachstumsrechner",
     pt: "Calculadora de ROI e CAGR",
-    "pt-pt": "Calculadora de ROI e CAGR",
     tr: "ROI ve CAGR Büyüme Hesaplayıcı",
     zh: "投资回报率 ROI 与年复合增长率 CAGR",
     ru: "Калькулятор ROI и CAGR",
@@ -668,7 +662,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculateur Profit & Perte Forex",
     de: "Forex Gewinn- & Verlustrechner",
     pt: "Calculadora de Lucro e Perda Forex",
-    "pt-pt": "Calculadora de Lucro e Perda Forex",
     tr: "Forex Kâr ve Zarar Hesaplayıcı",
     zh: "外汇交易盈亏与点差计算器",
     ru: "Калькулятор прибыли и убытка Форекс",
@@ -683,7 +676,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Résolveur d'Équation du Second Degré",
     de: "Quadratische Gleichungen & Scheitelpunkt",
     pt: "Resolvedor de Equação Quadrática",
-    "pt-pt": "Resolvedor de Equação Quadrática",
     tr: "İkinci Dereceden Denklem Çözücü",
     zh: "一元二次方程与顶点求解器",
     ru: "Решатель квадратных уравнений",
@@ -698,7 +690,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Coût Carburant, L/100km ↔ MPG & CO₂",
     de: "Spritkosten, L/100km ↔ MPG & CO₂",
     pt: "Custo de Combustível e Consumo",
-    "pt-pt": "Custo de Combustível e Consumo",
     tr: "Yakıt Maliyeti, L/100km ↔ MPG",
     zh: "油耗换算 (L/100km ↔ MPG) 与油费",
     ru: "Расход топлива и выбросы CO₂",
@@ -713,7 +704,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculateur de Carrelage et Sols",
     de: "Fliesen- & Bodenbelagsrechner",
     pt: "Calculadora de Pisos e Azulejos",
-    "pt-pt": "Calculadora de Pavimentos e Azulejos",
     tr: "Fayans ve Parke Paket Hesaplayıcı",
     zh: "瓷砖与地板用量估算器",
     ru: "Калькулятор плитки и напольных покрытий",
@@ -728,7 +718,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculateur d'Heures Supplémentaires",
     de: "Arbeitszeit- & Überstundenrechner",
     pt: "Calculadora de Horas Extras e Salário",
-    "pt-pt": "Calculadora de Horas Extraordinárias",
     tr: "Haftalık Çalışma ve Fazla Mesai",
     zh: "周工时与加班费计算器",
     ru: "Калькулятор сверхурочных и зарплаты",
@@ -743,7 +732,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Seuil de Rentabilité et Marge Brute",
     de: "Break-Even, Bruttomarge & Aufschlag",
     pt: "Ponto de Equilíbrio e Margem Bruta",
-    "pt-pt": "Ponto de Equilíbrio e Margem Bruta",
     tr: "Başabaş Noktası ve Kâr Marjı",
     zh: "盈亏平衡点与毛利率分析器",
     ru: "Точка безубыточности и маржинальность",
@@ -758,7 +746,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculateur SaaS LTV, CAC et Récupération",
     de: "SaaS LTV, CAC & Payback-Rechner",
     pt: "Calculadora SaaS LTV, CAC e Payback",
-    "pt-pt": "Calculadora SaaS LTV, CAC e Payback",
     tr: "SaaS LTV, CAC ve Geri Ödeme",
     zh: "SaaS LTV、CAC 与回本周期计算器",
     ru: "Калькулятор SaaS LTV, CAC и окупаемости",
@@ -773,7 +760,6 @@ const CALC_NAMES: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculateur de Pourcentage et Ratio",
     de: "Prozent-, Rabatt- & Verhältnisrechner",
     pt: "Calculadora de Porcentagem e Proporção",
-    "pt-pt": "Calculadora de Percentagem e Rácio",
     tr: "Yüzde Değişim, İndirim ve Oran",
     zh: "百分比变化、折扣与比例计算器",
     ru: "Калькулятор процентов, скидок и пропорций",
@@ -790,7 +776,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Projetez votre capital avec versements mensuels, ajustement d'inflation et tableau annuel.",
     de: "Berechnen Sie Vermögenswachstum mit Sparraten, Inflationsabzug und Jahresverlauf.",
     pt: "Projete investimentos com aportes mensais, ajuste pela inflação e cronograma anual.",
-    "pt-pt": "Projete investimentos com reforços mensais, ajuste de inflação e tabela anual.",
     tr: "Aylık katkılar, enflasyon düzeltmesi ve yıllık büyüme tablosuyla yatırımınızı planlayın.",
     zh: "按月定投测算复利增长、通胀购买力折算及年度收益明细表。",
     ru: "Прогнозируйте рост капитала с ежемесячными взносами, поправкой на инфляцию и графиком по годам.",
@@ -804,7 +789,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez vos mensualités, les intérêts économisés par remboursement anticipé et l'échéancier.",
     de: "Berechnen Sie Monatsraten, Zinsersparnis durch Sondertilgung und den jährlichen Tilgungsplan.",
     pt: "Calcule parcelas mensais, juros economizados com amortização extra e cronograma anual.",
-    "pt-pt": "Calcule prestações mensais, poupança de juros com amortização extra e plano anual.",
     tr: "Aylık kredi taksitini, erken ödeme faiz tasarrufunu ve yıllık ödeme planını hesaplayın.",
     zh: "计算每月房贷月供、额外还款节省的利息以及完整年度摊销明细。",
     ru: "Рассчитайте ежемесячный платёж, экономию на досрочном погашении и годовой график.",
@@ -818,7 +802,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Évaluez vos flux de trésorerie avec la VAN (NPV), le TRI (IRR) et le délai de récupération.",
     de: "Bewerten Sie Projekt-Cashflows anhand von Kapitalwert (NPV), IRR und Amortisationsdauer.",
     pt: "Avalie fluxos de caixa com Valor Presente Líquido (VPL), TIR e payback.",
-    "pt-pt": "Avalie fluxos de caixa com Valor Atual Líquido (VAL), TIR e período de retorno.",
     tr: "Proje nakit akışlarını Net Bugünkü Değer (NPV), İç Verim Oranı (IRR) ve geri ödeme süresiyle analiz edin.",
     zh: "使用净现值 (NPV)、内部收益率 (IRR) 与回本期全面评估项目现金流。",
     ru: "Оцените денежные потоки проекта по NPV, внутренней норме доходности (IRR) и сроку окупаемости.",
@@ -832,7 +815,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez votre objectif d'indépendance financière selon le taux de retrait sûr et la durée restante.",
     de: "Berechnen Sie Ihr FIRE-Zielvermögen über die sichere Entnahmerate und Jahre bis zur Rente.",
     pt: "Calcule sua meta de independência financeira pela taxa segura de retirada.",
-    "pt-pt": "Calcule o capital alvo de reforma e independência financeira pela taxa segura de levantamento.",
     tr: "Güvenli çekim oranına göre finansal özgürlük hedefinizi ve emeklilik sürenizi hesaplayın.",
     zh: "基于安全提取率 (SWR) 测算退休与 FIRE 财务自由目标金额及达成年限。",
     ru: "Рассчитайте целевой капитал для выхода на пенсию (FIRE) и срок достижения цели.",
@@ -846,7 +828,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Ajoutez ou extrayez la TVA ou TPS (GST) pour la facturation et les devis internationaux.",
     de: "Berechnen oder extrahieren Sie MwSt., VAT oder GST für internationale Rechnungen.",
     pt: "Adicione ou extraia impostos (IVA/GST) para precificação e faturamento global.",
-    "pt-pt": "Adicione ou extraia IVA/GST para faturação e orçamentos internacionais.",
     tr: "Uluslararası faturalama için KDV veya GST vergisini ekleyin ya da net tutardan ayırın.",
     zh: "一键正向加税或逆向含税反算，适配全球 VAT/GST 增值税与开票场景。",
     ru: "Начисляйте или выделяйте НДС (VAT/GST) из суммы для международных счетов и прайсов.",
@@ -860,7 +841,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Estimez votre revenu net, taux effectif d'imposition et salaire mensuel par tranches.",
     de: "Ermitteln Sie Nettoeinkommen, effektiven Steuersatz und Monatsgehalt nach Steuerstufen.",
     pt: "Calcule salário líquido, alíquota efetiva e imposto mensal em faixas progressivas.",
-    "pt-pt": "Calcule rendimento líquido, taxa efetiva e salário mensal por escalões progressivos.",
     tr: "Kademeli gelir vergisi dilimlerine göre net maaşı ve efektif vergi oranını hesaplayın.",
     zh: "按多档累进税率估算年度税后净收入、每月到手薪资及实际税率。",
     ru: "Оцените чистый годовой доход, ежемесячную выплату и эффективную ставку по прогрессивной шкале.",
@@ -874,7 +854,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Convertissez plus de 45 devises avec taux de référence et impact réel des frais bancaires.",
     de: "Rechnen Sie über 45 Weltwährungen zu aktuellen Referenzkursen inklusive Bankgebühren um.",
     pt: "Converta mais de 45 moedas globais com taxas de referência e impacto de spread bancário.",
-    "pt-pt": "Converta mais de 45 moedas mundiais com taxas de referência e impacto de comissões.",
     tr: "45'ten fazla dünya para birimini güncel kurlar ve banka makas maliyetiyle dönüştürün.",
     zh: "支持 45+ 种全球货币实时参考汇率换算，透明测算银行点差与汇款手续费。",
     ru: "Конвертируйте более 45 мировых валют с учётом рыночного курса и банковской комиссии.",
@@ -888,7 +867,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez la taille de lot idéale, valeur du pip et marge requise selon l'effet de levier.",
     de: "Berechnen Sie risikokontrollierte Lot-Größen, Pip-Wert und erforderliche Broker-Margin.",
     pt: "Calcule o tamanho ideal de lote, valor do pip e margem exigida por alavancagem.",
-    "pt-pt": "Calcule a dimensão do lote, valor do pip e margem exigida conforme a alavancagem.",
     tr: "Risk yönetimine uygun lot büyüklüğünü, pip değerini ve kaldıraçlı teminatı hesaplayın.",
     zh: "根据账户风险比例自动计算外汇标准手数 (Lots)、每点价值及杠杆保证金。",
     ru: "Рассчитайте безопасный размер лота, стоимость пункта и требуемую маржу при заданном плече.",
@@ -902,7 +880,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez fonctions trigonométriques, hyperboliques, logarithmes et combinaisons en degrés ou radians.",
     de: "Berechnen Sie trigonometrische, hyperbolische, logarithmische und kombinatorische Werte.",
     pt: "Calcule funções trigonométricas, hiperbólicas, logaritmos e combinações em graus ou radianos.",
-    "pt-pt": "Calcule funções trigonométricas, hiperbólicas, logaritmos e combinações em graus ou radianos.",
     tr: "Derece veya radyan cinsinden trigonometrik, logaritmik ve kombinasyon değerlerini hesaplayın.",
     zh: "支持角度与弧度切换，精准计算三角函数、双曲函数、对数及排列组合 nCr。",
     ru: "Вычисляйте тригонометрические, гиперболические функции, логарифмы и сочетания nCr.",
@@ -916,7 +893,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez moyenne, médiane, écart-type (échantillon/population) et score Z sur vos données.",
     de: "Berechnen Sie Mittelwert, Median, Standardabweichung und Z-Score für beliebige Datensätze.",
     pt: "Calcule média, mediana, desvio padrão amostral/populacional e escore Z.",
-    "pt-pt": "Calcule média, mediana, desvio-padrão amostral/populacional e pontuação Z.",
     tr: "Herhangi bir veri kümesi için ortalama, medyan, standart sapma ve Z-skorunu analiz edin.",
     zh: "对任意数据集计算算术平均数、中位数、样本与总体标准差及 Z-Score。",
     ru: "Вычисляйте среднее, медиану, стандартное отклонение и Z-оценку для любого набора чисел.",
@@ -930,7 +906,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Convertissez longueur, masse, température et vitesse entre systèmes métrique et impérial.",
     de: "Konvertieren Sie Länge, Masse, Temperatur und Geschwindigkeit zwischen Metrisch und Imperial.",
     pt: "Converta comprimento, massa, temperatura e velocidade entre métrico e imperial.",
-    "pt-pt": "Converta comprimento, massa, temperatura e velocidade entre métrico e imperial.",
     tr: "Uzunluk, kütle, sıcaklık ve hızı metrik ile emperyal birimler arasında dönüştürün.",
     zh: "在国际公制 (SI) 与英制单位间精准换算长度、质量、温度与速度。",
     ru: "Точный перевод длины, массы, температуры и скорости между метрической и имперской системами.",
@@ -944,7 +919,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Estimez l'énergie en kWh, coût de recharge et arrêts rapides pour vos trajets en voiture électrique.",
     de: "Berechnen Sie Energiebedarf, Ladekosten und Schnellladestopps für Elektroauto-Routen.",
     pt: "Estime consumo em kWh, custo de recarga e paradas rápidas em viagens de carro elétrico.",
-    "pt-pt": "Estime consumo em kWh, custo de carregamento e paragens rápidas em viagens elétricas.",
     tr: "Elektrikli araç yolculuğu için enerji tüketimini, şarj maliyetini ve durak sayısını planlayın.",
     zh: "规划电动车长途能耗 (kWh)、充电费用及沿途快充站点停靠次数。",
     ru: "Рассчитайте расход энергии электромобиля, стоимость зарядки и число остановок в пути.",
@@ -958,7 +932,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez le volume net de béton, la marge de perte et le nombre de sacs de 25 kg.",
     de: "Berechnen Sie Nettobetonvolumen, Verschnittzuschlag und benötigte 25-kg-Säcke.",
     pt: "Calcule volume líquido de concreto, margem de perda e quantidade de sacos.",
-    "pt-pt": "Calcule volume líquido de betão, margem de desperdício e número de sacos.",
     tr: "Net beton hacmini, fire payını ve gereken hazır beton torba sayısını hesaplayın.",
     zh: "测算现浇混凝土净方量、损耗备料方量及 25kg 预拌水泥袋数。",
     ru: "Рассчитайте чистый объём бетона, запас на потери и количество мешков по 25 кг.",
@@ -972,7 +945,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Dimensionnez votre installation solaire en kW, nombre de panneaux et temps de retour.",
     de: "Dimensionieren Sie Ihre Solaranlage in kW, Modulanzahl und Amortisationszeit.",
     pt: "Dimensione seu sistema solar em kW, número de painéis e payback do investimento.",
-    "pt-pt": "Dimensione o sistema solar fotovoltaico em kW, painéis necessários e retorno.",
     tr: "Aylık tüketime göre güneş paneli kapasitesini, panel adedini ve amortisman süresini hesaplayın.",
     zh: "依据月用电量与日照峰值小时数测算光伏装机容量、组件块数及回本周期。",
     ru: "Подберите мощность солнечной станции в кВт, количество панелей и срок окупаемости.",
@@ -986,7 +958,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez MB (Mifflin-St Jeor), DEJ avec 5 niveaux d'activité, sèche (−500 kcal) ou prise de masse (+500 kcal) et macros.",
     de: "Berechnen Sie Grundumsatz (Mifflin-St Jeor), TDEE mit 5 Aktivitätsstufen, Defizit (−500) oder Aufbau (+500) und Makros.",
     pt: "Calcule TMB (Mifflin-St Jeor), TDEE com 5 níveis de atividade, déficit (−500) ou superávit (+500) e divisão de macros.",
-    "pt-pt": "Calcule TMB (Mifflin-St Jeor), TDEE com 5 níveis de atividade, défice (−500) ou excedente (+500) e macros.",
     tr: "Mifflin-St Jeor BMR, 5 aktivite düzeyiyle TDEE, −500 definisyon veya +500 hacim hedeflerini ve makroları hesaplayın.",
     zh: "使用 Mifflin-St Jeor 计算基础代谢 BMR、5 档活动 TDEE、±250/500 增减重热量与营养素配比。",
     ru: "Рассчитайте BMR (Миффлина), TDEE с 5 уровнями активности, цели дефицита (−500) и набора (+500) и баланс БЖУ.",
@@ -1000,7 +971,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Mesurez le retour total (ROI), taux de croissance annuel composé (TCAC) et multiple de capital.",
     de: "Berechnen Sie Gesamtrendite (ROI), jährliche Wachstumsrate (CAGR) und Kapitalmultiplikator.",
     pt: "Meça o retorno total (ROI), crescimento anual composto (CAGR) e múltiplo de capital.",
-    "pt-pt": "Calcule o retorno total (ROI), crescimento anual composto (CAGR) e múltiplo do capital.",
     tr: "Toplam yatırım getirisini (ROI), yıllık bileşik büyümeyi (CAGR) ve sermaye çarpanını ölçün.",
     zh: "衡量投资总回报率 (ROI)、年复合增长率 (CAGR) 与资金倍数 (MOIC)。",
     ru: "Измерьте общую доходность (ROI), среднегодовой темп роста (CAGR) и мультипликатор капитала.",
@@ -1014,7 +984,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez les pips bruts, le coût du spread et le gain ou perte net sur vos positions Forex.",
     de: "Berechnen Sie Brutto-Pips, Spread-Kosten und Netto-Gewinn/Verlust für Long- und Short-Trades.",
     pt: "Calcule pips brutos, custo do spread e lucro ou prejuízo líquido em compras e vendas.",
-    "pt-pt": "Calcule pips brutos, custo de spread e lucro ou perda líquida em posições Forex.",
     tr: "Alış ve satış Forex işlemlerinde brüt pip farkını, makas maliyetini ve net kâr/zararı hesaplayın.",
     zh: "计算外汇多头或空头交易的点数波动、点差成本及最终净盈亏金额。",
     ru: "Рассчитайте пункты, стоимость спреда и чистую прибыль или убыток по сделке Форекс.",
@@ -1028,7 +997,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Résolvez ax² + bx + c = 0 pour racines réelles ou complexes, discriminant et sommet.",
     de: "Lösen Sie ax² + bx + c = 0 nach reellen/komplexen Nullstellen, Diskriminante und Scheitelpunkt.",
     pt: "Resolva ax² + bx + c = 0 para raízes reais ou complexas, discriminante e vértice.",
-    "pt-pt": "Resolva ax² + bx + c = 0 para raízes reais ou complexas, discriminante e vértice.",
     tr: "ax² + bx + c = 0 denkleminin reel/karmaşık köklerini, diskriminantını ve tepe noktasını bulun.",
     zh: "求解二次方程 ax²+bx+c=0 的实根或复根、判别式 Δ、对称轴与顶点坐标。",
     ru: "Решите ax² + bx + c = 0: действительные и комплексные корни, дискриминант и вершина параболы.",
@@ -1042,7 +1010,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Convertissez L/100km et MPG, estimez le coût de carburant et les émissions de CO₂ du trajet.",
     de: "Rechnen Sie L/100km in MPG um und berechnen Sie Spritkosten sowie CO₂-Ausstoß.",
     pt: "Converta L/100km e MPG, estime gasto com combustível e emissões de CO₂ da viagem.",
-    "pt-pt": "Converta L/100km e MPG, calcule custo de combustível e emissões de CO₂.",
     tr: "Yakıt tüketimini L/100km ve MPG arasında çevirin, yol yakıt tutarını ve CO₂ salımını ölçün.",
     zh: "在百公里油耗与 MPG 间换算，估算行程油费支出与碳排放量。",
     ru: "Переведите расход между л/100 км и MPG, рассчитайте стоимость поездки и выбросы CO₂.",
@@ -1056,7 +1023,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez la surface, le nombre de carreaux avec marge de coupe et les paquets nécessaires.",
     de: "Berechnen Sie Bodenfläche, Fliesenanzahl mit Verschnitt und benötigte Verpackungseinheiten.",
     pt: "Calcule área total, quantidade de peças com perda de corte e caixas necessárias.",
-    "pt-pt": "Calcule área total, quantidade de mosaicos com desperdício e caixas necessárias.",
     tr: "Toplam zemin alanını, kesim firesiyle gereken fayans adedini ve kutu sayısını hesaplayın.",
     zh: "根据房间长宽、砖块尺寸与损耗比例自动计算所需瓷砖总块数及包装箱数。",
     ru: "Рассчитайте площадь пола, количество плиток с запасом на подрезку и число упаковок.",
@@ -1070,7 +1036,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez salaire de base, heures supplémentaires majorées et rémunération brute.",
     de: "Berechnen Sie regulären Lohn, Überstundenzuschlag und Gesamtbrutto pro Woche/Monat.",
     pt: "Calcule salário base, horas extras com adicional e remuneração bruta semanal/mensal.",
-    "pt-pt": "Calcule remuneração base, horas extraordinárias e total bruto semanal/mensal.",
     tr: "Normal çalışma ücretini, fazla mesai kazancını ve haftalık/aylık brüt maaşı hesaplayın.",
     zh: "按标准工时阈值与加班倍率计算正常薪资、加班费及周/月税前总收入。",
     ru: "Рассчитайте базовую оплату, сверхурочные по коэффициенту и совокупный доход.",
@@ -1084,7 +1049,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Déterminez marge brute, taux de majoration, seuil de rentabilité en unités et résultat net.",
     de: "Berechnen Sie Deckungsbeitrag, Bruttomarge, Aufschlag, Break-Even-Menge und Nettogewinn.",
     pt: "Calcule margem bruta, markup, volume de ponto de equilíbrio e lucro líquido.",
-    "pt-pt": "Calcule margem bruta, markup, ponto de equilíbrio em unidades e lucro líquido.",
     tr: "Birim katkı payını, kâr marjını, başabaş satış adedini ve net kârı analiz edin.",
     zh: "测算单位边际贡献、毛利率与加价率、盈亏平衡销量及预计净利润。",
     ru: "Определите валовую маржу, наценку, точку безубыточности в единицах и чистую прибыль.",
@@ -1098,7 +1062,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Analysez votre modèle SaaS : valeur vie client (LTV), ratio LTV:CAC et délai de récupération.",
     de: "Bewerten Sie Abo-Kennzahlen mit Customer Lifetime Value (LTV), LTV:CAC und Payback-Dauer.",
     pt: "Avalie economia unitária SaaS com LTV, razão LTV:CAC e prazo de retorno do CAC.",
-    "pt-pt": "Avalie economia unitária SaaS com LTV, rácio LTV:CAC e meses de retorno do CAC.",
     tr: "Abonelik ekonomisini müşteri yaşam boyu değeri (LTV), LTV:CAC oranı ve geri ödeme süresiyle ölçün.",
     zh: "结合客单价 ARPU、毛利率、月流失率与获客成本 CAC 评估 SaaS 单位经济效益。",
     ru: "Оцените юнит-экономику подписки: пожизненную ценность клиента (LTV), LTV:CAC и срок окупаемости.",
@@ -1112,7 +1075,6 @@ const CALC_DESCRIPTIONS: Record<string, Partial<Record<LocaleCode, string>>> = {
     fr: "Calculez variation en pourcentage, fraction d'un nombre, remise et ratio simplifié.",
     de: "Berechnen Sie prozentuale Änderung, Anteilswert, Rabatt und gekürztes Zahlenverhältnis.",
     pt: "Calcule variação percentual, fração de um número, desconto e razão simplificada.",
-    "pt-pt": "Calcule variação percentual, fração de um número, desconto e rácio simplificado.",
     tr: "Yüzde değişimi, bir sayının yüzdesini, indirim tutarını ve sadeleştirilmiş oranı hesaplayın.",
     zh: "一键计算涨跌幅百分比、折扣后价格、某数的百分比占比以及最简整数比。",
     ru: "Рассчитайте процентное изменение, долю от числа, скидку и сокращённое соотношение.",
@@ -1392,24 +1354,6 @@ const FIELD_LABELS_EXTRA: Partial<Record<LocaleCode, Record<string, string>>> = 
     unitPrice: "Preço de venda unitário",
     unitsSold: "Unidades projetadas",
   },
-  "pt-pt": {
-    principal: "Capital inicial",
-    monthly: "Reforço mensal",
-    rate: "Taxa (%)",
-    inflation: "Inflação esperada (%)",
-    years: "Prazo (anos)",
-    loan: "Montante do empréstimo",
-    apr: "Taxa anual (%)",
-    extra: "Amortização extra mensal",
-    amount: "Montante",
-    from: "Da moeda",
-    to: "Para moeda",
-    spreadPct: "Comissão / Spread (%)",
-    fixedCosts: "Custos fixos",
-    unitCost: "Custo variável unitário",
-    unitPrice: "Preço de venda unitário",
-    unitsSold: "Unidades previstas",
-  },
   tr: {
     principal: "Başlangıç Sermayesi",
     monthly: "Aylık Katkı",
@@ -1598,7 +1542,6 @@ const THEME_LABELS: Record<LocaleCode, { light: string; dark: string }> = {
   fr: { light: "Mode clair", dark: "Mode sombre" },
   de: { light: "Heller Modus", dark: "Dunkelmodus" },
   pt: { light: "Modo claro", dark: "Modo escuro" },
-  "pt-pt": { light: "Modo claro", dark: "Modo escuro" },
   tr: { light: "Açık Tema", dark: "Koyu Tema" },
   zh: { light: "浅色模式", dark: "深色模式" },
   ru: { light: "Светлая тема", dark: "Тёмная тема" },
@@ -1608,6 +1551,7 @@ const THEME_LABELS: Record<LocaleCode, { light: string; dark: string }> = {
   it: { light: "Modalità chiara", dark: "Modalità scura" },
   bn: { light: "হালকা মোড", dark: "গাঢ় মোড" },
   id: { light: "Mode terang", dark: "Mode gelap" },
+  ur: { light: "لائٹ موڈ", dark: "ڈارک موڈ" },
 };
 
 export function getLocalizedCalcName(
@@ -1619,6 +1563,7 @@ export function getLocalizedCalcName(
   if (locale === "it" && IT_CALCS_ALL[slug]?.[0]) return IT_CALCS_ALL[slug][0];
   if (locale === "bn" && BN_CALCS_ALL[slug]?.[0]) return BN_CALCS_ALL[slug][0];
   if (locale === "id" && ID_CALCS_ALL[slug]?.[0]) return ID_CALCS_ALL[slug][0];
+  if (locale === "ur" && UR_CALCS_ALL[slug]?.[0]) return UR_CALCS_ALL[slug][0];
   if (CALC_NAMES[slug]?.[locale]) return CALC_NAMES[slug][locale];
   if (TECH_CALC_NAMES[slug]?.[locale]) return TECH_CALC_NAMES[slug][locale];
   if (EDU_CALC_NAMES[slug]?.[locale]) return EDU_CALC_NAMES[slug][locale];
@@ -1684,6 +1629,7 @@ export function getLocalizedCalcDescription(
   if (locale === "it" && IT_CALCS_ALL[slug]?.[1]) return IT_CALCS_ALL[slug][1];
   if (locale === "bn" && BN_CALCS_ALL[slug]?.[1]) return BN_CALCS_ALL[slug][1];
   if (locale === "id" && ID_CALCS_ALL[slug]?.[1]) return ID_CALCS_ALL[slug][1];
+  if (locale === "ur" && UR_CALCS_ALL[slug]?.[1]) return UR_CALCS_ALL[slug][1];
   if (CALC_DESCRIPTIONS[slug]?.[locale]) return CALC_DESCRIPTIONS[slug][locale];
   if (TECH_CALC_DESCRIPTIONS[slug]?.[locale]) return TECH_CALC_DESCRIPTIONS[slug][locale];
   if (EDU_CALC_DESCRIPTIONS[slug]?.[locale]) return EDU_CALC_DESCRIPTIONS[slug][locale];
@@ -1755,6 +1701,9 @@ export function getLocalizedFieldLabel(
   if (locale === "id") {
     return translateCalcLabelToIndonesian(fallback);
   }
+  if (locale === "ur") {
+    return translateCalcLabelToUrdu(fallback);
+  }
   if (locale === "ar") {
     return labelAr || FIELD_LABELS_AR[fieldKey] || fallback;
   }
@@ -1819,6 +1768,9 @@ export function getLocalizedMetricLabel(label: string, locale: LocaleCode): stri
   if (locale === "id") {
     return translateCalcLabelToIndonesian(label);
   }
+  if (locale === "ur") {
+    return translateCalcLabelToUrdu(label);
+  }
   if (locale === "ar") {
     const direct =
       METRIC_LABELS_AR[label] ||
@@ -1879,6 +1831,9 @@ export function getLocalizedOptionLabel(
   if (locale === "id") {
     return translateCalcLabelToIndonesian(label);
   }
+  if (locale === "ur") {
+    return translateCalcLabelToUrdu(label);
+  }
   if (locale === "ar") {
     return labelAr || OPTION_LABELS_AR[label] || OPTIONS_CORE_ALL[label]?.ar || HEALTH_STAGE13_OPTIONS_AR[label] || label;
   }
@@ -1897,6 +1852,9 @@ export function getLocalizedScheduleHeader(header: string, locale: LocaleCode): 
   }
   if (locale === "id") {
     return translateCalcLabelToIndonesian(header);
+  }
+  if (locale === "ur") {
+    return translateCalcLabelToUrdu(header);
   }
   if (locale === "ar") {
     return (
@@ -2010,6 +1968,9 @@ export function getLocalizedBreakdownLabel(label: string, locale: LocaleCode): s
   }
   if (locale === "id") {
     return translateCalcLabelToIndonesian(label);
+  }
+  if (locale === "ur") {
+    return translateCalcLabelToUrdu(label);
   }
   if (locale === "ar") {
     return (

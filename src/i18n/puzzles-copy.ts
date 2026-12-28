@@ -4,8 +4,9 @@ import { CLASSIC_PUZZLE_EXTRA } from "./puzzles-classic-extra";
 import { localizeItalianPuzzle } from "./it-puzzles";
 import { localizeBengaliPuzzle } from "./bn-puzzles";
 import { localizeIndonesianPuzzle } from "./id-puzzles";
+import { localizeUrduPuzzle } from "./ur-puzzles";
 
-export type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+export type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 
 const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" | "ar">, string>> = {
   classic: {
@@ -13,7 +14,6 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     fr: "Énigme classique",
     de: "Klassisches Rätsel",
     pt: "Lógica clássica",
-    "pt-pt": "Lógica clássica",
     tr: "Klasik Zekâ",
     zh: "经典数学谜题",
     ru: "Классическая задача",
@@ -23,13 +23,13 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     it: "Logica classica",
     bn: "ক্লাসিক যুক্তি",
     id: "Logika klasik",
+    ur: "کلاسک منطق",
   },
   finance: {
     es: "Puzzles financieros",
     fr: "Énigmes financières",
     de: "Finanzrätsel",
     pt: "Desafios financeiros",
-    "pt-pt": "Desafios financeiros",
     tr: "Finans Bulmacaları",
     zh: "金融计算谜题",
     ru: "Финансовые задачи",
@@ -39,13 +39,13 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     it: "Enigmi finanziari",
     bn: "আর্থিক ধাঁধা",
     id: "Teka-teki keuangan",
+    ur: "مالیاتی پہیلیاں",
   },
   mental: {
     es: "Cálculo mental",
     fr: "Calcul mental",
     de: "Kopfrechnen",
     pt: "Cálculo mental",
-    "pt-pt": "Cálculo mental",
     tr: "Zihinden Matematik",
     zh: "心算挑战",
     ru: "Устный счёт",
@@ -55,13 +55,13 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     it: "Calcolo mentale",
     bn: "মানসিক গণিত",
     id: "Hitung cepat",
+    ur: "ذہنی حساب",
   },
   science: {
     es: "Lógica científica",
     fr: "Logique scientifique",
     de: "Wissenschaftslogik",
     pt: "Lógica científica",
-    "pt-pt": "Lógica científica",
     tr: "Bilimsel Mantık",
     zh: "科学逻辑",
     ru: "Научная логика",
@@ -71,6 +71,7 @@ const CATEGORY_EXTRA: Record<PuzzleCategoryId, Record<Exclude<LocaleCode, "en" |
     it: "Logica scientifica",
     bn: "বৈজ্ঞানিক যুক্তি",
     id: "Logika ilmiah",
+    ur: "سائنسی منطق",
   },
 };
 
@@ -105,12 +106,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       title: "Encontre o próximo número",
       prompt: (seq) => `Qual número vem a seguir? ${seq} -> ?`,
       hint: (d) => `Note a diferença constante somada a cada passo (+${d}).`,
-      explanation: (last, d, ans) => `Cada passo soma ${d}: ${last} + ${d} = ${ans}.`,
-    },
-    "pt-pt": {
-      title: "Encontre o número seguinte",
-      prompt: (seq) => `Qual é o número seguinte na sequência? ${seq} -> ?`,
-      hint: (d) => `Repare na diferença constante somada (+${d}).`,
       explanation: (last, d, ans) => `Cada passo soma ${d}: ${last} + ${d} = ${ans}.`,
     },
     tr: {
@@ -175,12 +170,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (p, d) => `Multiplique ${p} por (1 - ${d}/100).`,
       explanation: (p, d, ans) => `${p} × (1 - ${d}/100) = ${ans}.`,
     },
-    "pt-pt": {
-      title: "Calcular preço com desconto",
-      prompt: (p, d) => `Um artigo custa ${p} e tem ${d}% de desconto. Qual é o preço final?`,
-      hint: (p, d) => `Multiplique ${p} por (1 - ${d}/100).`,
-      explanation: (p, d, ans) => `${p} × (1 - ${d}/100) = ${ans}.`,
-    },
     tr: {
       title: "İndirimli fiyatı hesapla",
       prompt: (p, d) => `Fiyatı ${p} olan bir üründe %${d} indirim var. İndirimli fiyat nedir?`,
@@ -238,12 +227,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       explanation: (dist, hrs, ans) => `${dist} ÷ ${hrs} = ${ans} km/h.`,
     },
     pt: {
-      title: "Calcular velocidade média",
-      prompt: (dist, hrs) => `Um veículo percorre ${dist} km em ${hrs} horas. Qual é a velocidade média (km/h)?`,
-      hint: () => "Velocidade média = distância total ÷ tempo total.",
-      explanation: (dist, hrs, ans) => `${dist} ÷ ${hrs} = ${ans} km/h.`,
-    },
-    "pt-pt": {
       title: "Calcular velocidade média",
       prompt: (dist, hrs) => `Um veículo percorre ${dist} km em ${hrs} horas. Qual é a velocidade média (km/h)?`,
       hint: () => "Velocidade média = distância total ÷ tempo total.",
@@ -311,12 +294,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (r) => `Cada termo é multiplicado por ${r}.`,
       explanation: (last, r, ans) => `${last} × ${r} = ${ans}.`,
     },
-    "pt-pt": {
-      title: "Complete a sequência geométrica",
-      prompt: (seq) => `Que número substitui o ponto de interrogação? ${seq} -> ?`,
-      hint: (r) => `Cada termo é multiplicado por ${r}.`,
-      explanation: (last, r, ans) => `${last} × ${r} = ${ans}.`,
-    },
     tr: {
       title: "Çarpım dizisini tamamla",
       prompt: (seq) => `Soru işaretinin yerine hangi sayı gelir? ${seq} -> ?`,
@@ -379,12 +356,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (p, r, t) => `Use A = ${p} × (1 + ${r}/100)^${t}.`,
       explanation: (p, r, t, ans) => `${p} × (1 + ${r}/100)^${t} = ${ans}.`,
     },
-    "pt-pt": {
-      title: "Calcular juros compostos",
-      prompt: (p, r, t) => `Um investimento de ${p} cresce ${r}% ao ano durante ${t} anos. Qual o valor final?`,
-      hint: (p, r, t) => `Use A = ${p} × (1 + ${r}/100)^${t}.`,
-      explanation: (p, r, t, ans) => `${p} × (1 + ${r}/100)^${t} = ${ans}.`,
-    },
     tr: {
       title: "Bileşik faiz hesapla",
       prompt: (p, r, t) => `${p} tutarındaki yatırım ${t} yıl boyunca yıllık %${r} bileşik büyürse son değeri nedir?`,
@@ -442,12 +413,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       explanation: (m, v, ans) => `${m} ÷ ${v} = ${ans} g/cm³.`,
     },
     pt: {
-      title: "Calcular densidade do material",
-      prompt: (m, v) => `Uma amostra tem massa de ${m} g e volume de ${v} cm³. Qual é a densidade (g/cm³)?`,
-      hint: () => "Densidade = massa ÷ volume.",
-      explanation: (m, v, ans) => `${m} ÷ ${v} = ${ans} g/cm³.`,
-    },
-    "pt-pt": {
       title: "Calcular densidade do material",
       prompt: (m, v) => `Uma amostra tem massa de ${m} g e volume de ${v} cm³. Qual é a densidade (g/cm³)?`,
       hint: () => "Densidade = massa ÷ volume.",
@@ -515,12 +480,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (a, b) => `Subtraia ${a} de ${b}.`,
       explanation: (a, b, ans) => `${b} - ${a} = ${ans}.`,
     },
-    "pt-pt": {
-      title: "Encontre o número em falta",
-      prompt: (a, b) => `Que número torna a equação correta? ${a} + ? = ${b}`,
-      hint: (a, b) => `Subtraia ${a} de ${b}.`,
-      explanation: (a, b, ans) => `${b} - ${a} = ${ans}.`,
-    },
     tr: {
       title: "Eksik sayıyı bul",
       prompt: (a, b) => `Denklemi doğru yapan sayı nedir? ${a} + ? = ${b}`,
@@ -580,12 +539,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
     pt: {
       title: "Preço antes do imposto",
       prompt: (g, v) => `Um total de ${g} inclui ${v}% de imposto. Qual era o preço sem imposto?`,
-      hint: (g, v) => `Divida ${g} por (1 + ${v}/100).`,
-      explanation: (g, v, ans) => `${g} ÷ (1 + ${v}/100) = ${ans}.`,
-    },
-    "pt-pt": {
-      title: "Preço antes do IVA",
-      prompt: (g, v) => `Um total de ${g} inclui ${v}% de IVA. Qual era o preço sem IVA?`,
       hint: (g, v) => `Divida ${g} por (1 + ${v}/100).`,
       explanation: (g, v, ans) => `${g} ÷ (1 + ${v}/100) = ${ans}.`,
     },
@@ -651,12 +604,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (c, h) => `Multiplique ${c} por 2^${h}.`,
       explanation: (c, h, ans) => `${c} × 2^${h} = ${ans}.`,
     },
-    "pt-pt": {
-      title: "Desafio de duplicação científica",
-      prompt: (c, h) => `Uma cultura começa com ${c} células e duplica por hora. Quantas após ${h} horas?`,
-      hint: (c, h) => `Multiplique ${c} por 2^${h}.`,
-      explanation: (c, h, ans) => `${c} × 2^${h} = ${ans}.`,
-    },
     tr: {
       title: "İkiye katlanma bulmacası",
       prompt: (c, h) => `${c} hücreyle başlayan kültür her saat ikiye katlanıyor. ${h} saat sonra kaç hücre olur?`,
@@ -719,12 +666,6 @@ const TEMPLATES: Record<string, Record<ExtraLocale, TemplateStrings>> = {
       hint: (p, b) => `Encontre 1% de ${b} e multiplique por ${p}.`,
       explanation: (p, b, ans) => `(${p} / 100) × ${b} = ${ans}.`,
     },
-    "pt-pt": {
-      title: "Calcule a percentagem mentalmente",
-      prompt: (p, b) => `Quanto é ${p}% de ${b}?`,
-      hint: (p, b) => `Calcule 1% de ${b} e multiplique por ${p}.`,
-      explanation: (p, b, ans) => `(${p} / 100) × ${b} = ${ans}.`,
-    },
     tr: {
       title: "Zihinden yüzde hesapla",
       prompt: (p, b) => `${b} sayısının %${p}'i kaçtır?`,
@@ -778,6 +719,9 @@ export function localizeExtraPuzzle(
   }
   if (locale === "id") {
     return localizeIndonesianPuzzle(puzzle);
+  }
+  if (locale === "ur") {
+    return localizeUrduPuzzle(puzzle);
   }
 
   // Classic 20 puzzles

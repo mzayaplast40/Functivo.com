@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH14_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de nota necessária na prova final",
       "Calcule a pontuação exata necessária na prova final para atingir a média desejada, com nota máxima e mínima possíveis.",
-    ],
-    "pt-pt": [
-      "Calculadora de nota necessária no exame final",
-      "Calcule a nota exata necessária no exame final para atingir a classificação objetivo, com valores máximo e mínimo possíveis.",
     ],
     tr: [
       "Final Sınavı Gereken Not Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH14_CALC: Record<string, CalcTuple> = {
       "Calculadora de pH, pOH e concentração [H⁺] / [OH⁻]",
       "Converta instantaneamente entre pH, pOH, [H⁺] e [OH⁻] com classificação ácida/básica e tabela de substâncias comuns.",
     ],
-    "pt-pt": [
-      "Calculadora de pH, pOH e concentração [H⁺] / [OH⁻]",
-      "Converta rapidamente entre pH, pOH, [H⁺] e [OH⁻] com classificação de acidez/alcalinidade e comparação prática.",
-    ],
     tr: [
       "pH, pOH ve [H⁺] / [OH⁻] Derişim Hesaplayıcı",
       "pH, pOH, [H⁺] ve [OH⁻] değerleri arasında anında dönüşüm yapın; asit/baz sınıfını ve günlük maddelerle karşılaştırmayı görün.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH14_CALC: Record<string, CalcTuple> = {
       "Calculadora de lançamento oblíquo (projéteis)",
       "Calcule tempo de voo, altura máxima, alcance horizontal e velocidade de impacto com velocidade inicial, ângulo e gravidade.",
     ],
-    "pt-pt": [
-      "Calculadora de movimento de projéteis",
-      "Calcule o tempo de voo, altura máxima, alcance horizontal e velocidade de impacto a partir de velocidade, ângulo e gravidade.",
-    ],
     tr: [
       "Eğik Atış (Mermi Hareketi) Fizik Hesaplayıcı",
       "İlk hız, atış açısı, başlangıç yüksekliği ve yerçekimine göre uçuş süresini, maksimum yüksekliği, menzili ve çarpma hızını hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH14_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora e conversor de tamanho de sutiã",
       "Converta medidas de tórax e busto (cm) em tamanhos exatos BR/EU, US, UK, FR e AU com tabela de tamanhos equivalentes.",
-    ],
-    "pt-pt": [
-      "Calculadora e conversor de tamanho de soutien",
-      "Converta as medidas abaixo do peito e peito (cm) para tamanhos exatos EU, FR, US, UK e AU com tamanhos alternativos.",
     ],
     tr: [
       "Uluslararası Sütyen Bedeni Hesaplayıcı",
@@ -246,20 +230,6 @@ export const TOP_DEMAND_BATCH14_FIELD_LABELS: Record<ExtraLocale, Record<string,
     pmGravity: "Gravidade g (m/s²)",
     bsUnderbustCm: "Abaixo do busto (cm)",
     bsBustCm: "Busto completo (cm)",
-    bsSystem: "Sistema principal",
-  },
-  "pt-pt": {
-    fgCurrentPct: "Nota atual (%)",
-    fgTargetPct: "Nota objetivo (%)",
-    fgFinalWeightPct: "Peso do exame (%)",
-    phMode: "Valor conhecido",
-    phInputVal: "Valor",
-    pmVelocity: "Velocidade inicial v₀ (m/s)",
-    pmAngleDeg: "Ângulo θ (°)",
-    pmHeightM: "Altura inicial h₀ (m)",
-    pmGravity: "Gravidade g (m/s²)",
-    bsUnderbustCm: "Abaixo do peito (cm)",
-    bsBustCm: "Peito completo (cm)",
     bsSystem: "Sistema principal",
   },
   tr: {
@@ -370,24 +340,24 @@ export const TOP_DEMAND_BATCH14_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH14_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Target Grade": { es: "Objetivo", fr: "Cible", de: "Zielnote", pt: "Meta", "pt-pt": "Meta", tr: "Hedef", zh: "目标总评", ru: "Цель", hi: "लक्ष्य", ja: "目標", ko: "목표" },
-  "Min Final Score": { es: "Nota final", fr: "Note req.", de: "Prüfung", pt: "Nota final", "pt-pt": "Nota final", tr: "Final Puan", zh: "所需期末", ru: "Экзамен", hi: "जरूरी अंक", ja: "必要点", ko: "필요 점수" },
-  "Weighted Pts": { es: "Puntos", fr: "Points", de: "Punkte", pt: "Pontos", "pt-pt": "Pontos", tr: "Puan", zh: "折算分", ru: "Баллы", hi: "अंक", ja: "配点分", ko: "배점 반영" },
-  Feasibility: { es: "Estado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Durum", zh: "可行性", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "판정" },
-  Substance: { es: "Sustancia", fr: "Substance", de: "Stoff", pt: "Substância", "pt-pt": "Substância", tr: "Madde", zh: "物质", ru: "Вещество", hi: "पदार्थ", ja: "物質", ko: "물질" },
-  pH: { es: "pH", fr: "pH", de: "pH", pt: "pH", "pt-pt": "pH", tr: "pH", zh: "pH", ru: "pH", hi: "pH", ja: "pH", ko: "pH" },
-  pOH: { es: "pOH", fr: "pOH", de: "pOH", pt: "pOH", "pt-pt": "pOH", tr: "pOH", zh: "pOH", ru: "pOH", hi: "pOH", ja: "pOH", ko: "pOH" },
-  Type: { es: "Tipo", fr: "Type", de: "Typ", pt: "Tipo", "pt-pt": "Tipo", tr: "Tür", zh: "性质", ru: "Тип", hi: "प्रकार", ja: "分類", ko: "분류" },
-  Time: { es: "Tiempo", fr: "Temps", de: "Zeit", pt: "Tempo", "pt-pt": "Tempo", tr: "Süre", zh: "时间", ru: "Время", hi: "समय", ja: "時間", ko: "시간" },
-  "X Distance": { es: "Distancia X", fr: "Dist. X", de: "Weite X", pt: "Dist. X", "pt-pt": "Dist. X", tr: "Yatay X", zh: "水平 X", ru: "Дальн. X", hi: "दूरी X", ja: "水平 X", ko: "수평 X" },
-  "Y Height": { es: "Altura Y", fr: "Hauteur Y", de: "Höhe Y", pt: "Altura Y", "pt-pt": "Altura Y", tr: "Yükseklik Y", zh: "高度 Y", ru: "Высота Y", hi: "ऊँचाई Y", ja: "高さ Y", ko: "높이 Y" },
-  Speed: { es: "Rapidez", fr: "Vitesse", de: "Tempo", pt: "Veloc.", "pt-pt": "Veloc.", tr: "Hız", zh: "速度", ru: "Скорость", hi: "गति", ja: "速さ", ko: "속력" },
-  "Fit Type": { es: "Ajuste", fr: "Coupe", de: "Passform", pt: "Ajuste", "pt-pt": "Ajuste", tr: "Beden Tipi", zh: "版型", ru: "Тип", hi: "फ़िट प्रकार", ja: "タイプ", ko: "유형" },
-  EU: { es: "EU", fr: "EU", de: "EU", pt: "EU", "pt-pt": "EU", tr: "EU", zh: "EU", ru: "EU", hi: "EU", ja: "EU", ko: "EU" },
-  US: { es: "US", fr: "US", de: "US", pt: "US", "pt-pt": "US", tr: "US", zh: "US", ru: "US", hi: "US", ja: "US", ko: "US" },
-  UK: { es: "UK", fr: "UK", de: "UK", pt: "UK", "pt-pt": "UK", tr: "UK", zh: "UK", ru: "UK", hi: "UK", ja: "UK", ko: "UK" },
-  FR: { es: "FR", fr: "FR", de: "FR", pt: "FR", "pt-pt": "FR", tr: "FR", zh: "FR", ru: "FR", hi: "FR", ja: "FR", ko: "FR" },
-  AU: { es: "AU", fr: "AU", de: "AU", pt: "AU", "pt-pt": "AU", tr: "AU", zh: "AU", ru: "AU", hi: "AU", ja: "AU", ko: "AU" },
+  "Target Grade": { es: "Objetivo", fr: "Cible", de: "Zielnote", pt: "Meta", tr: "Hedef", zh: "目标总评", ru: "Цель", hi: "लक्ष्य", ja: "目標", ko: "목표" },
+  "Min Final Score": { es: "Nota final", fr: "Note req.", de: "Prüfung", pt: "Nota final", tr: "Final Puan", zh: "所需期末", ru: "Экзамен", hi: "जरूरी अंक", ja: "必要点", ko: "필요 점수" },
+  "Weighted Pts": { es: "Puntos", fr: "Points", de: "Punkte", pt: "Pontos", tr: "Puan", zh: "折算分", ru: "Баллы", hi: "अंक", ja: "配点分", ko: "배점 반영" },
+  Feasibility: { es: "Estado", fr: "Statut", de: "Status", pt: "Status", tr: "Durum", zh: "可行性", ru: "Статус", hi: "स्थिति", ja: "判定", ko: "판정" },
+  Substance: { es: "Sustancia", fr: "Substance", de: "Stoff", pt: "Substância", tr: "Madde", zh: "物质", ru: "Вещество", hi: "पदार्थ", ja: "物質", ko: "물질" },
+  pH: { es: "pH", fr: "pH", de: "pH", pt: "pH", tr: "pH", zh: "pH", ru: "pH", hi: "pH", ja: "pH", ko: "pH" },
+  pOH: { es: "pOH", fr: "pOH", de: "pOH", pt: "pOH", tr: "pOH", zh: "pOH", ru: "pOH", hi: "pOH", ja: "pOH", ko: "pOH" },
+  Type: { es: "Tipo", fr: "Type", de: "Typ", pt: "Tipo", tr: "Tür", zh: "性质", ru: "Тип", hi: "प्रकार", ja: "分類", ko: "분류" },
+  Time: { es: "Tiempo", fr: "Temps", de: "Zeit", pt: "Tempo", tr: "Süre", zh: "时间", ru: "Время", hi: "समय", ja: "時間", ko: "시간" },
+  "X Distance": { es: "Distancia X", fr: "Dist. X", de: "Weite X", pt: "Dist. X", tr: "Yatay X", zh: "水平 X", ru: "Дальн. X", hi: "दूरी X", ja: "水平 X", ko: "수평 X" },
+  "Y Height": { es: "Altura Y", fr: "Hauteur Y", de: "Höhe Y", pt: "Altura Y", tr: "Yükseklik Y", zh: "高度 Y", ru: "Высота Y", hi: "ऊँचाई Y", ja: "高さ Y", ko: "높이 Y" },
+  Speed: { es: "Rapidez", fr: "Vitesse", de: "Tempo", pt: "Veloc.", tr: "Hız", zh: "速度", ru: "Скорость", hi: "गति", ja: "速さ", ko: "속력" },
+  "Fit Type": { es: "Ajuste", fr: "Coupe", de: "Passform", pt: "Ajuste", tr: "Beden Tipi", zh: "版型", ru: "Тип", hi: "फ़िट प्रकार", ja: "タイプ", ko: "유형" },
+  EU: { es: "EU", fr: "EU", de: "EU", pt: "EU", tr: "EU", zh: "EU", ru: "EU", hi: "EU", ja: "EU", ko: "EU" },
+  US: { es: "US", fr: "US", de: "US", pt: "US", tr: "US", zh: "US", ru: "US", hi: "US", ja: "US", ko: "US" },
+  UK: { es: "UK", fr: "UK", de: "UK", pt: "UK", tr: "UK", zh: "UK", ru: "UK", hi: "UK", ja: "UK", ko: "UK" },
+  FR: { es: "FR", fr: "FR", de: "FR", pt: "FR", tr: "FR", zh: "FR", ru: "FR", hi: "FR", ja: "FR", ko: "FR" },
+  AU: { es: "AU", fr: "AU", de: "AU", pt: "AU", tr: "AU", zh: "AU", ru: "AU", hi: "AU", ja: "AU", ko: "AU" },
 };
 
 export const TOP_DEMAND_BATCH14_BREAKDOWN_AR: Record<string, string> = {
@@ -403,13 +373,13 @@ export const TOP_DEMAND_BATCH14_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH14_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Current Weighted Points": { es: "Puntos actuales", fr: "Points acquis", de: "Vorhanden", pt: "Pontos atuais", "pt-pt": "Pontos atuais", tr: "Mevcut Puan", zh: "已获分", ru: "Набрано", hi: "वर्तमान अंक", ja: "既得分", ko: "현재 점수" },
-  "Final Points Needed": { es: "Puntos final", fr: "Points requis", de: "Benötigt", pt: "Pontos final", "pt-pt": "Pontos exame", tr: "Gereken", zh: "需补分", ru: "Нужно", hi: "आवश्यक अंक", ja: "必要分", ko: "필요 점수" },
-  "Remaining Margin to 100": { es: "Margen a 100", fr: "Marge / 100", de: "Rest bis 100", pt: "Margem", "pt-pt": "Margem", tr: "Kalan Pay", zh: "距满分", ru: "До 100", hi: "शेष अंतर", ja: "余白", ko: "여유분" },
-  "pH Position (0–14)": { es: "pH (0–14)", fr: "pH (0–14)", de: "pH (0–14)", pt: "pH (0–14)", "pt-pt": "pH (0–14)", tr: "pH (0–14)", zh: "pH值", ru: "pH (0–14)", hi: "pH (0–14)", ja: "pH値", ko: "pH 값" },
-  "pOH Balance (14 − pH)": { es: "pOH (14−pH)", fr: "pOH (14−pH)", de: "pOH (14−pH)", pt: "pOH (14−pH)", "pt-pt": "pOH (14−pH)", tr: "pOH", zh: "pOH值", ru: "pOH", hi: "pOH", ja: "pOH値", ko: "pOH 값" },
-  "Horizontal Velocity vₓ (m/s)": { es: "Vel. horiz. vₓ", fr: "Vit. horiz. vₓ", de: "Horiz. vₓ", pt: "Vel. horiz. vₓ", "pt-pt": "Vel. horiz. vₓ", tr: "Yatay vₓ", zh: "水平速度", ru: "Гориз. vₓ", hi: "क्षैतिज vₓ", ja: "水平速度", ko: "수평 속도" },
-  "Vertical Velocity vᵧ₀ (m/s)": { es: "Vel. vert. vᵧ₀", fr: "Vit. vert. vᵧ₀", de: "Vert. vᵧ₀", pt: "Vel. vert. vᵧ₀", "pt-pt": "Vel. vert. vᵧ₀", tr: "Dikey vᵧ₀", zh: "垂直速度", ru: "Верт. vᵧ₀", hi: "ऊर्ध्व vᵧ₀", ja: "鉛直速度", ko: "수직 속도" },
-  "Underbust Band (cm)": { es: "Contorno (cm)", fr: "Bande (cm)", de: "Unterbrust", pt: "Faixa (cm)", "pt-pt": "Banda (cm)", tr: "Bant (cm)", zh: "下胸围", ru: "Обхват", hi: "बैंड (cm)", ja: "アンダー", ko: "밑가슴" },
-  "Cup Difference (cm)": { es: "Diferencia (cm)", fr: "Écart (cm)", de: "Differenz", pt: "Diferença", "pt-pt": "Diferença", tr: "Fark (cm)", zh: "胸围差", ru: "Разница", hi: "अंतर (cm)", ja: "差寸", ko: "컵 차이" },
+  "Current Weighted Points": { es: "Puntos actuales", fr: "Points acquis", de: "Vorhanden", pt: "Pontos atuais", tr: "Mevcut Puan", zh: "已获分", ru: "Набрано", hi: "वर्तमान अंक", ja: "既得分", ko: "현재 점수" },
+  "Final Points Needed": { es: "Puntos final", fr: "Points requis", de: "Benötigt", pt: "Pontos final", tr: "Gereken", zh: "需补分", ru: "Нужно", hi: "आवश्यक अंक", ja: "必要分", ko: "필요 점수" },
+  "Remaining Margin to 100": { es: "Margen a 100", fr: "Marge / 100", de: "Rest bis 100", pt: "Margem", tr: "Kalan Pay", zh: "距满分", ru: "До 100", hi: "शेष अंतर", ja: "余白", ko: "여유분" },
+  "pH Position (0–14)": { es: "pH (0–14)", fr: "pH (0–14)", de: "pH (0–14)", pt: "pH (0–14)", tr: "pH (0–14)", zh: "pH值", ru: "pH (0–14)", hi: "pH (0–14)", ja: "pH値", ko: "pH 값" },
+  "pOH Balance (14 − pH)": { es: "pOH (14−pH)", fr: "pOH (14−pH)", de: "pOH (14−pH)", pt: "pOH (14−pH)", tr: "pOH", zh: "pOH值", ru: "pOH", hi: "pOH", ja: "pOH値", ko: "pOH 값" },
+  "Horizontal Velocity vₓ (m/s)": { es: "Vel. horiz. vₓ", fr: "Vit. horiz. vₓ", de: "Horiz. vₓ", pt: "Vel. horiz. vₓ", tr: "Yatay vₓ", zh: "水平速度", ru: "Гориз. vₓ", hi: "क्षैतिज vₓ", ja: "水平速度", ko: "수평 속도" },
+  "Vertical Velocity vᵧ₀ (m/s)": { es: "Vel. vert. vᵧ₀", fr: "Vit. vert. vᵧ₀", de: "Vert. vᵧ₀", pt: "Vel. vert. vᵧ₀", tr: "Dikey vᵧ₀", zh: "垂直速度", ru: "Верт. vᵧ₀", hi: "ऊर्ध्व vᵧ₀", ja: "鉛直速度", ko: "수직 속도" },
+  "Underbust Band (cm)": { es: "Contorno (cm)", fr: "Bande (cm)", de: "Unterbrust", pt: "Faixa (cm)", tr: "Bant (cm)", zh: "下胸围", ru: "Обхват", hi: "बैंड (cm)", ja: "アンダー", ko: "밑가슴" },
+  "Cup Difference (cm)": { es: "Diferencia (cm)", fr: "Écart (cm)", de: "Differenz", pt: "Diferença", tr: "Fark (cm)", zh: "胸围差", ru: "Разница", hi: "अंतर (cm)", ja: "差寸", ko: "컵 차이" },
 };

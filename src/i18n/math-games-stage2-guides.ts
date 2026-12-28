@@ -1,6 +1,7 @@
 import { getItalianMathGameGuide } from "@/i18n/it-math-games-guide-helper";
 import { getBengaliMathGameGuide } from "@/i18n/bn-math-games-guide-helper";
 import { getIndonesianMathGameGuide } from "@/i18n/id-math-games-guide-helper";
+import { getUrduMathGameGuide } from "@/i18n/ur-math-games-guide-helper";
 import type { LocaleCode } from "@/i18n/translations";
 import type { MathGameStage2Slug } from "@/i18n/math-games-stage2-copy";
 import type { MathGameGuideContent } from "@/i18n/math-games-stage1-guides";
@@ -12,7 +13,6 @@ const SECTION_LABELS: Record<LocaleCode, { c: string; h: string; e: string; f: s
   fr: { c: "Règle mathématique", h: "Comment jouer", e: "Exemples", f: "Questions fréquentes" },
   de: { c: "Mathe-Regel", h: "Spielanleitung", e: "Beispiele", f: "Häufige Fragen" },
   pt: { c: "Regra matemática", h: "Como jogar", e: "Exemplos", f: "Perguntas frequentes" },
-  "pt-pt": { c: "Regra matemática", h: "Como jogar", e: "Exemplos", f: "Perguntas frequentes" },
   tr: { c: "Matematik Kuralı", h: "Nasıl Oynanır", e: "Örnekler", f: "Sıkça Sorulan Sorular" },
   zh: { c: "数学规则", h: "玩法说明", e: "示例", f: "常见问题" },
   ru: { c: "Правило и идея", h: "Как играть", e: "Примеры", f: "Частые вопросы" },
@@ -22,6 +22,7 @@ const SECTION_LABELS: Record<LocaleCode, { c: string; h: string; e: string; f: s
   it: { c: "Regola matematica", h: "Come si gioca", e: "Esempi", f: "Domande frequenti" },
   bn: { c: "গাণিতিক নিয়ম", h: "খেলার নিয়ম", e: "উদাহরণ", f: "সাধারণ প্রশ্নাবলি" },
   id: { c: "Aturan Matematika", h: "Cara Bermain", e: "Contoh", f: "Pertanyaan Umum" },
+  ur: { c: "ریاضیاتی اصول", h: "کھیلنے کا طریقہ", e: "مثالیں", f: "عام سوالات" },
 };
 
 const RELATED_CALCS: Record<MathGameStage2Slug, string[]> = {
@@ -343,38 +344,6 @@ const GUIDES: Partial<Record<LocaleCode, LocalizedCore>> & { en: LocalizedCore }
       faqs: [{ q: "Qual a vantagem?", a: "Aprende 4 contas de uma só vez." }, { q: "E números dobrados?", a: "Sim, como 5+5=10." }],
     },
   },
-  "pt-pt": {
-    "tens-and-ones-blocks": {
-      concept: "Cada barra vale 10 cubos unitários, consolidando o valor posicional.",
-      steps: ["Escolhe 11–30, 20–69 ou 30–99.", "Usa +10 e +1 para construir.", "Clica Verificar."],
-      examples: [{ label: "34 = 3 dez + 4 uni", detail: "3 barras (30) + 4 cubos (4)." }, { label: "70 = 7 dez + 0 uni", detail: "Zero cubos soltos." }],
-      faqs: [{ q: "Porquê usar blocos?", a: "Evita trocar algarismos como 25 e 52." }, { q: "Há cronómetro?", a: "Sim, opcional na barra." }],
-    },
-    "ordering-two-digit-numbers": {
-      concept: "Compara primeiro as dezenas e depois as unidades.",
-      steps: ["Escolhe 3, 4 ou 5 números.", "Lê o sentido pedido.", "Toca pela ordem certa."],
-      examples: [{ label: "18 < 34 < 57", detail: "Dezenas: 1, 3, 5." }, { label: "42 < 49", detail: "Mesma dezena; 2 < 9." }],
-      faqs: [{ q: "Estratégia rápida?", a: "Olha primeiro para o algarismo das dezenas." }, { q: "Posso anular?", a: "Sim, com o botão Anular." }],
-    },
-    "ocean-addition-10": {
-      concept: "A adição junta dois grupos de peixes até ao total de 10.",
-      steps: ["Escolhe até 5, 8 ou 10.", "Conta os dois grupos.", "Escolhe o total."],
-      examples: [{ label: "3 + 2 = 5", detail: "3 peixes + 2 peixes = 5." }, { label: "6 + 4 = 10", detail: "Par essencial para fazer 10." }],
-      faqs: [{ q: "Porquê até 10?", a: "Base de todo o cálculo mental." }, { q: "Som opcional?", a: "Sim, podes silenciar." }],
-    },
-    "subtraction-magic-10": {
-      concept: "A subtração revela o que fica após retirar uma parte.",
-      steps: ["Escolhe até 5, 8 ou 10.", "Toca para esconder as esferas.", "Escolhe o resto."],
-      examples: [{ label: "6 − 2 = 4", detail: "Ficam 4 esferas visíveis." }, { label: "9 − 5 = 4", detail: "Confirma: 4 + 5 = 9." }],
-      faqs: [{ q: "Como confirmar?", a: "Soma o resto ao valor retirado." }, { q: "Funciona ao toque?", a: "Sim, toca diretamente." }],
-    },
-    "fact-families-triangle": {
-      concept: "Três números formam quatro operações inversas no triângulo.",
-      steps: ["Escolhe ≤6, ≤10 ou ≤18.", "Observa o todo no topo.", "Completa o valor em falta."],
-      examples: [{ label: "(9, 4, 5)", detail: "4+5=9, 5+4=9, 9−4=5, 9−5=4." }, { label: "9 − ? = 4", detail: "A resposta é 5." }],
-      faqs: [{ q: "Porquê usar triângulos?", a: "Liga adição e subtração visualmente." }, { q: "Inclui duplos?", a: "Sim, como 5+5=10." }],
-    },
-  },
   tr: {
     "tens-and-ones-blocks": {
       concept: "Her onluk çubuk 10 birlik küpe eşittir; bu yapı basamak değerini somutlaştırır.",
@@ -586,6 +555,10 @@ export function getMathGameStage2Guide(
   if (locale === "id") {
     const id = getIndonesianMathGameGuide(slug, RELATED_CALCS[typed], RELATED_GAMES[typed]);
     if (id) return id;
+  }
+  if (locale === "ur") {
+    const ur = getUrduMathGameGuide(slug, RELATED_CALCS[typed], RELATED_GAMES[typed]);
+    if (ur) return ur;
   }
   const core = GUIDES[locale]?.[typed] || GUIDES.en[typed];
   const labels = SECTION_LABELS[locale] || SECTION_LABELS.en;

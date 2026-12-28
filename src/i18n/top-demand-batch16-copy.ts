@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -21,10 +21,6 @@ export const TOP_DEMAND_BATCH16_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de escore APGAR neonatal",
       "Avalie os cinco critérios APGAR (Aparência, Pulso, Irritabilidade, Atividade e Respiração) de 0 a 10 com interpretação clínica.",
-    ],
-    "pt-pt": [
-      "Calculadora de índice de APGAR neonatal",
-      "Avalie os cinco critérios APGAR (Aparência, Pulso, Reflexos, Atividade e Respiração) de 0 a 10 com leitura clínica.",
     ],
     tr: [
       "Yenidoğan APGAR Skoru Hesaplayıcı",
@@ -68,10 +64,6 @@ export const TOP_DEMAND_BATCH16_CALC: Record<string, CalcTuple> = {
       "Calculadora de relação de marchas, torque e velocidade",
       "Calcule a relação total, RPM da roda, velocidade (km/h e mph) e torque multiplicado a partir do giro, câmbio, diferencial e pneu.",
     ],
-    "pt-pt": [
-      "Calculadora de relação de caixa, binário e velocidade",
-      "Calcule a relação total, RPM da roda, velocidade (km/h e mph) e binário às rodas com base no motor e diâmetro do pneu.",
-    ],
     tr: [
       "Dişli Oranı, Tork ve Hız Hesaplayıcı",
       "Motor devri, vites oranı, diferansiyel ve lastik çapından toplam oranı, tekerlek devrini, hızı (km/sa) ve tekerlek torkunu hesaplayın.",
@@ -114,10 +106,6 @@ export const TOP_DEMAND_BATCH16_CALC: Record<string, CalcTuple> = {
       "Calculadora de tempo de descongelar e assar peru",
       "Calcule tempos de descongelamento (geladeira ou água fria), forno (recheado ou não), porções e temperatura interna segura.",
     ],
-    "pt-pt": [
-      "Calculadora de descongelação e assado de peru",
-      "Calcule o tempo de descongelação (frigorífico ou água fria), assadura no forno, doses e temperatura interna segura.",
-    ],
     tr: [
       "Hindi ve Rosto Pişirme ile Çözündürme Süresi",
       "Ağırlığa göre buzdolabı veya soğuk suda çözündürme süresini, fırın pişirme süresini, porsiyonu ve güvenli iç sıcaklığı hesaplayın.",
@@ -159,10 +147,6 @@ export const TOP_DEMAND_BATCH16_CALC: Record<string, CalcTuple> = {
     pt: [
       "Calculadora de densidade, massa e volume (ρ = m / V)",
       "Calcule instantaneamente densidade (kg/m³ e g/cm³), massa ou volume, flutuabilidade na água e tabela de materiais.",
-    ],
-    "pt-pt": [
-      "Calculadora de densidade, massa e volume (ρ = m / V)",
-      "Resolva rapidamente densidade (kg/m³ e g/cm³), massa ou volume com flutuabilidade e tabela comparativa de materiais.",
     ],
     tr: [
       "Yoğunluk (Özkütle), Kütle ve Hacim Hesaplayıcı",
@@ -266,26 +250,6 @@ export const TOP_DEMAND_BATCH16_FIELD_LABELS: Record<ExtraLocale, Record<string,
     tkWeightKg: "Peso (kg)",
     tkStuffed: "Recheio",
     tkMethod: "Descongelamento",
-    tkOvenTempC: "Forno (°C)",
-    dmSolveFor: "Calcular",
-    dmDensity: "Densidade ρ (kg/m³)",
-    dmMassKg: "Massa m (kg)",
-    dmVolumeL: "Volume V (L)",
-  },
-  "pt-pt": {
-    apAppearance: "Aparência (Cor)",
-    apPulse: "Pulso (Frequência)",
-    apGrimace: "Reflexos (Gesticulação)",
-    apActivity: "Atividade (Tónus)",
-    apRespiration: "Respiração",
-    grEngineRpm: "RPM do motor",
-    grTransRatio: "Relação da mudança",
-    grFinalDrive: "Relação final",
-    grTireDiaCm: "Diâmetro pneu (cm)",
-    grEngineTorqueNm: "Binário motor (Nm)",
-    tkWeightKg: "Peso (kg)",
-    tkStuffed: "Recheio",
-    tkMethod: "Descongelação",
     tkOvenTempC: "Forno (°C)",
     dmSolveFor: "Calcular",
     dmDensity: "Densidade ρ (kg/m³)",
@@ -433,21 +397,21 @@ export const TOP_DEMAND_BATCH16_SCHEDULE_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH16_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  Criterion: { es: "Criterio", fr: "Critère", de: "Kriterium", pt: "Critério", "pt-pt": "Critério", tr: "Kriter", zh: "评分项", ru: "Критерий", hi: "मापदंड", ja: "項目", ko: "항목" },
-  Points: { es: "Puntos", fr: "Points", de: "Punkte", pt: "Pontos", "pt-pt": "Pontos", tr: "Puan", zh: "分值", ru: "Баллы", hi: "अंक", ja: "点数", ko: "점수" },
-  Status: { es: "Estado", fr: "Statut", de: "Status", pt: "Status", "pt-pt": "Estado", tr: "Durum", zh: "状态", ru: "Статус", hi: "स्थिति", ja: "状態", ko: "상태" },
-  "Engine RPM": { es: "RPM mot.", fr: "RPM mot.", de: "Motor RPM", pt: "RPM mot.", "pt-pt": "RPM mot.", tr: "Motor RPM", zh: "转速", ru: "ДВС RPM", hi: "इंजन RPM", ja: "回転数", ko: "엔진 RPM" },
-  "Wheel RPM": { es: "RPM rda.", fr: "RPM roue", de: "Rad RPM", pt: "RPM roda", "pt-pt": "RPM roda", tr: "Teker RPM", zh: "轮转", ru: "Колесо", hi: "पहिया RPM", ja: "車輪RPM", ko: "바퀴 RPM" },
-  "Speed (km/h)": { es: "km/h", fr: "km/h", de: "km/h", pt: "km/h", "pt-pt": "km/h", tr: "km/sa", zh: "km/h", ru: "км/ч", hi: "km/h", ja: "km/h", ko: "km/h" },
-  "Speed (mph)": { es: "mph", fr: "mph", de: "mph", pt: "mph", "pt-pt": "mph", tr: "mph", zh: "mph", ru: "миль/ч", hi: "mph", ja: "mph", ko: "mph" },
-  Weight: { es: "Peso", fr: "Poids", de: "Gewicht", pt: "Peso", "pt-pt": "Peso", tr: "Ağırlık", zh: "重量", ru: "Вес", hi: "वज़न", ja: "重量", ko: "무게" },
-  "Fridge Thaw": { es: "Nevera", fr: "Frigo", de: "Kühl.", pt: "Gelad.", "pt-pt": "Frig.", tr: "Dolap", zh: "冷藏", ru: "Холод.", hi: "फ़्रिज", ja: "冷蔵", ko: "냉장" },
-  "Cold Water": { es: "Agua fría", fr: "Eau froide", de: "Kaltw.", pt: "Água fria", "pt-pt": "Água fria", tr: "Soğuk Su", zh: "冷水", ru: "Вода", hi: "ठंडा पानी", ja: "流水", ko: "찬물" },
-  "Roast Time": { es: "Asado", fr: "Cuisson", de: "Garzeit", pt: "Forno", "pt-pt": "Forno", tr: "Pişirme", zh: "烘烤", ru: "Жарка", hi: "पकाना", ja: "加熱", ko: "조리" },
-  Material: { es: "Material", fr: "Matériau", de: "Stoff", pt: "Material", "pt-pt": "Material", tr: "Malzeme", zh: "材料", ru: "Материал", hi: "सामग्री", ja: "素材", ko: "물질" },
-  "kg/m³": { es: "kg/m³", fr: "kg/m³", de: "kg/m³", pt: "kg/m³", "pt-pt": "kg/m³", tr: "kg/m³", zh: "kg/m³", ru: "кг/м³", hi: "kg/m³", ja: "kg/m³", ko: "kg/m³" },
-  "g/cm³": { es: "g/cm³", fr: "g/cm³", de: "g/cm³", pt: "g/cm³", "pt-pt": "g/cm³", tr: "g/cm³", zh: "g/cm³", ru: "г/см³", hi: "g/cm³", ja: "g/cm³", ko: "g/cm³" },
-  "1 L Mass": { es: "Masa 1 L", fr: "Masse 1 L", de: "1 L Masse", pt: "Massa 1 L", "pt-pt": "Massa 1 L", tr: "1 L Kütle", zh: "1升质量", ru: "Масса 1л", hi: "1 L भार", ja: "1L質量", ko: "1L 질량" },
+  Criterion: { es: "Criterio", fr: "Critère", de: "Kriterium", pt: "Critério", tr: "Kriter", zh: "评分项", ru: "Критерий", hi: "मापदंड", ja: "項目", ko: "항목" },
+  Points: { es: "Puntos", fr: "Points", de: "Punkte", pt: "Pontos", tr: "Puan", zh: "分值", ru: "Баллы", hi: "अंक", ja: "点数", ko: "점수" },
+  Status: { es: "Estado", fr: "Statut", de: "Status", pt: "Status", tr: "Durum", zh: "状态", ru: "Статус", hi: "स्थिति", ja: "状態", ko: "상태" },
+  "Engine RPM": { es: "RPM mot.", fr: "RPM mot.", de: "Motor RPM", pt: "RPM mot.", tr: "Motor RPM", zh: "转速", ru: "ДВС RPM", hi: "इंजन RPM", ja: "回転数", ko: "엔진 RPM" },
+  "Wheel RPM": { es: "RPM rda.", fr: "RPM roue", de: "Rad RPM", pt: "RPM roda", tr: "Teker RPM", zh: "轮转", ru: "Колесо", hi: "पहिया RPM", ja: "車輪RPM", ko: "바퀴 RPM" },
+  "Speed (km/h)": { es: "km/h", fr: "km/h", de: "km/h", pt: "km/h", tr: "km/sa", zh: "km/h", ru: "км/ч", hi: "km/h", ja: "km/h", ko: "km/h" },
+  "Speed (mph)": { es: "mph", fr: "mph", de: "mph", pt: "mph", tr: "mph", zh: "mph", ru: "миль/ч", hi: "mph", ja: "mph", ko: "mph" },
+  Weight: { es: "Peso", fr: "Poids", de: "Gewicht", pt: "Peso", tr: "Ağırlık", zh: "重量", ru: "Вес", hi: "वज़न", ja: "重量", ko: "무게" },
+  "Fridge Thaw": { es: "Nevera", fr: "Frigo", de: "Kühl.", pt: "Gelad.", tr: "Dolap", zh: "冷藏", ru: "Холод.", hi: "फ़्रिज", ja: "冷蔵", ko: "냉장" },
+  "Cold Water": { es: "Agua fría", fr: "Eau froide", de: "Kaltw.", pt: "Água fria", tr: "Soğuk Su", zh: "冷水", ru: "Вода", hi: "ठंडा पानी", ja: "流水", ko: "찬물" },
+  "Roast Time": { es: "Asado", fr: "Cuisson", de: "Garzeit", pt: "Forno", tr: "Pişirme", zh: "烘烤", ru: "Жарка", hi: "पकाना", ja: "加熱", ko: "조리" },
+  Material: { es: "Material", fr: "Matériau", de: "Stoff", pt: "Material", tr: "Malzeme", zh: "材料", ru: "Материал", hi: "सामग्री", ja: "素材", ko: "물질" },
+  "kg/m³": { es: "kg/m³", fr: "kg/m³", de: "kg/m³", pt: "kg/m³", tr: "kg/m³", zh: "kg/m³", ru: "кг/м³", hi: "kg/m³", ja: "kg/m³", ko: "kg/m³" },
+  "g/cm³": { es: "g/cm³", fr: "g/cm³", de: "g/cm³", pt: "g/cm³", tr: "g/cm³", zh: "g/cm³", ru: "г/см³", hi: "g/cm³", ja: "g/cm³", ko: "g/cm³" },
+  "1 L Mass": { es: "Masa 1 L", fr: "Masse 1 L", de: "1 L Masse", pt: "Massa 1 L", tr: "1 L Kütle", zh: "1升质量", ru: "Масса 1л", hi: "1 L भार", ja: "1L質量", ko: "1L 질량" },
 };
 
 export const TOP_DEMAND_BATCH16_BREAKDOWN_AR: Record<string, string> = {
@@ -462,12 +426,12 @@ export const TOP_DEMAND_BATCH16_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const TOP_DEMAND_BATCH16_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Scored Points": { es: "Puntos", fr: "Points", de: "Punkte", pt: "Pontos", "pt-pt": "Pontos", tr: "Alınan", zh: "得分", ru: "Набрано", hi: "प्राप्त", ja: "得点", ko: "획득 점수" },
-  "Remaining to 10": { es: "Resta a 10", fr: "Reste / 10", de: "Bis 10", pt: "Resta", "pt-pt": "Resta", tr: "Kalan", zh: "距满分", ru: "До 10", hi: "शेष", ja: "残点", ko: "잔여 점수" },
-  "Transmission Ratio": { es: "Caja", fr: "Boîte", de: "Getriebe", pt: "Câmbio", "pt-pt": "Caixa", tr: "Vites", zh: "档比", ru: "КПП", hi: "गियर", ja: "変速比", ko: "변속비" },
-  "Final Drive Ratio": { es: "Diferencial", fr: "Pont", de: "Achse", pt: "Diferenc.", "pt-pt": "Final", tr: "Son dişli", zh: "主减速", ru: "Гл. пара", hi: "फ़ाइनल", ja: "最終比", ko: "최종 감속비" },
-  "Active Oven Roast (min)": { es: "Horno", fr: "Four", de: "Ofen", pt: "Forno", "pt-pt": "Forno", tr: "Fırın", zh: "烘烤", ru: "Духовка", hi: "ओवन", ja: "加熱", ko: "조리" },
-  "Resting Before Carving (min)": { es: "Reposo", fr: "Repos", de: "Ruhezeit", pt: "Descanso", "pt-pt": "Repouso", tr: "Dinlen.", zh: "静置", ru: "Отдых", hi: "विश्राम", ja: "休ませ", ko: "레스팅" },
-  "Material Density (g/cm³)": { es: "Material", fr: "Matériau", de: "Stoff", pt: "Material", "pt-pt": "Material", tr: "Malzeme", zh: "材料", ru: "Материал", hi: "सामग्री", ja: "素材", ko: "물질" },
-  "Water Reference (g/cm³)": { es: "Agua", fr: "Eau", de: "Wasser", pt: "Água", "pt-pt": "Água", tr: "Su", zh: "水参考", ru: "Вода", hi: "पानी", ja: "水基準", ko: "물 기준" },
+  "Scored Points": { es: "Puntos", fr: "Points", de: "Punkte", pt: "Pontos", tr: "Alınan", zh: "得分", ru: "Набрано", hi: "प्राप्त", ja: "得点", ko: "획득 점수" },
+  "Remaining to 10": { es: "Resta a 10", fr: "Reste / 10", de: "Bis 10", pt: "Resta", tr: "Kalan", zh: "距满分", ru: "До 10", hi: "शेष", ja: "残点", ko: "잔여 점수" },
+  "Transmission Ratio": { es: "Caja", fr: "Boîte", de: "Getriebe", pt: "Câmbio", tr: "Vites", zh: "档比", ru: "КПП", hi: "गियर", ja: "変速比", ko: "변속비" },
+  "Final Drive Ratio": { es: "Diferencial", fr: "Pont", de: "Achse", pt: "Diferenc.", tr: "Son dişli", zh: "主减速", ru: "Гл. пара", hi: "फ़ाइनल", ja: "最終比", ko: "최종 감속비" },
+  "Active Oven Roast (min)": { es: "Horno", fr: "Four", de: "Ofen", pt: "Forno", tr: "Fırın", zh: "烘烤", ru: "Духовка", hi: "ओवन", ja: "加熱", ko: "조리" },
+  "Resting Before Carving (min)": { es: "Reposo", fr: "Repos", de: "Ruhezeit", pt: "Descanso", tr: "Dinlen.", zh: "静置", ru: "Отдых", hi: "विश्राम", ja: "休ませ", ko: "레스팅" },
+  "Material Density (g/cm³)": { es: "Material", fr: "Matériau", de: "Stoff", pt: "Material", tr: "Malzeme", zh: "材料", ru: "Материал", hi: "सामग्री", ja: "素材", ko: "물질" },
+  "Water Reference (g/cm³)": { es: "Agua", fr: "Eau", de: "Wasser", pt: "Água", tr: "Su", zh: "水参考", ru: "Вода", hi: "पानी", ja: "水基準", ko: "물 기준" },
 };

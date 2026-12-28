@@ -1,6 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
 
-type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id">;
+type ExtraLocale = Exclude<LocaleCode, "en" | "ar" | "it" | "bn" | "id" | "ur">;
 type CalcTuple = Record<ExtraLocale, [name: string, desc: string]>;
 type LocaleText = Record<ExtraLocale, string>;
 
@@ -10,7 +10,6 @@ export const HEALTH_STAGE3_CALC: Record<string, CalcTuple> = {
     fr: ["Calculateur de Macros (Équilibré, Keto, Sportif)", "Répartissez vos calories en protéines, glucides et lipides selon 6 profils et par repas."],
     de: ["Makro-Rechner (Ausgewogen, Keto & Athlet)", "Teilt Ihre Kalorien in Protein, Kohlenhydrate und Fett für 6 Ernährungsformen und pro Mahlzeit."],
     pt: ["Calculadora de Macros (Equilibrado, Keto e Atleta)", "Divida suas calorias em proteínas, carboidratos e gorduras em 6 dietas e por refeição."],
-    "pt-pt": ["Calculadora de Macros (Equilibrado, Keto e Atleta)", "Divida as calorias em proteínas, hidratos e gorduras para 6 regimes e por refeição."],
     tr: ["Makro Hesaplayıcı (Dengeli, Keto ve Sporcu)", "Günlük kalorinizi 6 diyet şablonuyla protein, karbonhidrat ve yağ gramlarına bölün."],
     zh: ["宏量营养素计算器（均衡/生酮/运动）", "按 6 种饮食方案（均衡、生酮、运动、高蛋白等）精准拆分每日与每餐蛋白质、碳水和脂肪克数。"],
     ru: ["Калькулятор БЖУ (Баланс, Кето, Спорт)", "Разделение калорий на белки, жиры и углеводы по 6 диетам и на каждый приём пищи."],
@@ -23,7 +22,6 @@ export const HEALTH_STAGE3_CALC: Record<string, CalcTuple> = {
     fr: ["Besoin Quotidien en Protéines (0,8–2,2 g/kg)", "Calculez vos protéines quotidiennes du niveau sédentaire à la prise de muscle."],
     de: ["Täglicher Proteinbedarf (0,8–2,2 g/kg)", "Berechnet die optimale Proteinmenge vom Mindestbedarf bis zum Muskelaufbau pro Mahlzeit."],
     pt: ["Calculadora de Proteína Diária (0,8–2,2 g/kg)", "Calcule sua meta diária de proteína de sedentário a hipertrofia e divisão por refeição."],
-    "pt-pt": ["Proteína Diária Recomendada (0,8–2,2 g/kg)", "Calcule a proteína diária desde sedentarismo até ganho muscular e por refeição."],
     tr: ["Günlük Protein İhtiyacı (0,8–2,2 g/kg)", "Hareketsiz düzeyden kas yapımına kadar kilo başına günlük ve öğünlük proteini hesaplayın."],
     zh: ["每日蛋白质摄入计算器 (0.8–2.2 g/kg)", "根据体重与目标（久坐 0.8 至增肌 2.2 g/kg）计算每日及每餐所需蛋白质克数。"],
     ru: ["Суточная норма белка (0,8–2,2 г/кг)", "Расчёт граммов белка в день от базовой нормы до набора мышц с разбивкой по приёмам пищи."],
@@ -36,7 +34,6 @@ export const HEALTH_STAGE3_CALC: Record<string, CalcTuple> = {
     fr: ["Calculateur de Fibres Alimentaires", "Estimez vos besoins quotidiens en fibres (14 g/1 000 kcal) solubles et insolubles."],
     de: ["Täglicher Ballaststoffbedarf (IOM / WHO)", "Berechnet Ballaststoffe nach Alter, Geschlecht und Kalorien (14 g/1.000 kcal) inkl. Wasser-Tipp."],
     pt: ["Calculadora de Fibras Diárias (IOM / OMS)", "Calcule a meta diária de fibras por idade, sexo e calorias com divisão solúvel/insolúvel."],
-    "pt-pt": ["Calculadora de Fibra Diária", "Estime a necessidade diária de fibra solúvel e insolúvel por idade, sexo e calorias."],
     tr: ["Günlük Lif İhtiyacı Hesaplayıcı", "Yaş, cinsiyet ve kaloriye göre (14 g/1.000 kcal) çözünür ve çözünmez lif hedefini bulun."],
     zh: ["每日膳食纤维计算器 (IOM / WHO)", "依据年龄、性别与热量（每 1,000 千卡 14 克）测算可溶性与不可溶性纤维推荐摄入量。"],
     ru: ["Суточная норма клетчатки (IOM / ВОЗ)", "Расчёт растворимой и нерастворимой клетчатки по возрасту, полу и калориям (14 г/1000 ккал)."],
@@ -49,7 +46,6 @@ export const HEALTH_STAGE3_CALC: Record<string, CalcTuple> = {
     fr: ["Limite Quotidienne de Sucre Ajouté (OMS / AHA)", "Comparez votre consommation aux seuils OMS (<10 % / <5 %) et AHA (adultes et enfants), avec bilan annuel et boissons."],
     de: ["Tägliches Zuckerlimit (WHO & AHA)", "Vergleicht Ihren Zuckerverbrauch mit WHO- (<10 % / <5 %) und AHA-Grenzen für Erwachsene & Kinder inkl. Jahresbilanz."],
     pt: ["Limite Diário de Açúcar Adicionado (OMS / AHA)", "Compare seu consumo aos limites da OMS (<10% / <5%) e AHA para adultos e crianças, com impacto anual e bebidas."],
-    "pt-pt": ["Limite Diário de Açúcar (OMS / AHA)", "Compare o consumo de açúcar livre com os limites OMS (<10% / <5%) e AHA para adultos e crianças, incluindo total anual."],
     tr: ["Günlük İlave Şeker Sınırı (DSÖ / AHA)", "Tüketiminizi yetişkin ve çocuklar için DSÖ (<%10 / <%5) ve AHA sınırları, yıllık birikim ve içecek örnekleriyle karşılaştırın."],
     zh: ["每日游离糖/添加糖上限 (WHO / AHA)", "对比成人与儿童的添加糖摄入与世卫组织（<10% / <5%）及 AHA 上限，含年度累积与常见饮料对比。"],
     ru: ["Дневной лимит сахара (ВОЗ / AHA)", "Сравните добавленный сахар с нормами ВОЗ (<10% / <5%) и AHA для взрослых и детей с годовым итогом и напитками."],
@@ -64,7 +60,6 @@ export const HEALTH_STAGE3_FIELD_LABELS: Record<ExtraLocale, Record<string, stri
   fr: { goal: "Objectif calorique", dietPreset: "Répartition macros", dailyCalories: "Calories quotidiennes (kcal)", dietStyle: "Régime / Objectif", mealsPerDay: "Repas par jour", proteinGoal: "Niveau de protéines", ageGroup: "Tranche d'âge", currentSugarG: "Sucre ajouté actuel (g)" },
   de: { goal: "Kalorienziel", dietPreset: "Makro-Profil", dailyCalories: "Tägliche Kalorien (kcal)", dietStyle: "Ernährungsform", mealsPerDay: "Mahlzeiten pro Tag", proteinGoal: "Protein-Ziel", ageGroup: "Altersgruppe", currentSugarG: "Aktueller Zucker (g)" },
   pt: { goal: "Meta calórica", dietPreset: "Divisão de macros", dailyCalories: "Calorias diárias (kcal)", dietStyle: "Dieta / Objetivo", mealsPerDay: "Refeições por dia", proteinGoal: "Meta de proteína", ageGroup: "Faixa etária", currentSugarG: "Açúcar adicionado diário (g)" },
-  "pt-pt": { goal: "Objetivo calórico", dietPreset: "Perfil de macros", dailyCalories: "Calorias diárias (kcal)", dietStyle: "Regime / Objetivo", mealsPerDay: "Refeições por dia", proteinGoal: "Nível de proteína", ageGroup: "Grupo etário", currentSugarG: "Açúcar adicionado diário (g)" },
   tr: { goal: "Kalori hedefi", dietPreset: "Makro dağılımı", dailyCalories: "Günlük kalori (kcal)", dietStyle: "Diyet / Hedef", mealsPerDay: "Günlük öğün sayısı", proteinGoal: "Protein seviyesi", ageGroup: "Yaş grubu", currentSugarG: "Günlük ilave şeker (g)" },
   zh: { goal: "热量目标", dietPreset: "营养素比例", dailyCalories: "每日热量 (kcal)", dietStyle: "饮食模式 / 目标", mealsPerDay: "每日餐数", proteinGoal: "蛋白目标系数", ageGroup: "年龄段", currentSugarG: "当前每日添加糖 (g)" },
   ru: { goal: "Цель по калориям", dietPreset: "Баланс БЖУ", dailyCalories: "Калории в день (ккал)", dietStyle: "Диета / Цель", mealsPerDay: "Приёмов пищи в день", proteinGoal: "Уровень белка", ageGroup: "Возрастная группа", currentSugarG: "Добавленный сахар (г)" },
@@ -136,13 +131,13 @@ export const HEALTH_STAGE3_BREAKDOWN_AR: Record<string, string> = {
 };
 
 export const HEALTH_STAGE3_SCHEDULE_EXTRA: Record<string, LocaleText> = {
-  "Calorie Goal": { es: "Objetivo", fr: "Objectif", de: "Ziel", pt: "Objetivo", "pt-pt": "Objetivo", tr: "Hedef", zh: "热量目标", ru: "Цель", hi: "लक्ष्य", ja: "目標", ko: "칼로리 목표" },
-  "Diet Preset": { es: "Dieta", fr: "Régime", de: "Diätform", pt: "Dieta", "pt-pt": "Regime", tr: "Diyet", zh: "饮食模式", ru: "Диета", hi: "आहार", ja: "食事プラン", ko: "식단 패턴" },
-  "Goal / Activity": { es: "Actividad / Meta", fr: "Activité / Objectif", de: "Aktivität / Ziel", pt: "Atividade / Meta", "pt-pt": "Atividade / Meta", tr: "Aktivite / Hedef", zh: "活动 / 目标", ru: "Активность / Цель", hi: "गतिविधि / लक्ष्य", ja: "活動・目標", ko: "활동 / 목표" },
-  "Guideline": { es: "Guía", fr: "Recommandation", de: "Richtwert", pt: "Diretriz", "pt-pt": "Diretriz", tr: "Öneri", zh: "指导标准", ru: "Норматив", hi: "मानक", ja: "ガイドライン", ko: "가이드라인" },
+  "Calorie Goal": { es: "Objetivo", fr: "Objectif", de: "Ziel", pt: "Objetivo", tr: "Hedef", zh: "热量目标", ru: "Цель", hi: "लक्ष्य", ja: "目標", ko: "칼로리 목표" },
+  "Diet Preset": { es: "Dieta", fr: "Régime", de: "Diätform", pt: "Dieta", tr: "Diyet", zh: "饮食模式", ru: "Диета", hi: "आहार", ja: "食事プラン", ko: "식단 패턴" },
+  "Goal / Activity": { es: "Actividad / Meta", fr: "Activité / Objectif", de: "Aktivität / Ziel", pt: "Atividade / Meta", tr: "Aktivite / Hedef", zh: "活动 / 目标", ru: "Активность / Цель", hi: "गतिविधि / लक्ष्य", ja: "活動・目標", ko: "활동 / 목표" },
+  "Guideline": { es: "Guía", fr: "Recommandation", de: "Richtwert", pt: "Diretriz", tr: "Öneri", zh: "指导标准", ru: "Норматив", hi: "मानक", ja: "ガイドライン", ko: "가이드라인" },
 };
 
 export const HEALTH_STAGE3_BREAKDOWN_EXTRA: Record<string, LocaleText> = {
-  "Soluble Fiber (25%)": { es: "Fibra soluble (25%)", fr: "Fibres solubles (25 %)", de: "Lösliche Ballastst. (25 %)", pt: "Fibra solúvel (25%)", "pt-pt": "Fibra solúvel (25%)", tr: "Çözünür lif (%25)", zh: "可溶性纤维 (25%)", ru: "Растворимая (25%)", hi: "घुलनशील फाइबर (25%)", ja: "水溶性 (25%)", ko: "수용성 섬유 (25%)" },
-  "Insoluble Fiber (75%)": { es: "Fibra insoluble (75%)", fr: "Fibres insolubles (75 %)", de: "Unlösliche Ballastst. (75 %)", pt: "Fibra insolúvel (75%)", "pt-pt": "Fibra insolúvel (75%)", tr: "Çözünmez lif (%75)", zh: "不可溶性纤维 (75%)", ru: "Нерастворимая (75%)", hi: "अघुलनशील फाइबर (75%)", ja: "不溶性 (75%)", ko: "불용성 섬유 (75%)" },
+  "Soluble Fiber (25%)": { es: "Fibra soluble (25%)", fr: "Fibres solubles (25 %)", de: "Lösliche Ballastst. (25 %)", pt: "Fibra solúvel (25%)", tr: "Çözünür lif (%25)", zh: "可溶性纤维 (25%)", ru: "Растворимая (25%)", hi: "घुलनशील फाइबर (25%)", ja: "水溶性 (25%)", ko: "수용성 섬유 (25%)" },
+  "Insoluble Fiber (75%)": { es: "Fibra insoluble (75%)", fr: "Fibres insolubles (75 %)", de: "Unlösliche Ballastst. (75 %)", pt: "Fibra insolúvel (75%)", tr: "Çözünmez lif (%75)", zh: "不可溶性纤维 (75%)", ru: "Нерастворимая (75%)", hi: "अघुलनशील फाइबर (75%)", ja: "不溶性 (75%)", ko: "불용성 섬유 (75%)" },
 };
