@@ -79,7 +79,7 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5">
         <Link href={`/${locale}`}
           prefetch={false}
-          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+          className="fx-header-brand-link inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold tracking-tight text-slate-900 dark:text-white"
         >
           <FunctivoLogo className="h-[48px] w-auto shrink-0 md:h-[54px]" />
           <span>Functivo</span>
@@ -89,16 +89,23 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
           {navItems.map((item) => {
             const active = isNavActive(item.href);
             return (
-              <Link key={item.href}
+              <Link
+                key={item.href}
                 href={item.href}
                 prefetch={false}
-                className={`whitespace-nowrap shrink-0 text-sm font-medium transition-colors ${
-                  active
-                    ? "text-amber-700 underline underline-offset-4 dark:text-amber-400"
-                    : "text-slate-600 hover:text-slate-950 hover:underline dark:text-slate-300 dark:hover:text-white"
-                }`}
+                data-active={active ? "true" : "false"}
+                aria-current={active ? "page" : undefined}
+                className="fx-header-nav-link whitespace-nowrap shrink-0 py-1.5 text-sm leading-normal"
               >
-                {item.label}
+                <span className="inline-grid place-items-center">
+                  <span
+                    aria-hidden="true"
+                    className="invisible col-start-1 row-start-1 select-none font-extrabold"
+                  >
+                    {item.label}
+                  </span>
+                  <span className="col-start-1 row-start-1">{item.label}</span>
+                </span>
               </Link>
             );
           })}
@@ -216,16 +223,15 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
             {navItems.map((item) => {
               const active = isNavActive(item.href);
               return (
-                <Link key={item.href}
+                <Link
+                  key={item.href}
                   href={item.href}
                   prefetch={false}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    active
-                      ? "bg-amber-500/15 text-amber-800 dark:text-amber-300"
-                      : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-                  }`}
+                  data-active={active ? "true" : "false"}
+                  aria-current={active ? "page" : undefined}
+                  className="fx-header-nav-link fx-header-nav-link--mobile rounded-lg px-3 py-2.5 text-sm leading-normal"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
                 </Link>
               );
             })}

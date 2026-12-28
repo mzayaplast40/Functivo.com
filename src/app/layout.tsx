@@ -4,6 +4,7 @@ import { AdSenseScript } from "@/components/AdSenseScript";
 import { PwaRuntime } from "@/components/PwaRuntime";
 import { GlobalCommandSearchLoader } from "@/components/GlobalCommandSearchLoader";
 import { FloatingQuickCalculator } from "@/components/FloatingQuickCalculator";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import "./globals.css";
 
 const displayFont = Plus_Jakarta_Sans({
@@ -63,6 +64,7 @@ export default function RootLayout({
         {children}
         <GlobalCommandSearchLoader />
         <FloatingQuickCalculator />
+        <ScrollToTopButton />
         <PwaRuntime />
         <AdSenseScript />
       </body>
