@@ -9,6 +9,7 @@ import { getLocalizedCalcName } from "@/i18n/calculator-copy";
 import { translateCalcLabelToBengali } from "@/i18n/bn-calc-labels";
 import { translateCalcLabelToIndonesian } from "@/i18n/id-calc-labels";
 import { translateCalcLabelToUrdu } from "@/i18n/ur-calc-labels";
+import { translateCalcLabelToRussian } from "@/i18n/ru-calc-labels";
 import { LOCALES, resolveLocale, TRANSLATIONS } from "@/i18n/translations";
 import { buildPageMetadata, safeJsonLd } from "@/lib/seo";
 
@@ -31,7 +32,9 @@ export async function generateMetadata({
           ? translateCalcLabelToIndonesian(ex.title)
           : locale === "ur"
             ? translateCalcLabelToUrdu(ex.title)
-            : ex.title;
+            : locale === "ru"
+              ? translateCalcLabelToRussian(ex.title)
+              : ex.title;
   const exSummary =
     locale === "ar" && ex.summaryAr
       ? ex.summaryAr
@@ -41,7 +44,9 @@ export async function generateMetadata({
           ? translateCalcLabelToIndonesian(ex.summary)
           : locale === "ur"
             ? translateCalcLabelToUrdu(ex.summary)
-            : ex.summary;
+            : locale === "ru"
+              ? translateCalcLabelToRussian(ex.summary)
+              : ex.summary;
 
   return buildPageMetadata({
     title: `${exTitle} — ${getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr)}`,
@@ -73,7 +78,9 @@ export default function WorkedExamplePage({
           ? translateCalcLabelToIndonesian(ex.title)
           : locale === "ur"
             ? translateCalcLabelToUrdu(ex.title)
-            : ex.title;
+            : locale === "ru"
+              ? translateCalcLabelToRussian(ex.title)
+              : ex.title;
   const exSummary =
     locale === "ar" && ex.summaryAr
       ? ex.summaryAr
@@ -83,7 +90,9 @@ export default function WorkedExamplePage({
           ? translateCalcLabelToIndonesian(ex.summary)
           : locale === "ur"
             ? translateCalcLabelToUrdu(ex.summary)
-            : ex.summary;
+            : locale === "ru"
+              ? translateCalcLabelToRussian(ex.summary)
+              : ex.summary;
 
   const jsonLd = {
     "@context": "https://schema.org",

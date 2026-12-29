@@ -251,6 +251,48 @@ export function getProductivityUiStrings(locale: LocaleCode): ProductivityUiStri
     };
   }
 
+  if (locale === "ru") {
+    return {
+      closeCompare: "Закрыть сравнение",
+      compareDownloaded: "Изображение сравнения PNG загружено",
+      compareExportFailed: "Не удалось экспортировать сравнение",
+      compareExporting: "Экспорт сравнения...",
+      compareFooterTagline: "Создано локально в Functivo",
+      compareScenario: "Сравнить сценарии",
+      downloadComparePng: "Скачать сравнение PNG",
+      downloadReport: "Скачать отчёт PNG",
+      instantCalcCopied: "Скопировано!",
+      instantCalcCopy: "Копировать результат",
+      instantCalcLabel: "Быстрый расчёт",
+      quickCalcClear: "Очистить",
+      quickCalcClose: "Закрыть",
+      quickCalcCopied: "Скопировано!",
+      quickCalcCopy: "Копировать",
+      quickCalcDeg: "DEG",
+      quickCalcError: "Некорректное выражение",
+      quickCalcHint: "Например: 15% * 240, 2^10 или sqrt(144)",
+      quickCalcHistory: "Недавние",
+      quickCalcOpen: "Быстрый калькулятор",
+      quickCalcRad: "RAD",
+      quickCalcTitle: "Быстрый калькулятор",
+      reportBreakdownHeading: "Разбивка",
+      reportDownloaded: "Отчёт PNG загружен",
+      reportExportFailed: "Не удалось создать отчёт",
+      reportExporting: "Создание отчёта...",
+      reportFormulaHeading: "Формула",
+      reportGeneratedOn: "Дата создания",
+      reportInputsHeading: "Исходные данные",
+      reportMoreRows: (shown, total) => `Показано ${shown} из ${total} строк`,
+      reportResultsHeading: "Результаты",
+      reportTableHeading: "График расчётов",
+      scenarioA: "Сценарий A",
+      scenarioB: "Сценарий B",
+      scenarioDiff: "Разница",
+      shareCopiedToast: "Ссылка скопирована!",
+      shareUnified: "Поделиться",
+    };
+  }
+
   return {
     closeCompare: "Close Compare",
     compareDownloaded: "Comparison PNG downloaded",

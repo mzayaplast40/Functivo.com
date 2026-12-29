@@ -16,6 +16,7 @@ import {
 import { translateCalcLabelToBengali } from "@/i18n/bn-calc-labels";
 import { translateCalcLabelToIndonesian } from "@/i18n/id-calc-labels";
 import { translateCalcLabelToUrdu, translateCalcValueToUrdu } from "@/i18n/ur-calc-labels";
+import { translateCalcLabelToRussian, translateCalcValueToRussian } from "@/i18n/ru-calc-labels";
 import { LOCALES, type LocaleCode, type UIDictionary } from "@/i18n/translations";
 import { FX_CURRENCY_EVENT, FX_CURRENCY_STORAGE_KEY } from "@/i18n/world-currencies";
 import { CalculatorIcon } from "@/components/CalculatorIcon";
@@ -983,7 +984,12 @@ export function CalculatorWorkspace({
             </h3>
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
               {result.metrics.map((metric) => {
-                const displayVal = locale === "ur" ? translateCalcValueToUrdu(metric.value) : metric.value;
+                const displayVal =
+                  locale === "ur"
+                    ? translateCalcValueToUrdu(metric.value)
+                    : locale === "ru"
+                      ? translateCalcValueToRussian(metric.value)
+                      : metric.value;
                 const valIsUr = locale === "ur" && /[\u0600-\u06FF]/.test(displayVal);
                 return (
                 <div key={metric.label} className="flex flex-col items-start gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -1073,7 +1079,9 @@ export function CalculatorWorkspace({
                         ? translateCalcLabelToIndonesian(ex.title)
                         : locale === "ur"
                           ? translateCalcLabelToUrdu(ex.title)
-                          : ex.title}
+                          : locale === "ru"
+                            ? translateCalcLabelToRussian(ex.title)
+                            : ex.title}
                 </Link>
               ))}
             </div>
@@ -1102,7 +1110,12 @@ export function CalculatorWorkspace({
                 {result.schedule.rows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-900/50">
                     {row.map((cell, cIdx) => {
-                      const displayCell = locale === "ur" ? translateCalcValueToUrdu(cell) : cell;
+                      const displayCell =
+                        locale === "ur"
+                          ? translateCalcValueToUrdu(cell)
+                          : locale === "ru"
+                            ? translateCalcValueToRussian(cell)
+                            : cell;
                       const cellIsUr = locale === "ur" && /[\u0600-\u06FF]/.test(displayCell);
                       return (
                       <td

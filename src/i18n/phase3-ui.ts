@@ -173,6 +173,35 @@ export function getPhase3UiStrings(locale: LocaleCode): Phase3UiStrings {
     };
   }
 
+  if (locale === "ru") {
+    return {
+      methodologyHeading: "Методология и стандарты",
+      methodologyBadge: "Точно · В браузере",
+      methodologyBasisTitle: "Основа формулы",
+      methodologyNoteLabel: "Примечание о проверке",
+      methodologyRefsTitle: "Стандарты и источники",
+      methodologyClientSideNote: "Все расчёты выполняются локально в вашем браузере для максимальной скорости и приватности.",
+      searchEmptyPrompt: "Начните ввод для поиска калькуляторов, задач и игр.",
+      searchHistoryLabel: "Недавние запросы",
+      searchHistoryClear: "Очистить",
+      searchNoResults: "Совпадений не найдено.",
+      embedModalTitle: "Встроить калькулятор",
+      embedModalSubtitle: "Настройте тему, цвет акцента и высоту, затем скопируйте код iframe.",
+      embedClose: "Закрыть",
+      embedThemeLabel: "Тема",
+      embedThemeAuto: "Авто",
+      embedThemeLight: "Светлая",
+      embedThemeDark: "Тёмная",
+      embedAccentLabel: "Акцентный цвет",
+      embedHeightLabel: "Высота",
+      embedShowDescLabel: "Показывать описание",
+      embedCodeLabel: "Код встраивания",
+      embedCopyBtn: "Копировать код",
+      embedCopiedToast: "Код встраивания скопирован!",
+      embedPreviewLabel: "Предпросмотр",
+    };
+  }
+
   return {
     methodologyHeading: "Methodology & Standards",
     methodologyBadge: "Deterministic · Client-Side",

@@ -23,6 +23,7 @@ import { ID_CALCS_A } from "@/i18n/id-calcs-a";
 import { ID_CALCS_B } from "@/i18n/id-calcs-b";
 import { ID_CALCS_C } from "@/i18n/id-calcs-c";
 import { translateCalcLabelToIndonesian } from "@/i18n/id-calc-labels";
+import { translateCalcLabelToRussian } from "@/i18n/ru-calc-labels";
 
 const ID_CALCS_ALL: Record<string, [name: string, description: string]> = {
   ...ID_CALCS_A,
@@ -1704,6 +1705,9 @@ export function getLocalizedFieldLabel(
   if (locale === "ur") {
     return translateCalcLabelToUrdu(fallback);
   }
+  if (locale === "ru") {
+    return translateCalcLabelToRussian(fallback);
+  }
   if (locale === "ar") {
     return labelAr || FIELD_LABELS_AR[fieldKey] || fallback;
   }
@@ -1771,6 +1775,9 @@ export function getLocalizedMetricLabel(label: string, locale: LocaleCode): stri
   if (locale === "ur") {
     return translateCalcLabelToUrdu(label);
   }
+  if (locale === "ru") {
+    return translateCalcLabelToRussian(label);
+  }
   if (locale === "ar") {
     const direct =
       METRIC_LABELS_AR[label] ||
@@ -1834,6 +1841,9 @@ export function getLocalizedOptionLabel(
   if (locale === "ur") {
     return translateCalcLabelToUrdu(label);
   }
+  if (locale === "ru") {
+    return translateCalcLabelToRussian(label);
+  }
   if (locale === "ar") {
     return labelAr || OPTION_LABELS_AR[label] || OPTIONS_CORE_ALL[label]?.ar || HEALTH_STAGE13_OPTIONS_AR[label] || label;
   }
@@ -1855,6 +1865,9 @@ export function getLocalizedScheduleHeader(header: string, locale: LocaleCode): 
   }
   if (locale === "ur") {
     return translateCalcLabelToUrdu(header);
+  }
+  if (locale === "ru") {
+    return translateCalcLabelToRussian(header);
   }
   if (locale === "ar") {
     return (
@@ -1971,6 +1984,9 @@ export function getLocalizedBreakdownLabel(label: string, locale: LocaleCode): s
   }
   if (locale === "ur") {
     return translateCalcLabelToUrdu(label);
+  }
+  if (locale === "ru") {
+    return translateCalcLabelToRussian(label);
   }
   if (locale === "ar") {
     return (

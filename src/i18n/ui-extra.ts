@@ -262,7 +262,45 @@ const UR_DAILY: DailyUiCopy = {
   ],
 };
 
-function fillLocales<T>(en: T, ar: T, it: T, bn: T, id: T, ur: T): Record<LocaleCode, T> {
+const RU_FAV: FavoriteUiCopy = { add: "В избранное", added: "В избранном" };
+
+const RU_GLOBE: GlobeUiCopy = {
+  selectorLabel: "Язык и валюта",
+  dialogLabel: "Выберите язык и валюту",
+  heading: "Язык и валюта",
+  reset: "Сбросить валюту",
+  placeholder: "Поиск языка, страны или валюты...",
+  empty: "Подходящий язык или валюта не найдены.",
+  primaryHeading: "Языки сайта",
+  worldHeading: "Дополнительные валюты",
+};
+
+const RU_DAILY: DailyUiCopy = {
+  title: "Ежедневный вызов",
+  defaultPlayer: "Игрок 1",
+  points: "Очки",
+  streak: "Серия",
+  daySuffix: " дн.",
+  enterResult: "Введите результат",
+  submitLabel: (left) => `Отправить (осталось ${left})`,
+  solvedPrefix: (explanation) => `Решено! ${explanation}`,
+  lostPrefix: (explanation) => `Попробуйте завтра! ${explanation}`,
+  player: "Игрок",
+  addPlayer: "Добавить игрока",
+  questionOfDay: "Загадка дня",
+  hideAnswer: "Скрыть ответ",
+  revealAnswer: "Показать ответ",
+  leaderboard: "Таблица лидеров",
+  ptsUnit: "очк.",
+  pctPrompt: (pct, base) => `Сколько будет ${pct}% от ${base}?`,
+  riddles: [
+    { q: "Что имеет стрелки, но не умеет хлопать?", a: "Часы." },
+    { q: "Какое однозначное число при умножении на любое другое всегда даёт само себя?", a: "Ноль (0)." },
+    { q: "Какие три последовательных числа в сумме дают 6?", a: "1, 2 и 3." },
+  ],
+};
+
+function fillLocales<T>(en: T, ar: T, it: T, bn: T, id: T, ur: T, ru: T): Record<LocaleCode, T> {
   const out = {} as Record<LocaleCode, T>;
   for (const code of LOCALE_CODES) {
     out[code] =
@@ -276,11 +314,13 @@ function fillLocales<T>(en: T, ar: T, it: T, bn: T, id: T, ur: T): Record<Locale
               ? id
               : code === "ur"
                 ? ur
-                : en;
+                : code === "ru"
+                  ? ru
+                  : en;
   }
   return out;
 }
 
-export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV, BN_FAV, ID_FAV, UR_FAV);
-export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE, BN_GLOBE, ID_GLOBE, UR_GLOBE);
-export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY, BN_DAILY, ID_DAILY, UR_DAILY);
+export const FAVORITE_UI: Record<LocaleCode, FavoriteUiCopy> = fillLocales(EN_FAV, AR_FAV, IT_FAV, BN_FAV, ID_FAV, UR_FAV, RU_FAV);
+export const GLOBE_UI: Record<LocaleCode, GlobeUiCopy> = fillLocales(EN_GLOBE, AR_GLOBE, IT_GLOBE, BN_GLOBE, ID_GLOBE, UR_GLOBE, RU_GLOBE);
+export const DAILY_UI: Record<LocaleCode, DailyUiCopy> = fillLocales(EN_DAILY, AR_DAILY, IT_DAILY, BN_DAILY, ID_DAILY, UR_DAILY, RU_DAILY);

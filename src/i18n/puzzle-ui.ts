@@ -119,6 +119,26 @@ export function getPuzzleUiStrings(locale: LocaleCode): PuzzleUiStrings {
     };
   }
 
+  if (locale === "ru") {
+    return {
+      difficulty: { easy: "Лёгкий", medium: "Средний", hard: "Сложный" },
+      solvedBadge: "Решено ✓",
+      challengeMode: "Режим на время",
+      modeStopwatch: "Секундомер",
+      modeCountdown: "Обратный отсчёт",
+      stopChallenge: "Стоп",
+      restartTimer: "Сбросить таймер",
+      timesUp: "Время вышло!",
+      solvedInLabel: "Решено за",
+      bestTimeLabel: "Лучшее время",
+      newBestBadge: "Новый рекорд!",
+      shareAchievement: "Поделиться результатом",
+      achievementCopied: "Сообщение скопировано!",
+      shareMessageWithTime: 'Я решил(а) задачу «{title}» на Functivo за {time}! {url}',
+      shareMessageNoTime: 'Я решил(а) задачу «{title}» на Functivo! {url}',
+    };
+  }
+
   return {
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
     solvedBadge: "Solved ✓",

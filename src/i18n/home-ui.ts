@@ -30,6 +30,11 @@ export function getHomeUiStrings(locale: LocaleCode): HomeUiStrings {
       relatedToolsTitle: "متعلقہ کیلکولیٹر",
     };
   }
+  if (locale === "ru") {
+    return {
+      relatedToolsTitle: "Похожие калькуляторы",
+    };
+  }
   return {
     relatedToolsTitle: "Related Calculators",
   };

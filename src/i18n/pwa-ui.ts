@@ -66,6 +66,17 @@ export function getPwaUiStrings(locale: LocaleCode): PwaUiStrings {
       openOnFunctivo: "Functivo پر کھولیں",
     };
   }
+  if (locale === "ru") {
+    return {
+      installApp: "Установить приложение",
+      iosTitle: "Установка на iOS",
+      iosStep1: "Нажмите кнопку «Поделиться» в Safari.",
+      iosStep2: "Выберите «На экран «Домой»».",
+      close: "Закрыть",
+      offlineBanner: "Офлайн-режим — калькуляторы работают локально",
+      openOnFunctivo: "Открыть на Functivo",
+    };
+  }
   return {
     installApp: "Install App",
     iosTitle: "Install on iOS",

@@ -5,6 +5,7 @@ import { METHODOLOGY_IT_BY_CATEGORY } from "@/i18n/methodology-it";
 import { METHODOLOGY_BN_BY_CATEGORY } from "@/i18n/methodology-bn";
 import { METHODOLOGY_ID_BY_CATEGORY } from "@/i18n/methodology-id";
 import { METHODOLOGY_UR_BY_CATEGORY } from "@/i18n/methodology-ur";
+import { METHODOLOGY_RU_BY_CATEGORY } from "@/i18n/methodology-ru";
 
 export interface MethodologyReference {
   source: string;
@@ -103,6 +104,23 @@ const DEFAULT_REFS_UR: Record<CategoryId, MethodologyReference[]> = {
   trending: [{ source: "معیاری فارمولے", standard: "تصدیق شدہ کلائنٹ سائیڈ ریاضیاتی ماڈلز" }],
 };
 
+const DEFAULT_REFS_RU: Record<CategoryId, MethodologyReference[]> = {
+  finance: [{ source: "CFA Institute", standard: "Стандарты стоимости денег во времени и амортизации" }],
+  currency: [{ source: "ISO 4217", standard: "Международные коды валют и справочные курсы ЕЦБ" }],
+  ecommerce: [{ source: "GAAP / KPI ритейла", standard: "Формулы маржи, наценки, ROAS и точки безубыточности" }],
+  publishing: [{ source: "BISG / KDP", standard: "Стандарты корешка, вылетов и роялти печати" }],
+  health: [{ source: "ВОЗ / NIH", standard: "Доказательные клинические и нутриционные формулы" }],
+  construction: [{ source: "СИ / Имперская система", standard: "Расчёт площади, объёма и запаса материалов" }],
+  energy: [{ source: "IEA / EIA", standard: "Потребление энергии, солнечная генерация и КПД" }],
+  tech: [{ source: "IEEE / IEC", standard: "Двоичные/десятичные единицы и сетевые стандарты" }],
+  scientific: [{ source: "NIST / СИ", standard: "Стандартные математические и физические константы" }],
+  education: [{ source: "Академические стандарты", standard: "Расчёт взвешенного среднего балла и шкал оценок" }],
+  practical: [{ source: "Практическая математика", standard: "Проценты, пропорции и перевод единиц" }],
+  datetime: [{ source: "ISO 8601", standard: "Григорианский календарь и расчёт интервалов времени" }],
+  travel: [{ source: "IATA / Ортодромия", standard: "Расстояния, расход топлива, темп и бюджет поездок" }],
+  trending: [{ source: "Стандартные формулы", standard: "Проверенные математические модели в браузере" }],
+};
+
 export function getCalcMethodology(
   _slug: string,
   category: CategoryId,
@@ -150,6 +168,15 @@ export function getCalcMethodology(
       basis: urMeta.basis,
       verificationNote: urMeta.verificationNote,
       references: DEFAULT_REFS_UR[category] || DEFAULT_REFS_UR.practical,
+    };
+  }
+
+  if (locale === "ru" && METHODOLOGY_RU_BY_CATEGORY[category]) {
+    const ruMeta = METHODOLOGY_RU_BY_CATEGORY[category];
+    return {
+      basis: ruMeta.basis,
+      verificationNote: ruMeta.verificationNote,
+      references: DEFAULT_REFS_RU[category] || DEFAULT_REFS_RU.practical,
     };
   }
 
