@@ -9,6 +9,7 @@ import { GlobeSelector } from "@/components/GlobeSelector";
 import { FunctivoLogo } from "@/components/FunctivoLogo";
 import { PWAInstallButton } from "@/components/PWAInstallButton";
 import { OPEN_GLOBAL_SEARCH_EVENT } from "@/lib/search-events";
+import { getViralBundle } from "@/i18n/viral";
 
 export const THEME_STORAGE_KEY = "fx-theme";
 export const THEME_CHANGE_EVENT = "fx-theme-changed";
@@ -64,8 +65,10 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
     window.dispatchEvent(new CustomEvent<boolean>(THEME_CHANGE_EVENT, { detail: next }));
   };
 
+  const viralNavLabel = getViralBundle(locale).section.navLabel;
   const navItems = [
     { href: `/${locale}/calculators`, label: dict.nav.calculators },
+    { href: `/${locale}/top-viral-daily-calculators`, label: viralNavLabel },
     { href: `/${locale}/puzzles`, label: dict.nav.puzzles },
     { href: `/${locale}/games`, label: dict.nav.games },
     { href: `/${locale}/saved`, label: dict.nav.saved },

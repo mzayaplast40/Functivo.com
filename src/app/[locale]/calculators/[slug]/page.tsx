@@ -20,6 +20,27 @@ import { getCalcMethodology, getSchemaApplicationCategory } from "@/lib/methodol
 import { LOCALES, resolveLocale, TRANSLATIONS } from "@/i18n/translations";
 import type { ReactNode } from "react";
 import { buildPageMetadata, getPublicOrigin, safeJsonLd } from "@/lib/seo";
+import { getViralBundle } from "@/i18n/viral";
+import { getViralPhase2Bundle } from "@/i18n/viral/phase2";
+import { getViralPhase3Bundle } from "@/i18n/viral/phase3";
+import { getViralPhase4Bundle } from "@/i18n/viral/phase4";
+import { getViralPhase5Bundle } from "@/i18n/viral/phase5";
+import { getViralPhase6Bundle } from "@/i18n/viral/phase6";
+import { INDEXABLE_COUNTDOWN_PRESETS } from "@/lib/viral/countdownMath";
+import { AgeBirthdayEnhanced } from "@/components/viral/AgeBirthdayEnhanced";
+import { PercentageDiscountEnhanced } from "@/components/viral/PercentageDiscountEnhanced";
+import { TipBillSplitterEnhanced } from "@/components/viral/TipBillSplitterEnhanced";
+import { SalaryHourlyEnhanced } from "@/components/viral/SalaryHourlyEnhanced";
+import { SleepCycleEnhanced } from "@/components/viral/SleepCycleEnhanced";
+import { WaterIntakeEnhanced } from "@/components/viral/WaterIntakeEnhanced";
+import { PregnancyDueDateEnhanced } from "@/components/viral/PregnancyDueDateEnhanced";
+import { OvulationFertilityEnhanced } from "@/components/viral/OvulationFertilityEnhanced";
+import { DateDiffBusinessEnhanced } from "@/components/viral/DateDiffBusinessEnhanced";
+import { EventCountdownEnhanced } from "@/components/viral/EventCountdownEnhanced";
+import { GpaWeightedGradeEnhanced } from "@/components/viral/GpaWeightedGradeEnhanced";
+import { ReadingTimeWpmEnhanced } from "@/components/viral/ReadingTimeWpmEnhanced";
+import { HowToUse } from "@/components/viral/HowToUse";
+import { FaqAccordion } from "@/components/viral/FaqAccordion";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -84,8 +105,64 @@ export async function generateMetadata({
   const calc = getCalculatorBySlug(params.slug);
   if (!calc) return { title: "Calculator Not Found" };
 
-  const title = getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
-  const description = getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+  const viral = getViralBundle(locale);
+  const viralP2 = getViralPhase2Bundle(locale);
+  const viralP3 = getViralPhase3Bundle(locale);
+  const viralP4 = getViralPhase4Bundle(locale);
+  const viralP5 = getViralPhase5Bundle(locale);
+  const viralP6 = getViralPhase6Bundle(locale);
+  const title =
+    calc.slug === "age-date-diff"
+      ? viral.age.seoTitle
+      : calc.slug === "discount-price-calculator" || calc.slug === "percentage-ratio"
+        ? viral.percent.seoTitle
+        : calc.slug === "bill-splitter"
+          ? viralP2.tip.seoTitle
+          : calc.slug === "salary-hourly-converter"
+            ? viralP2.salary.seoTitle
+            : calc.slug === "sleep-cycle-calculator"
+              ? viralP3.sleep.seoTitle
+              : calc.slug === "daily-water-intake"
+                ? viralP3.water.seoTitle
+                : calc.slug === "pregnancy-due-date"
+                  ? viralP4.pregnancy.seoTitle
+                  : calc.slug === "ovulation-fertile-window"
+                    ? viralP4.ovulation.seoTitle
+                    : calc.slug === "business-days"
+                      ? viralP5.datediff.seoTitle
+                      : calc.slug === "countdown-to-event"
+                        ? viralP5.countdown.seoTitle
+                        : calc.slug === "gpa-calculator"
+                          ? viralP6.gpa.seoTitle
+                          : calc.slug === "reading-speed-time"
+                            ? viralP6.reading.seoTitle
+                            : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+  const description =
+    calc.slug === "age-date-diff"
+      ? viral.age.seoDescription
+      : calc.slug === "discount-price-calculator" || calc.slug === "percentage-ratio"
+        ? viral.percent.seoDescription
+        : calc.slug === "bill-splitter"
+          ? viralP2.tip.seoDescription
+          : calc.slug === "salary-hourly-converter"
+            ? viralP2.salary.seoDescription
+            : calc.slug === "sleep-cycle-calculator"
+              ? viralP3.sleep.seoDescription
+              : calc.slug === "daily-water-intake"
+                ? viralP3.water.seoDescription
+                : calc.slug === "pregnancy-due-date"
+                  ? viralP4.pregnancy.seoDescription
+                  : calc.slug === "ovulation-fertile-window"
+                    ? viralP4.ovulation.seoDescription
+                    : calc.slug === "business-days"
+                      ? viralP5.datediff.seoDescription
+                      : calc.slug === "countdown-to-event"
+                        ? viralP5.countdown.seoDescription
+                        : calc.slug === "gpa-calculator"
+                          ? viralP6.gpa.seoDescription
+                          : calc.slug === "reading-speed-time"
+                            ? viralP6.reading.seoDescription
+                            : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -143,21 +220,134 @@ export default function CalculatorPage({
   const methodology = getCalcMethodology(calc.slug, calc.category, locale);
   const schemaCategory = getSchemaApplicationCategory(calc.category);
 
+  const viralBundle = getViralBundle(locale);
+  const viralPhase2 = getViralPhase2Bundle(locale);
+  const viralPhase3 = getViralPhase3Bundle(locale);
+  const viralPhase4 = getViralPhase4Bundle(locale);
+  const viralPhase5 = getViralPhase5Bundle(locale);
+  const viralPhase6 = getViralPhase6Bundle(locale);
+  const isViralAge = calc.slug === "age-date-diff";
+  const isViralPercent =
+    calc.slug === "discount-price-calculator" || calc.slug === "percentage-ratio";
+  const isViralTip = calc.slug === "bill-splitter";
+  const isViralSalary = calc.slug === "salary-hourly-converter";
+  const isViralSleep = calc.slug === "sleep-cycle-calculator";
+  const isViralWater = calc.slug === "daily-water-intake";
+  const isViralPregnancy = calc.slug === "pregnancy-due-date";
+  const isViralOvulation = calc.slug === "ovulation-fertile-window";
+  const isViralDateDiff = calc.slug === "business-days";
+  const isViralCountdown = calc.slug === "countdown-to-event";
+  const isViralGpa = calc.slug === "gpa-calculator";
+  const isViralReading = calc.slug === "reading-speed-time";
+  const isViralP23 =
+    isViralTip ||
+    isViralSalary ||
+    isViralSleep ||
+    isViralWater ||
+    isViralPregnancy ||
+    isViralOvulation ||
+    isViralDateDiff ||
+    isViralCountdown ||
+    isViralGpa ||
+    isViralReading;
+  const effectiveFaqs = isViralAge
+    ? viralBundle.age.faqs
+    : isViralPercent
+      ? viralBundle.percent.faqs
+      : isViralTip
+        ? viralPhase2.tip.faqs
+        : isViralSalary
+          ? viralPhase2.salary.faqs
+          : isViralSleep
+            ? viralPhase3.sleep.faqs
+            : isViralWater
+              ? viralPhase3.water.faqs
+              : isViralPregnancy
+                ? viralPhase4.pregnancy.faqs
+                : isViralOvulation
+                  ? viralPhase4.ovulation.faqs
+                  : isViralDateDiff
+                    ? viralPhase5.datediff.faqs
+                    : isViralCountdown
+                      ? viralPhase5.countdown.faqs
+                      : isViralGpa
+                        ? viralPhase6.gpa.faqs
+                        : isViralReading
+                          ? viralPhase6.reading.faqs
+                          : guide.faqs;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        name: localizedTitle,
+        name: isViralAge
+          ? viralBundle.age.title
+          : isViralPercent
+            ? viralBundle.percent.title
+            : isViralTip
+              ? viralPhase2.tip.title
+              : isViralSalary
+                ? viralPhase2.salary.title
+                : isViralSleep
+                  ? viralPhase3.sleep.title
+                  : isViralWater
+                    ? viralPhase3.water.title
+                    : isViralPregnancy
+                      ? viralPhase4.pregnancy.title
+                      : isViralOvulation
+                        ? viralPhase4.ovulation.title
+                        : isViralDateDiff
+                          ? viralPhase5.datediff.title
+                          : isViralCountdown
+                            ? viralPhase5.countdown.title
+                            : isViralGpa
+                              ? viralPhase6.gpa.title
+                              : isViralReading
+                                ? viralPhase6.reading.title
+                                : localizedTitle,
         url: pageUrl,
-        applicationCategory: schemaCategory,
+        applicationCategory:
+          isViralSalary || isViralTip
+            ? "FinanceApplication"
+            : isViralSleep || isViralWater || isViralPregnancy || isViralOvulation
+              ? "HealthApplication"
+              : isViralGpa
+                ? "EducationalApplication"
+                : isViralDateDiff || isViralCountdown || isViralReading
+                  ? "UtilitiesApplication"
+                  : schemaCategory,
         applicationSubCategory: dict.categories[calc.category],
         operatingSystem: "All",
         browserRequirements: "Requires JavaScript",
         softwareVersion: "3.0",
         isAccessibleForFree: true,
         inLanguage: locale,
-        description: localizedDescription,
+        description: isViralAge
+          ? viralBundle.age.seoDescription
+          : isViralPercent
+            ? viralBundle.percent.seoDescription
+            : isViralTip
+              ? viralPhase2.tip.seoDescription
+              : isViralSalary
+                ? viralPhase2.salary.seoDescription
+                : isViralSleep
+                  ? viralPhase3.sleep.seoDescription
+                  : isViralWater
+                    ? viralPhase3.water.seoDescription
+                    : isViralPregnancy
+                      ? viralPhase4.pregnancy.seoDescription
+                      : isViralOvulation
+                        ? viralPhase4.ovulation.seoDescription
+                        : isViralDateDiff
+                          ? viralPhase5.datediff.seoDescription
+                          : isViralCountdown
+                            ? viralPhase5.countdown.seoDescription
+                            : isViralGpa
+                              ? viralPhase6.gpa.seoDescription
+                              : isViralReading
+                                ? viralPhase6.reading.seoDescription
+                                : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -181,7 +371,7 @@ export default function CalculatorPage({
       {
         "@type": "FAQPage",
         inLanguage: locale,
-        mainEntity: guide.faqs.map((item) => ({
+        mainEntity: effectiveFaqs.map((item) => ({
           "@type": "Question",
           name: item.q,
           acceptedAnswer: {
@@ -282,7 +472,455 @@ export default function CalculatorPage({
           <span className="text-slate-900 dark:text-slate-200">{localizedTitle}</span>
         </nav>
 
+        {isViralP23 && (
+          <header className="space-y-2">
+            <Link
+              href={`/${locale}/top-viral-daily-calculators`}
+              className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 transition-colors hover:bg-amber-500/20 dark:bg-amber-500/15 dark:text-amber-300"
+            >
+              <span>{viralBundle.section.badgeEnhanced}</span>
+              <span aria-hidden="true">·</span>
+              <span>{viralBundle.section.navLabel}</span>
+            </Link>
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+              {isViralTip
+                ? viralPhase2.tip.title
+                : isViralSalary
+                  ? viralPhase2.salary.title
+                  : isViralSleep
+                    ? viralPhase3.sleep.title
+                    : isViralWater
+                      ? viralPhase3.water.title
+                      : isViralPregnancy
+                        ? viralPhase4.pregnancy.title
+                        : isViralOvulation
+                          ? viralPhase4.ovulation.title
+                          : isViralDateDiff
+                            ? viralPhase5.datediff.title
+                            : isViralCountdown
+                              ? viralPhase5.countdown.title
+                              : isViralGpa
+                                ? viralPhase6.gpa.title
+                                : viralPhase6.reading.title}
+            </h1>
+            <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {isViralTip
+                ? viralPhase2.tip.subtitle
+                : isViralSalary
+                  ? viralPhase2.salary.subtitle
+                  : isViralSleep
+                    ? viralPhase3.sleep.subtitle
+                    : isViralWater
+                      ? viralPhase3.water.subtitle
+                      : isViralPregnancy
+                        ? viralPhase4.pregnancy.subtitle
+                        : isViralOvulation
+                          ? viralPhase4.ovulation.subtitle
+                          : isViralDateDiff
+                            ? viralPhase5.datediff.subtitle
+                            : isViralCountdown
+                              ? viralPhase5.countdown.subtitle
+                              : isViralGpa
+                                ? viralPhase6.gpa.subtitle
+                                : viralPhase6.reading.subtitle}
+            </p>
+          </header>
+        )}
+
         <CalculatorWorkspace calcSlug={calc.slug} locale={locale} dict={dict} initialInputs={hydratedInputs} standalone />
+
+        {isViralAge && (
+          <>
+            <AgeBirthdayEnhanced locale={locale} />
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralBundle.age.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralBundle.age.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralBundle.age.faqs}
+            />
+          </>
+        )}
+
+        {isViralPercent && (
+          <>
+            <PercentageDiscountEnhanced
+              locale={locale}
+              defaultMode={calc.slug === "percentage-ratio" ? "pctChange" : "stacked"}
+            />
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralBundle.percent.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralBundle.percent.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralBundle.percent.faqs}
+            />
+          </>
+        )}
+
+        {isViralTip && (
+          <>
+            <TipBillSplitterEnhanced locale={locale} />
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase2.tip.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase2.tip.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase2.tip.faqs}
+            />
+          </>
+        )}
+
+        {isViralSalary && (
+          <>
+            <SalaryHourlyEnhanced locale={locale} />
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase2.salary.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase2.salary.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase2.salary.faqs}
+            />
+          </>
+        )}
+
+        {isViralSleep && (
+          <>
+            <SleepCycleEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase3.sleep.relatedHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(["sleep-debt-quality-index", "caffeine-half-life-calculator", "jet-lag-recovery", "bmi-body-fat", "bmr-tdee-macros"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase3.sleep.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase3.sleep.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="bed = wake − (cycles × cycleLen) − fallAsleep (mod 1440)"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase3.sleep.faqs}
+            />
+          </>
+        )}
+
+        {isViralWater && (
+          <>
+            <WaterIntakeEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase3.water.relatedHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(["bmi-body-fat", "bmr-tdee-macros", "sweat-rate-calculator", "electrolyte-sweat-calculator", "hydration-water-intake"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase3.water.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase3.water.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="drink(mL) = weight(kg) × 33 + exercise + climate + altitude + lifeStage"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase3.water.faqs}
+            />
+          </>
+        )}
+
+        {isViralPregnancy && (
+          <>
+            <PregnancyDueDateEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase4.pregnancy.relatedHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(["ovulation-fertile-window", "bmi-body-fat", "daily-water-intake", "sleep-cycle-calculator"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase4.pregnancy.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase4.pregnancy.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="EDD = LMP + 280 + (cycle − 28) | Conception + 266 | IVF D5 + 261 | IVF D3 + 263"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase4.pregnancy.faqs}
+            />
+          </>
+        )}
+
+        {isViralOvulation && (
+          <>
+            <OvulationFertilityEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase4.ovulation.relatedHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(["pregnancy-due-date", "bmi-body-fat", "daily-water-intake", "sleep-cycle-calculator"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase4.ovulation.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase4.ovulation.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="ovulation = LMP + (cycle − luteal) | fertile = ovulation − 5 .. ovulation | EDD = ovulation + 266"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase4.ovulation.faqs}
+            />
+          </>
+        )}
+
+        {isViralDateDiff && (
+          <>
+            <DateDiffBusinessEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase5.countdown.relatedHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(["age-date-diff", "date-add-subtract", "week-number-calendar", "leap-year-calendar-stats", "timezone-converter", "countdown-to-event"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase5.datediff.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase5.datediff.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="BusinessDays = WeekdaysInRange(O(1)) − UniqueWorkdayHolidays"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase5.datediff.faqs}
+            />
+          </>
+        )}
+
+        {isViralCountdown && (
+          <>
+            <EventCountdownEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase5.countdown.presetHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {INDEXABLE_COUNTDOWN_PRESETS.map((preset) => (
+                  <Link
+                    key={preset}
+                    href={`/${locale}/calculators/countdown-to-event/${preset}`}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                  >
+                    {viralPhase5.countdown.presets[preset]}
+                  </Link>
+                ))}
+              </div>
+              <h3 className="pt-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+                {viralPhase5.countdown.relatedHeading}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(["business-days", "age-date-diff", "date-add-subtract", "week-number-calendar", "leap-year-calendar-stats", "timezone-converter"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase5.countdown.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase5.countdown.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="Δt = TargetUTC(IANA) − NowUTC | Progress = (Now − Prev) / (Target − Prev)"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase5.countdown.faqs}
+            />
+          </>
+        )}
+
+        {isViralGpa && (
+          <>
+            <GpaWeightedGradeEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase6.gpa.relatedHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(["weighted-grade-final", "final-grade-needed", "cgpa-percentage-converter", "test-score-percentage", "attendance-percentage", "percentage-ratio"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase6.gpa.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase6.gpa.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="GPA = Σ(gradePoints × credits) / Σ(credits) | FinalNeeded = (Target − Current × (1 − w)) / w"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase6.gpa.faqs}
+            />
+          </>
+        )}
+
+        {isViralReading && (
+          <>
+            <ReadingTimeWpmEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase6.reading.relatedHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(["typing-speed-wpm", "flesch-readability-score", "exam-study-planner", "pomodoro-focus-planner", "spaced-repetition-planner"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase6.reading.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase6.reading.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="Minutes = Words / WPM (or Chars / CPM) | AdjustedWPM = RawWPM × (QuizCorrect / 3)"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase6.reading.faqs}
+            />
+          </>
+        )}
 
         {related.length > 0 && (
           <section className="space-y-4 border-t border-slate-200 pt-8 dark:border-slate-800">
@@ -457,6 +1095,7 @@ export default function CalculatorPage({
         <AdSlot slotName="inArticleGuide" format="in-article" locale={locale} />
 
         {/* Dynamic Calculator FAQ */}
+        {!isViralP23 && (
         <section className="fx-no-print space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d1924]">
           <h2 className="fx-bidi-text text-lg font-bold tracking-tight text-slate-900 dark:text-white">
             {guide.faqHeading}
@@ -492,6 +1131,7 @@ export default function CalculatorPage({
             ))}
           </div>
         </section>
+        )}
       </main>
       <SiteFooter locale={locale} dict={dict} />
     </div>
