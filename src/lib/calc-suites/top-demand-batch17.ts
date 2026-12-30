@@ -1,48 +1,15 @@
 import { cur, fmt, num, pick, type CalculatorDefinition } from "./types";
+import {
+  simulateMinimumOnlyPayoff,
+  simulateSingleCardFixedPayoff,
+} from "@/lib/expansion/cardPayoffMath";
 
 function simulateFixedPayoff(balance: number, aprPct: number, monthlyPayment: number) {
-  const r = aprPct / 100 / 12;
-  if (r > 0 && monthlyPayment <= balance * r) {
-    return { months: Infinity, totalInterest: Infinity, totalPaid: Infinity };
-  }
-  let bal = balance;
-  let totalInterest = 0;
-  let months = 0;
-  while (bal > 0.01 && months < 600) {
-    const interest = bal * r;
-    const pay = Math.min(bal + interest, monthlyPayment);
-    bal = bal + interest - pay;
-    totalInterest += interest;
-    months++;
-  }
-  return {
-    months: bal > 0.01 ? Infinity : months,
-    totalInterest,
-    totalPaid: balance + totalInterest,
-  };
+  return simulateSingleCardFixedPayoff({ balance, aprPct, monthlyPayment });
 }
 
 function simulateMinPayoff(balance: number, aprPct: number, minPct: number) {
-  const r = aprPct / 100 / 12;
-  let bal = balance;
-  let totalInterest = 0;
-  let months = 0;
-  while (bal > 0.01 && months < 600) {
-    const interest = bal * r;
-    const minPay = Math.max(25, (bal * minPct) / 100);
-    if (r > 0 && minPay <= interest && bal > 100) {
-      return { months: Infinity, totalInterest: Infinity, totalPaid: Infinity };
-    }
-    const pay = Math.min(bal + interest, minPay);
-    bal = bal + interest - pay;
-    totalInterest += interest;
-    months++;
-  }
-  return {
-    months: bal > 0.01 ? Infinity : months,
-    totalInterest,
-    totalPaid: balance + totalInterest,
-  };
+  return simulateMinimumOnlyPayoff({ balance, aprPct, minPct, minFloor: 25 });
 }
 
 function effectiveApyFromApr(aprPct: number, n: number): number {
@@ -64,12 +31,22 @@ export const TOP_DEMAND_BATCH17_CALCULATORS: CalculatorDefinition[] = [
   {
     slug: "credit-card-payoff",
     category: "finance",
-    name: "Credit Card Payoff & Minimum Payment Calculator",
-    nameAr: "حاسبة سداد بطاقة الائتمان والحد الأدنى",
+    tags: ["trending"],
+    featured: true,
+    keywords: [
+      "credit card payoff calculator",
+      "debt snowball calculator",
+      "debt avalanche calculator",
+      "minimum payment payoff",
+      "balance transfer savings",
+      "credit card interest calculator",
+    ],
+    name: "Credit Card Payoff & Snowball/Avalanche Calculator",
+    nameAr: "حاسبة سداد بطاقات الائتمان (كرة الثلج والانهيار)",
     description:
-      "Calculate exact months to pay off a credit card balance, total interest cost, and how much time and money you save versus making minimum payments.",
+      "Calculate exact payoff timeline, interest saved vs. minimum payments, multi-card Snowball vs. Avalanche strategies, and 0% balance transfer savings.",
     descriptionAr:
-      "احسب بدقة عدد الشهور اللازمة لسداد رصيد بطاقة الائتمان وإجمالي الفوائد، ومقدار التوفير في المال والوقت مقارنة بسداد الحد الأدنى.",
+      "احسب بدقة مدة سداد بطاقة الائتمان والفوائد الموفرة مقارنة بالحد الأدنى، وقارن استراتيجيات كرة الثلج والانهيار وتحويل الرصيد.",
     formula: "N = −ln(1 − B·r ÷ P) ÷ ln(1 + r)",
     fields: [
       { key: "ccBalance", label: "Current Card Balance", labelAr: "الرصيد الحالي للبطاقة", defaultValue: 6500, min: 100, max: 500000, step: "100" },

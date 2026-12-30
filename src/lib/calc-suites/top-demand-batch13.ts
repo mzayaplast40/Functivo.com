@@ -1,4 +1,5 @@
 import { cur, fmt, num, pick, type CalculatorDefinition } from "./types";
+import { calculateEvSessionCost } from "@/lib/viral/fuelMath";
 
 const ABO_GENOTYPES: Record<string, Array<[string, number]>> = {
   O: [["OO", 1]],
@@ -207,24 +208,25 @@ export const TOP_DEMAND_BATCH13_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale, _fx, pref) => {
-      const batt = Math.max(10, num(v.evBattKwh, 75));
-      const start = Math.max(0, Math.min(99, num(v.evStartSoc, 20)));
-      const target = Math.max(start + 1, Math.min(100, num(v.evTargetSoc, 80)));
-      const kw = Math.max(1.4, num(v.evChargerKw, 7.4));
-      const eff = Math.max(0.7, Math.min(0.98, num(v.evEffPct, 90) / 100));
-      const rate = Math.max(0.01, num(v.evRateKwh, 0.14));
-      const rangeKm = Math.max(80, num(v.evRangeKm, 500));
+      const session = calculateEvSessionCost({
+        batteryKwh: num(v.evBattKwh, 75),
+        startSocPct: num(v.evStartSoc, 20),
+        targetSocPct: num(v.evTargetSoc, 80),
+        chargerKw: num(v.evChargerKw, 7.4),
+        efficiencyPct: num(v.evEffPct, 90),
+        ratePerKwh: num(v.evRateKwh, 0.14),
+        fullRangeKm: num(v.evRangeKm, 500),
+      });
 
-      const deltaPct = (target - start) / 100;
-      const storedKwh = batt * deltaPct;
-      const wallKwh = storedKwh / eff;
-      const lossKwh = wallKwh - storedKwh;
-      const cost = wallKwh * rate;
-      const hours = wallKwh / kw;
+      const storedKwh = session.storedKwh;
+      const wallKwh = session.wallKwh;
+      const lossKwh = session.lossKwh;
+      const cost = session.sessionCost;
+      const hours = session.hours;
       const hh = Math.floor(hours);
       const mm = Math.round((hours - hh) * 60);
-      const rangeAdded = rangeKm * deltaPct;
-      const costPer100 = (cost / rangeAdded) * 100;
+      const rangeAdded = session.rangeAddedKm;
+      const costPer100 = session.costPer100Km;
 
       const presets = [
         { name: "Standard Socket (2.3 kW)", kw: 2.3 },

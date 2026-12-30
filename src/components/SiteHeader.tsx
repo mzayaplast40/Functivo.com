@@ -14,6 +14,7 @@ import { getViralPhase10Bundle } from "@/i18n/viral/phase10";
 import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
 import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
 import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
+import { getExpansionPhase4Bundle } from "@/i18n/expansion/phase4";
 import { getViralDisplayMeta } from "@/lib/viral/viralTitleHelper";
 import {
   LIVE_VIRAL_CALCULATORS,
@@ -105,6 +106,7 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
   const exp1 = getExpansionPhase1Bundle(locale);
   const exp2 = getExpansionPhase2Bundle(locale);
   const exp3 = getExpansionPhase3Bundle(locale);
+  const exp4 = getExpansionPhase4Bundle(locale);
   const viralHref = `/${locale}/top-viral-daily-calculators`;
   const featuredNewLinks = useMemo(
     () => [
@@ -119,8 +121,12 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
       { href: `/${locale}/calculators/debt-to-income`, label: exp3.dti.navName },
       { href: `/${locale}/calculators/net-worth-calculator`, label: exp3.netWorth.navName },
       { href: `/${locale}/calculators/student-loan-payoff`, label: exp3.studentLoanPayoff.navName },
+      { href: `/${locale}/calculators/credit-card-payoff`, label: exp4.cardPayoff.navName },
+      { href: `/${locale}/calculators/car-ownership-cost`, label: exp4.carOwnership.navName },
+      { href: `/${locale}/calculators/loan-comparison-calculator`, label: exp4.loanComparison.navName },
+      { href: `/${locale}/calculators/road-trip-cost-split`, label: exp4.roadTripCostSplit.navName },
     ],
-    [locale, exp1, exp2, exp3]
+    [locale, exp1, exp2, exp3, exp4]
   );
 
   const groupedViral = useMemo(() => {

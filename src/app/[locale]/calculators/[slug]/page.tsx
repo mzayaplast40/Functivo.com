@@ -63,12 +63,15 @@ import { FaqAccordion } from "@/components/viral/FaqAccordion";
 import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
 import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
 import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
+import { getExpansionPhase4Bundle } from "@/i18n/expansion/phase4";
 import { CreatorEarningsEnhanced } from "@/components/expansion/CreatorEarningsEnhanced";
 import { AiTokenLlmCostEnhanced } from "@/components/expansion/AiTokenLlmCostEnhanced";
 import { FreelanceRateEnhanced } from "@/components/expansion/FreelanceRateEnhanced";
 import { PaymentFeesEnhanced } from "@/components/expansion/PaymentFeesEnhanced";
 import { RentVsBuyEnhanced } from "@/components/expansion/RentVsBuyEnhanced";
 import { DtiCalculatorEnhanced } from "@/components/expansion/DtiCalculatorEnhanced";
+import { CardPayoffEnhanced } from "@/components/expansion/CardPayoffEnhanced";
+import { CarTcoEnhanced } from "@/components/expansion/CarTcoEnhanced";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -192,9 +195,13 @@ export async function generateMetadata({
                                                   ? getExpansionPhase2Bundle(locale).paymentFees.seoTitle
                                                   : calc.slug === "rent-vs-buy"
                                                     ? getExpansionPhase3Bundle(locale).rentVsBuy.seoTitle
-                                                    : calc.slug === "debt-to-income"
-                                                      ? getExpansionPhase3Bundle(locale).dti.seoTitle
-                                                      : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                                                  : calc.slug === "debt-to-income"
+                                                    ? getExpansionPhase3Bundle(locale).dti.seoTitle
+                                                    : calc.slug === "credit-card-payoff"
+                                                      ? getExpansionPhase4Bundle(locale).cardPayoff.seoTitle
+                                                      : calc.slug === "car-ownership-cost"
+                                                        ? getExpansionPhase4Bundle(locale).carOwnership.seoTitle
+                                                        : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -246,7 +253,11 @@ export async function generateMetadata({
                                                     ? getExpansionPhase3Bundle(locale).rentVsBuy.seoDescription
                                                     : calc.slug === "debt-to-income"
                                                       ? getExpansionPhase3Bundle(locale).dti.seoDescription
-                                                      : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                                                      : calc.slug === "credit-card-payoff"
+                                                        ? getExpansionPhase4Bundle(locale).cardPayoff.seoDescription
+                                                        : calc.slug === "car-ownership-cost"
+                                                          ? getExpansionPhase4Bundle(locale).carOwnership.seoDescription
+                                                          : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -338,14 +349,24 @@ export default function CalculatorPage({
   const exp1 = getExpansionPhase1Bundle(locale);
   const exp2 = getExpansionPhase2Bundle(locale);
   const exp3 = getExpansionPhase3Bundle(locale);
+  const exp4 = getExpansionPhase4Bundle(locale);
   const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
   const isAiTokenCost = calc.slug === "ai-token-cost";
   const isFreelanceRate = calc.slug === "freelance-rate";
   const isPaymentFees = calc.slug === "payment-processing-fee";
   const isRentVsBuy = calc.slug === "rent-vs-buy";
   const isDti = calc.slug === "debt-to-income";
+  const isCardPayoff = calc.slug === "credit-card-payoff";
+  const isCarOwnership = calc.slug === "car-ownership-cost";
   const isExpansionEnhanced =
-    isCreatorEarnings || isAiTokenCost || isFreelanceRate || isPaymentFees || isRentVsBuy || isDti;
+    isCreatorEarnings ||
+    isAiTokenCost ||
+    isFreelanceRate ||
+    isPaymentFees ||
+    isRentVsBuy ||
+    isDti ||
+    isCardPayoff ||
+    isCarOwnership;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -411,7 +432,15 @@ export default function CalculatorPage({
                                               ? exp2.freelanceRate.faqs
                                               : isPaymentFees
                                                 ? exp2.paymentFees.faqs
-                                                : guide.faqs;
+                                                : isRentVsBuy
+                                                  ? exp3.rentVsBuy.faqs
+                                                  : isDti
+                                                    ? exp3.dti.faqs
+                                                    : isCardPayoff
+                                                      ? exp4.cardPayoff.faqs
+                                                      : isCarOwnership
+                                                        ? exp4.carOwnership.faqs
+                                                        : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -468,15 +497,21 @@ export default function CalculatorPage({
                                                         ? exp3.rentVsBuy.heading
                                                         : isDti
                                                           ? exp3.dti.heading
-                                                          : localizedTitle,
+                                                          : isCardPayoff
+                                                            ? exp4.cardPayoff.heading
+                                                            : isCarOwnership
+                                                              ? exp4.carOwnership.heading
+                                                              : localizedTitle,
         url: pageUrl,
         applicationCategory:
           isCreatorEarnings || isPaymentFees
             ? "BusinessApplication"
-            : isFreelanceRate || isRentVsBuy || isDti
+            : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff
               ? "FinanceApplication"
-              : isAiTokenCost
-                ? "DeveloperApplication"
+              : isCarOwnership
+                ? "UtilitiesApplication"
+                : isAiTokenCost
+                  ? "DeveloperApplication"
               : isViralPassword
                 ? "SecurityApplication"
                 : isViralProfit
@@ -555,7 +590,11 @@ export default function CalculatorPage({
                                                         ? exp3.rentVsBuy.seoDescription
                                                         : isDti
                                                           ? exp3.dti.seoDescription
-                                                          : localizedDescription,
+                                                          : isCardPayoff
+                                                            ? exp4.cardPayoff.seoDescription
+                                                            : isCarOwnership
+                                                              ? exp4.carOwnership.seoDescription
+                                                              : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -789,7 +828,11 @@ export default function CalculatorPage({
                         ? exp2.paymentFees.badge
                         : isRentVsBuy
                           ? exp3.rentVsBuy.badge
-                          : exp3.dti.badge}
+                          : isDti
+                            ? exp3.dti.badge
+                            : isCardPayoff
+                              ? exp4.cardPayoff.badge
+                              : exp4.carOwnership.badge}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -803,7 +846,11 @@ export default function CalculatorPage({
                       ? exp2.paymentFees.heading
                       : isRentVsBuy
                         ? exp3.rentVsBuy.heading
-                        : exp3.dti.heading}
+                        : isDti
+                          ? exp3.dti.heading
+                          : isCardPayoff
+                            ? exp4.cardPayoff.heading
+                            : exp4.carOwnership.heading}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isCreatorEarnings
@@ -816,7 +863,11 @@ export default function CalculatorPage({
                       ? exp2.paymentFees.subtitle
                       : isRentVsBuy
                         ? exp3.rentVsBuy.subtitle
-                        : exp3.dti.subtitle}
+                        : isDti
+                          ? exp3.dti.subtitle
+                          : isCardPayoff
+                            ? exp4.cardPayoff.subtitle
+                            : exp4.carOwnership.subtitle}
             </p>
           </header>
         )}
@@ -929,6 +980,42 @@ export default function CalculatorPage({
             <FaqAccordion
               heading={exp3.dti.faqTitle}
               items={exp3.dti.faqs}
+            />
+          </>
+        )}
+
+        {isCardPayoff && (
+          <>
+            <CardPayoffEnhanced locale={locale} />
+            <HowToUse
+              heading={exp4.cardPayoff.howToTitle}
+              steps={exp4.cardPayoff.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp4.cardPayoff.subtitle}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp4.cardPayoff.faqTitle}
+              items={exp4.cardPayoff.faqs}
+            />
+          </>
+        )}
+
+        {isCarOwnership && (
+          <>
+            <CarTcoEnhanced locale={locale} />
+            <HowToUse
+              heading={exp4.carOwnership.howToTitle}
+              steps={exp4.carOwnership.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp4.carOwnership.subtitle}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp4.carOwnership.faqTitle}
+              items={exp4.carOwnership.faqs}
             />
           </>
         )}

@@ -17,6 +17,8 @@ import { FREELANCE_SUBROUTES } from "@/lib/expansion/freelanceConfig";
 import { PAYMENT_SUBROUTES } from "@/lib/expansion/paymentFees";
 import { RENT_VS_BUY_SUBROUTES } from "@/lib/expansion/rentVsBuyConfig";
 import { DTI_SUBROUTES } from "@/lib/expansion/dtiConfig";
+import { CARD_PAYOFF_SUBROUTES } from "@/lib/expansion/cardPayoffConfig";
+import { CAR_TCO_SUBROUTES } from "@/lib/expansion/carTcoConfig";
 
 function buildAlternates(origin: string, pathWithoutLocale: string) {
   const languages: Record<string, string> = {};
@@ -76,6 +78,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PAYMENT_SUBROUTES.map((p) => `/calculators/payment-processing-fee/${p}`),
     ...RENT_VS_BUY_SUBROUTES.map((p) => `/calculators/rent-vs-buy/${p}`),
     ...DTI_SUBROUTES.map((p) => `/calculators/debt-to-income/${p}`),
+    ...CARD_PAYOFF_SUBROUTES.map((p) => `/calculators/credit-card-payoff/${p}`),
+    ...CAR_TCO_SUBROUTES.map((p) => `/calculators/car-ownership-cost/${p}`),
   ];
 
   // Precompute alternates once per unique path for speed and lower allocations.

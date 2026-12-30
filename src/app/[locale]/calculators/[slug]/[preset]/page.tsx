@@ -19,9 +19,12 @@ import { FreelanceRateEnhanced } from "@/components/expansion/FreelanceRateEnhan
 import { PaymentFeesEnhanced } from "@/components/expansion/PaymentFeesEnhanced";
 import { RentVsBuyEnhanced } from "@/components/expansion/RentVsBuyEnhanced";
 import { DtiCalculatorEnhanced } from "@/components/expansion/DtiCalculatorEnhanced";
+import { CardPayoffEnhanced } from "@/components/expansion/CardPayoffEnhanced";
+import { CarTcoEnhanced } from "@/components/expansion/CarTcoEnhanced";
 import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
 import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
 import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
+import { getExpansionPhase4Bundle } from "@/i18n/expansion/phase4";
 import {
   CREATOR_SUBROUTES,
   resolveCreatorSubroute,
@@ -55,6 +58,16 @@ import {
   resolveDtiSubroute,
   type DtiSubroutePreset,
 } from "@/lib/expansion/dtiConfig";
+import {
+  CARD_PAYOFF_SUBROUTES,
+  resolveCardPayoffSubroute,
+  type CardPayoffSubroutePreset,
+} from "@/lib/expansion/cardPayoffConfig";
+import {
+  CAR_TCO_SUBROUTES,
+  resolveCarTcoSubroute,
+  type CarTcoSubroutePreset,
+} from "@/lib/expansion/carTcoConfig";
 import { LOCALES, resolveLocale, TRANSLATIONS } from "@/i18n/translations";
 import { getViralBundle } from "@/i18n/viral";
 import { getViralPhase5Bundle } from "@/i18n/viral/phase5";
@@ -228,6 +241,32 @@ export async function generateMetadata({
         description: seo.description,
         locale,
         pathWithoutLocale: `/calculators/debt-to-income/${sub}`,
+      });
+    }
+  }
+
+  if (params.slug === "credit-card-payoff") {
+    const sub = resolveCardPayoffSubroute(params.preset);
+    if (sub) {
+      const seo = getExpansionPhase4Bundle(locale).cardPayoff.subroutes[sub];
+      return buildPageMetadata({
+        title: seo.title,
+        description: seo.description,
+        locale,
+        pathWithoutLocale: `/calculators/credit-card-payoff/${sub}`,
+      });
+    }
+  }
+
+  if (params.slug === "car-ownership-cost") {
+    const sub = resolveCarTcoSubroute(params.preset);
+    if (sub) {
+      const seo = getExpansionPhase4Bundle(locale).carOwnership.subroutes[sub];
+      return buildPageMetadata({
+        title: seo.title,
+        description: seo.description,
+        locale,
+        pathWithoutLocale: `/calculators/car-ownership-cost/${sub}`,
       });
     }
   }
@@ -955,6 +994,216 @@ export default function CountdownPresetSubPage({
               exampleText={seo.intro}
               formulaLabel={viralBundle.shared.formulaTitle}
               formulaText="Front-End = Housing / GrossIncome  |  Back-End = (Housing + Debts) / GrossIncome"
+            />
+            <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
+          </main>
+          <SiteFooter locale={locale} dict={dict} />
+        </div>
+      );
+    }
+  }
+
+  if (params.slug === "credit-card-payoff") {
+    const sub: CardPayoffSubroutePreset | null = resolveCardPayoffSubroute(params.preset);
+    if (sub) {
+      const locale = resolveLocale(params.locale);
+      const dict = TRANSLATIONS[locale];
+      const meta = LOCALES[locale];
+      const exp4 = getExpansionPhase4Bundle(locale);
+      const viralBundle = getViralBundle(locale);
+      const copy = exp4.cardPayoff;
+      const seo = copy.subroutes[sub];
+      const origin = getPublicOrigin();
+      const pageUrl = origin
+        ? `${origin}/${locale}/calculators/credit-card-payoff/${sub}`
+        : `/${locale}/calculators/credit-card-payoff/${sub}`;
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: seo.heading,
+            url: pageUrl,
+            applicationCategory: "FinanceApplication",
+            operatingSystem: "Any",
+            description: seo.description,
+            inLanguage: locale,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Functivo", item: origin ? `${origin}/${locale}` : `/${locale}` },
+              { "@type": "ListItem", position: 2, name: dict.categories.finance, item: origin ? `${origin}/${locale}/calculators?cat=finance` : `/${locale}/calculators?cat=finance` },
+              { "@type": "ListItem", position: 3, name: copy.navName, item: origin ? `${origin}/${locale}/calculators/credit-card-payoff` : `/${locale}/calculators/credit-card-payoff` },
+              { "@type": "ListItem", position: 4, name: seo.heading, item: pageUrl },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            inLanguage: locale,
+            mainEntity: copy.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      };
+
+      return (
+        <div dir={meta.dir} className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#08111a] dark:text-slate-100">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main className="mx-auto max-w-6xl space-y-8 px-5 py-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Link href={`/${locale}`} className="hover:underline">Functivo</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators?cat=finance`} className="hover:underline">{dict.categories.finance}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators/credit-card-payoff`} className="hover:underline">{copy.navName}</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-900 dark:text-slate-200">{seo.heading}</span>
+            </nav>
+            <header className="space-y-2">
+              <span className="inline-flex rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                {copy.badge}
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                {seo.heading}
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {seo.intro}
+              </p>
+            </header>
+            <CardPayoffEnhanced locale={locale} initialSubroute={sub} />
+            <div className="flex flex-wrap gap-2">
+              {CARD_PAYOFF_SUBROUTES.map((p) => (
+                <Link
+                  key={p}
+                  href={`/${locale}/calculators/credit-card-payoff/${p}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    p === sub
+                      ? "border-amber-500 bg-amber-500 text-slate-950"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-amber-500 dark:border-slate-800 dark:bg-[#0d1924] dark:text-slate-200"
+                  }`}
+                >
+                  {copy.subroutes[p].heading}
+                </Link>
+              ))}
+            </div>
+            <HowToUse
+              heading={copy.howToTitle}
+              steps={copy.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={seo.intro}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="N = −ln(1 − r·B/P) / ln(1 + r)"
+            />
+            <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
+          </main>
+          <SiteFooter locale={locale} dict={dict} />
+        </div>
+      );
+    }
+  }
+
+  if (params.slug === "car-ownership-cost") {
+    const sub: CarTcoSubroutePreset | null = resolveCarTcoSubroute(params.preset);
+    if (sub) {
+      const locale = resolveLocale(params.locale);
+      const dict = TRANSLATIONS[locale];
+      const meta = LOCALES[locale];
+      const exp4 = getExpansionPhase4Bundle(locale);
+      const viralBundle = getViralBundle(locale);
+      const copy = exp4.carOwnership;
+      const seo = copy.subroutes[sub];
+      const origin = getPublicOrigin();
+      const pageUrl = origin
+        ? `${origin}/${locale}/calculators/car-ownership-cost/${sub}`
+        : `/${locale}/calculators/car-ownership-cost/${sub}`;
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: seo.heading,
+            url: pageUrl,
+            applicationCategory: "UtilitiesApplication",
+            operatingSystem: "Any",
+            description: seo.description,
+            inLanguage: locale,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Functivo", item: origin ? `${origin}/${locale}` : `/${locale}` },
+              { "@type": "ListItem", position: 2, name: dict.categories.travel, item: origin ? `${origin}/${locale}/calculators?cat=travel` : `/${locale}/calculators?cat=travel` },
+              { "@type": "ListItem", position: 3, name: copy.navName, item: origin ? `${origin}/${locale}/calculators/car-ownership-cost` : `/${locale}/calculators/car-ownership-cost` },
+              { "@type": "ListItem", position: 4, name: seo.heading, item: pageUrl },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            inLanguage: locale,
+            mainEntity: copy.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      };
+
+      return (
+        <div dir={meta.dir} className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#08111a] dark:text-slate-100">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main className="mx-auto max-w-6xl space-y-8 px-5 py-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Link href={`/${locale}`} className="hover:underline">Functivo</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators?cat=travel`} className="hover:underline">{dict.categories.travel}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators/car-ownership-cost`} className="hover:underline">{copy.navName}</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-900 dark:text-slate-200">{seo.heading}</span>
+            </nav>
+            <header className="space-y-2">
+              <span className="inline-flex rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                {copy.badge}
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                {seo.heading}
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {seo.intro}
+              </p>
+            </header>
+            <CarTcoEnhanced locale={locale} initialSubroute={sub} />
+            <div className="flex flex-wrap gap-2">
+              {CAR_TCO_SUBROUTES.map((p) => (
+                <Link
+                  key={p}
+                  href={`/${locale}/calculators/car-ownership-cost/${p}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    p === sub
+                      ? "border-amber-500 bg-amber-500 text-slate-950"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-amber-500 dark:border-slate-800 dark:bg-[#0d1924] dark:text-slate-200"
+                  }`}
+                >
+                  {copy.subroutes[p].heading}
+                </Link>
+              ))}
+            </div>
+            <HowToUse
+              heading={copy.howToTitle}
+              steps={copy.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={seo.intro}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="Net TCO = Depreciation + Taxes + Fees + Interest + Energy + Maintenance + Insurance"
             />
             <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
           </main>

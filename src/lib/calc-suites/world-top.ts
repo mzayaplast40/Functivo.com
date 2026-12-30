@@ -1,5 +1,6 @@
 import { LOCALES } from "@/i18n/translations";
 import { type CalculatorDefinition, cur, fmt, num, pct, pick, safeDiv } from "@/lib/calc-suites/types";
+import { calculateAutoLoanSummary } from "@/lib/expansion/autoLoanMath";
 
 function gcdInt(a: number, b: number): number {
   let x = Math.abs(Math.round(a));
@@ -693,38 +694,26 @@ export const WORLD_TOP_CALCULATORS: CalculatorDefinition[] = [
       const apr = Math.max(0, num(v.aprPct, 6.5)) / 100;
       const months = Math.min(96, Math.max(6, Math.round(num(v.termMonths, 60))));
 
-      const taxAmt = price * taxRate;
-      const principal = Math.max(0, price + taxAmt - down);
-      const r = apr / 12;
-      const monthly =
-        r > 0
-          ? (principal * (r * Math.pow(1 + r, months))) / (Math.pow(1 + r, months) - 1)
-          : safeDiv(principal, months, 0);
-      const totalPaid = monthly * months;
-      const totalInterest = Math.max(0, totalPaid - principal);
-      const totalCost = totalPaid + down;
+      const summary = calculateAutoLoanSummary({
+        vehiclePrice: price,
+        downPaymentAndTradeIn: down,
+        salesTaxPct: num(v.salesTaxPct, 8),
+        aprPct: num(v.aprPct, 6.5),
+        termMonths: months,
+      });
 
-      const rows: string[][] = [];
-      let bal = principal;
-      const years = Math.ceil(months / 12);
-      for (let yr = 1; yr <= years; yr++) {
-        let yrInt = 0;
-        let yrPrin = 0;
-        const mEnd = Math.min(12, months - (yr - 1) * 12);
-        for (let m = 0; m < mEnd; m++) {
-          const interest = bal * r;
-          const prin = Math.min(bal, monthly - interest);
-          yrInt += interest;
-          yrPrin += prin;
-          bal = Math.max(0, bal - prin);
-        }
-        rows.push([
-          `${yr}`,
-          cur(yrPrin, locale, pref),
-          cur(yrInt, locale, pref),
-          cur(bal, locale, pref),
-        ]);
-      }
+      const taxAmt = summary.salesTaxAmount;
+      const principal = summary.principal;
+      const monthly = summary.monthlyPayment;
+      const totalInterest = summary.totalInterest;
+      const totalCost = summary.totalOutlayWithDown;
+
+      const rows: string[][] = summary.yearlySlices.map((s) => [
+        `${s.year}`,
+        cur(s.principalPaid, locale, pref),
+        cur(s.interestPaid, locale, pref),
+        cur(s.endingBalance, locale, pref),
+      ]);
 
       return {
         metrics: [

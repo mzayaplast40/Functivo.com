@@ -465,11 +465,23 @@ export const PRACTICAL_CALCULATORS: CalculatorDefinition[] = [
   {
     slug: "car-ownership-cost",
     category: "practical",
-    name: "True Annual Car Ownership Cost",
-    nameAr: "حاسبة تكلفة امتلاك السيارة الحقيقية",
-    description: "Total monthly and per-km cost including loan payment, fuel, insurance, maintenance, and parking.",
-    descriptionAr: "احسب التكلفة الشهرية والسنوية ولكل كيلومتر لامتلاك السيارة شاملة القسط والوقود والتأمين والصيانة.",
-    formula: "Cost/km = Annual (Loan + Fuel + Insurance + Maint) ÷ Annual km",
+    tags: ["trending", "travel"],
+    featured: true,
+    keywords: [
+      "car depreciation calculator",
+      "car total cost of ownership",
+      "vehicle tco calculator",
+      "ev vs petrol cost comparison",
+      "car cost per km",
+      "keep or sell car calculator",
+    ],
+    name: "Car Depreciation & Total Ownership Cost Calculator",
+    nameAr: "حاسبة انخفاض قيمة السيارة والتكلفة الإجمالية للامتلاك",
+    description:
+      "Project vehicle depreciation curves, financing interest, fuel vs. EV charging, maintenance, insurance, cost per km/mile, and 2-car break-even.",
+    descriptionAr:
+      "احسب منحنى انخفاض قيمة السيارة وفوائد التمويل والوقود أو الشحن الكهربائي والصيانة والتأمين والتكلفة لكل كم ومقارنة سيارتين.",
+    formula: "Net TCO = Depreciation + Tax/Fees + Interest + Fuel/EV + Maintenance + Insurance;  Vₜ = V₀(1 − r)ᵗ",
     fields: [
       { key: "payment", label: "Monthly Loan / Lease", labelAr: "القسط الشهري", defaultValue: 480, min: 0 },
       { key: "fuel", label: "Monthly Fuel / Charging", labelAr: "الوقود أو الشحن شهرياً", defaultValue: 190, min: 0 },

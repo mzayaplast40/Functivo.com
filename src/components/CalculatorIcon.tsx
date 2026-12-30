@@ -527,6 +527,24 @@ function renderGlyph(slug: string, category: CategoryId) {
         </>
       );
 
+    case "loan-comparison-calculator":
+      return (
+        <>
+          <rect x="3.5" y="5" width="7.5" height="14" rx="1.8" fill="currentColor" fillOpacity="0.14" />
+          <rect x="13" y="5" width="7.5" height="14" rx="1.8" fill="currentColor" fillOpacity="0.14" />
+          <path d="M6 10h2.5M6 13.5h2.5M15.5 10H18M15.5 13.5H18" />
+        </>
+      );
+
+    case "road-trip-cost-split":
+      return (
+        <>
+          <path d="M4 18l3.5-12h9L20 18" fill="currentColor" fillOpacity="0.12" />
+          <path d="M12 7v2.5M12 12.5V15M12 17.5v.5M7 18h10" />
+          <circle cx="17.5" cy="7.5" r="2.5" />
+        </>
+      );
+
     case "llm-vram-estimator":
       return (
         <>

@@ -368,6 +368,59 @@ export function calculateEvCommuteCost(params: {
   };
 }
 
+export function calculateEvSessionCost(params: {
+  batteryKwh: number;
+  startSocPct: number;
+  targetSocPct: number;
+  chargerKw: number;
+  efficiencyPct: number;
+  ratePerKwh: number;
+  fullRangeKm: number;
+}): {
+  storedKwh: number;
+  wallKwh: number;
+  lossKwh: number;
+  sessionCost: number;
+  hours: number;
+  rangeAddedKm: number;
+  kwhPer100Km: number;
+  costPer100Km: number;
+} {
+  const batt = Math.max(10, params.batteryKwh);
+  const start = Math.max(0, Math.min(99, params.startSocPct));
+  const target = Math.max(start + 1, Math.min(100, params.targetSocPct));
+  const kw = Math.max(1.4, params.chargerKw);
+  const eff = Math.max(0.7, Math.min(0.98, params.efficiencyPct / 100));
+  const rate = Math.max(0.01, params.ratePerKwh);
+  const rangeKm = Math.max(80, params.fullRangeKm);
+
+  const deltaPct = (target - start) / 100;
+  const storedKwh = batt * deltaPct;
+  const wallKwh = storedKwh / eff;
+  const lossKwh = wallKwh - storedKwh;
+  const sessionCost = wallKwh * rate;
+  const hours = wallKwh / kw;
+  const rangeAddedKm = rangeKm * deltaPct;
+  const kwhPer100Km = (batt / rangeKm) * 100;
+  const commuteEquiv = calculateEvCommuteCost({
+    yearlyDistanceKm: 100,
+    kwhPer100Km,
+    ratePerKwh: rate,
+    chargingEfficiencyPct: eff * 100,
+  });
+
+  return {
+    storedKwh,
+    wallKwh,
+    lossKwh,
+    sessionCost,
+    hours,
+    rangeAddedKm,
+    kwhPer100Km,
+    costPer100Km: commuteEquiv.costPer100Km,
+  };
+}
+
 export function serializeFuelCsv(rows: readonly ComputedTripLeg[]): string {
   const header = "Leg,Distance (km),Fuel (L),Fuel Cost";
   const body = rows.map(
