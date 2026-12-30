@@ -18,6 +18,12 @@ import {
 import { FINANCE_EXTRA_CALCULATORS } from "@/lib/calc-suites/finance-extra";
 import { ENERGY_EXTRA_CALCULATORS } from "@/lib/calc-suites/energy-extra";
 import { PUBLISHING_CALCULATORS } from "@/lib/calc-suites/publishing";
+import {
+  FEET_PER_METER,
+  KM_PER_MILE,
+  MILES_PER_KM,
+  MPG_US_FACTOR,
+} from "@/lib/viral/unitConstants";
 import { PRACTICAL_CALCULATORS } from "@/lib/calc-suites/practical";
 import { TRAVEL_CURRENCY_EXTRA_CALCULATORS } from "@/lib/calc-suites/travel-currency-extra";
 import { HEALTH_SCI_TIME_TRENDING_CALCULATORS } from "@/lib/calc-suites/health-sci-time-trending";
@@ -771,8 +777,8 @@ const CORE_CALCULATORS: CalculatorDefinition[] = [
       if (dim === "speed") {
         return {
           metrics: [
-            { label: `${val} km/h in mph`, value: `${(val * 0.621371).toFixed(2)} mph`, highlight: true },
-            { label: `${val} mph in km/h`, value: `${(val * 1.609344).toFixed(2)} km/h` },
+            { label: `${val} km/h in mph`, value: `${(val * MILES_PER_KM).toFixed(2)} mph`, highlight: true },
+            { label: `${val} mph in km/h`, value: `${(val * KM_PER_MILE).toFixed(2)} km/h` },
             { label: `${val} km/h in m/s`, value: `${(val / 3.6).toFixed(2)} m/s` },
           ],
         };
@@ -780,9 +786,9 @@ const CORE_CALCULATORS: CalculatorDefinition[] = [
 
       return {
         metrics: [
-          { label: `${val} km in Miles`, value: `${formatLocalizedNumber(val * 0.62137119, locale, 3)} mi`, highlight: true },
-          { label: `${val} miles in Kilometers`, value: `${formatLocalizedNumber(val * 1.609344, locale, 3)} km` },
-          { label: `${val} m in Feet`, value: `${formatLocalizedNumber(val * 3.2808399, locale, 3)} ft` },
+          { label: `${val} km in Miles`, value: `${formatLocalizedNumber(val * MILES_PER_KM, locale, 3)} mi`, highlight: true },
+          { label: `${val} miles in Kilometers`, value: `${formatLocalizedNumber(val * KM_PER_MILE, locale, 3)} km` },
+          { label: `${val} m in Feet`, value: `${formatLocalizedNumber(val * FEET_PER_METER, locale, 3)} ft` },
         ],
       };
     },
@@ -1266,7 +1272,7 @@ const CORE_CALCULATORS: CalculatorDefinition[] = [
       const price = Math.max(0, num(v.fuelPrice, 1.45));
       const liters = (dist * l100) / 100;
       const cost = liters * price;
-      const mpgUs = 235.214583 / l100;
+      const mpgUs = MPG_US_FACTOR / l100;
       const co2Kg = liters * 2.31;
 
       return {

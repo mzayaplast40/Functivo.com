@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LOCALES, type LocaleCode, type UIDictionary } from "@/i18n/translations";
@@ -10,6 +10,12 @@ import { FunctivoLogo } from "@/components/FunctivoLogo";
 import { PWAInstallButton } from "@/components/PWAInstallButton";
 import { OPEN_GLOBAL_SEARCH_EVENT } from "@/lib/search-events";
 import { getViralBundle } from "@/i18n/viral";
+import { getViralPhase10Bundle } from "@/i18n/viral/phase10";
+import { getViralDisplayMeta } from "@/lib/viral/viralTitleHelper";
+import {
+  LIVE_VIRAL_CALCULATORS,
+  VIRAL_NAV_GROUP_ORDER,
+} from "@/lib/viralDailyCalculators";
 
 export const THEME_STORAGE_KEY = "fx-theme";
 export const THEME_CHANGE_EVENT = "fx-theme-changed";
@@ -24,6 +30,9 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
   const pathname = usePathname() || `/${locale}`;
   const [darkMode, setDarkMode] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileMegaOpen, setMobileMegaOpen] = useState(false);
+  const megaContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const meta = LOCALES[locale];
@@ -51,7 +60,30 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
 
   useEffect(() => {
     setMobileOpen(false);
+    setMegaOpen(false);
+    setMobileMegaOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!megaOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMegaOpen(false);
+    };
+    const onMouseDown = (e: MouseEvent) => {
+      if (
+        megaContainerRef.current &&
+        !megaContainerRef.current.contains(e.target as Node)
+      ) {
+        setMegaOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onMouseDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onMouseDown);
+    };
+  }, [megaOpen]);
 
   const toggleTheme = () => {
     const next = !darkMode;
@@ -66,9 +98,23 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
   };
 
   const viralNavLabel = getViralBundle(locale).section.navLabel;
+  const navPhase10 = getViralPhase10Bundle(locale).nav;
+  const viralHref = `/${locale}/top-viral-daily-calculators`;
+
+  const groupedViral = useMemo(() => {
+    return VIRAL_NAV_GROUP_ORDER.map((group) => ({
+      group,
+      label: navPhase10.groups[group],
+      items: LIVE_VIRAL_CALCULATORS.filter((item) => item.navGroup === group).map((item) => ({
+        item,
+        meta: getViralDisplayMeta(item, locale),
+      })),
+    }));
+  }, [locale, navPhase10.groups]);
+
   const navItems = [
     { href: `/${locale}/calculators`, label: dict.nav.calculators },
-    { href: `/${locale}/top-viral-daily-calculators`, label: viralNavLabel },
+    { href: viralHref, label: viralNavLabel, isMega: true },
     { href: `/${locale}/puzzles`, label: dict.nav.puzzles },
     { href: `/${locale}/games`, label: dict.nav.games },
     { href: `/${locale}/saved`, label: dict.nav.saved },
@@ -77,10 +123,13 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
   const isNavActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
+  const dir = LOCALES[locale].dir;
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-[#08111a]/95">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5">
-        <Link href={`/${locale}`}
+        <Link
+          href={`/${locale}`}
           prefetch={false}
           className="fx-header-brand-link inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold tracking-tight text-slate-900 dark:text-white"
         >
@@ -91,6 +140,106 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
           {navItems.map((item) => {
             const active = isNavActive(item.href);
+            if (item.isMega) {
+              return (
+                <div
+                  key={item.href}
+                  ref={megaContainerRef}
+                  className="relative"
+                  onMouseEnter={() => setMegaOpen(true)}
+                  onMouseLeave={() => setMegaOpen(false)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={megaOpen}
+                    aria-haspopup="true"
+                    data-active={active || megaOpen ? "true" : "false"}
+                    onClick={() => setMegaOpen((v) => !v)}
+                    className="fx-header-nav-link inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-1.5 text-sm leading-normal"
+                  >
+                    <span className="inline-grid place-items-center">
+                      <span
+                        aria-hidden="true"
+                        className="invisible col-start-1 row-start-1 select-none font-extrabold"
+                      >
+                        {item.label}
+                      </span>
+                      <span className="col-start-1 row-start-1">{item.label}</span>
+                    </span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      className={`h-3.5 w-3.5 transition-transform ${megaOpen ? "rotate-180" : ""}`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+
+                  {megaOpen && (
+                    <div
+                      dir={dir}
+                      role="region"
+                      aria-label={navPhase10.megaMenuTitle}
+                      className="fixed inset-x-0 top-[68px] z-50 mx-auto max-w-6xl px-5"
+                    >
+                      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-700 dark:bg-[#0d1924]">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+                          <div>
+                            <div className="text-sm font-bold text-slate-900 dark:text-white">
+                              {navPhase10.megaMenuTitle}
+                            </div>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                              {navPhase10.megaMenuSubtitle}
+                            </p>
+                          </div>
+                          <Link
+                            href={viralHref}
+                            prefetch={false}
+                            onClick={() => setMegaOpen(false)}
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-amber-400"
+                          >
+                            <span>{navPhase10.viewAllLabel}</span>
+                            <span aria-hidden="true" className={dir === "rtl" ? "rotate-180" : ""}>
+                              →
+                            </span>
+                          </Link>
+                        </div>
+
+                        <div className="grid grid-cols-5 gap-4">
+                          {groupedViral.map(({ group, label, items }) => (
+                            <div key={group} className="space-y-2">
+                              <div className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                                {label}
+                              </div>
+                              <ul className="space-y-1">
+                                {items.map(({ item: entry, meta: entryMeta }) => (
+                                  <li key={entry.id}>
+                                    <Link
+                                      href={`/${locale}/calculators/${entryMeta.hrefSlug}`}
+                                      prefetch={false}
+                                      onClick={() => setMegaOpen(false)}
+                                      className="block rounded-lg px-2 py-1.5 text-xs font-medium leading-snug text-slate-700 transition-colors hover:bg-slate-100 hover:text-amber-700 dark:text-slate-200 dark:hover:bg-[#112130] dark:hover:text-amber-300"
+                                    >
+                                      {entryMeta.title}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             return (
               <Link
                 key={item.href}
@@ -223,12 +372,69 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile"
-          dir={LOCALES[locale].dir}
-          className="border-t border-slate-200 bg-white px-5 py-3 dark:border-slate-800 dark:bg-[#08111a] md:hidden"
+          dir={dir}
+          className="max-h-[75vh] overflow-y-auto border-t border-slate-200 bg-white px-5 py-3 dark:border-slate-800 dark:bg-[#08111a] md:hidden"
         >
           <div className="flex flex-col gap-1">
             {navItems.map((item) => {
               const active = isNavActive(item.href);
+              if (item.isMega) {
+                return (
+                  <div key={item.href} className="space-y-1">
+                    <button
+                      type="button"
+                      aria-expanded={mobileMegaOpen}
+                      onClick={() => setMobileMegaOpen((v) => !v)}
+                      className="fx-header-nav-link fx-header-nav-link--mobile flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm leading-normal"
+                    >
+                      <span>{item.label}</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        className={`h-4 w-4 transition-transform ${mobileMegaOpen ? "rotate-180" : ""}`}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+                    {mobileMegaOpen && (
+                      <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-[#0d1924]">
+                        <Link
+                          href={viralHref}
+                          prefetch={false}
+                          onClick={() => setMobileOpen(false)}
+                          className="block rounded-lg bg-amber-500 px-3 py-2 text-center text-xs font-semibold text-slate-950"
+                        >
+                          {navPhase10.viewAllLabel}
+                        </Link>
+                        {groupedViral.map(({ group, label, items }) => (
+                          <div key={group} className="space-y-1">
+                            <div className="px-1 text-[10px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                              {label}
+                            </div>
+                            {items.map(({ item: entry, meta: entryMeta }) => (
+                              <Link
+                                key={entry.id}
+                                href={`/${locale}/calculators/${entryMeta.hrefSlug}`}
+                                prefetch={false}
+                                onClick={() => setMobileOpen(false)}
+                                className="block rounded-lg px-2 py-1.5 text-xs text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-[#112130]"
+                              >
+                                {entryMeta.title}
+                              </Link>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={item.href}

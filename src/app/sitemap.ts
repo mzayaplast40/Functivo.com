@@ -3,6 +3,14 @@ import { LOCALE_CODES } from "@/i18n/translations";
 import { GLOBAL_CALCULATORS } from "@/lib/calculators";
 import { ARCADE_CATALOG, PUZZLES_CATALOG } from "@/lib/games-and-puzzles";
 import { getPublicOrigin } from "@/lib/seo";
+import { INDEXABLE_COUNTDOWN_PRESETS } from "@/lib/viral/countdownMath";
+import { INDEXABLE_TIMEZONE_PAIR_PRESETS } from "@/lib/viral/timezoneCities";
+import { INDEXABLE_ELECTRICITY_PRESETS } from "@/lib/viral/electricityConfig";
+import { INDEXABLE_AREA_PRESETS } from "@/lib/viral/areaPaintTileConfig";
+import { INDEXABLE_RANDOM_PRESETS } from "@/lib/viral/randomPickerMath";
+import { INDEXABLE_PASSWORD_PRESETS } from "@/lib/viral/passwordMath";
+import { INDEXABLE_PROFIT_PRESETS } from "@/lib/viral/profitMarginConfig";
+import { INDEXABLE_ASPECT_PRESETS } from "@/lib/viral/aspectRatioConfig";
 
 function buildAlternates(origin: string, pathWithoutLocale: string) {
   const languages: Record<string, string> = {};
@@ -17,6 +25,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getPublicOrigin() || "https://functivo.app";
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
+  const seenUrls = new Set<string>();
+
+  const pushEntry = (
+    url: string,
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+    priority: number,
+    alternates: ReturnType<typeof buildAlternates>
+  ) => {
+    if (seenUrls.has(url)) return;
+    seenUrls.add(url);
+    entries.push({ url, lastModified: now, changeFrequency, priority, alternates });
+  };
 
   const coreSections: Array<{
     path: string;
@@ -25,6 +45,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
     { path: "", changeFrequency: "daily", priority: 1.0 },
     { path: "/calculators", changeFrequency: "daily", priority: 0.9 },
+    { path: "/top-viral-daily-calculators", changeFrequency: "daily", priority: 0.95 },
+    { path: "/calculators/random-picker-wheel-dice", changeFrequency: "weekly", priority: 0.9 },
     { path: "/games", changeFrequency: "weekly", priority: 0.8 },
     { path: "/puzzles", changeFrequency: "weekly", priority: 0.8 },
     { path: "/saved", changeFrequency: "weekly", priority: 0.6 },
@@ -33,10 +55,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms", changeFrequency: "monthly", priority: 0.4 },
   ];
 
+  const viralPresetPaths: string[] = [
+    ...INDEXABLE_COUNTDOWN_PRESETS.map((p) => `/calculators/countdown-to-event/${p}`),
+    ...INDEXABLE_TIMEZONE_PAIR_PRESETS.map((p) => `/calculators/timezone-converter/${p.id}`),
+    ...INDEXABLE_ELECTRICITY_PRESETS.map((p) => `/calculators/electricity-cost/${p.id}`),
+    ...INDEXABLE_AREA_PRESETS.map((p) => `/calculators/paint-coverage/${p.id}`),
+    ...INDEXABLE_RANDOM_PRESETS.map((p) => `/calculators/random-picker-wheel-dice/${p}`),
+    ...INDEXABLE_PASSWORD_PRESETS.map((p) => `/calculators/password-entropy/${p}`),
+    ...INDEXABLE_PROFIT_PRESETS.map((p) => `/calculators/margin-breakeven/${p}`),
+    ...INDEXABLE_ASPECT_PRESETS.map((p) => `/calculators/aspect-ratio/${p}`),
+  ];
+
   // Precompute alternates once per unique path for speed and lower allocations.
   const sectionAlternates = coreSections.map((s) => ({
     ...s,
     alternates: buildAlternates(origin, s.path),
+  }));
+
+  const viralPresetAlternates = viralPresetPaths.map((path) => ({
+    path,
+    alternates: buildAlternates(origin, path),
   }));
 
   const calcItems = GLOBAL_CALCULATORS.map((calc) => ({
@@ -60,52 +98,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const locale of LOCALE_CODES) {
     for (const section of sectionAlternates) {
-      entries.push({
-        url: `${origin}/${locale}${section.path}`,
-        lastModified: now,
-        changeFrequency: section.changeFrequency,
-        priority: section.priority,
-        alternates: section.alternates,
-      });
+      pushEntry(`${origin}/${locale}${section.path}`, section.changeFrequency, section.priority, section.alternates);
+    }
+
+    for (const preset of viralPresetAlternates) {
+      pushEntry(`${origin}/${locale}${preset.path}`, "weekly", 0.8, preset.alternates);
     }
 
     for (const calc of calcItems) {
-      entries.push({
-        url: `${origin}/${locale}${calc.path}`,
-        lastModified: now,
-        changeFrequency: "weekly",
-        priority: 0.9,
-        alternates: calc.alternates,
-      });
+      pushEntry(`${origin}/${locale}${calc.path}`, "weekly", 0.9, calc.alternates);
       for (const ex of calc.examples) {
-        entries.push({
-          url: `${origin}/${locale}${ex.path}`,
-          lastModified: now,
-          changeFrequency: "monthly",
-          priority: 0.7,
-          alternates: ex.alternates,
-        });
+        pushEntry(`${origin}/${locale}${ex.path}`, "monthly", 0.7, ex.alternates);
       }
     }
 
     for (const game of gameItems) {
-      entries.push({
-        url: `${origin}/${locale}${game.path}`,
-        lastModified: now,
-        changeFrequency: "weekly",
-        priority: 0.7,
-        alternates: game.alternates,
-      });
+      pushEntry(`${origin}/${locale}${game.path}`, "weekly", 0.7, game.alternates);
     }
 
     for (const puzzle of puzzleItems) {
-      entries.push({
-        url: `${origin}/${locale}${puzzle.path}`,
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: 0.7,
-        alternates: puzzle.alternates,
-      });
+      pushEntry(`${origin}/${locale}${puzzle.path}`, "monthly", 0.7, puzzle.alternates);
     }
   }
 

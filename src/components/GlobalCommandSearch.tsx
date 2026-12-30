@@ -11,6 +11,9 @@ import { getProductivityUiStrings } from "@/i18n/productivity-ui";
 import { getPhase3UiStrings } from "@/i18n/phase3-ui";
 import { LOCALES, LOCALE_CODES, TRANSLATIONS, type LocaleCode } from "@/i18n/translations";
 import { evaluateInstantSearchMath } from "@/lib/instant-math";
+import { LIVE_VIRAL_CALCULATORS } from "@/lib/viralDailyCalculators";
+import { getViralDisplayMeta } from "@/lib/viral/viralTitleHelper";
+import { VIRAL_SEARCH_ALIASES } from "@/lib/viral/viralSearchAliases";
 
 import { OPEN_GLOBAL_SEARCH_EVENT } from "@/lib/search-events";
 export { OPEN_GLOBAL_SEARCH_EVENT };
@@ -19,6 +22,16 @@ const HISTORY_STORAGE_KEY = "fx-search-history";
 interface HistoryEntry {
   query: string;
   mathResult?: string;
+}
+
+interface SearchIndexEntry {
+  slug: string;
+  category: string;
+  title: string;
+  desc: string;
+  searchText: string;
+  lowerTitle: string;
+  isViral: boolean;
 }
 
 function detectLocale(pathname: string | null): LocaleCode {
@@ -108,25 +121,92 @@ export function GlobalCommandSearch({ initialOpen = false }: { initialOpen?: boo
     }
   };
 
+  const searchIndex = useMemo<SearchIndexEntry[]>(() => {
+    const bySlug = new Map<string, SearchIndexEntry>();
+    const viralBySlug = new Map(
+      LIVE_VIRAL_CALCULATORS.map((item) => [item.existingSlug ?? item.targetSlug, item])
+    );
+
+    for (const c of GLOBAL_CALCULATORS) {
+      const viralEntry = viralBySlug.get(c.slug);
+      const viralMeta = viralEntry ? getViralDisplayMeta(viralEntry, locale) : null;
+      const locName = viralMeta?.title ?? getLocalizedCalcName(c.slug, locale, c.name, c.nameAr);
+      const locDesc = viralMeta?.shortDesc ?? getLocalizedCalcDescription(c.slug, locale, c.description, c.descriptionAr);
+      const aliases = VIRAL_SEARCH_ALIASES[c.slug];
+      const aliasTokens = aliases
+        ? [...aliases.en, ...(aliases[locale] ?? [])].join(" ")
+        : "";
+      const searchText = [
+        locName,
+        locDesc,
+        c.name,
+        c.description,
+        c.nameAr ?? "",
+        c.slug,
+        c.formula,
+        aliasTokens,
+      ]
+        .join(" ")
+        .toLowerCase();
+      bySlug.set(c.slug, {
+        slug: c.slug,
+        category: c.category,
+        title: locName,
+        desc: locDesc,
+        searchText,
+        lowerTitle: locName.toLowerCase(),
+        isViral: Boolean(viralEntry),
+      });
+    }
+
+    // Add any dedicated standalone viral routes (e.g. random-picker-wheel-dice) without duplicating catalog entries.
+    for (const v of LIVE_VIRAL_CALCULATORS) {
+      const slug = v.existingSlug ?? v.targetSlug;
+      if (bySlug.has(slug)) continue;
+      const vMeta = getViralDisplayMeta(v, locale);
+      const aliases = VIRAL_SEARCH_ALIASES[slug];
+      const aliasTokens = aliases
+        ? [...aliases.en, ...(aliases[locale] ?? [])].join(" ")
+        : "";
+      bySlug.set(slug, {
+        slug,
+        category: v.category,
+        title: vMeta.title,
+        desc: vMeta.shortDesc,
+        searchText: [vMeta.title, vMeta.shortDesc, slug, aliasTokens].join(" ").toLowerCase(),
+        lowerTitle: vMeta.title.toLowerCase(),
+        isViral: true,
+      });
+    }
+
+    return Array.from(bySlug.values());
+  }, [locale]);
+
   const instantMath = useMemo(() => evaluateInstantSearchMath(query), [query]);
 
   const filteredCalcs = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return GLOBAL_CALCULATORS.slice(0, 12);
-    return GLOBAL_CALCULATORS.filter((c) => {
-      const locName = getLocalizedCalcName(c.slug, locale, c.name, c.nameAr).toLowerCase();
-      const locDesc = getLocalizedCalcDescription(c.slug, locale, c.description, c.descriptionAr).toLowerCase();
-      return (
-        locName.includes(q) ||
-        locDesc.includes(q) ||
-        c.name.toLowerCase().includes(q) ||
-        c.description.toLowerCase().includes(q) ||
-        (c.nameAr?.toLowerCase().includes(q) ?? false) ||
-        c.slug.toLowerCase().includes(q) ||
-        c.formula.toLowerCase().includes(q)
-      );
-    }).slice(0, 24);
-  }, [query, locale]);
+    if (!q) {
+      const viralFirst = searchIndex.filter((e) => e.isViral).slice(0, 12);
+      return viralFirst.length >= 12 ? viralFirst : searchIndex.slice(0, 12);
+    }
+
+    const scored: Array<{ entry: SearchIndexEntry; score: number }> = [];
+    for (const entry of searchIndex) {
+      if (!entry.searchText.includes(q)) continue;
+      let score = 0;
+      if (entry.lowerTitle === q) score += 1000;
+      else if (entry.lowerTitle.startsWith(q)) score += 500;
+      else if (entry.lowerTitle.includes(q)) score += 250;
+      if (entry.slug.toLowerCase() === q) score += 300;
+      else if (entry.slug.toLowerCase().includes(q)) score += 100;
+      if (entry.isViral) score += 50;
+      scored.push({ entry, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
+    return scored.slice(0, 24).map((s) => s.entry);
+  }, [query, searchIndex]);
 
   const handleCopyInstant = async () => {
     if (!instantMath) return;
@@ -253,13 +333,13 @@ export function GlobalCommandSearch({ initialOpen = false }: { initialOpen?: boo
                   className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/80"
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
-                    <CalculatorIcon slug={c.slug} category={c.category} size="sm" />
+                    <CalculatorIcon slug={c.slug} category={c.category as never} size="sm" />
                     <span className="truncate font-medium text-slate-900 dark:text-white">
-                      {getLocalizedCalcName(c.slug, locale, c.name, c.nameAr)}
+                      {c.title}
                     </span>
                   </span>
                   <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
-                    {dict.categories[c.category]}
+                    {dict.categories[c.category as keyof typeof dict.categories]}
                   </span>
                 </Link>
               ))

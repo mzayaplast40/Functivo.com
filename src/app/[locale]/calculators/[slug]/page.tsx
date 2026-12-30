@@ -26,7 +26,18 @@ import { getViralPhase3Bundle } from "@/i18n/viral/phase3";
 import { getViralPhase4Bundle } from "@/i18n/viral/phase4";
 import { getViralPhase5Bundle } from "@/i18n/viral/phase5";
 import { getViralPhase6Bundle } from "@/i18n/viral/phase6";
+import { getViralPhase7Bundle } from "@/i18n/viral/phase7";
+import { getViralPhase8Bundle } from "@/i18n/viral/phase8";
+import { getViralPhase9Bundle } from "@/i18n/viral/phase9";
+import { getViralPhase10Bundle } from "@/i18n/viral/phase10";
 import { INDEXABLE_COUNTDOWN_PRESETS } from "@/lib/viral/countdownMath";
+import { INDEXABLE_TIMEZONE_PAIR_PRESETS } from "@/lib/viral/timezoneCities";
+import { INDEXABLE_ELECTRICITY_PRESETS } from "@/lib/viral/electricityConfig";
+import { INDEXABLE_AREA_PRESETS } from "@/lib/viral/areaPaintTileConfig";
+import { INDEXABLE_PASSWORD_PRESETS } from "@/lib/viral/passwordMath";
+import { INDEXABLE_PROFIT_PRESETS } from "@/lib/viral/profitMarginConfig";
+import { INDEXABLE_ASPECT_PRESETS } from "@/lib/viral/aspectRatioConfig";
+import { VIRAL_ENHANCED_TARGET_SLUGS } from "@/lib/viralDailyCalculators";
 import { AgeBirthdayEnhanced } from "@/components/viral/AgeBirthdayEnhanced";
 import { PercentageDiscountEnhanced } from "@/components/viral/PercentageDiscountEnhanced";
 import { TipBillSplitterEnhanced } from "@/components/viral/TipBillSplitterEnhanced";
@@ -39,6 +50,14 @@ import { DateDiffBusinessEnhanced } from "@/components/viral/DateDiffBusinessEnh
 import { EventCountdownEnhanced } from "@/components/viral/EventCountdownEnhanced";
 import { GpaWeightedGradeEnhanced } from "@/components/viral/GpaWeightedGradeEnhanced";
 import { ReadingTimeWpmEnhanced } from "@/components/viral/ReadingTimeWpmEnhanced";
+import { TimeZoneMeetingEnhanced } from "@/components/viral/TimeZoneMeetingEnhanced";
+import { FuelCostTripEnhanced } from "@/components/viral/FuelCostTripEnhanced";
+import { ElectricityCostEnhanced } from "@/components/viral/ElectricityCostEnhanced";
+import { AreaPaintTileEnhanced } from "@/components/viral/AreaPaintTileEnhanced";
+import { PasswordStrengthGeneratorEnhanced } from "@/components/viral/PasswordStrengthGeneratorEnhanced";
+import { ProfitMarginEnhanced } from "@/components/viral/ProfitMarginEnhanced";
+import { AspectRatioEnhanced } from "@/components/viral/AspectRatioEnhanced";
+import { RelatedDailyCalculators } from "@/components/viral/RelatedDailyCalculators";
 import { HowToUse } from "@/components/viral/HowToUse";
 import { FaqAccordion } from "@/components/viral/FaqAccordion";
 
@@ -111,6 +130,10 @@ export async function generateMetadata({
   const viralP4 = getViralPhase4Bundle(locale);
   const viralP5 = getViralPhase5Bundle(locale);
   const viralP6 = getViralPhase6Bundle(locale);
+  const viralP7 = getViralPhase7Bundle(locale);
+  const viralP8 = getViralPhase8Bundle(locale);
+  const viralP9 = getViralPhase9Bundle(locale);
+  const viralP10 = getViralPhase10Bundle(locale);
   const title =
     calc.slug === "age-date-diff"
       ? viral.age.seoTitle
@@ -136,7 +159,21 @@ export async function generateMetadata({
                           ? viralP6.gpa.seoTitle
                           : calc.slug === "reading-speed-time"
                             ? viralP6.reading.seoTitle
-                            : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                            : calc.slug === "timezone-converter"
+                              ? viralP7.timezone.seoTitle
+                              : calc.slug === "fuel-efficiency"
+                                ? viralP7.fuel.seoTitle
+                                : calc.slug === "electricity-cost"
+                                  ? viralP8.electricity.seoTitle
+                                  : calc.slug === "paint-coverage" || calc.slug === "tile-flooring"
+                                    ? viralP8.area.seoTitle
+                                    : calc.slug === "password-entropy"
+                                      ? viralP9.password.seoTitle
+                                      : calc.slug === "margin-breakeven"
+                                        ? viralP10.profit.seoTitle
+                                        : calc.slug === "aspect-ratio"
+                                          ? viralP10.aspect.seoTitle
+                                          : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -162,7 +199,21 @@ export async function generateMetadata({
                           ? viralP6.gpa.seoDescription
                           : calc.slug === "reading-speed-time"
                             ? viralP6.reading.seoDescription
-                            : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                            : calc.slug === "timezone-converter"
+                              ? viralP7.timezone.seoDescription
+                              : calc.slug === "fuel-efficiency"
+                                ? viralP7.fuel.seoDescription
+                                : calc.slug === "electricity-cost"
+                                  ? viralP8.electricity.seoDescription
+                                  : calc.slug === "paint-coverage" || calc.slug === "tile-flooring"
+                                    ? viralP8.area.seoDescription
+                                    : calc.slug === "password-entropy"
+                                      ? viralP9.password.seoDescription
+                                      : calc.slug === "margin-breakeven"
+                                        ? viralP10.profit.seoDescription
+                                        : calc.slug === "aspect-ratio"
+                                          ? viralP10.aspect.seoDescription
+                                          : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -226,6 +277,10 @@ export default function CalculatorPage({
   const viralPhase4 = getViralPhase4Bundle(locale);
   const viralPhase5 = getViralPhase5Bundle(locale);
   const viralPhase6 = getViralPhase6Bundle(locale);
+  const viralPhase7 = getViralPhase7Bundle(locale);
+  const viralPhase8 = getViralPhase8Bundle(locale);
+  const viralPhase9 = getViralPhase9Bundle(locale);
+  const viralPhase10 = getViralPhase10Bundle(locale);
   const isViralAge = calc.slug === "age-date-diff";
   const isViralPercent =
     calc.slug === "discount-price-calculator" || calc.slug === "percentage-ratio";
@@ -239,6 +294,14 @@ export default function CalculatorPage({
   const isViralCountdown = calc.slug === "countdown-to-event";
   const isViralGpa = calc.slug === "gpa-calculator";
   const isViralReading = calc.slug === "reading-speed-time";
+  const isViralTimezone = calc.slug === "timezone-converter";
+  const isViralFuel = calc.slug === "fuel-efficiency";
+  const isViralElectricity = calc.slug === "electricity-cost";
+  const isViralArea = calc.slug === "paint-coverage";
+  const isViralTile = calc.slug === "tile-flooring";
+  const isViralPassword = calc.slug === "password-entropy";
+  const isViralProfit = calc.slug === "margin-breakeven";
+  const isViralAspect = calc.slug === "aspect-ratio";
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -249,7 +312,15 @@ export default function CalculatorPage({
     isViralDateDiff ||
     isViralCountdown ||
     isViralGpa ||
-    isViralReading;
+    isViralReading ||
+    isViralTimezone ||
+    isViralFuel ||
+    isViralElectricity ||
+    isViralArea ||
+    isViralTile ||
+    isViralPassword ||
+    isViralProfit ||
+    isViralAspect;
   const effectiveFaqs = isViralAge
     ? viralBundle.age.faqs
     : isViralPercent
@@ -274,7 +345,21 @@ export default function CalculatorPage({
                         ? viralPhase6.gpa.faqs
                         : isViralReading
                           ? viralPhase6.reading.faqs
-                          : guide.faqs;
+                          : isViralTimezone
+                            ? viralPhase7.timezone.faqs
+                            : isViralFuel
+                              ? viralPhase7.fuel.faqs
+                              : isViralElectricity
+                                ? viralPhase8.electricity.faqs
+                                : isViralArea || isViralTile
+                                  ? viralPhase8.area.faqs
+                                  : isViralPassword
+                                    ? viralPhase9.password.faqs
+                                    : isViralProfit
+                                      ? viralPhase10.profit.faqs
+                                      : isViralAspect
+                                        ? viralPhase10.aspect.faqs
+                                        : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -305,18 +390,45 @@ export default function CalculatorPage({
                               ? viralPhase6.gpa.title
                               : isViralReading
                                 ? viralPhase6.reading.title
-                                : localizedTitle,
+                                : isViralTimezone
+                                  ? viralPhase7.timezone.title
+                                  : isViralFuel
+                                    ? viralPhase7.fuel.title
+                                    : isViralElectricity
+                                      ? viralPhase8.electricity.title
+                                      : isViralArea || isViralTile
+                                        ? viralPhase8.area.title
+                                        : isViralPassword
+                                          ? viralPhase9.password.title
+                                          : isViralProfit
+                                            ? viralPhase10.profit.title
+                                            : isViralAspect
+                                              ? viralPhase10.aspect.title
+                                              : localizedTitle,
         url: pageUrl,
         applicationCategory:
-          isViralSalary || isViralTip
-            ? "FinanceApplication"
-            : isViralSleep || isViralWater || isViralPregnancy || isViralOvulation
-              ? "HealthApplication"
-              : isViralGpa
-                ? "EducationalApplication"
-                : isViralDateDiff || isViralCountdown || isViralReading
-                  ? "UtilitiesApplication"
-                  : schemaCategory,
+          isViralPassword
+            ? "SecurityApplication"
+            : isViralProfit
+              ? "BusinessApplication"
+              : isViralAspect
+                ? "MultimediaApplication"
+                : isViralSalary || isViralTip
+                  ? "FinanceApplication"
+                  : isViralSleep || isViralWater || isViralPregnancy || isViralOvulation
+                    ? "HealthApplication"
+                    : isViralGpa
+                      ? "EducationalApplication"
+                      : isViralDateDiff ||
+                          isViralCountdown ||
+                          isViralReading ||
+                          isViralTimezone ||
+                          isViralFuel ||
+                          isViralElectricity ||
+                          isViralArea ||
+                          isViralTile
+                        ? "UtilitiesApplication"
+                        : schemaCategory,
         applicationSubCategory: dict.categories[calc.category],
         operatingSystem: "All",
         browserRequirements: "Requires JavaScript",
@@ -347,7 +459,21 @@ export default function CalculatorPage({
                               ? viralPhase6.gpa.seoDescription
                               : isViralReading
                                 ? viralPhase6.reading.seoDescription
-                                : localizedDescription,
+                                : isViralTimezone
+                                  ? viralPhase7.timezone.seoDescription
+                                  : isViralFuel
+                                    ? viralPhase7.fuel.seoDescription
+                                    : isViralElectricity
+                                      ? viralPhase8.electricity.seoDescription
+                                      : isViralArea || isViralTile
+                                        ? viralPhase8.area.seoDescription
+                                        : isViralPassword
+                                          ? viralPhase9.password.seoDescription
+                                          : isViralProfit
+                                            ? viralPhase10.profit.seoDescription
+                                            : isViralAspect
+                                              ? viralPhase10.aspect.seoDescription
+                                              : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -472,7 +598,7 @@ export default function CalculatorPage({
           <span className="text-slate-900 dark:text-slate-200">{localizedTitle}</span>
         </nav>
 
-        {isViralP23 && (
+        {(isViralAge || isViralPercent || isViralP23) && (
           <header className="space-y-2">
             <Link
               href={`/${locale}/top-viral-daily-calculators`}
@@ -483,46 +609,82 @@ export default function CalculatorPage({
               <span>{viralBundle.section.navLabel}</span>
             </Link>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              {isViralTip
-                ? viralPhase2.tip.title
-                : isViralSalary
-                  ? viralPhase2.salary.title
-                  : isViralSleep
-                    ? viralPhase3.sleep.title
-                    : isViralWater
-                      ? viralPhase3.water.title
-                      : isViralPregnancy
-                        ? viralPhase4.pregnancy.title
-                        : isViralOvulation
-                          ? viralPhase4.ovulation.title
-                          : isViralDateDiff
-                            ? viralPhase5.datediff.title
-                            : isViralCountdown
-                              ? viralPhase5.countdown.title
-                              : isViralGpa
-                                ? viralPhase6.gpa.title
-                                : viralPhase6.reading.title}
+              {isViralAge
+                ? viralBundle.age.title
+                : isViralPercent
+                  ? viralBundle.percent.title
+                  : isViralTip
+                    ? viralPhase2.tip.title
+                    : isViralSalary
+                      ? viralPhase2.salary.title
+                      : isViralSleep
+                        ? viralPhase3.sleep.title
+                        : isViralWater
+                          ? viralPhase3.water.title
+                          : isViralPregnancy
+                            ? viralPhase4.pregnancy.title
+                            : isViralOvulation
+                              ? viralPhase4.ovulation.title
+                              : isViralDateDiff
+                                ? viralPhase5.datediff.title
+                                : isViralCountdown
+                                  ? viralPhase5.countdown.title
+                                  : isViralGpa
+                                    ? viralPhase6.gpa.title
+                                    : isViralReading
+                                      ? viralPhase6.reading.title
+                                      : isViralTimezone
+                                        ? viralPhase7.timezone.title
+                                        : isViralFuel
+                                          ? viralPhase7.fuel.title
+                                          : isViralElectricity
+                                            ? viralPhase8.electricity.title
+                                            : isViralPassword
+                                              ? viralPhase9.password.title
+                                              : isViralProfit
+                                                ? viralPhase10.profit.title
+                                                : isViralAspect
+                                                  ? viralPhase10.aspect.title
+                                                  : viralPhase8.area.title}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              {isViralTip
-                ? viralPhase2.tip.subtitle
-                : isViralSalary
-                  ? viralPhase2.salary.subtitle
-                  : isViralSleep
-                    ? viralPhase3.sleep.subtitle
-                    : isViralWater
-                      ? viralPhase3.water.subtitle
-                      : isViralPregnancy
-                        ? viralPhase4.pregnancy.subtitle
-                        : isViralOvulation
-                          ? viralPhase4.ovulation.subtitle
-                          : isViralDateDiff
-                            ? viralPhase5.datediff.subtitle
-                            : isViralCountdown
-                              ? viralPhase5.countdown.subtitle
-                              : isViralGpa
-                                ? viralPhase6.gpa.subtitle
-                                : viralPhase6.reading.subtitle}
+              {isViralAge
+                ? viralBundle.age.subtitle
+                : isViralPercent
+                  ? viralBundle.percent.subtitle
+                  : isViralTip
+                    ? viralPhase2.tip.subtitle
+                    : isViralSalary
+                      ? viralPhase2.salary.subtitle
+                      : isViralSleep
+                        ? viralPhase3.sleep.subtitle
+                        : isViralWater
+                          ? viralPhase3.water.subtitle
+                          : isViralPregnancy
+                            ? viralPhase4.pregnancy.subtitle
+                            : isViralOvulation
+                              ? viralPhase4.ovulation.subtitle
+                              : isViralDateDiff
+                                ? viralPhase5.datediff.subtitle
+                                : isViralCountdown
+                                  ? viralPhase5.countdown.subtitle
+                                  : isViralGpa
+                                    ? viralPhase6.gpa.subtitle
+                                    : isViralReading
+                                      ? viralPhase6.reading.subtitle
+                                      : isViralTimezone
+                                        ? viralPhase7.timezone.subtitle
+                                        : isViralFuel
+                                          ? viralPhase7.fuel.subtitle
+                                          : isViralElectricity
+                                            ? viralPhase8.electricity.subtitle
+                                            : isViralPassword
+                                              ? viralPhase9.password.subtitle
+                                              : isViralProfit
+                                                ? viralPhase10.profit.subtitle
+                                                : isViralAspect
+                                                  ? viralPhase10.aspect.subtitle
+                                                  : viralPhase8.area.subtitle}
             </p>
           </header>
         )}
@@ -920,6 +1082,371 @@ export default function CalculatorPage({
               items={viralPhase6.reading.faqs}
             />
           </>
+        )}
+
+        {isViralTimezone && (
+          <>
+            <TimeZoneMeetingEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase7.timezone.pairHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {INDEXABLE_TIMEZONE_PAIR_PRESETS.map((pair) => (
+                  <Link
+                    key={pair.id}
+                    href={`/${locale}/calculators/timezone-converter/${pair.id}`}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                  >
+                    {viralPhase7.timezone.pairs[pair.id]}
+                  </Link>
+                ))}
+              </div>
+              <h3 className="pt-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+                {viralPhase7.timezone.relatedHeading}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(["meeting-overlap-planner", "business-days", "countdown-to-event", "age-date-diff", "jet-lag-recovery"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase7.timezone.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase7.timezone.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="LocalTime = Intl.DateTimeFormat(IANA, UTCInstant) | Diff = OffsetTarget − OffsetSource"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase7.timezone.faqs}
+            />
+          </>
+        )}
+
+        {isViralFuel && (
+          <>
+            <FuelCostTripEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase7.fuel.relatedHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {(["unit-converter", "ev-trip-planner", "ev-charging-cost-time", "auto-loan-payment", "auto-lease-vs-buy", "carbon-footprint-estimator"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase7.fuel.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase7.fuel.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="Fuel(L) = km × (L/100km) / 100 | MPG(US) = 235.215 / (L/100km) | MPG(UK) = 282.481 / (L/100km)"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase7.fuel.faqs}
+            />
+          </>
+        )}
+
+        {isViralElectricity && (
+          <>
+            <ElectricityCostEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase8.electricity.presetHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {INDEXABLE_ELECTRICITY_PRESETS.map((preset) => (
+                  <Link
+                    key={preset.id}
+                    href={`/${locale}/calculators/electricity-cost/${preset.id}`}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                  >
+                    {viralPhase8.electricity.presets[preset.id]}
+                  </Link>
+                ))}
+              </div>
+              <h3 className="pt-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+                {viralPhase8.electricity.relatedHeading}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(["appliance-electricity-kwh", "solar-pv-sizing", "ev-charging-cost-time", "unit-converter", "global-vat-gst"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase8.electricity.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase8.electricity.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="kWh/day = (W × Qty × Duty% × Hrs/day / 1000) × (Days/7) + Standby | Total = (Energy + Fixed) × (1 + Tax%)"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase8.electricity.faqs}
+            />
+          </>
+        )}
+
+        {(isViralArea || isViralTile) && (
+          <>
+            <AreaPaintTileEnhanced
+              locale={locale}
+              defaultTab={isViralTile ? "tile" : "paint"}
+            />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase8.area.presetHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {INDEXABLE_AREA_PRESETS.map((preset) => (
+                  <Link
+                    key={preset.id}
+                    href={`/${locale}/calculators/paint-coverage/${preset.id}`}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                  >
+                    {viralPhase8.area.presets[preset.id]}
+                  </Link>
+                ))}
+              </div>
+              <h3 className="pt-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+                {viralPhase8.area.relatedHeading}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(["tile-flooring", "paint-wallpaper-coverage", "geometry-area-volume", "concrete-slab", "solar-pv-sizing", "ev-charging-cost-time", "unit-converter"] as const)
+                  .filter((slug) => slug !== calc.slug)
+                  .map((slug) => {
+                    const target = getCalculatorBySlug(slug);
+                    if (!target) return null;
+                    return (
+                      <Link
+                        key={slug}
+                        href={`/${locale}/calculators/${slug}`}
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                      >
+                        {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                      </Link>
+                    );
+                  })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase8.area.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase8.area.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="NetWall = 2(L+W)H − Openings | Paint = (Area × Coats × (1+Waste)) / Coverage | Tiles = ceil((Area × (1+Waste)) / ((Lt+g)(Wt+g)))"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase8.area.faqs}
+            />
+          </>
+        )}
+
+        {isViralPassword && (
+          <>
+            <PasswordStrengthGeneratorEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase9.password.presetHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {INDEXABLE_PASSWORD_PRESETS.map((preset) => (
+                  <Link
+                    key={preset}
+                    href={`/${locale}/calculators/password-entropy/${preset}`}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                  >
+                    {viralPhase9.password.presets[preset]}
+                  </Link>
+                ))}
+              </div>
+              <h3 className="pt-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+                {viralPhase9.password.relatedHeading}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href={`/${locale}/calculators/random-picker-wheel-dice`}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                >
+                  {viralPhase9.random.title}
+                </Link>
+                {(["probability-odds-calculator", "permutations-combinations", "statistics-normal", "z-score-normal-probability"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase9.password.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase9.password.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="H = L × log2(N) | Passphrase H = Words × log2(2048) = Words × 11 bits"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase9.password.faqs}
+            />
+          </>
+        )}
+
+        {isViralProfit && (
+          <>
+            <ProfitMarginEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase10.profit.presetHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {INDEXABLE_PROFIT_PRESETS.map((preset) => (
+                  <Link
+                    key={preset}
+                    href={`/${locale}/calculators/margin-breakeven/${preset}`}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                  >
+                    {viralPhase10.profit.presets[preset]}
+                  </Link>
+                ))}
+              </div>
+              <h3 className="pt-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+                {viralPhase10.profit.relatedHeading}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(["global-vat-gst", "currency-converter", "discount-price-calculator", "percentage-ratio", "product-pricing-margin", "roas-breakeven"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase10.profit.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase10.profit.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="Margin = (Revenue − Cost) / Revenue | Markup = (Revenue − Cost) / Cost | BE Units = Fixed / (Price − VarCost)"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase10.profit.faqs}
+            />
+          </>
+        )}
+
+        {isViralAspect && (
+          <>
+            <AspectRatioEnhanced locale={locale} />
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1924]">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                {viralPhase10.aspect.presetHeading}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {INDEXABLE_ASPECT_PRESETS.map((preset) => (
+                  <Link
+                    key={preset}
+                    href={`/${locale}/calculators/aspect-ratio/${preset}`}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                  >
+                    {viralPhase10.aspect.presets[preset]}
+                  </Link>
+                ))}
+              </div>
+              <h3 className="pt-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+                {viralPhase10.aspect.relatedHeading}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(["screen-ppi-resolution", "unit-converter", "video-file-size-bitrate", "paint-coverage"] as const).map((slug) => {
+                  const target = getCalculatorBySlug(slug);
+                  if (!target) return null;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/${locale}/calculators/${slug}`}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:bg-[#08111a] dark:text-slate-200 dark:hover:border-amber-400 dark:hover:text-amber-300"
+                    >
+                      {getLocalizedCalcName(target.slug, locale, target.name, target.nameAr)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+            <HowToUse
+              heading={viralBundle.shared.howToTitle}
+              steps={viralPhase10.aspect.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={viralPhase10.aspect.workedExample}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="Ratio = (W / GCD(W,H)) : (H / GCD(W,H)) | PPI = √(W² + H²) / Diagonal(in)"
+            />
+            <FaqAccordion
+              heading={viralBundle.shared.faqTitle}
+              items={viralPhase10.aspect.faqs}
+            />
+          </>
+        )}
+
+        {VIRAL_ENHANCED_TARGET_SLUGS.has(calc.slug) && (
+          <RelatedDailyCalculators locale={locale} currentSlug={calc.slug} />
         )}
 
         {related.length > 0 && (
