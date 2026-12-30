@@ -132,6 +132,9 @@ export interface WorkedExample {
 export interface CalculatorDefinition {
   slug: string;
   category: CategoryId;
+  tags?: CategoryId[];
+  featured?: boolean;
+  keywords?: string[];
   name: string;
   nameAr?: string;
   description: string;

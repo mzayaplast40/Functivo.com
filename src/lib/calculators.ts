@@ -4,6 +4,13 @@ import {
   LOCALES,
   type LocaleCode,
 } from "@/i18n/translations";
+import { EXPANSION_PHASE1_CALCULATORS } from "@/lib/calc-suites/expansion-phase1";
+import { EXPANSION_PHASE2_CALCULATORS } from "@/lib/calc-suites/expansion-phase2";
+import { EXPANSION_PHASE3_CALCULATORS } from "@/lib/calc-suites/expansion-phase3";
+import {
+  calculateMonthlyMortgagePayment,
+  stepMortgageMonth,
+} from "@/lib/viral/mortgageMath";
 import {
   ALL_CATEGORIES,
   type BreakdownSegment,
@@ -231,12 +238,13 @@ const CORE_CALCULATORS: CalculatorDefinition[] = [
     ],
     compute: (v, locale, _fx, preferredCurrency) => {
       const p = Math.max(1, num(v.loan, 300000));
-      const r = Math.max(0, num(v.apr, 5.75)) / 100 / 12;
+      const apr = Math.max(0, num(v.apr, 5.75));
+      const r = apr / 100 / 12;
       const years = Math.min(40, Math.max(1, Math.round(num(v.years, 30))));
       const extra = Math.max(0, num(v.extra, 0));
       const n = years * 12;
 
-      const baseMonthly = r === 0 ? p / n : (p * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
+      const baseMonthly = calculateMonthlyMortgagePayment(p, apr, years);
       const baseTotalInterest = baseMonthly * n - p;
 
       let bal = p;
@@ -248,13 +256,11 @@ const CORE_CALCULATORS: CalculatorDefinition[] = [
 
       while (bal > 0.01 && months < n + 12) {
         months++;
-        const interest = bal * r;
-        const payment = Math.min(bal + interest, baseMonthly + extra);
-        const principalPaid = Math.max(0, payment - interest);
-        bal = Math.max(0, bal - principalPaid);
-        totalInterestWithExtra += interest;
-        yearInterest += interest;
-        yearPrincipal += principalPaid;
+        const step = stepMortgageMonth(bal, r, baseMonthly, extra);
+        bal = step.remainingBalance;
+        totalInterestWithExtra += step.interestPaid;
+        yearInterest += step.interestPaid;
+        yearPrincipal += step.principalPaid;
 
         if (months % 12 === 0 || bal <= 0.01) {
           rows.push([
@@ -1614,6 +1620,9 @@ const COMBINED_CALCULATORS: CalculatorDefinition[] = [
   ...TOP_DEMAND_BATCH16_CALCULATORS,
   ...TOP_DEMAND_BATCH17_CALCULATORS,
   ...TOP_DEMAND_BATCH18_CALCULATORS,
+  ...EXPANSION_PHASE1_CALCULATORS,
+  ...EXPANSION_PHASE2_CALCULATORS,
+  ...EXPANSION_PHASE3_CALCULATORS,
 ];
 
 const _seenSlugs = new Set<string>();

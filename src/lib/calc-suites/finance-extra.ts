@@ -1,4 +1,5 @@
 import { type CalculatorDefinition, cur, fmt, num, pct, pick, safeDiv } from "@/lib/calc-suites/types";
+import { calculateMonthlyMortgagePayment } from "@/lib/viral/mortgageMath";
 
 export const FINANCE_EXTRA_CALCULATORS: CalculatorDefinition[] = [
   {
@@ -711,10 +712,22 @@ export const FINANCE_EXTRA_CALCULATORS: CalculatorDefinition[] = [
   {
     slug: "debt-to-income",
     category: "finance",
-    name: "Debt-to-Income (DTI) Ratio",
+    tags: ["trending"],
+    featured: true,
+    keywords: [
+      "debt to income calculator",
+      "dti calculator",
+      "front end dti",
+      "back end dti",
+      "mortgage dti",
+      "max loan by dti",
+    ],
+    name: "Debt-to-Income (DTI) Ratio Calculator",
     nameAr: "حاسبة نسبة الدين إلى الدخل (DTI)",
-    description: "Check front-end housing ratio and back-end total debt load against gross monthly income.",
-    descriptionAr: "احسب نسبة التزامات السكن وإجمالي الأقساط الشهرية إلى الدخل الشهري الإجمالي.",
+    description:
+      "Calculate front-end and back-end DTI ratios, max borrowing power, and debt payoff impact across lender benchmarks.",
+    descriptionAr:
+      "احسب نسبة الدين الأمامية والخلفية والقدرة التمويلية القصوى وأثر سداد الديون على الموافقة العقارية.",
     formula: "Back-End DTI = (Housing + Monthly Debts) ÷ Gross Income × 100",
     fields: [
       { key: "income", label: "Gross Monthly Income", labelAr: "الدخل الشهري الإجمالي", defaultValue: 9500, min: 1 },
@@ -847,11 +860,23 @@ export const FINANCE_EXTRA_CALCULATORS: CalculatorDefinition[] = [
   {
     slug: "rent-vs-buy",
     category: "finance",
-    name: "Rent vs. Buy Home Comparison",
-    nameAr: "مقارنة الإيجار أم شراء منزل",
-    description: "Compare total cumulative rent with net ownership cost after appreciation and home equity.",
-    descriptionAr: "قارن التكلفة التراكمية للإيجار مع صافي تكلفة التملك بعد احتساب قيمة العقار والملكية.",
-    formula: "Net Buy Cost = Cash Paid + Interest + Upkeep − Net Home Equity",
+    tags: ["trending"],
+    featured: true,
+    keywords: [
+      "rent vs buy calculator",
+      "rent or buy home",
+      "break even year",
+      "price to rent ratio",
+      "home equity vs investing",
+      "opportunity cost calculator",
+    ],
+    name: "Rent vs. Buy Home Comparison Calculator",
+    nameAr: "حاسبة مقارنة الإيجار أم شراء منزل",
+    description:
+      "Compare buying vs. renting with break-even timeline, opportunity cost investing, price-to-rent ratio, and Monte Carlo risk.",
+    descriptionAr:
+      "قارن تكلفة الشراء مقابل الإيجار مع نقطة التعادل وتكلفة الفرصة البديلة ونسبة السعر للإيجار.",
+    formula: "Net Buy Advantage = Net Home Equity − Renter Opportunity Portfolio",
     fields: [
       { key: "homePrice", label: "Home Purchase Price", labelAr: "سعر شراء المنزل", defaultValue: 350000, min: 1 },
       { key: "rentMonth", label: "Comparable Monthly Rent", labelAr: "الإيجار الشهري المماثل", defaultValue: 1950, min: 1 },
@@ -872,18 +897,19 @@ export const FINANCE_EXTRA_CALCULATORS: CalculatorDefinition[] = [
     compute: (v, locale, _fx, pref) => {
       const price = Math.max(1, num(v.homePrice, 350000));
       const rent0 = Math.max(1, num(v.rentMonth, 1950));
-      const r = Math.max(0.0001, num(v.ratePct, 5.5) / 100 / 12);
+      const ratePct = Math.max(0, num(v.ratePct, 5.5));
+      const r = ratePct / 100 / 12;
       const app = num(v.apprecPct, 3.5) / 100;
       const yrs = Math.max(1, Math.floor(num(v.horizon, 7)));
       let totalRent = 0;
       for (let y = 0; y < yrs; y++) totalRent += rent0 * 12 * Math.pow(1.03, y);
       const down = price * 0.2;
       const loan = price * 0.8;
-      const pmt = (loan * r) / (1 - Math.pow(1 + r, -360));
+      const pmt = calculateMonthlyMortgagePayment(loan, ratePct, 30);
       let bal = loan;
       for (let m = 0; m < yrs * 12; m++) {
         const intr = bal * r;
-        bal = Math.max(0, bal - (pmt - intr));
+        bal = Math.max(0, bal - Math.max(0, pmt - intr));
       }
       const futureVal = price * Math.pow(1 + app, yrs);
       const upkeep = price * 0.015 * yrs;

@@ -11,6 +11,9 @@ import { PWAInstallButton } from "@/components/PWAInstallButton";
 import { OPEN_GLOBAL_SEARCH_EVENT } from "@/lib/search-events";
 import { getViralBundle } from "@/i18n/viral";
 import { getViralPhase10Bundle } from "@/i18n/viral/phase10";
+import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
+import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
+import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
 import { getViralDisplayMeta } from "@/lib/viral/viralTitleHelper";
 import {
   LIVE_VIRAL_CALCULATORS,
@@ -99,7 +102,26 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
 
   const viralNavLabel = getViralBundle(locale).section.navLabel;
   const navPhase10 = getViralPhase10Bundle(locale).nav;
+  const exp1 = getExpansionPhase1Bundle(locale);
+  const exp2 = getExpansionPhase2Bundle(locale);
+  const exp3 = getExpansionPhase3Bundle(locale);
   const viralHref = `/${locale}/top-viral-daily-calculators`;
+  const featuredNewLinks = useMemo(
+    () => [
+      { href: `/${locale}/calculators/creator-earnings-calculator`, label: exp1.creatorEarnings.navName },
+      { href: `/${locale}/calculators/ai-token-cost`, label: exp1.aiTokenCost.navName },
+      { href: `/${locale}/calculators/api-rate-limit-capacity`, label: exp1.apiRateLimit.navName },
+      { href: `/${locale}/calculators/freelance-rate`, label: exp2.freelanceRate.navName },
+      { href: `/${locale}/calculators/payment-processing-fee`, label: exp2.paymentFees.navName },
+      { href: `/${locale}/calculators/invoice-late-fee-calculator`, label: exp2.invoiceLateFee.navName },
+      { href: `/${locale}/calculators/chargeback-dispute-ratio`, label: exp2.chargebackRatio.navName },
+      { href: `/${locale}/calculators/rent-vs-buy`, label: exp3.rentVsBuy.navName },
+      { href: `/${locale}/calculators/debt-to-income`, label: exp3.dti.navName },
+      { href: `/${locale}/calculators/net-worth-calculator`, label: exp3.netWorth.navName },
+      { href: `/${locale}/calculators/student-loan-payoff`, label: exp3.studentLoanPayoff.navName },
+    ],
+    [locale, exp1, exp2, exp3]
+  );
 
   const groupedViral = useMemo(() => {
     return VIRAL_NAV_GROUP_ORDER.map((group) => ({
@@ -231,6 +253,23 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
                                 ))}
                               </ul>
                             </div>
+                          ))}
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
+                          <span className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                            {exp1.exploreNewHeading}:
+                          </span>
+                          {featuredNewLinks.map((lnk) => (
+                            <Link
+                              key={lnk.href}
+                              href={lnk.href}
+                              prefetch={false}
+                              onClick={() => setMegaOpen(false)}
+                              className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-500/20 dark:border-amber-400/35 dark:text-amber-200"
+                            >
+                              {lnk.label}
+                            </Link>
                           ))}
                         </div>
                       </div>
@@ -429,6 +468,22 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
                             ))}
                           </div>
                         ))}
+                        <div className="space-y-1 border-t border-slate-200 pt-2 dark:border-slate-800">
+                          <div className="px-1 text-[10px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                            {exp1.exploreNewHeading}
+                          </div>
+                          {featuredNewLinks.map((lnk) => (
+                            <Link
+                              key={lnk.href}
+                              href={lnk.href}
+                              prefetch={false}
+                              onClick={() => setMobileOpen(false)}
+                              className="block rounded-lg px-2 py-1.5 text-xs font-semibold text-amber-800 hover:bg-white dark:text-amber-300 dark:hover:bg-[#112130]"
+                            >
+                              {lnk.label}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>

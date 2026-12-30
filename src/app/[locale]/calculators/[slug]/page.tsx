@@ -60,6 +60,15 @@ import { AspectRatioEnhanced } from "@/components/viral/AspectRatioEnhanced";
 import { RelatedDailyCalculators } from "@/components/viral/RelatedDailyCalculators";
 import { HowToUse } from "@/components/viral/HowToUse";
 import { FaqAccordion } from "@/components/viral/FaqAccordion";
+import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
+import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
+import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
+import { CreatorEarningsEnhanced } from "@/components/expansion/CreatorEarningsEnhanced";
+import { AiTokenLlmCostEnhanced } from "@/components/expansion/AiTokenLlmCostEnhanced";
+import { FreelanceRateEnhanced } from "@/components/expansion/FreelanceRateEnhanced";
+import { PaymentFeesEnhanced } from "@/components/expansion/PaymentFeesEnhanced";
+import { RentVsBuyEnhanced } from "@/components/expansion/RentVsBuyEnhanced";
+import { DtiCalculatorEnhanced } from "@/components/expansion/DtiCalculatorEnhanced";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -173,7 +182,19 @@ export async function generateMetadata({
                                         ? viralP10.profit.seoTitle
                                         : calc.slug === "aspect-ratio"
                                           ? viralP10.aspect.seoTitle
-                                          : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                                          : calc.slug === "creator-earnings-calculator"
+                                            ? getExpansionPhase1Bundle(locale).creatorEarnings.seoTitle
+                                            : calc.slug === "ai-token-cost"
+                                              ? getExpansionPhase1Bundle(locale).aiTokenCost.seoTitle
+                                              : calc.slug === "freelance-rate"
+                                                ? getExpansionPhase2Bundle(locale).freelanceRate.seoTitle
+                                                : calc.slug === "payment-processing-fee"
+                                                  ? getExpansionPhase2Bundle(locale).paymentFees.seoTitle
+                                                  : calc.slug === "rent-vs-buy"
+                                                    ? getExpansionPhase3Bundle(locale).rentVsBuy.seoTitle
+                                                    : calc.slug === "debt-to-income"
+                                                      ? getExpansionPhase3Bundle(locale).dti.seoTitle
+                                                      : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -213,7 +234,19 @@ export async function generateMetadata({
                                         ? viralP10.profit.seoDescription
                                         : calc.slug === "aspect-ratio"
                                           ? viralP10.aspect.seoDescription
-                                          : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                                          : calc.slug === "creator-earnings-calculator"
+                                            ? getExpansionPhase1Bundle(locale).creatorEarnings.seoDescription
+                                            : calc.slug === "ai-token-cost"
+                                              ? getExpansionPhase1Bundle(locale).aiTokenCost.seoDescription
+                                              : calc.slug === "freelance-rate"
+                                                ? getExpansionPhase2Bundle(locale).freelanceRate.seoDescription
+                                                : calc.slug === "payment-processing-fee"
+                                                  ? getExpansionPhase2Bundle(locale).paymentFees.seoDescription
+                                                  : calc.slug === "rent-vs-buy"
+                                                    ? getExpansionPhase3Bundle(locale).rentVsBuy.seoDescription
+                                                    : calc.slug === "debt-to-income"
+                                                      ? getExpansionPhase3Bundle(locale).dti.seoDescription
+                                                      : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -302,6 +335,17 @@ export default function CalculatorPage({
   const isViralPassword = calc.slug === "password-entropy";
   const isViralProfit = calc.slug === "margin-breakeven";
   const isViralAspect = calc.slug === "aspect-ratio";
+  const exp1 = getExpansionPhase1Bundle(locale);
+  const exp2 = getExpansionPhase2Bundle(locale);
+  const exp3 = getExpansionPhase3Bundle(locale);
+  const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
+  const isAiTokenCost = calc.slug === "ai-token-cost";
+  const isFreelanceRate = calc.slug === "freelance-rate";
+  const isPaymentFees = calc.slug === "payment-processing-fee";
+  const isRentVsBuy = calc.slug === "rent-vs-buy";
+  const isDti = calc.slug === "debt-to-income";
+  const isExpansionEnhanced =
+    isCreatorEarnings || isAiTokenCost || isFreelanceRate || isPaymentFees || isRentVsBuy || isDti;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -359,7 +403,15 @@ export default function CalculatorPage({
                                       ? viralPhase10.profit.faqs
                                       : isViralAspect
                                         ? viralPhase10.aspect.faqs
-                                        : guide.faqs;
+                                        : isCreatorEarnings
+                                          ? exp1.creatorEarnings.faqs
+                                          : isAiTokenCost
+                                            ? exp1.aiTokenCost.faqs
+                                            : isFreelanceRate
+                                              ? exp2.freelanceRate.faqs
+                                              : isPaymentFees
+                                                ? exp2.paymentFees.faqs
+                                                : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -404,20 +456,38 @@ export default function CalculatorPage({
                                             ? viralPhase10.profit.title
                                             : isViralAspect
                                               ? viralPhase10.aspect.title
-                                              : localizedTitle,
+                                              : isCreatorEarnings
+                                                ? exp1.creatorEarnings.heading
+                                                : isAiTokenCost
+                                                  ? exp1.aiTokenCost.heading
+                                                  : isFreelanceRate
+                                                    ? exp2.freelanceRate.heading
+                                                    : isPaymentFees
+                                                      ? exp2.paymentFees.heading
+                                                      : isRentVsBuy
+                                                        ? exp3.rentVsBuy.heading
+                                                        : isDti
+                                                          ? exp3.dti.heading
+                                                          : localizedTitle,
         url: pageUrl,
         applicationCategory:
-          isViralPassword
-            ? "SecurityApplication"
-            : isViralProfit
-              ? "BusinessApplication"
-              : isViralAspect
-                ? "MultimediaApplication"
-                : isViralSalary || isViralTip
-                  ? "FinanceApplication"
-                  : isViralSleep || isViralWater || isViralPregnancy || isViralOvulation
-                    ? "HealthApplication"
-                    : isViralGpa
+          isCreatorEarnings || isPaymentFees
+            ? "BusinessApplication"
+            : isFreelanceRate || isRentVsBuy || isDti
+              ? "FinanceApplication"
+              : isAiTokenCost
+                ? "DeveloperApplication"
+              : isViralPassword
+                ? "SecurityApplication"
+                : isViralProfit
+                  ? "BusinessApplication"
+                  : isViralAspect
+                    ? "MultimediaApplication"
+                    : isViralSalary || isViralTip
+                      ? "FinanceApplication"
+                      : isViralSleep || isViralWater || isViralPregnancy || isViralOvulation
+                        ? "HealthApplication"
+                        : isViralGpa
                       ? "EducationalApplication"
                       : isViralDateDiff ||
                           isViralCountdown ||
@@ -473,7 +543,19 @@ export default function CalculatorPage({
                                             ? viralPhase10.profit.seoDescription
                                             : isViralAspect
                                               ? viralPhase10.aspect.seoDescription
-                                              : localizedDescription,
+                                              : isCreatorEarnings
+                                                ? exp1.creatorEarnings.seoDescription
+                                                : isAiTokenCost
+                                                  ? exp1.aiTokenCost.seoDescription
+                                                  : isFreelanceRate
+                                                    ? exp2.freelanceRate.seoDescription
+                                                    : isPaymentFees
+                                                      ? exp2.paymentFees.seoDescription
+                                                      : isRentVsBuy
+                                                        ? exp3.rentVsBuy.seoDescription
+                                                        : isDti
+                                                          ? exp3.dti.seoDescription
+                                                          : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -595,6 +677,10 @@ export default function CalculatorPage({
             {dict.nav.calculators}
           </Link>
           <span aria-hidden="true">/</span>
+          <Link href={`/${locale}/calculators?cat=${calc.category}`} className="hover:underline">
+            {dict.categories[calc.category]}
+          </Link>
+          <span aria-hidden="true">/</span>
           <span className="text-slate-900 dark:text-slate-200">{localizedTitle}</span>
         </nav>
 
@@ -689,7 +775,163 @@ export default function CalculatorPage({
           </header>
         )}
 
-        <CalculatorWorkspace calcSlug={calc.slug} locale={locale} dict={dict} initialInputs={hydratedInputs} standalone />
+        {isExpansionEnhanced && (
+          <header className="space-y-2">
+            <div className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+              <span>
+                {isCreatorEarnings
+                  ? exp1.creatorEarnings.badge
+                  : isAiTokenCost
+                    ? exp1.aiTokenCost.badge
+                    : isFreelanceRate
+                      ? exp2.freelanceRate.badge
+                      : isPaymentFees
+                        ? exp2.paymentFees.badge
+                        : isRentVsBuy
+                          ? exp3.rentVsBuy.badge
+                          : exp3.dti.badge}
+              </span>
+            </div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+              {isCreatorEarnings
+                ? exp1.creatorEarnings.heading
+                : isAiTokenCost
+                  ? exp1.aiTokenCost.heading
+                  : isFreelanceRate
+                    ? exp2.freelanceRate.heading
+                    : isPaymentFees
+                      ? exp2.paymentFees.heading
+                      : isRentVsBuy
+                        ? exp3.rentVsBuy.heading
+                        : exp3.dti.heading}
+            </h1>
+            <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {isCreatorEarnings
+                ? exp1.creatorEarnings.subtitle
+                : isAiTokenCost
+                  ? exp1.aiTokenCost.subtitle
+                  : isFreelanceRate
+                    ? exp2.freelanceRate.subtitle
+                    : isPaymentFees
+                      ? exp2.paymentFees.subtitle
+                      : isRentVsBuy
+                        ? exp3.rentVsBuy.subtitle
+                        : exp3.dti.subtitle}
+            </p>
+          </header>
+        )}
+
+        {!isExpansionEnhanced && (
+          <CalculatorWorkspace calcSlug={calc.slug} locale={locale} dict={dict} initialInputs={hydratedInputs} standalone />
+        )}
+
+        {isCreatorEarnings && (
+          <>
+            <CreatorEarningsEnhanced locale={locale} />
+            <HowToUse
+              heading={exp1.creatorEarnings.howToTitle}
+              steps={exp1.creatorEarnings.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={calc.examples[0]?.summary ?? ""}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp1.creatorEarnings.faqTitle}
+              items={exp1.creatorEarnings.faqs}
+            />
+          </>
+        )}
+
+        {isAiTokenCost && (
+          <>
+            <AiTokenLlmCostEnhanced locale={locale} />
+            <HowToUse
+              heading={exp1.aiTokenCost.howToTitle}
+              steps={exp1.aiTokenCost.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={calc.examples[0]?.summary ?? ""}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp1.aiTokenCost.faqTitle}
+              items={exp1.aiTokenCost.faqs}
+            />
+          </>
+        )}
+
+        {isFreelanceRate && (
+          <>
+            <FreelanceRateEnhanced locale={locale} />
+            <HowToUse
+              heading={exp2.freelanceRate.howToTitle}
+              steps={exp2.freelanceRate.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={calc.examples[0]?.summary ?? ""}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp2.freelanceRate.faqTitle}
+              items={exp2.freelanceRate.faqs}
+            />
+          </>
+        )}
+
+        {isPaymentFees && (
+          <>
+            <PaymentFeesEnhanced locale={locale} />
+            <HowToUse
+              heading={exp2.paymentFees.howToTitle}
+              steps={exp2.paymentFees.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={calc.examples[0]?.summary ?? ""}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp2.paymentFees.faqTitle}
+              items={exp2.paymentFees.faqs}
+            />
+          </>
+        )}
+
+        {isRentVsBuy && (
+          <>
+            <RentVsBuyEnhanced locale={locale} />
+            <HowToUse
+              heading={exp3.rentVsBuy.howToTitle}
+              steps={exp3.rentVsBuy.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp3.rentVsBuy.subtitle}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp3.rentVsBuy.faqTitle}
+              items={exp3.rentVsBuy.faqs}
+            />
+          </>
+        )}
+
+        {isDti && (
+          <>
+            <DtiCalculatorEnhanced locale={locale} />
+            <HowToUse
+              heading={exp3.dti.howToTitle}
+              steps={exp3.dti.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp3.dti.subtitle}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp3.dti.faqTitle}
+              items={exp3.dti.faqs}
+            />
+          </>
+        )}
 
         {isViralAge && (
           <>
@@ -1622,7 +1864,7 @@ export default function CalculatorPage({
         <AdSlot slotName="inArticleGuide" format="in-article" locale={locale} />
 
         {/* Dynamic Calculator FAQ */}
-        {!isViralP23 && (
+        {!isViralP23 && !isExpansionEnhanced && (
         <section className="fx-no-print space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d1924]">
           <h2 className="fx-bidi-text text-lg font-bold tracking-tight text-slate-900 dark:text-white">
             {guide.faqHeading}

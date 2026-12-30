@@ -57,8 +57,10 @@ export const TECH_CALCULATORS: CalculatorDefinition[] = [
   {
     slug: "ai-token-cost",
     category: "tech",
-    name: "AI Token & API Cost Calculator",
-    nameAr: "حاسبة تكلفة التوكنات وواجهة الذكاء الاصطناعي",
+    tags: ["trending"],
+    featured: true,
+    name: "AI Token & LLM API Cost Calculator",
+    nameAr: "حاسبة تكلفة التوكنات وواجهات الذكاء الاصطناعي (LLM)",
     description:
       "Estimate daily, monthly, and annual LLM API spend from input/output tokens, request volume, pricing rates, and prompt caching.",
     descriptionAr:

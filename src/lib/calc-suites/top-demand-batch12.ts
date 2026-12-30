@@ -24,8 +24,19 @@ export const TOP_DEMAND_BATCH12_CALCULATORS: CalculatorDefinition[] = [
   {
     slug: "payment-processing-fee",
     category: "ecommerce",
-    name: "Payment Fee Calculator (PayPal / Stripe)",
-    nameAr: "حاسبة عمولة الدفع الإلكتروني (PayPal / Stripe)",
+    tags: ["trending"],
+    featured: true,
+    keywords: [
+      "paypal fee calculator",
+      "stripe fee calculator",
+      "reverse fee calculator",
+      "payment processing fee calculator",
+      "stripe vs paypal fees",
+      "merchant fee calculator",
+      "net payout",
+    ],
+    name: "PayPal & Stripe Fee Calculator",
+    nameAr: "حاسبة عمولة PayPal وStripe والدفع الإلكتروني",
     description:
       "Calculate exact merchant fees and net payout — or reverse-calculate the gross invoice amount needed to receive your target sum after percentage and fixed card fees.",
     descriptionAr:

@@ -1,4 +1,7 @@
 import type { LocaleCode } from "@/i18n/translations";
+import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
+import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
+import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
 import { IT_CALCS_A } from "@/i18n/it-calcs-a";
 import { IT_CALCS_B } from "@/i18n/it-calcs-b";
 import { IT_CALCS_C } from "@/i18n/it-calcs-c";
@@ -1561,6 +1564,17 @@ export function getLocalizedCalcName(
   fallback: string,
   nameAr?: string
 ): string {
+  if (slug === "creator-earnings-calculator") return getExpansionPhase1Bundle(locale).creatorEarnings.navName;
+  if (slug === "ai-token-cost") return getExpansionPhase1Bundle(locale).aiTokenCost.navName;
+  if (slug === "api-rate-limit-capacity") return getExpansionPhase1Bundle(locale).apiRateLimit.navName;
+  if (slug === "freelance-rate") return getExpansionPhase2Bundle(locale).freelanceRate.navName;
+  if (slug === "payment-processing-fee") return getExpansionPhase2Bundle(locale).paymentFees.navName;
+  if (slug === "invoice-late-fee-calculator") return getExpansionPhase2Bundle(locale).invoiceLateFee.navName;
+  if (slug === "chargeback-dispute-ratio") return getExpansionPhase2Bundle(locale).chargebackRatio.navName;
+  if (slug === "rent-vs-buy") return getExpansionPhase3Bundle(locale).rentVsBuy.navName;
+  if (slug === "debt-to-income") return getExpansionPhase3Bundle(locale).dti.navName;
+  if (slug === "net-worth-calculator") return getExpansionPhase3Bundle(locale).netWorth.navName;
+  if (slug === "student-loan-payoff") return getExpansionPhase3Bundle(locale).studentLoanPayoff.navName;
   if (locale === "it" && IT_CALCS_ALL[slug]?.[0]) return IT_CALCS_ALL[slug][0];
   if (locale === "bn" && BN_CALCS_ALL[slug]?.[0]) return BN_CALCS_ALL[slug][0];
   if (locale === "id" && ID_CALCS_ALL[slug]?.[0]) return ID_CALCS_ALL[slug][0];
@@ -1627,6 +1641,17 @@ export function getLocalizedCalcDescription(
   fallback: string,
   descriptionAr?: string
 ): string {
+  if (slug === "creator-earnings-calculator") return getExpansionPhase1Bundle(locale).creatorEarnings.shortDesc;
+  if (slug === "ai-token-cost") return getExpansionPhase1Bundle(locale).aiTokenCost.shortDesc;
+  if (slug === "api-rate-limit-capacity") return getExpansionPhase1Bundle(locale).apiRateLimit.shortDesc;
+  if (slug === "freelance-rate") return getExpansionPhase2Bundle(locale).freelanceRate.shortDesc;
+  if (slug === "payment-processing-fee") return getExpansionPhase2Bundle(locale).paymentFees.shortDesc;
+  if (slug === "invoice-late-fee-calculator") return getExpansionPhase2Bundle(locale).invoiceLateFee.shortDesc;
+  if (slug === "chargeback-dispute-ratio") return getExpansionPhase2Bundle(locale).chargebackRatio.shortDesc;
+  if (slug === "rent-vs-buy") return getExpansionPhase3Bundle(locale).rentVsBuy.shortDesc;
+  if (slug === "debt-to-income") return getExpansionPhase3Bundle(locale).dti.shortDesc;
+  if (slug === "net-worth-calculator") return getExpansionPhase3Bundle(locale).netWorth.shortDesc;
+  if (slug === "student-loan-payoff") return getExpansionPhase3Bundle(locale).studentLoanPayoff.shortDesc;
   if (locale === "it" && IT_CALCS_ALL[slug]?.[1]) return IT_CALCS_ALL[slug][1];
   if (locale === "bn" && BN_CALCS_ALL[slug]?.[1]) return BN_CALCS_ALL[slug][1];
   if (locale === "id" && ID_CALCS_ALL[slug]?.[1]) return ID_CALCS_ALL[slug][1];

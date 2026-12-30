@@ -145,6 +145,8 @@ export function GlobalCommandSearch({ initialOpen = false }: { initialOpen?: boo
         c.slug,
         c.formula,
         aliasTokens,
+        (c.keywords ?? []).join(" "),
+        (c.tags ?? []).join(" "),
       ]
         .join(" ")
         .toLowerCase();

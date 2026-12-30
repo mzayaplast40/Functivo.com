@@ -92,13 +92,21 @@ export function FunctivoWorkspace({
   const filteredCalcs = useMemo(() => {
     const q = query.trim().toLowerCase();
     return localizedCalcs.filter(({ calc, title, description }) => {
-      if (selectedCategory !== "all" && calc.category !== selectedCategory) return false;
+      if (
+        selectedCategory !== "all" &&
+        calc.category !== selectedCategory &&
+        !calc.tags?.includes(selectedCategory)
+      ) {
+        return false;
+      }
       if (!q) return true;
       return (
         title.toLowerCase().includes(q) ||
         description.toLowerCase().includes(q) ||
         calc.slug.toLowerCase().includes(q) ||
-        calc.category.toLowerCase().includes(q)
+        calc.category.toLowerCase().includes(q) ||
+        Boolean(calc.tags?.some((t) => t.toLowerCase().includes(q))) ||
+        Boolean(calc.keywords?.some((k) => k.toLowerCase().includes(q)))
       );
     });
   }, [localizedCalcs, selectedCategory, query]);
@@ -160,6 +168,13 @@ export function FunctivoWorkspace({
     const counts: Record<string, number> = { all: GLOBAL_CALCULATORS.length };
     for (const c of GLOBAL_CALCULATORS) {
       counts[c.category] = (counts[c.category] || 0) + 1;
+      if (c.tags) {
+        for (const t of c.tags) {
+          if (t !== c.category) {
+            counts[t] = (counts[t] || 0) + 1;
+          }
+        }
+      }
     }
     return counts;
   }, []);
@@ -305,7 +320,10 @@ export function FunctivoWorkspace({
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {(section === "home" && !query.trim() && selectedCategory === "all"
-                ? filteredCalcs.slice(0, 16)
+                ? [
+                    ...filteredCalcs.filter(({ calc }) => calc.featured),
+                    ...filteredCalcs.filter(({ calc }) => !calc.featured),
+                  ].slice(0, 16)
                 : filteredCalcs
               ).map(({ calc, title, description }) => (
                 <Link

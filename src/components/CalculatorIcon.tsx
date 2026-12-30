@@ -451,6 +451,82 @@ function renderGlyph(slug: string, category: CategoryId) {
         </>
       );
 
+    case "creator-earnings-calculator":
+      return (
+        <>
+          <rect x="3" y="5" width="18" height="14" rx="3.5" fill="currentColor" fillOpacity="0.14" />
+          <path d="M10 9.2l5 2.8-5 2.8V9.2z" fill="currentColor" />
+        </>
+      );
+
+    case "api-rate-limit-capacity":
+      return (
+        <>
+          <path d="M4 17a8 8 0 0116 0" fill="currentColor" fillOpacity="0.14" />
+          <path d="M12 17l4.2-4.8M7 17h10" />
+          <circle cx="12" cy="17" r="1.4" fill="currentColor" />
+        </>
+      );
+
+    case "freelance-rate":
+      return (
+        <>
+          <rect x="3" y="6.5" width="18" height="12.5" rx="2" fill="currentColor" fillOpacity="0.14" />
+          <path d="M9 6.5V5a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 5v1.5" />
+          <path d="M3 11.5h18M10.5 11.5v2.2h3v-2.2" />
+        </>
+      );
+
+    case "invoice-late-fee-calculator":
+      return (
+        <>
+          <path d="M6 3.5h9l4 4v13H6v-17z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M15 3.5v4h4M9 11.5h6M9 15h3.5" />
+          <circle cx="16.5" cy="16.5" r="3" />
+          <path d="M16.5 15v1.5l1 .8" />
+        </>
+      );
+
+    case "chargeback-dispute-ratio":
+      return (
+        <>
+          <path d="M12 3.5l7 2.8v5.1c0 4.5-2.9 7.8-7 9.1-4.1-1.3-7-4.6-7-9.1V6.3L12 3.5z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M12 8.2v4.3M12 15.6h.01" />
+        </>
+      );
+
+    case "rent-vs-buy":
+      return (
+        <>
+          <path d="M3.5 10.5L12 4l8.5 6.5v8.5a1 1 0 01-1 1h-15a1 1 0 01-1-1v-8.5z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M9.5 20v-5.5h5V20M16.5 7.5a2 2 0 112 2l-2 2" />
+        </>
+      );
+
+    case "debt-to-income":
+      return (
+        <>
+          <path d="M4 17a8 8 0 0116 0" fill="currentColor" fillOpacity="0.12" />
+          <path d="M12 17l3.5-5.5M6.5 17h11M7.5 10.5l1.2 1.2M16.5 10.5l-1.2 1.2M12 8.5v1.8" />
+        </>
+      );
+
+    case "net-worth-calculator":
+      return (
+        <>
+          <rect x="4" y="5" width="16" height="14" rx="2.5" fill="currentColor" fillOpacity="0.14" />
+          <path d="M7.5 15l3.2-3.5 2.6 2.2 3.7-4.7M14.5 9h2.5v2.5" />
+        </>
+      );
+
+    case "student-loan-payoff":
+      return (
+        <>
+          <path d="M3 9.5L12 5l9 4.5-9 4.5-9-4.5z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M7 12.2v4.3c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.3M20.5 10.5v4.5" />
+        </>
+      );
+
     case "llm-vram-estimator":
       return (
         <>

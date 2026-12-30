@@ -13,6 +13,48 @@ import { AspectRatioEnhanced } from "@/components/viral/AspectRatioEnhanced";
 import { RelatedDailyCalculators } from "@/components/viral/RelatedDailyCalculators";
 import { HowToUse } from "@/components/viral/HowToUse";
 import { FaqAccordion } from "@/components/viral/FaqAccordion";
+import { CreatorEarningsEnhanced } from "@/components/expansion/CreatorEarningsEnhanced";
+import { AiTokenLlmCostEnhanced } from "@/components/expansion/AiTokenLlmCostEnhanced";
+import { FreelanceRateEnhanced } from "@/components/expansion/FreelanceRateEnhanced";
+import { PaymentFeesEnhanced } from "@/components/expansion/PaymentFeesEnhanced";
+import { RentVsBuyEnhanced } from "@/components/expansion/RentVsBuyEnhanced";
+import { DtiCalculatorEnhanced } from "@/components/expansion/DtiCalculatorEnhanced";
+import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
+import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
+import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
+import {
+  CREATOR_SUBROUTES,
+  resolveCreatorSubroute,
+  type CreatorPlatformTab,
+  type CreatorSubroutePreset,
+} from "@/lib/expansion/creatorRates";
+import {
+  AI_SUBROUTES,
+  resolveAiSubroute,
+  type AiSubroutePreset,
+  type AiTokenTab,
+  type LlmProviderId,
+} from "@/lib/expansion/llmPricing";
+import {
+  FREELANCE_SUBROUTES,
+  resolveFreelanceSubroute,
+  type FreelanceSubroutePreset,
+} from "@/lib/expansion/freelanceConfig";
+import {
+  PAYMENT_SUBROUTES,
+  resolvePaymentSubroute,
+  type PaymentSubroutePreset,
+} from "@/lib/expansion/paymentFees";
+import {
+  RENT_VS_BUY_SUBROUTES,
+  resolveRentVsBuySubroute,
+  type RentVsBuySubroutePreset,
+} from "@/lib/expansion/rentVsBuyConfig";
+import {
+  DTI_SUBROUTES,
+  resolveDtiSubroute,
+  type DtiSubroutePreset,
+} from "@/lib/expansion/dtiConfig";
 import { LOCALES, resolveLocale, TRANSLATIONS } from "@/i18n/translations";
 import { getViralBundle } from "@/i18n/viral";
 import { getViralPhase5Bundle } from "@/i18n/viral/phase5";
@@ -112,6 +154,84 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = resolveLocale(params.locale);
 
+  if (params.slug === "creator-earnings-calculator") {
+    const sub = resolveCreatorSubroute(params.preset);
+    if (sub) {
+      const seo = getExpansionPhase1Bundle(locale).creatorEarnings.subroutes[sub];
+      return buildPageMetadata({
+        title: seo.title,
+        description: seo.description,
+        locale,
+        pathWithoutLocale: `/calculators/creator-earnings-calculator/${sub}`,
+      });
+    }
+  }
+
+  if (params.slug === "ai-token-cost") {
+    const sub = resolveAiSubroute(params.preset);
+    if (sub) {
+      const seo = getExpansionPhase1Bundle(locale).aiTokenCost.subroutes[sub];
+      return buildPageMetadata({
+        title: seo.title,
+        description: seo.description,
+        locale,
+        pathWithoutLocale: `/calculators/ai-token-cost/${sub}`,
+      });
+    }
+  }
+
+  if (params.slug === "freelance-rate") {
+    const sub = resolveFreelanceSubroute(params.preset);
+    if (sub) {
+      const seo = getExpansionPhase2Bundle(locale).freelanceRate.subroutes[sub];
+      return buildPageMetadata({
+        title: seo.title,
+        description: seo.description,
+        locale,
+        pathWithoutLocale: `/calculators/freelance-rate/${sub}`,
+      });
+    }
+  }
+
+  if (params.slug === "payment-processing-fee") {
+    const sub = resolvePaymentSubroute(params.preset);
+    if (sub) {
+      const seo = getExpansionPhase2Bundle(locale).paymentFees.subroutes[sub];
+      return buildPageMetadata({
+        title: seo.title,
+        description: seo.description,
+        locale,
+        pathWithoutLocale: `/calculators/payment-processing-fee/${sub}`,
+      });
+    }
+  }
+
+  if (params.slug === "rent-vs-buy") {
+    const sub = resolveRentVsBuySubroute(params.preset);
+    if (sub) {
+      const seo = getExpansionPhase3Bundle(locale).rentVsBuy.subroutes[sub];
+      return buildPageMetadata({
+        title: seo.title,
+        description: seo.description,
+        locale,
+        pathWithoutLocale: `/calculators/rent-vs-buy/${sub}`,
+      });
+    }
+  }
+
+  if (params.slug === "debt-to-income") {
+    const sub = resolveDtiSubroute(params.preset);
+    if (sub) {
+      const seo = getExpansionPhase3Bundle(locale).dti.subroutes[sub];
+      return buildPageMetadata({
+        title: seo.title,
+        description: seo.description,
+        locale,
+        pathWithoutLocale: `/calculators/debt-to-income/${sub}`,
+      });
+    }
+  }
+
   const tzPair = resolveTimezonePair(params.slug, params.preset);
   if (tzPair) {
     const copy = getViralPhase7Bundle(locale).timezone;
@@ -207,6 +327,643 @@ export default function CountdownPresetSubPage({
 }: {
   params: { locale: string; slug: string; preset: string };
 }) {
+  if (params.slug === "creator-earnings-calculator") {
+    const sub: CreatorSubroutePreset | undefined = resolveCreatorSubroute(params.preset);
+    if (sub) {
+      const locale = resolveLocale(params.locale);
+      const dict = TRANSLATIONS[locale];
+      const meta = LOCALES[locale];
+      const exp1 = getExpansionPhase1Bundle(locale);
+      const copy = exp1.creatorEarnings;
+      const seo = copy.subroutes[sub];
+      const defaultTab: CreatorPlatformTab =
+        sub === "youtube-shorts" ? "shorts" : sub;
+      const origin = getPublicOrigin();
+      const pageUrl = origin
+        ? `${origin}/${locale}/calculators/creator-earnings-calculator/${sub}`
+        : `/${locale}/calculators/creator-earnings-calculator/${sub}`;
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: seo.h1,
+            url: pageUrl,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Any",
+            description: seo.description,
+            inLanguage: locale,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Functivo", item: origin ? `${origin}/${locale}` : `/${locale}` },
+              { "@type": "ListItem", position: 2, name: dict.categories.ecommerce, item: origin ? `${origin}/${locale}/calculators?cat=ecommerce` : `/${locale}/calculators?cat=ecommerce` },
+              { "@type": "ListItem", position: 3, name: copy.navName, item: origin ? `${origin}/${locale}/calculators/creator-earnings-calculator` : `/${locale}/calculators/creator-earnings-calculator` },
+              { "@type": "ListItem", position: 4, name: seo.h1, item: pageUrl },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            inLanguage: locale,
+            mainEntity: copy.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      };
+
+      return (
+        <div dir={meta.dir} className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#08111a] dark:text-slate-100">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main className="mx-auto max-w-6xl space-y-8 px-5 py-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Link href={`/${locale}`} className="hover:underline">Functivo</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators?cat=ecommerce`} className="hover:underline">{dict.categories.ecommerce}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators/creator-earnings-calculator`} className="hover:underline">{copy.navName}</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-900 dark:text-slate-200">{seo.h1}</span>
+            </nav>
+            <header className="space-y-2">
+              <span className="inline-flex rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                {copy.badge}
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                {seo.h1}
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {seo.intro}
+              </p>
+            </header>
+            <CreatorEarningsEnhanced locale={locale} defaultTab={defaultTab} />
+            <div className="flex flex-wrap gap-2">
+              {CREATOR_SUBROUTES.map((p) => (
+                <Link
+                  key={p}
+                  href={`/${locale}/calculators/creator-earnings-calculator/${p}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    p === sub
+                      ? "border-amber-500 bg-amber-500 text-slate-950"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-amber-500 dark:border-slate-800 dark:bg-[#0d1924] dark:text-slate-200"
+                  }`}
+                >
+                  {copy.subroutes[p].h1}
+                </Link>
+              ))}
+            </div>
+            <HowToUse
+              heading={copy.howToTitle}
+              steps={copy.howToSteps}
+              exampleLabel={copy.exampleLabel}
+              exampleText={seo.intro}
+              formulaLabel="Formula"
+              formulaText="Revenue = (Views / 1,000) × RPM"
+            />
+            <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
+          </main>
+          <SiteFooter locale={locale} dict={dict} />
+        </div>
+      );
+    }
+  }
+
+  if (params.slug === "ai-token-cost") {
+    const sub: AiSubroutePreset | undefined = resolveAiSubroute(params.preset);
+    if (sub) {
+      const locale = resolveLocale(params.locale);
+      const dict = TRANSLATIONS[locale];
+      const meta = LOCALES[locale];
+      const exp1 = getExpansionPhase1Bundle(locale);
+      const copy = exp1.aiTokenCost;
+      const seo = copy.subroutes[sub];
+      const defaultTab: AiTokenTab = sub === "token-counter-estimator" ? "estimator" : "cost";
+      const initialProvider: LlmProviderId =
+        sub === "gpt"
+          ? "openai"
+          : sub === "claude"
+          ? "anthropic"
+          : sub === "gemini"
+          ? "google"
+          : "openai";
+      const origin = getPublicOrigin();
+      const pageUrl = origin
+        ? `${origin}/${locale}/calculators/ai-token-cost/${sub}`
+        : `/${locale}/calculators/ai-token-cost/${sub}`;
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: seo.h1,
+            url: pageUrl,
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Any",
+            description: seo.description,
+            inLanguage: locale,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Functivo", item: origin ? `${origin}/${locale}` : `/${locale}` },
+              { "@type": "ListItem", position: 2, name: dict.categories.tech, item: origin ? `${origin}/${locale}/calculators?cat=tech` : `/${locale}/calculators?cat=tech` },
+              { "@type": "ListItem", position: 3, name: copy.navName, item: origin ? `${origin}/${locale}/calculators/ai-token-cost` : `/${locale}/calculators/ai-token-cost` },
+              { "@type": "ListItem", position: 4, name: seo.h1, item: pageUrl },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            inLanguage: locale,
+            mainEntity: copy.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      };
+
+      return (
+        <div dir={meta.dir} className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#08111a] dark:text-slate-100">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main className="mx-auto max-w-6xl space-y-8 px-5 py-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Link href={`/${locale}`} className="hover:underline">Functivo</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators?cat=tech`} className="hover:underline">{dict.categories.tech}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators/ai-token-cost`} className="hover:underline">{copy.navName}</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-900 dark:text-slate-200">{seo.h1}</span>
+            </nav>
+            <header className="space-y-2">
+              <span className="inline-flex rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                {copy.badge}
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                {seo.h1}
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {seo.intro}
+              </p>
+            </header>
+            <AiTokenLlmCostEnhanced locale={locale} defaultTab={defaultTab} initialProvider={initialProvider} />
+            <div className="flex flex-wrap gap-2">
+              {AI_SUBROUTES.map((p) => (
+                <Link
+                  key={p}
+                  href={`/${locale}/calculators/ai-token-cost/${p}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    p === sub
+                      ? "border-amber-500 bg-amber-500 text-slate-950"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-amber-500 dark:border-slate-800 dark:bg-[#0d1924] dark:text-slate-200"
+                  }`}
+                >
+                  {copy.subroutes[p].h1}
+                </Link>
+              ))}
+            </div>
+            <HowToUse
+              heading={copy.howToTitle}
+              steps={copy.howToSteps}
+              exampleLabel={copy.scenarios.chatbot}
+              exampleText={seo.intro}
+              formulaLabel="Formula"
+              formulaText="Cost = (UncachedIn × Pin + CachedIn × Pcache + Out × Pout) / 1,000,000"
+            />
+            <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
+          </main>
+          <SiteFooter locale={locale} dict={dict} />
+        </div>
+      );
+    }
+  }
+
+  if (params.slug === "freelance-rate") {
+    const sub: FreelanceSubroutePreset | null = resolveFreelanceSubroute(params.preset);
+    if (sub) {
+      const locale = resolveLocale(params.locale);
+      const dict = TRANSLATIONS[locale];
+      const meta = LOCALES[locale];
+      const exp2 = getExpansionPhase2Bundle(locale);
+      const copy = exp2.freelanceRate;
+      const seo = copy.subroutes[sub];
+      const origin = getPublicOrigin();
+      const pageUrl = origin
+        ? `${origin}/${locale}/calculators/freelance-rate/${sub}`
+        : `/${locale}/calculators/freelance-rate/${sub}`;
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: seo.h1,
+            url: pageUrl,
+            applicationCategory: "FinanceApplication",
+            operatingSystem: "Any",
+            description: seo.description,
+            inLanguage: locale,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Functivo", item: origin ? `${origin}/${locale}` : `/${locale}` },
+              { "@type": "ListItem", position: 2, name: dict.categories.finance, item: origin ? `${origin}/${locale}/calculators?cat=finance` : `/${locale}/calculators?cat=finance` },
+              { "@type": "ListItem", position: 3, name: copy.navName, item: origin ? `${origin}/${locale}/calculators/freelance-rate` : `/${locale}/calculators/freelance-rate` },
+              { "@type": "ListItem", position: 4, name: seo.h1, item: pageUrl },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            inLanguage: locale,
+            mainEntity: copy.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      };
+
+      return (
+        <div dir={meta.dir} className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#08111a] dark:text-slate-100">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main className="mx-auto max-w-6xl space-y-8 px-5 py-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Link href={`/${locale}`} className="hover:underline">Functivo</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators?cat=finance`} className="hover:underline">{dict.categories.finance}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators/freelance-rate`} className="hover:underline">{copy.navName}</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-900 dark:text-slate-200">{seo.h1}</span>
+            </nav>
+            <header className="space-y-2">
+              <span className="inline-flex rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                {copy.badge}
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                {seo.h1}
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {seo.intro}
+              </p>
+            </header>
+            <FreelanceRateEnhanced locale={locale} initialSubroute={sub} />
+            <div className="flex flex-wrap gap-2">
+              {FREELANCE_SUBROUTES.map((p) => (
+                <Link
+                  key={p}
+                  href={`/${locale}/calculators/freelance-rate/${p}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    p === sub
+                      ? "border-amber-500 bg-amber-500 text-slate-950"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-amber-500 dark:border-slate-800 dark:bg-[#0d1924] dark:text-slate-200"
+                  }`}
+                >
+                  {copy.subroutes[p].h1}
+                </Link>
+              ))}
+            </div>
+            <HowToUse
+              heading={copy.howToTitle}
+              steps={copy.howToSteps}
+              exampleLabel={copy.labels.projectHeading}
+              exampleText={seo.intro}
+              formulaLabel="Formula"
+              formulaText="Hourly = (TargetNet / (1 - Tax%) + Overhead + Benefits) * (1 + Buffer%) / BillableHours"
+            />
+            <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
+          </main>
+          <SiteFooter locale={locale} dict={dict} />
+        </div>
+      );
+    }
+  }
+
+  if (params.slug === "payment-processing-fee") {
+    const sub: PaymentSubroutePreset | null = resolvePaymentSubroute(params.preset);
+    if (sub) {
+      const locale = resolveLocale(params.locale);
+      const dict = TRANSLATIONS[locale];
+      const meta = LOCALES[locale];
+      const exp2 = getExpansionPhase2Bundle(locale);
+      const copy = exp2.paymentFees;
+      const seo = copy.subroutes[sub];
+      const origin = getPublicOrigin();
+      const pageUrl = origin
+        ? `${origin}/${locale}/calculators/payment-processing-fee/${sub}`
+        : `/${locale}/calculators/payment-processing-fee/${sub}`;
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: seo.h1,
+            url: pageUrl,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Any",
+            description: seo.description,
+            inLanguage: locale,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Functivo", item: origin ? `${origin}/${locale}` : `/${locale}` },
+              { "@type": "ListItem", position: 2, name: dict.categories.ecommerce, item: origin ? `${origin}/${locale}/calculators?cat=ecommerce` : `/${locale}/calculators?cat=ecommerce` },
+              { "@type": "ListItem", position: 3, name: copy.navName, item: origin ? `${origin}/${locale}/calculators/payment-processing-fee` : `/${locale}/calculators/payment-processing-fee` },
+              { "@type": "ListItem", position: 4, name: seo.h1, item: pageUrl },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            inLanguage: locale,
+            mainEntity: copy.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      };
+
+      return (
+        <div dir={meta.dir} className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#08111a] dark:text-slate-100">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main className="mx-auto max-w-6xl space-y-8 px-5 py-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Link href={`/${locale}`} className="hover:underline">Functivo</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators?cat=ecommerce`} className="hover:underline">{dict.categories.ecommerce}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators/payment-processing-fee`} className="hover:underline">{copy.navName}</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-900 dark:text-slate-200">{seo.h1}</span>
+            </nav>
+            <header className="space-y-2">
+              <span className="inline-flex rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                {copy.badge}
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                {seo.h1}
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {seo.intro}
+              </p>
+            </header>
+            <PaymentFeesEnhanced locale={locale} initialSubroute={sub} />
+            <div className="flex flex-wrap gap-2">
+              {PAYMENT_SUBROUTES.map((p) => (
+                <Link
+                  key={p}
+                  href={`/${locale}/calculators/payment-processing-fee/${p}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    p === sub
+                      ? "border-amber-500 bg-amber-500 text-slate-950"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-amber-500 dark:border-slate-800 dark:bg-[#0d1924] dark:text-slate-200"
+                  }`}
+                >
+                  {copy.subroutes[p].h1}
+                </Link>
+              ))}
+            </div>
+            <HowToUse
+              heading={copy.howToTitle}
+              steps={copy.howToSteps}
+              exampleLabel={copy.labels.examplePresets}
+              exampleText={seo.intro}
+              formulaLabel="Formula"
+              formulaText="Net = Amt - (Amt * r + f)  |  Gross = (Target + f) / (1 - r)"
+            />
+            <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
+          </main>
+          <SiteFooter locale={locale} dict={dict} />
+        </div>
+      );
+    }
+  }
+
+  if (params.slug === "rent-vs-buy") {
+    const sub: RentVsBuySubroutePreset | null = resolveRentVsBuySubroute(params.preset);
+    if (sub) {
+      const locale = resolveLocale(params.locale);
+      const dict = TRANSLATIONS[locale];
+      const meta = LOCALES[locale];
+      const exp3 = getExpansionPhase3Bundle(locale);
+      const viralBundle = getViralBundle(locale);
+      const copy = exp3.rentVsBuy;
+      const seo = copy.subroutes[sub];
+      const origin = getPublicOrigin();
+      const pageUrl = origin
+        ? `${origin}/${locale}/calculators/rent-vs-buy/${sub}`
+        : `/${locale}/calculators/rent-vs-buy/${sub}`;
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: seo.heading,
+            url: pageUrl,
+            applicationCategory: "FinanceApplication",
+            operatingSystem: "Any",
+            description: seo.description,
+            inLanguage: locale,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Functivo", item: origin ? `${origin}/${locale}` : `/${locale}` },
+              { "@type": "ListItem", position: 2, name: dict.categories.finance, item: origin ? `${origin}/${locale}/calculators?cat=finance` : `/${locale}/calculators?cat=finance` },
+              { "@type": "ListItem", position: 3, name: copy.navName, item: origin ? `${origin}/${locale}/calculators/rent-vs-buy` : `/${locale}/calculators/rent-vs-buy` },
+              { "@type": "ListItem", position: 4, name: seo.heading, item: pageUrl },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            inLanguage: locale,
+            mainEntity: copy.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      };
+
+      return (
+        <div dir={meta.dir} className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#08111a] dark:text-slate-100">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main className="mx-auto max-w-6xl space-y-8 px-5 py-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Link href={`/${locale}`} className="hover:underline">Functivo</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators?cat=finance`} className="hover:underline">{dict.categories.finance}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators/rent-vs-buy`} className="hover:underline">{copy.navName}</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-900 dark:text-slate-200">{seo.heading}</span>
+            </nav>
+            <header className="space-y-2">
+              <span className="inline-flex rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                {copy.badge}
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                {seo.heading}
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {seo.intro}
+              </p>
+            </header>
+            <RentVsBuyEnhanced locale={locale} initialSubroute={sub} />
+            <div className="flex flex-wrap gap-2">
+              {RENT_VS_BUY_SUBROUTES.map((p) => (
+                <Link
+                  key={p}
+                  href={`/${locale}/calculators/rent-vs-buy/${p}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    p === sub
+                      ? "border-amber-500 bg-amber-500 text-slate-950"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-amber-500 dark:border-slate-800 dark:bg-[#0d1924] dark:text-slate-200"
+                  }`}
+                >
+                  {copy.subroutes[p].heading}
+                </Link>
+              ))}
+            </div>
+            <HowToUse
+              heading={copy.howToTitle}
+              steps={copy.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={seo.intro}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="Net Buy Advantage = (HomeValue*(1-Sell%) - RemLoan) - (Portfolio + Deposit)"
+            />
+            <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
+          </main>
+          <SiteFooter locale={locale} dict={dict} />
+        </div>
+      );
+    }
+  }
+
+  if (params.slug === "debt-to-income") {
+    const sub: DtiSubroutePreset | null = resolveDtiSubroute(params.preset);
+    if (sub) {
+      const locale = resolveLocale(params.locale);
+      const dict = TRANSLATIONS[locale];
+      const meta = LOCALES[locale];
+      const exp3 = getExpansionPhase3Bundle(locale);
+      const viralBundle = getViralBundle(locale);
+      const copy = exp3.dti;
+      const seo = copy.subroutes[sub];
+      const origin = getPublicOrigin();
+      const pageUrl = origin
+        ? `${origin}/${locale}/calculators/debt-to-income/${sub}`
+        : `/${locale}/calculators/debt-to-income/${sub}`;
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: seo.heading,
+            url: pageUrl,
+            applicationCategory: "FinanceApplication",
+            operatingSystem: "Any",
+            description: seo.description,
+            inLanguage: locale,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Functivo", item: origin ? `${origin}/${locale}` : `/${locale}` },
+              { "@type": "ListItem", position: 2, name: dict.categories.finance, item: origin ? `${origin}/${locale}/calculators?cat=finance` : `/${locale}/calculators?cat=finance` },
+              { "@type": "ListItem", position: 3, name: copy.navName, item: origin ? `${origin}/${locale}/calculators/debt-to-income` : `/${locale}/calculators/debt-to-income` },
+              { "@type": "ListItem", position: 4, name: seo.heading, item: pageUrl },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            inLanguage: locale,
+            mainEntity: copy.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      };
+
+      return (
+        <div dir={meta.dir} className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#08111a] dark:text-slate-100">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+          <SiteHeader locale={locale} dict={dict} />
+          <main className="mx-auto max-w-6xl space-y-8 px-5 py-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Link href={`/${locale}`} className="hover:underline">Functivo</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators?cat=finance`} className="hover:underline">{dict.categories.finance}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/${locale}/calculators/debt-to-income`} className="hover:underline">{copy.navName}</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-slate-900 dark:text-slate-200">{seo.heading}</span>
+            </nav>
+            <header className="space-y-2">
+              <span className="inline-flex rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                {copy.badge}
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                {seo.heading}
+              </h1>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {seo.intro}
+              </p>
+            </header>
+            <DtiCalculatorEnhanced locale={locale} initialSubroute={sub} />
+            <div className="flex flex-wrap gap-2">
+              {DTI_SUBROUTES.map((p) => (
+                <Link
+                  key={p}
+                  href={`/${locale}/calculators/debt-to-income/${p}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    p === sub
+                      ? "border-amber-500 bg-amber-500 text-slate-950"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-amber-500 dark:border-slate-800 dark:bg-[#0d1924] dark:text-slate-200"
+                  }`}
+                >
+                  {copy.subroutes[p].heading}
+                </Link>
+              ))}
+            </div>
+            <HowToUse
+              heading={copy.howToTitle}
+              steps={copy.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={seo.intro}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText="Front-End = Housing / GrossIncome  |  Back-End = (Housing + Debts) / GrossIncome"
+            />
+            <FaqAccordion heading={copy.faqTitle} items={copy.faqs} />
+          </main>
+          <SiteFooter locale={locale} dict={dict} />
+        </div>
+      );
+    }
+  }
+
   const tzPair = resolveTimezonePair(params.slug, params.preset);
   if (tzPair) {
     const locale = resolveLocale(params.locale);

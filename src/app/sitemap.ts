@@ -11,6 +11,12 @@ import { INDEXABLE_RANDOM_PRESETS } from "@/lib/viral/randomPickerMath";
 import { INDEXABLE_PASSWORD_PRESETS } from "@/lib/viral/passwordMath";
 import { INDEXABLE_PROFIT_PRESETS } from "@/lib/viral/profitMarginConfig";
 import { INDEXABLE_ASPECT_PRESETS } from "@/lib/viral/aspectRatioConfig";
+import { CREATOR_SUBROUTES } from "@/lib/expansion/creatorRates";
+import { AI_SUBROUTES } from "@/lib/expansion/llmPricing";
+import { FREELANCE_SUBROUTES } from "@/lib/expansion/freelanceConfig";
+import { PAYMENT_SUBROUTES } from "@/lib/expansion/paymentFees";
+import { RENT_VS_BUY_SUBROUTES } from "@/lib/expansion/rentVsBuyConfig";
+import { DTI_SUBROUTES } from "@/lib/expansion/dtiConfig";
 
 function buildAlternates(origin: string, pathWithoutLocale: string) {
   const languages: Record<string, string> = {};
@@ -64,6 +70,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...INDEXABLE_PASSWORD_PRESETS.map((p) => `/calculators/password-entropy/${p}`),
     ...INDEXABLE_PROFIT_PRESETS.map((p) => `/calculators/margin-breakeven/${p}`),
     ...INDEXABLE_ASPECT_PRESETS.map((p) => `/calculators/aspect-ratio/${p}`),
+    ...CREATOR_SUBROUTES.map((p) => `/calculators/creator-earnings-calculator/${p}`),
+    ...AI_SUBROUTES.map((p) => `/calculators/ai-token-cost/${p}`),
+    ...FREELANCE_SUBROUTES.map((p) => `/calculators/freelance-rate/${p}`),
+    ...PAYMENT_SUBROUTES.map((p) => `/calculators/payment-processing-fee/${p}`),
+    ...RENT_VS_BUY_SUBROUTES.map((p) => `/calculators/rent-vs-buy/${p}`),
+    ...DTI_SUBROUTES.map((p) => `/calculators/debt-to-income/${p}`),
   ];
 
   // Precompute alternates once per unique path for speed and lower allocations.
