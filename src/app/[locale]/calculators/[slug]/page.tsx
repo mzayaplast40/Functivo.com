@@ -84,6 +84,9 @@ import { BatteryBankEnhanced } from "@/components/expansion/BatteryBankEnhanced"
 import { getExpansionPhase9Bundle } from "@/i18n/expansion/phase9";
 import { RoommateSplitEnhanced } from "@/components/expansion/RoommateSplitEnhanced";
 import { PetCostEnhanced } from "@/components/expansion/PetCostEnhanced";
+import { getExpansionPhase10Bundle } from "@/i18n/expansion/phase10";
+import { TripSettlerEnhanced } from "@/components/expansion/TripSettlerEnhanced";
+import { CarbonFootprintEnhanced } from "@/components/expansion/CarbonFootprintEnhanced";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -229,7 +232,11 @@ export async function generateMetadata({
                                                                       ? getExpansionPhase9Bundle(locale).roommateSplit.seoTitle
                                                                       : calc.slug === "pet-ownership-monthly-lifetime-cost-calculator"
                                                                         ? getExpansionPhase9Bundle(locale).petCost.seoTitle
-                                                                        : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                                                                        : calc.slug === "group-trip-expense-debt-settler-calculator"
+                                                                          ? getExpansionPhase10Bundle(locale).tripSettler.seoTitle
+                                                                          : calc.slug === "personal-carbon-footprint-offset-calculator"
+                                                                            ? getExpansionPhase10Bundle(locale).carbonFootprint.seoTitle
+                                                                            : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -301,7 +308,11 @@ export async function generateMetadata({
                                                                         ? getExpansionPhase9Bundle(locale).roommateSplit.seoDescription
                                                                         : calc.slug === "pet-ownership-monthly-lifetime-cost-calculator"
                                                                           ? getExpansionPhase9Bundle(locale).petCost.seoDescription
-                                                                          : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                                                                          : calc.slug === "group-trip-expense-debt-settler-calculator"
+                                                                            ? getExpansionPhase10Bundle(locale).tripSettler.seoDescription
+                                                                            : calc.slug === "personal-carbon-footprint-offset-calculator"
+                                                                              ? getExpansionPhase10Bundle(locale).carbonFootprint.seoDescription
+                                                                              : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -398,6 +409,7 @@ export default function CalculatorPage({
   const exp7 = getExpansionPhase7Bundle(locale);
   const exp8 = getExpansionPhase8Bundle(locale);
   const exp9 = getExpansionPhase9Bundle(locale);
+  const exp10 = getExpansionPhase10Bundle(locale);
   const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
   const isAiTokenCost = calc.slug === "ai-token-cost";
   const isFreelanceRate = calc.slug === "freelance-rate";
@@ -414,6 +426,8 @@ export default function CalculatorPage({
   const isBatteryBank = calc.slug === "battery-bank-capacity-backup-runtime-calculator";
   const isRoommateSplit = calc.slug === "roommate-rent-utility-split-calculator";
   const isPetCost = calc.slug === "pet-ownership-monthly-lifetime-cost-calculator";
+  const isTripSettler = calc.slug === "group-trip-expense-debt-settler-calculator";
+  const isCarbonFootprint = calc.slug === "personal-carbon-footprint-offset-calculator";
   const isExpansionEnhanced =
     isCreatorEarnings ||
     isAiTokenCost ||
@@ -430,7 +444,9 @@ export default function CalculatorPage({
     isBtuAc ||
     isBatteryBank ||
     isRoommateSplit ||
-    isPetCost;
+    isPetCost ||
+    isTripSettler ||
+    isCarbonFootprint;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -520,13 +536,17 @@ export default function CalculatorPage({
                                                                       ? exp9.roommateSplit.faqs
                                                                       : isPetCost
                                                                         ? exp9.petCost.faqs
-                                                                        : guide.faqs;
+                                                                        : isTripSettler
+                                                                          ? exp10.tripSettler.faqs
+                                                                          : isCarbonFootprint
+                                                                            ? exp10.carbonFootprint.faqs
+                                                                            : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": isRoommateSplit || isPetCost ? "WebApplication" : "SoftwareApplication",
+        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint ? "WebApplication" : "SoftwareApplication",
         name: isViralAge
           ? viralBundle.age.title
           : isViralPercent
@@ -597,14 +617,18 @@ export default function CalculatorPage({
                                                                             ? exp9.roommateSplit.heading
                                                                             : isPetCost
                                                                               ? exp9.petCost.heading
-                                                                              : localizedTitle,
+                                                                              : isTripSettler
+                                                                                ? exp10.tripSettler.heading
+                                                                                : isCarbonFootprint
+                                                                                  ? exp10.carbonFootprint.heading
+                                                                                  : localizedTitle,
         url: pageUrl,
         applicationCategory:
           isCreatorEarnings || isPaymentFees
             ? "BusinessApplication"
             : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff
               ? "FinanceApplication"
-              : isCarOwnership || isFileTransfer || isPrint3d || isBtuAc || isBatteryBank || isRoommateSplit || isPetCost
+              : isCarOwnership || isFileTransfer || isPrint3d || isBtuAc || isBatteryBank || isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint
                 ? "UtilitiesApplication"
                 : isAiTokenCost
                   ? "DeveloperApplication"
@@ -706,7 +730,11 @@ export default function CalculatorPage({
                                                                             ? exp9.roommateSplit.seoDescription
                                                                             : isPetCost
                                                                               ? exp9.petCost.seoDescription
-                                                                              : localizedDescription,
+                                                                              : isTripSettler
+                                                                                ? exp10.tripSettler.seoDescription
+                                                                                : isCarbonFootprint
+                                                                                  ? exp10.carbonFootprint.seoDescription
+                                                                                  : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -960,7 +988,11 @@ export default function CalculatorPage({
                                               ? exp8.batteryBank.badge
                                               : isRoommateSplit
                                                 ? exp9.roommateSplit.badge
-                                                : exp9.petCost.badge}
+                                                : isPetCost
+                                                  ? exp9.petCost.badge
+                                                  : isTripSettler
+                                                    ? exp10.tripSettler.badge
+                                                    : exp10.carbonFootprint.badge}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -994,7 +1026,11 @@ export default function CalculatorPage({
                                           ? exp8.batteryBank.heading
                                           : isRoommateSplit
                                             ? exp9.roommateSplit.heading
-                                            : exp9.petCost.heading}
+                                            : isPetCost
+                                              ? exp9.petCost.heading
+                                              : isTripSettler
+                                                ? exp10.tripSettler.heading
+                                                : exp10.carbonFootprint.heading}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isCreatorEarnings
@@ -1027,7 +1063,11 @@ export default function CalculatorPage({
                                           ? exp8.batteryBank.subtitle
                                           : isRoommateSplit
                                             ? exp9.roommateSplit.subtitle
-                                            : exp9.petCost.subtitle}
+                                            : isPetCost
+                                              ? exp9.petCost.subtitle
+                                              : isTripSettler
+                                                ? exp10.tripSettler.subtitle
+                                                : exp10.carbonFootprint.subtitle}
             </p>
           </header>
         )}
@@ -1320,6 +1360,42 @@ export default function CalculatorPage({
             <FaqAccordion
               heading={exp9.petCost.faqTitle}
               items={exp9.petCost.faqs}
+            />
+          </>
+        )}
+
+        {isTripSettler && (
+          <>
+            <TripSettlerEnhanced locale={locale} />
+            <HowToUse
+              heading={exp10.tripSettler.howToTitle}
+              steps={exp10.tripSettler.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp10.tripSettler.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp10.tripSettler.faqTitle}
+              items={exp10.tripSettler.faqs}
+            />
+          </>
+        )}
+
+        {isCarbonFootprint && (
+          <>
+            <CarbonFootprintEnhanced locale={locale} />
+            <HowToUse
+              heading={exp10.carbonFootprint.howToTitle}
+              steps={exp10.carbonFootprint.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp10.carbonFootprint.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp10.carbonFootprint.faqTitle}
+              items={exp10.carbonFootprint.faqs}
             />
           </>
         )}

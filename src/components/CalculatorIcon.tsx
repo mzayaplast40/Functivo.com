@@ -620,6 +620,22 @@ function renderGlyph(slug: string, category: CategoryId) {
         </>
       );
 
+    case "group-trip-expense-debt-settler-calculator":
+      return (
+        <>
+          <path d="M3 12l18-7-7 18-3-7-8-4z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M14 10l-4 4" strokeOpacity="0.65" />
+        </>
+      );
+
+    case "personal-carbon-footprint-offset-calculator":
+      return (
+        <>
+          <path d="M12 21c4.5-2 7-6.2 7-11.2 0-2-.5-4-1.5-5.8-4 .3-8.5 2.8-10.7 6.5C5.6 12.6 5.2 15 6 17.5" fill="currentColor" fillOpacity="0.14" />
+          <path d="M5 20c2.2-4 5.5-7 10-9.5" />
+        </>
+      );
+
     case "llm-vram-estimator":
       return (
         <>

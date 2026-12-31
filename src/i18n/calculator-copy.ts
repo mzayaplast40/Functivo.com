@@ -7,6 +7,7 @@ import { getExpansionPhase6Bundle } from "@/i18n/expansion/phase6";
 import { getExpansionPhase7Bundle } from "@/i18n/expansion/phase7";
 import { getExpansionPhase8Bundle } from "@/i18n/expansion/phase8";
 import { getExpansionPhase9Bundle } from "@/i18n/expansion/phase9";
+import { getExpansionPhase10Bundle } from "@/i18n/expansion/phase10";
 import { IT_CALCS_A } from "@/i18n/it-calcs-a";
 import { IT_CALCS_B } from "@/i18n/it-calcs-b";
 import { IT_CALCS_C } from "@/i18n/it-calcs-c";
@@ -1592,6 +1593,8 @@ export function getLocalizedCalcName(
   if (slug === "battery-bank-capacity-backup-runtime-calculator") return getExpansionPhase8Bundle(locale).batteryBank.navName;
   if (slug === "roommate-rent-utility-split-calculator") return getExpansionPhase9Bundle(locale).roommateSplit.navName;
   if (slug === "pet-ownership-monthly-lifetime-cost-calculator") return getExpansionPhase9Bundle(locale).petCost.navName;
+  if (slug === "group-trip-expense-debt-settler-calculator") return getExpansionPhase10Bundle(locale).tripSettler.navName;
+  if (slug === "personal-carbon-footprint-offset-calculator") return getExpansionPhase10Bundle(locale).carbonFootprint.navName;
   if (locale === "it" && IT_CALCS_ALL[slug]?.[0]) return IT_CALCS_ALL[slug][0];
   if (locale === "bn" && BN_CALCS_ALL[slug]?.[0]) return BN_CALCS_ALL[slug][0];
   if (locale === "id" && ID_CALCS_ALL[slug]?.[0]) return ID_CALCS_ALL[slug][0];
@@ -1681,6 +1684,8 @@ export function getLocalizedCalcDescription(
   if (slug === "battery-bank-capacity-backup-runtime-calculator") return getExpansionPhase8Bundle(locale).batteryBank.shortDesc;
   if (slug === "roommate-rent-utility-split-calculator") return getExpansionPhase9Bundle(locale).roommateSplit.shortDesc;
   if (slug === "pet-ownership-monthly-lifetime-cost-calculator") return getExpansionPhase9Bundle(locale).petCost.shortDesc;
+  if (slug === "group-trip-expense-debt-settler-calculator") return getExpansionPhase10Bundle(locale).tripSettler.shortDesc;
+  if (slug === "personal-carbon-footprint-offset-calculator") return getExpansionPhase10Bundle(locale).carbonFootprint.shortDesc;
   if (locale === "it" && IT_CALCS_ALL[slug]?.[1]) return IT_CALCS_ALL[slug][1];
   if (locale === "bn" && BN_CALCS_ALL[slug]?.[1]) return BN_CALCS_ALL[slug][1];
   if (locale === "id" && ID_CALCS_ALL[slug]?.[1]) return ID_CALCS_ALL[slug][1];

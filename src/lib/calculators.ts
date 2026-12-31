@@ -13,6 +13,7 @@ import { EXPANSION_PHASE6_CALCULATORS } from "@/lib/calc-suites/expansion-phase6
 import { EXPANSION_PHASE7_CALCULATORS } from "@/lib/calc-suites/expansion-phase7";
 import { EXPANSION_PHASE8_CALCULATORS } from "@/lib/calc-suites/expansion-phase8";
 import { EXPANSION_PHASE9_CALCULATORS } from "@/lib/calc-suites/expansion-phase9";
+import { EXPANSION_PHASE10_CALCULATORS } from "@/lib/calc-suites/expansion-phase10";
 import {
   calculateMonthlyMortgagePayment,
   stepMortgageMonth,
@@ -1637,6 +1638,7 @@ const COMBINED_CALCULATORS: CalculatorDefinition[] = [
   ...EXPANSION_PHASE7_CALCULATORS,
   ...EXPANSION_PHASE8_CALCULATORS,
   ...EXPANSION_PHASE9_CALCULATORS,
+  ...EXPANSION_PHASE10_CALCULATORS,
 ];
 
 const _seenSlugs = new Set<string>();
