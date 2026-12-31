@@ -78,6 +78,12 @@ import { StepsToCaloriesEnhanced } from "@/components/expansion/StepsToCaloriesE
 import { getExpansionPhase7Bundle } from "@/i18n/expansion/phase7";
 import { FileTransferTimeEnhanced } from "@/components/expansion/FileTransferTimeEnhanced";
 import { Print3dCostEnhanced } from "@/components/expansion/Print3dCostEnhanced";
+import { getExpansionPhase8Bundle } from "@/i18n/expansion/phase8";
+import { BtuAcSizingEnhanced } from "@/components/expansion/BtuAcSizingEnhanced";
+import { BatteryBankEnhanced } from "@/components/expansion/BatteryBankEnhanced";
+import { getExpansionPhase9Bundle } from "@/i18n/expansion/phase9";
+import { RoommateSplitEnhanced } from "@/components/expansion/RoommateSplitEnhanced";
+import { PetCostEnhanced } from "@/components/expansion/PetCostEnhanced";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -215,7 +221,15 @@ export async function generateMetadata({
                                                               ? getExpansionPhase7Bundle(locale).fileTransfer.seoTitle
                                                               : calc.slug === "3d-printing-filament-electricity-cost-calculator"
                                                                 ? getExpansionPhase7Bundle(locale).print3d.seoTitle
-                                                                : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                                                                : calc.slug === "btu-room-air-conditioner-sizing-calculator"
+                                                                  ? getExpansionPhase8Bundle(locale).btuAc.seoTitle
+                                                                  : calc.slug === "battery-bank-capacity-backup-runtime-calculator"
+                                                                    ? getExpansionPhase8Bundle(locale).batteryBank.seoTitle
+                                                                    : calc.slug === "roommate-rent-utility-split-calculator"
+                                                                      ? getExpansionPhase9Bundle(locale).roommateSplit.seoTitle
+                                                                      : calc.slug === "pet-ownership-monthly-lifetime-cost-calculator"
+                                                                        ? getExpansionPhase9Bundle(locale).petCost.seoTitle
+                                                                        : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -279,7 +293,15 @@ export async function generateMetadata({
                                                                 ? getExpansionPhase7Bundle(locale).fileTransfer.seoDescription
                                                                 : calc.slug === "3d-printing-filament-electricity-cost-calculator"
                                                                   ? getExpansionPhase7Bundle(locale).print3d.seoDescription
-                                                                  : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                                                                  : calc.slug === "btu-room-air-conditioner-sizing-calculator"
+                                                                    ? getExpansionPhase8Bundle(locale).btuAc.seoDescription
+                                                                    : calc.slug === "battery-bank-capacity-backup-runtime-calculator"
+                                                                      ? getExpansionPhase8Bundle(locale).batteryBank.seoDescription
+                                                                      : calc.slug === "roommate-rent-utility-split-calculator"
+                                                                        ? getExpansionPhase9Bundle(locale).roommateSplit.seoDescription
+                                                                        : calc.slug === "pet-ownership-monthly-lifetime-cost-calculator"
+                                                                          ? getExpansionPhase9Bundle(locale).petCost.seoDescription
+                                                                          : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -374,6 +396,8 @@ export default function CalculatorPage({
   const exp4 = getExpansionPhase4Bundle(locale);
   const exp6 = getExpansionPhase6Bundle(locale);
   const exp7 = getExpansionPhase7Bundle(locale);
+  const exp8 = getExpansionPhase8Bundle(locale);
+  const exp9 = getExpansionPhase9Bundle(locale);
   const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
   const isAiTokenCost = calc.slug === "ai-token-cost";
   const isFreelanceRate = calc.slug === "freelance-rate";
@@ -386,6 +410,10 @@ export default function CalculatorPage({
   const isStepsCalories = calc.slug === "steps-to-calories-distance-calculator";
   const isFileTransfer = calc.slug === "file-download-upload-time-calculator";
   const isPrint3d = calc.slug === "3d-printing-filament-electricity-cost-calculator";
+  const isBtuAc = calc.slug === "btu-room-air-conditioner-sizing-calculator";
+  const isBatteryBank = calc.slug === "battery-bank-capacity-backup-runtime-calculator";
+  const isRoommateSplit = calc.slug === "roommate-rent-utility-split-calculator";
+  const isPetCost = calc.slug === "pet-ownership-monthly-lifetime-cost-calculator";
   const isExpansionEnhanced =
     isCreatorEarnings ||
     isAiTokenCost ||
@@ -398,7 +426,11 @@ export default function CalculatorPage({
     isCaffeineIntake ||
     isStepsCalories ||
     isFileTransfer ||
-    isPrint3d;
+    isPrint3d ||
+    isBtuAc ||
+    isBatteryBank ||
+    isRoommateSplit ||
+    isPetCost;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -480,13 +512,21 @@ export default function CalculatorPage({
                                                               ? exp7.fileTransfer.faqs
                                                               : isPrint3d
                                                                 ? exp7.print3d.faqs
-                                                                : guide.faqs;
+                                                                : isBtuAc
+                                                                  ? exp8.btuAc.faqs
+                                                                  : isBatteryBank
+                                                                    ? exp8.batteryBank.faqs
+                                                                    : isRoommateSplit
+                                                                      ? exp9.roommateSplit.faqs
+                                                                      : isPetCost
+                                                                        ? exp9.petCost.faqs
+                                                                        : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": isRoommateSplit || isPetCost ? "WebApplication" : "SoftwareApplication",
         name: isViralAge
           ? viralBundle.age.title
           : isViralPercent
@@ -549,14 +589,22 @@ export default function CalculatorPage({
                                                                     ? exp7.fileTransfer.heading
                                                                     : isPrint3d
                                                                       ? exp7.print3d.heading
-                                                                      : localizedTitle,
+                                                                      : isBtuAc
+                                                                        ? exp8.btuAc.heading
+                                                                        : isBatteryBank
+                                                                          ? exp8.batteryBank.heading
+                                                                          : isRoommateSplit
+                                                                            ? exp9.roommateSplit.heading
+                                                                            : isPetCost
+                                                                              ? exp9.petCost.heading
+                                                                              : localizedTitle,
         url: pageUrl,
         applicationCategory:
           isCreatorEarnings || isPaymentFees
             ? "BusinessApplication"
             : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff
               ? "FinanceApplication"
-              : isCarOwnership || isFileTransfer || isPrint3d
+              : isCarOwnership || isFileTransfer || isPrint3d || isBtuAc || isBatteryBank || isRoommateSplit || isPetCost
                 ? "UtilitiesApplication"
                 : isAiTokenCost
                   ? "DeveloperApplication"
@@ -650,7 +698,15 @@ export default function CalculatorPage({
                                                                     ? exp7.fileTransfer.seoDescription
                                                                     : isPrint3d
                                                                       ? exp7.print3d.seoDescription
-                                                                      : localizedDescription,
+                                                                      : isBtuAc
+                                                                        ? exp8.btuAc.seoDescription
+                                                                        : isBatteryBank
+                                                                          ? exp8.batteryBank.seoDescription
+                                                                          : isRoommateSplit
+                                                                            ? exp9.roommateSplit.seoDescription
+                                                                            : isPetCost
+                                                                              ? exp9.petCost.seoDescription
+                                                                              : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -896,7 +952,15 @@ export default function CalculatorPage({
                                     ? exp6.stepsCalories.badge
                                     : isFileTransfer
                                       ? exp7.fileTransfer.badge
-                                      : exp7.print3d.badge}
+                                      : isPrint3d
+                                        ? exp7.print3d.badge
+                                          : isBtuAc
+                                            ? exp8.btuAc.badge
+                                            : isBatteryBank
+                                              ? exp8.batteryBank.badge
+                                              : isRoommateSplit
+                                                ? exp9.roommateSplit.badge
+                                                : exp9.petCost.badge}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -922,7 +986,15 @@ export default function CalculatorPage({
                                   ? exp6.stepsCalories.heading
                                   : isFileTransfer
                                     ? exp7.fileTransfer.heading
-                                    : exp7.print3d.heading}
+                                    : isPrint3d
+                                      ? exp7.print3d.heading
+                                      : isBtuAc
+                                        ? exp8.btuAc.heading
+                                        : isBatteryBank
+                                          ? exp8.batteryBank.heading
+                                          : isRoommateSplit
+                                            ? exp9.roommateSplit.heading
+                                            : exp9.petCost.heading}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isCreatorEarnings
@@ -947,7 +1019,15 @@ export default function CalculatorPage({
                                   ? exp6.stepsCalories.subtitle
                                   : isFileTransfer
                                     ? exp7.fileTransfer.subtitle
-                                    : exp7.print3d.subtitle}
+                                    : isPrint3d
+                                      ? exp7.print3d.subtitle
+                                      : isBtuAc
+                                        ? exp8.btuAc.subtitle
+                                        : isBatteryBank
+                                          ? exp8.batteryBank.subtitle
+                                          : isRoommateSplit
+                                            ? exp9.roommateSplit.subtitle
+                                            : exp9.petCost.subtitle}
             </p>
           </header>
         )}
@@ -1168,6 +1248,78 @@ export default function CalculatorPage({
             <FaqAccordion
               heading={exp7.print3d.faqTitle}
               items={exp7.print3d.faqs}
+            />
+          </>
+        )}
+
+        {isBtuAc && (
+          <>
+            <BtuAcSizingEnhanced locale={locale} />
+            <HowToUse
+              heading={exp8.btuAc.howToTitle}
+              steps={exp8.btuAc.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp8.btuAc.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp8.btuAc.faqTitle}
+              items={exp8.btuAc.faqs}
+            />
+          </>
+        )}
+
+        {isBatteryBank && (
+          <>
+            <BatteryBankEnhanced locale={locale} />
+            <HowToUse
+              heading={exp8.batteryBank.howToTitle}
+              steps={exp8.batteryBank.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp8.batteryBank.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp8.batteryBank.faqTitle}
+              items={exp8.batteryBank.faqs}
+            />
+          </>
+        )}
+
+        {isRoommateSplit && (
+          <>
+            <RoommateSplitEnhanced locale={locale} />
+            <HowToUse
+              heading={exp9.roommateSplit.howToTitle}
+              steps={exp9.roommateSplit.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp9.roommateSplit.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp9.roommateSplit.faqTitle}
+              items={exp9.roommateSplit.faqs}
+            />
+          </>
+        )}
+
+        {isPetCost && (
+          <>
+            <PetCostEnhanced locale={locale} />
+            <HowToUse
+              heading={exp9.petCost.howToTitle}
+              steps={exp9.petCost.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp9.petCost.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp9.petCost.faqTitle}
+              items={exp9.petCost.faqs}
             />
           </>
         )}

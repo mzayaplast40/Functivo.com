@@ -581,6 +581,45 @@ function renderGlyph(slug: string, category: CategoryId) {
         </>
       );
 
+    case "btu-room-air-conditioner-sizing-calculator":
+      return (
+        <>
+          <rect x="3" y="5" width="18" height="9" rx="2" fill="currentColor" fillOpacity="0.14" />
+          <path d="M7 10h10" strokeOpacity="0.6" />
+          <path d="M8 17c-.6 1-1.2 1.8-.8 3M12 17c-.6 1-1.2 1.8-.8 3M16 17c-.6 1-1.2 1.8-.8 3" />
+        </>
+      );
+
+    case "battery-bank-capacity-backup-runtime-calculator":
+      return (
+        <>
+          <rect x="4" y="7" width="14" height="10" rx="2" fill="currentColor" fillOpacity="0.14" />
+          <path d="M18 10h2v4h-2" />
+          <path d="M11.5 9.5L9.5 12h3l-2 2.5" />
+        </>
+      );
+
+    case "roommate-rent-utility-split-calculator":
+      return (
+        <>
+          <path d="M3.5 10.5L12 4l8.5 6.5V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9.5z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M12 10v11" />
+          <circle cx="8.2" cy="14" r="1.4" />
+          <circle cx="15.8" cy="14" r="1.4" />
+        </>
+      );
+
+    case "pet-ownership-monthly-lifetime-cost-calculator":
+      return (
+        <>
+          <circle cx="7.5" cy="9.5" r="1.7" fill="currentColor" fillOpacity="0.2" />
+          <circle cx="11" cy="6.8" r="1.7" fill="currentColor" fillOpacity="0.2" />
+          <circle cx="15" cy="7.2" r="1.7" fill="currentColor" fillOpacity="0.2" />
+          <circle cx="17.8" cy="10.4" r="1.6" fill="currentColor" fillOpacity="0.2" />
+          <path d="M12.2 12c-2.6 0-4.7 2-4.7 4.2 0 1.4 1.1 2.5 2.5 2.5.8 0 1.5-.3 2.2-.3s1.4.3 2.2.3c1.4 0 2.5-1.1 2.5-2.5 0-2.2-2.1-4.2-4.7-4.2z" fill="currentColor" fillOpacity="0.16" />
+        </>
+      );
+
     case "llm-vram-estimator":
       return (
         <>
