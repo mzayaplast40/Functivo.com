@@ -13,7 +13,14 @@ export interface LineSeriesDef {
   color: string;
   fillColor?: string;
   dashed?: boolean;
+  dotsOnly?: boolean;
   points: readonly LineSeriesPoint[];
+}
+
+export interface ShadedBand {
+  fromX: number;
+  toX: number;
+  color?: string;
 }
 
 export interface ReferenceHLine {
@@ -47,9 +54,13 @@ interface LiveLineChartProps {
   referenceHLines?: readonly ReferenceHLine[];
   referenceVLines?: readonly ReferenceVLine[];
   markers?: readonly ChartMarker[];
+  shadedBand?: ShadedBand;
   minX?: number;
   maxX?: number;
+  yMinOverride?: number;
   yMaxOverride?: number;
+  allowNegativeY?: boolean;
+  breakOnDiscontinuity?: boolean;
   emptyLabel?: string;
   height?: number;
 }
@@ -57,7 +68,7 @@ interface LiveLineChartProps {
 /**
  * Lightweight, zero-dependency responsive inline SVG line/area chart.
  * Supports dual overlaid A/B series, dashed patterns, reference lines, markers,
- * and interactive pointer/focus tooltips with dark/light Tailwind styling.
+ * asymptote breaks, negative Y ranges, shaded bands, and dark/light Tailwind styling.
  */
 export function LiveLineChart({
   title,
@@ -70,9 +81,13 @@ export function LiveLineChart({
   referenceHLines = [],
   referenceVLines = [],
   markers = [],
+  shadedBand,
   minX: minXProp,
   maxX: maxXProp,
+  yMinOverride,
   yMaxOverride,
+  allowNegativeY = false,
+  breakOnDiscontinuity = false,
   emptyLabel = "—",
   height = 250,
 }: LiveLineChartProps) {
@@ -85,23 +100,45 @@ export function LiveLineChart({
   const plotH = svgH - pad.top - pad.bottom;
 
   const bounds = useMemo(() => {
-    const allPoints = series.flatMap((s) => s.points);
+    const allPoints = series.flatMap((s) => s.points).filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
     const minX = minXProp ?? (allPoints.length > 0 ? Math.min(...allPoints.map((p) => p.x)) : 0);
     const maxX = maxXProp ?? (allPoints.length > 0 ? Math.max(...allPoints.map((p) => p.x)) : 10);
-    const refMaxY = referenceHLines.reduce((m, r) => Math.max(m, r.y), 0);
-    const dataMaxY = allPoints.reduce((m, p) => Math.max(m, p.y), 0);
-    const rawMaxY = yMaxOverride ?? Math.max(dataMaxY, refMaxY, 10);
-    const maxY = rawMaxY <= 0 ? 10 : rawMaxY * 1.12;
-    return { minX, maxX: maxX <= minX ? minX + 1 : maxX, maxY };
-  }, [series, minXProp, maxXProp, referenceHLines, yMaxOverride]);
+    const refMaxY = referenceHLines.reduce((m, r) => Math.max(m, r.y), -Infinity);
+    const refMinY = referenceHLines.reduce((m, r) => Math.min(m, r.y), Infinity);
+    const dataMaxY = allPoints.length > 0 ? Math.max(...allPoints.map((p) => p.y)) : 10;
+    const dataMinY = allPoints.length > 0 ? Math.min(...allPoints.map((p) => p.y)) : 0;
+
+    if (!allowNegativeY && yMinOverride === undefined) {
+      const rawMaxY = yMaxOverride ?? Math.max(dataMaxY, Number.isFinite(refMaxY) ? refMaxY : 0, 10);
+      const maxY = rawMaxY <= 0 ? 10 : rawMaxY * 1.12;
+      return { minX, maxX: maxX <= minX ? minX + 1 : maxX, minY: 0, maxY };
+    }
+
+    const rawMin = yMinOverride ?? Math.min(dataMinY, Number.isFinite(refMinY) ? refMinY : dataMinY);
+    const rawMax = yMaxOverride ?? Math.max(dataMaxY, Number.isFinite(refMaxY) ? refMaxY : dataMaxY);
+    const span = Math.max(1e-6, rawMax - rawMin);
+    const padY = yMinOverride !== undefined && yMaxOverride !== undefined ? 0 : span * 0.1;
+    const minY = rawMin - padY;
+    const maxY = rawMax + padY;
+    return {
+      minX,
+      maxX: maxX <= minX ? minX + 1 : maxX,
+      minY,
+      maxY: maxY <= minY ? minY + 1 : maxY,
+    };
+  }, [series, minXProp, maxXProp, referenceHLines, yMinOverride, yMaxOverride, allowNegativeY]);
 
   const toX = (x: number) => pad.left + ((x - bounds.minX) / (bounds.maxX - bounds.minX)) * plotW;
-  const toY = (y: number) => pad.top + plotH - (Math.max(0, y) / bounds.maxY) * plotH;
+  const toY = (y: number) => {
+    const clampedY = allowNegativeY || yMinOverride !== undefined ? y : Math.max(0, y);
+    const norm = (clampedY - bounds.minY) / (bounds.maxY - bounds.minY);
+    return pad.top + plotH - norm * plotH;
+  };
 
   const yTicks = useMemo(() => {
     const count = 4;
-    return Array.from({ length: count + 1 }, (_, i) => (bounds.maxY / count) * i);
-  }, [bounds.maxY]);
+    return Array.from({ length: count + 1 }, (_, i) => bounds.minY + ((bounds.maxY - bounds.minY) / count) * i);
+  }, [bounds.minY, bounds.maxY]);
 
   const xTicks = useMemo(() => {
     const count = 6;
@@ -326,15 +363,79 @@ export function LiveLineChart({
               );
             })}
 
-            {/* Series areas & lines */}
+            {/* Optional shaded probability band */}
+            {shadedBand && primarySeries && primarySeries.points.length > 1 && (() => {
+              const bandPts = primarySeries.points.filter(
+                (p) => Number.isFinite(p.y) && p.x >= shadedBand.fromX - 1e-9 && p.x <= shadedBand.toX + 1e-9
+              );
+              if (bandPts.length < 2) return null;
+              const baseLineY = toY(Math.max(bounds.minY, Math.min(bounds.maxY, 0))).toFixed(1);
+              const d = [
+                `M${toX(bandPts[0].x).toFixed(1)},${baseLineY}`,
+                ...bandPts.map((p) => `L${toX(p.x).toFixed(1)},${toY(p.y).toFixed(1)}`),
+                `L${toX(bandPts[bandPts.length - 1].x).toFixed(1)},${baseLineY}`,
+                "Z",
+              ].join(" ");
+              return <path d={d} fill={shadedBand.color ?? primarySeries.color} opacity="0.24" />;
+            })()}
+
+            {/* Zero axis when range spans negative and positive */}
+            {bounds.minY < 0 && bounds.maxY > 0 && (
+              <line
+                x1={pad.left}
+                y1={toY(0)}
+                x2={svgW - pad.right}
+                y2={toY(0)}
+                className="stroke-slate-400/70 dark:stroke-slate-600"
+                strokeWidth="1.2"
+                strokeDasharray="3 3"
+              />
+            )}
+
+            {/* Series areas, lines, or scatter dots */}
             {series.map((s) => {
               if (s.points.length === 0) return null;
-              const dLine = s.points
-                .map((p, i) => `${i === 0 ? "M" : "L"}${toX(p.x).toFixed(1)},${toY(p.y).toFixed(1)}`)
-                .join(" ");
-              const dArea = s.fillColor
-                ? `${dLine} L${toX(s.points[s.points.length - 1].x).toFixed(1)},${(pad.top + plotH).toFixed(1)} L${toX(s.points[0].x).toFixed(1)},${(pad.top + plotH).toFixed(1)} Z`
-                : null;
+              if (s.dotsOnly) {
+                return (
+                  <g key={s.id}>
+                    {s.points.map((p, idx) =>
+                      Number.isFinite(p.y) ? (
+                        <circle
+                          key={idx}
+                          cx={toX(p.x)}
+                          cy={toY(p.y)}
+                          r="3.8"
+                          fill={s.color}
+                          className="stroke-white dark:stroke-[#08111a]"
+                          strokeWidth="1.2"
+                        />
+                      ) : null
+                    )}
+                  </g>
+                );
+              }
+
+              const cmds: string[] = [];
+              let started = false;
+              for (let i = 0; i < s.points.length; i++) {
+                const p = s.points[i];
+                if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+                  if (breakOnDiscontinuity) {
+                    started = false;
+                  }
+                  continue;
+                }
+                const cmd = !started ? "M" : "L";
+                cmds.push(`${cmd}${toX(p.x).toFixed(1)},${toY(p.y).toFixed(1)}`);
+                started = true;
+              }
+              const dLine = cmds.join(" ");
+              if (!dLine) return null;
+              const finitePts = s.points.filter((p) => Number.isFinite(p.y));
+              const dArea =
+                s.fillColor && !breakOnDiscontinuity && finitePts.length > 1
+                  ? `${dLine} L${toX(finitePts[finitePts.length - 1].x).toFixed(1)},${(pad.top + plotH).toFixed(1)} L${toX(finitePts[0].x).toFixed(1)},${(pad.top + plotH).toFixed(1)} Z`
+                  : null;
               return (
                 <g key={s.id}>
                   {dArea && <path d={dArea} fill={s.fillColor} opacity="0.16" />}
@@ -353,7 +454,7 @@ export function LiveLineChart({
 
             {/* Optional dose / point markers */}
             {markers.map((m, i) => {
-              if (m.x < bounds.minX || m.x > bounds.maxX) return null;
+              if (!Number.isFinite(m.y) || m.x < bounds.minX || m.x > bounds.maxX) return null;
               return (
                 <circle
                   key={`${m.label}-${i}`}
@@ -381,17 +482,19 @@ export function LiveLineChart({
                   strokeWidth="1"
                   strokeDasharray="2 2"
                 />
-                {activePoint.values.map((v) => (
-                  <circle
-                    key={v.id}
-                    cx={activePoint.svgX}
-                    cy={toY(v.y)}
-                    r="4.5"
-                    fill={v.color}
-                    className="stroke-white dark:stroke-[#08111a]"
-                    strokeWidth="2"
-                  />
-                ))}
+                {activePoint.values.map((v) =>
+                  Number.isFinite(v.y) ? (
+                    <circle
+                      key={v.id}
+                      cx={activePoint.svgX}
+                      cy={toY(v.y)}
+                      r="4.5"
+                      fill={v.color}
+                      className="stroke-white dark:stroke-[#08111a]"
+                      strokeWidth="2"
+                    />
+                  ) : null
+                )}
               </g>
             )}
           </svg>

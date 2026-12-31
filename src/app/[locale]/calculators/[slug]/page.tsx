@@ -87,6 +87,24 @@ import { PetCostEnhanced } from "@/components/expansion/PetCostEnhanced";
 import { getExpansionPhase10Bundle } from "@/i18n/expansion/phase10";
 import { TripSettlerEnhanced } from "@/components/expansion/TripSettlerEnhanced";
 import { CarbonFootprintEnhanced } from "@/components/expansion/CarbonFootprintEnhanced";
+import { getModernPhase1Bundle } from "@/i18n/expansion/modern1";
+import { BmiScreeningEnhanced } from "@/components/expansion/BmiScreeningEnhanced";
+import { VatWorkbenchEnhanced } from "@/components/expansion/VatWorkbenchEnhanced";
+import { getModernPhase2Bundle } from "@/i18n/expansion/modern2";
+import { LoanEmiEnhanced } from "@/components/expansion/LoanEmiEnhanced";
+import { SavingsGoalEnhanced } from "@/components/expansion/SavingsGoalEnhanced";
+import { getModernPhase3Bundle } from "@/i18n/expansion/modern3";
+import { Retirement401kEnhanced } from "@/components/expansion/Retirement401kEnhanced";
+import { InflationEnhanced } from "@/components/expansion/InflationEnhanced";
+import { getModernPhase4Bundle } from "@/i18n/expansion/modern4";
+import { ProfitLossEnhanced } from "@/components/expansion/ProfitLossEnhanced";
+import { UnitConverterEnhanced } from "@/components/expansion/UnitConverterEnhanced";
+import { getModernPhase5Bundle } from "@/i18n/expansion/modern5";
+import { ScientificCalculatorEnhanced } from "@/components/expansion/ScientificCalculatorEnhanced";
+import { StatisticsAnalyzerEnhanced } from "@/components/expansion/StatisticsAnalyzerEnhanced";
+import { getModernPhase6Bundle } from "@/i18n/expansion/modern6";
+import { ConcreteSlabEnhanced } from "@/components/expansion/ConcreteSlabEnhanced";
+import { EvChargingCostEnhanced } from "@/components/expansion/EvChargingCostEnhanced";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -236,7 +254,31 @@ export async function generateMetadata({
                                                                           ? getExpansionPhase10Bundle(locale).tripSettler.seoTitle
                                                                           : calc.slug === "personal-carbon-footprint-offset-calculator"
                                                                             ? getExpansionPhase10Bundle(locale).carbonFootprint.seoTitle
-                                                                            : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                                                                            : calc.slug === "bmi-body-fat"
+                                                                              ? getModernPhase1Bundle(locale).bmi.seoTitle
+                                                                              : calc.slug === "global-vat-gst"
+                                                                                ? getModernPhase1Bundle(locale).vat.seoTitle
+                                                                                : calc.slug === "personal-loan-apr"
+                                                                                  ? getModernPhase2Bundle(locale).loan.seoTitle
+                                                                                  : calc.slug === "savings-goal-calculator"
+                                                                                    ? getModernPhase2Bundle(locale).savings.seoTitle
+                                                                                    : calc.slug === "retirement-fire"
+                                                                                      ? getModernPhase3Bundle(locale).retirement.seoTitle
+                                                                                      : calc.slug === "purchasing-power-inflation"
+                                                                                        ? getModernPhase3Bundle(locale).inflation.seoTitle
+                                                                                        : calc.slug === "marketplace-seller-profit"
+                                                                                          ? getModernPhase4Bundle(locale).profitLoss.seoTitle
+                                                                                          : calc.slug === "unit-converter"
+                                                                                            ? getModernPhase4Bundle(locale).unitConverter.seoTitle
+                                                                                            : calc.slug === "scientific-functions"
+                                                                                              ? getModernPhase5Bundle(locale).scientific.seoTitle
+                                                                                              : calc.slug === "statistics-normal"
+                                                                                                ? getModernPhase5Bundle(locale).statistics.seoTitle
+                                                                                                : calc.slug === "concrete-slab"
+                                                                                                  ? getModernPhase6Bundle(locale).concreteSlab.seoTitle
+                                                                                                  : calc.slug === "ev-charging-cost-time"
+                                                                                                    ? getModernPhase6Bundle(locale).evCharging.seoTitle
+                                                                                                    : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -312,7 +354,31 @@ export async function generateMetadata({
                                                                             ? getExpansionPhase10Bundle(locale).tripSettler.seoDescription
                                                                             : calc.slug === "personal-carbon-footprint-offset-calculator"
                                                                               ? getExpansionPhase10Bundle(locale).carbonFootprint.seoDescription
-                                                                              : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                                                                              : calc.slug === "bmi-body-fat"
+                                                                                ? getModernPhase1Bundle(locale).bmi.seoDescription
+                                                                                : calc.slug === "global-vat-gst"
+                                                                                  ? getModernPhase1Bundle(locale).vat.seoDescription
+                                                                                  : calc.slug === "personal-loan-apr"
+                                                                                    ? getModernPhase2Bundle(locale).loan.seoDescription
+                                                                                    : calc.slug === "savings-goal-calculator"
+                                                                                      ? getModernPhase2Bundle(locale).savings.seoDescription
+                                                                                      : calc.slug === "retirement-fire"
+                                                                                        ? getModernPhase3Bundle(locale).retirement.seoDescription
+                                                                                        : calc.slug === "purchasing-power-inflation"
+                                                                                          ? getModernPhase3Bundle(locale).inflation.seoDescription
+                                                                                          : calc.slug === "marketplace-seller-profit"
+                                                                                            ? getModernPhase4Bundle(locale).profitLoss.seoDescription
+                                                                                            : calc.slug === "unit-converter"
+                                                                                              ? getModernPhase4Bundle(locale).unitConverter.seoDescription
+                                                                                              : calc.slug === "scientific-functions"
+                                                                                                ? getModernPhase5Bundle(locale).scientific.seoDescription
+                                                                                                : calc.slug === "statistics-normal"
+                                                                                                  ? getModernPhase5Bundle(locale).statistics.seoDescription
+                                                                                                  : calc.slug === "concrete-slab"
+                                                                                                    ? getModernPhase6Bundle(locale).concreteSlab.seoDescription
+                                                                                                    : calc.slug === "ev-charging-cost-time"
+                                                                                                      ? getModernPhase6Bundle(locale).evCharging.seoDescription
+                                                                                                      : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -410,6 +476,12 @@ export default function CalculatorPage({
   const exp8 = getExpansionPhase8Bundle(locale);
   const exp9 = getExpansionPhase9Bundle(locale);
   const exp10 = getExpansionPhase10Bundle(locale);
+  const expM1 = getModernPhase1Bundle(locale);
+  const expM2 = getModernPhase2Bundle(locale);
+  const expM3 = getModernPhase3Bundle(locale);
+  const expM4 = getModernPhase4Bundle(locale);
+  const expM5 = getModernPhase5Bundle(locale);
+  const expM6 = getModernPhase6Bundle(locale);
   const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
   const isAiTokenCost = calc.slug === "ai-token-cost";
   const isFreelanceRate = calc.slug === "freelance-rate";
@@ -428,6 +500,18 @@ export default function CalculatorPage({
   const isPetCost = calc.slug === "pet-ownership-monthly-lifetime-cost-calculator";
   const isTripSettler = calc.slug === "group-trip-expense-debt-settler-calculator";
   const isCarbonFootprint = calc.slug === "personal-carbon-footprint-offset-calculator";
+  const isBmiUpgraded = calc.slug === "bmi-body-fat";
+  const isVatUpgraded = calc.slug === "global-vat-gst";
+  const isLoanUpgraded = calc.slug === "personal-loan-apr";
+  const isSavingsUpgraded = calc.slug === "savings-goal-calculator";
+  const isRetirementUpgraded = calc.slug === "retirement-fire";
+  const isInflationUpgraded = calc.slug === "purchasing-power-inflation";
+  const isProfitLossUpgraded = calc.slug === "marketplace-seller-profit";
+  const isUnitConverterUpgraded = calc.slug === "unit-converter";
+  const isScientificUpgraded = calc.slug === "scientific-functions";
+  const isStatisticsUpgraded = calc.slug === "statistics-normal";
+  const isConcreteSlabUpgraded = calc.slug === "concrete-slab";
+  const isEvChargingUpgraded = calc.slug === "ev-charging-cost-time";
   const isExpansionEnhanced =
     isCreatorEarnings ||
     isAiTokenCost ||
@@ -446,7 +530,19 @@ export default function CalculatorPage({
     isRoommateSplit ||
     isPetCost ||
     isTripSettler ||
-    isCarbonFootprint;
+    isCarbonFootprint ||
+    isBmiUpgraded ||
+    isVatUpgraded ||
+    isLoanUpgraded ||
+    isSavingsUpgraded ||
+    isRetirementUpgraded ||
+    isInflationUpgraded ||
+    isProfitLossUpgraded ||
+    isUnitConverterUpgraded ||
+    isScientificUpgraded ||
+    isStatisticsUpgraded ||
+    isConcreteSlabUpgraded ||
+    isEvChargingUpgraded;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -540,13 +636,37 @@ export default function CalculatorPage({
                                                                           ? exp10.tripSettler.faqs
                                                                           : isCarbonFootprint
                                                                             ? exp10.carbonFootprint.faqs
-                                                                            : guide.faqs;
+                                                                            : isBmiUpgraded
+                                                                              ? expM1.bmi.faqs
+                                                                              : isVatUpgraded
+                                                                                ? expM1.vat.faqs
+                                                                                : isLoanUpgraded
+                                                                                  ? expM2.loan.faqs
+                                                                                  : isSavingsUpgraded
+                                                                                    ? expM2.savings.faqs
+                                                                                    : isRetirementUpgraded
+                                                                                      ? expM3.retirement.faqs
+                                                                                      : isInflationUpgraded
+                                                                                        ? expM3.inflation.faqs
+                                                                                        : isProfitLossUpgraded
+                                                                                          ? expM4.profitLoss.faqs
+                                                                                          : isUnitConverterUpgraded
+                                                                                            ? expM4.unitConverter.faqs
+                                                                                            : isScientificUpgraded
+                                                                                              ? expM5.scientific.faqs
+                                                                                              : isStatisticsUpgraded
+                                                                                                ? expM5.statistics.faqs
+                                                                                                : isConcreteSlabUpgraded
+                                                                                                  ? expM6.concreteSlab.faqs
+                                                                                                  : isEvChargingUpgraded
+                                                                                                    ? expM6.evCharging.faqs
+                                                                                                    : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint ? "WebApplication" : "SoftwareApplication",
+        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded ? "WebApplication" : "SoftwareApplication",
         name: isViralAge
           ? viralBundle.age.title
           : isViralPercent
@@ -621,17 +741,44 @@ export default function CalculatorPage({
                                                                                 ? exp10.tripSettler.heading
                                                                                 : isCarbonFootprint
                                                                                   ? exp10.carbonFootprint.heading
-                                                                                  : localizedTitle,
+                                                                                  : isBmiUpgraded
+                                                                                    ? expM1.bmi.heading
+                                                                                    : isVatUpgraded
+                                                                                      ? expM1.vat.heading
+                                                                                      : isLoanUpgraded
+                                                                                        ? expM2.loan.heading
+                                                                                        : isSavingsUpgraded
+                                                                                          ? expM2.savings.heading
+                                                                                          : isRetirementUpgraded
+                                                                                            ? expM3.retirement.heading
+                                                                                            : isInflationUpgraded
+                                                                                              ? expM3.inflation.heading
+                                                                                              : isProfitLossUpgraded
+                                                                                                ? expM4.profitLoss.heading
+                                                                                                : isUnitConverterUpgraded
+                                                                                                  ? expM4.unitConverter.heading
+                                                                                                  : isScientificUpgraded
+                                                                                                    ? expM5.scientific.heading
+                                                                                                    : isStatisticsUpgraded
+                                                                                                      ? expM5.statistics.heading
+                                                                                                      : isConcreteSlabUpgraded
+                                                                                                        ? expM6.concreteSlab.heading
+                                                                                                        : isEvChargingUpgraded
+                                                                                                          ? expM6.evCharging.heading
+                                                                                                          : localizedTitle,
         url: pageUrl,
+        ...(isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded ? { dateModified: "2027-01-01" } : isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded ? { dateModified: "2026-12-31" } : {}),
         applicationCategory:
-          isCreatorEarnings || isPaymentFees
+          isCreatorEarnings || isPaymentFees || isProfitLossUpgraded
             ? "BusinessApplication"
-            : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff
+            : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded
               ? "FinanceApplication"
-              : isCarOwnership || isFileTransfer || isPrint3d || isBtuAc || isBatteryBank || isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint
-                ? "UtilitiesApplication"
-                : isAiTokenCost
-                  ? "DeveloperApplication"
+              : isBmiUpgraded
+                ? "HealthApplication"
+                : isCarOwnership || isFileTransfer || isPrint3d || isBtuAc || isBatteryBank || isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isUnitConverterUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded
+                  ? "UtilitiesApplication"
+                  : isAiTokenCost
+                    ? "DeveloperApplication"
               : isViralPassword
                 ? "SecurityApplication"
                 : isViralProfit
@@ -734,7 +881,31 @@ export default function CalculatorPage({
                                                                                 ? exp10.tripSettler.seoDescription
                                                                                 : isCarbonFootprint
                                                                                   ? exp10.carbonFootprint.seoDescription
-                                                                                  : localizedDescription,
+                                                                                  : isBmiUpgraded
+                                                                                    ? expM1.bmi.seoDescription
+                                                                                    : isVatUpgraded
+                                                                                      ? expM1.vat.seoDescription
+                                                                                      : isLoanUpgraded
+                                                                                        ? expM2.loan.seoDescription
+                                                                                        : isSavingsUpgraded
+                                                                                          ? expM2.savings.seoDescription
+                                                                                          : isRetirementUpgraded
+                                                                                            ? expM3.retirement.seoDescription
+                                                                                            : isInflationUpgraded
+                                                                                              ? expM3.inflation.seoDescription
+                                                                                              : isProfitLossUpgraded
+                                                                                                ? expM4.profitLoss.seoDescription
+                                                                                                : isUnitConverterUpgraded
+                                                                                                  ? expM4.unitConverter.seoDescription
+                                                                                                  : isScientificUpgraded
+                                                                                                    ? expM5.scientific.seoDescription
+                                                                                                    : isStatisticsUpgraded
+                                                                                                      ? expM5.statistics.seoDescription
+                                                                                                      : isConcreteSlabUpgraded
+                                                                                                        ? expM6.concreteSlab.seoDescription
+                                                                                                        : isEvChargingUpgraded
+                                                                                                          ? expM6.evCharging.seoDescription
+                                                                                                          : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -992,7 +1163,31 @@ export default function CalculatorPage({
                                                   ? exp9.petCost.badge
                                                   : isTripSettler
                                                     ? exp10.tripSettler.badge
-                                                    : exp10.carbonFootprint.badge}
+                                                    : isBmiUpgraded
+                                                      ? expM1.bmi.badge
+                                                      : isVatUpgraded
+                                                        ? expM1.vat.badge
+                                                        : isLoanUpgraded
+                                                          ? expM2.loan.badge
+                                                          : isSavingsUpgraded
+                                                            ? expM2.savings.badge
+                                                                : isRetirementUpgraded
+                                                                  ? expM3.retirement.badge
+                                                                  : isInflationUpgraded
+                                                                    ? expM3.inflation.badge
+                                                                    : isProfitLossUpgraded
+                                                                      ? expM4.profitLoss.badge
+                                                                      : isUnitConverterUpgraded
+                                                                        ? expM4.unitConverter.badge
+                                                                        : isScientificUpgraded
+                                                                          ? expM5.scientific.badge
+                                                                          : isStatisticsUpgraded
+                                                                            ? expM5.statistics.badge
+                                                                            : isConcreteSlabUpgraded
+                                                                              ? expM6.concreteSlab.badge
+                                                                              : isEvChargingUpgraded
+                                                                                ? expM6.evCharging.badge
+                                                                                : exp10.carbonFootprint.badge}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -1030,7 +1225,31 @@ export default function CalculatorPage({
                                               ? exp9.petCost.heading
                                               : isTripSettler
                                                 ? exp10.tripSettler.heading
-                                                : exp10.carbonFootprint.heading}
+                                                : isBmiUpgraded
+                                                  ? expM1.bmi.heading
+                                                  : isVatUpgraded
+                                                    ? expM1.vat.heading
+                                                    : isLoanUpgraded
+                                                      ? expM2.loan.heading
+                                                      : isSavingsUpgraded
+                                                        ? expM2.savings.heading
+                                                        : isRetirementUpgraded
+                                                          ? expM3.retirement.heading
+                                                          : isInflationUpgraded
+                                                            ? expM3.inflation.heading
+                                                            : isProfitLossUpgraded
+                                                              ? expM4.profitLoss.heading
+                                                              : isUnitConverterUpgraded
+                                                                ? expM4.unitConverter.heading
+                                                                : isScientificUpgraded
+                                                                  ? expM5.scientific.heading
+                                                                  : isStatisticsUpgraded
+                                                                    ? expM5.statistics.heading
+                                                                    : isConcreteSlabUpgraded
+                                                                      ? expM6.concreteSlab.heading
+                                                                      : isEvChargingUpgraded
+                                                                        ? expM6.evCharging.heading
+                                                                        : exp10.carbonFootprint.heading}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isCreatorEarnings
@@ -1067,7 +1286,31 @@ export default function CalculatorPage({
                                               ? exp9.petCost.subtitle
                                               : isTripSettler
                                                 ? exp10.tripSettler.subtitle
-                                                : exp10.carbonFootprint.subtitle}
+                                                : isBmiUpgraded
+                                                  ? expM1.bmi.subtitle
+                                                  : isVatUpgraded
+                                                    ? expM1.vat.subtitle
+                                                    : isLoanUpgraded
+                                                      ? expM2.loan.subtitle
+                                                      : isSavingsUpgraded
+                                                        ? expM2.savings.subtitle
+                                                        : isRetirementUpgraded
+                                                          ? expM3.retirement.subtitle
+                                                          : isInflationUpgraded
+                                                            ? expM3.inflation.subtitle
+                                                            : isProfitLossUpgraded
+                                                              ? expM4.profitLoss.subtitle
+                                                              : isUnitConverterUpgraded
+                                                                ? expM4.unitConverter.subtitle
+                                                                : isScientificUpgraded
+                                                                  ? expM5.scientific.subtitle
+                                                                  : isStatisticsUpgraded
+                                                                    ? expM5.statistics.subtitle
+                                                                    : isConcreteSlabUpgraded
+                                                                      ? expM6.concreteSlab.subtitle
+                                                                      : isEvChargingUpgraded
+                                                                        ? expM6.evCharging.subtitle
+                                                                        : exp10.carbonFootprint.subtitle}
             </p>
           </header>
         )}
@@ -1396,6 +1639,222 @@ export default function CalculatorPage({
             <FaqAccordion
               heading={exp10.carbonFootprint.faqTitle}
               items={exp10.carbonFootprint.faqs}
+            />
+          </>
+        )}
+
+        {isBmiUpgraded && (
+          <>
+            <BmiScreeningEnhanced locale={locale} />
+            <HowToUse
+              heading={expM1.bmi.howToTitle}
+              steps={expM1.bmi.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM1.bmi.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM1.bmi.faqTitle}
+              items={expM1.bmi.faqs}
+            />
+          </>
+        )}
+
+        {isVatUpgraded && (
+          <>
+            <VatWorkbenchEnhanced locale={locale} />
+            <HowToUse
+              heading={expM1.vat.howToTitle}
+              steps={expM1.vat.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM1.vat.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM1.vat.faqTitle}
+              items={expM1.vat.faqs}
+            />
+          </>
+        )}
+
+        {isLoanUpgraded && (
+          <>
+            <LoanEmiEnhanced locale={locale} />
+            <HowToUse
+              heading={expM2.loan.howToTitle}
+              steps={expM2.loan.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM2.loan.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM2.loan.faqTitle}
+              items={expM2.loan.faqs}
+            />
+          </>
+        )}
+
+        {isSavingsUpgraded && (
+          <>
+            <SavingsGoalEnhanced locale={locale} />
+            <HowToUse
+              heading={expM2.savings.howToTitle}
+              steps={expM2.savings.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM2.savings.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM2.savings.faqTitle}
+              items={expM2.savings.faqs}
+            />
+          </>
+        )}
+
+        {isRetirementUpgraded && (
+          <>
+            <Retirement401kEnhanced locale={locale} />
+            <HowToUse
+              heading={expM3.retirement.howToTitle}
+              steps={expM3.retirement.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM3.retirement.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM3.retirement.faqTitle}
+              items={expM3.retirement.faqs}
+            />
+          </>
+        )}
+
+        {isInflationUpgraded && (
+          <>
+            <InflationEnhanced locale={locale} />
+            <HowToUse
+              heading={expM3.inflation.howToTitle}
+              steps={expM3.inflation.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM3.inflation.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM3.inflation.faqTitle}
+              items={expM3.inflation.faqs}
+            />
+          </>
+        )}
+
+        {isProfitLossUpgraded && (
+          <>
+            <ProfitLossEnhanced locale={locale} />
+            <HowToUse
+              heading={expM4.profitLoss.howToTitle}
+              steps={expM4.profitLoss.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM4.profitLoss.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM4.profitLoss.faqTitle}
+              items={expM4.profitLoss.faqs}
+            />
+          </>
+        )}
+
+        {isUnitConverterUpgraded && (
+          <>
+            <UnitConverterEnhanced locale={locale} />
+            <HowToUse
+              heading={expM4.unitConverter.howToTitle}
+              steps={expM4.unitConverter.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM4.unitConverter.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM4.unitConverter.faqTitle}
+              items={expM4.unitConverter.faqs}
+            />
+          </>
+        )}
+
+        {isScientificUpgraded && (
+          <>
+            <ScientificCalculatorEnhanced locale={locale} />
+            <HowToUse
+              heading={expM5.scientific.howToTitle}
+              steps={expM5.scientific.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM5.scientific.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM5.scientific.faqTitle}
+              items={expM5.scientific.faqs}
+            />
+          </>
+        )}
+
+        {isStatisticsUpgraded && (
+          <>
+            <StatisticsAnalyzerEnhanced locale={locale} />
+            <HowToUse
+              heading={expM5.statistics.howToTitle}
+              steps={expM5.statistics.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM5.statistics.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM5.statistics.faqTitle}
+              items={expM5.statistics.faqs}
+            />
+          </>
+        )}
+
+        {isConcreteSlabUpgraded && (
+          <>
+            <ConcreteSlabEnhanced locale={locale} />
+            <HowToUse
+              heading={expM6.concreteSlab.howToTitle}
+              steps={expM6.concreteSlab.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM6.concreteSlab.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM6.concreteSlab.faqTitle}
+              items={expM6.concreteSlab.faqs}
+            />
+          </>
+        )}
+
+        {isEvChargingUpgraded && (
+          <>
+            <EvChargingCostEnhanced locale={locale} />
+            <HowToUse
+              heading={expM6.evCharging.howToTitle}
+              steps={expM6.evCharging.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM6.evCharging.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM6.evCharging.faqTitle}
+              items={expM6.evCharging.faqs}
             />
           </>
         )}
