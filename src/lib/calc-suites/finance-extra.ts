@@ -771,6 +771,8 @@ export const FINANCE_EXTRA_CALCULATORS: CalculatorDefinition[] = [
   {
     slug: "emergency-fund",
     category: "finance",
+    tags: ["trending"],
+    featured: true,
     name: "Emergency Fund Runway Planner",
     nameAr: "مخطط صندوق الطوارئ",
     description: "Calculate your target safety reserve and months needed to reach full expense coverage.",
