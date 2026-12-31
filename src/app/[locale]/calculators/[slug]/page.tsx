@@ -72,6 +72,12 @@ import { RentVsBuyEnhanced } from "@/components/expansion/RentVsBuyEnhanced";
 import { DtiCalculatorEnhanced } from "@/components/expansion/DtiCalculatorEnhanced";
 import { CardPayoffEnhanced } from "@/components/expansion/CardPayoffEnhanced";
 import { CarTcoEnhanced } from "@/components/expansion/CarTcoEnhanced";
+import { getExpansionPhase6Bundle } from "@/i18n/expansion/phase6";
+import { CaffeineIntakeHalfLifeEnhanced } from "@/components/expansion/CaffeineIntakeHalfLifeEnhanced";
+import { StepsToCaloriesEnhanced } from "@/components/expansion/StepsToCaloriesEnhanced";
+import { getExpansionPhase7Bundle } from "@/i18n/expansion/phase7";
+import { FileTransferTimeEnhanced } from "@/components/expansion/FileTransferTimeEnhanced";
+import { Print3dCostEnhanced } from "@/components/expansion/Print3dCostEnhanced";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -201,7 +207,15 @@ export async function generateMetadata({
                                                       ? getExpansionPhase4Bundle(locale).cardPayoff.seoTitle
                                                       : calc.slug === "car-ownership-cost"
                                                         ? getExpansionPhase4Bundle(locale).carOwnership.seoTitle
-                                                        : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                                                        : calc.slug === "caffeine-intake-half-life-calculator"
+                                                          ? getExpansionPhase6Bundle(locale).caffeineIntake.seoTitle
+                                                          : calc.slug === "steps-to-calories-distance-calculator"
+                                                            ? getExpansionPhase6Bundle(locale).stepsCalories.seoTitle
+                                                            : calc.slug === "file-download-upload-time-calculator"
+                                                              ? getExpansionPhase7Bundle(locale).fileTransfer.seoTitle
+                                                              : calc.slug === "3d-printing-filament-electricity-cost-calculator"
+                                                                ? getExpansionPhase7Bundle(locale).print3d.seoTitle
+                                                                : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -257,7 +271,15 @@ export async function generateMetadata({
                                                         ? getExpansionPhase4Bundle(locale).cardPayoff.seoDescription
                                                         : calc.slug === "car-ownership-cost"
                                                           ? getExpansionPhase4Bundle(locale).carOwnership.seoDescription
-                                                          : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                                                          : calc.slug === "caffeine-intake-half-life-calculator"
+                                                            ? getExpansionPhase6Bundle(locale).caffeineIntake.seoDescription
+                                                            : calc.slug === "steps-to-calories-distance-calculator"
+                                                              ? getExpansionPhase6Bundle(locale).stepsCalories.seoDescription
+                                                              : calc.slug === "file-download-upload-time-calculator"
+                                                                ? getExpansionPhase7Bundle(locale).fileTransfer.seoDescription
+                                                                : calc.slug === "3d-printing-filament-electricity-cost-calculator"
+                                                                  ? getExpansionPhase7Bundle(locale).print3d.seoDescription
+                                                                  : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -350,6 +372,8 @@ export default function CalculatorPage({
   const exp2 = getExpansionPhase2Bundle(locale);
   const exp3 = getExpansionPhase3Bundle(locale);
   const exp4 = getExpansionPhase4Bundle(locale);
+  const exp6 = getExpansionPhase6Bundle(locale);
+  const exp7 = getExpansionPhase7Bundle(locale);
   const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
   const isAiTokenCost = calc.slug === "ai-token-cost";
   const isFreelanceRate = calc.slug === "freelance-rate";
@@ -358,6 +382,10 @@ export default function CalculatorPage({
   const isDti = calc.slug === "debt-to-income";
   const isCardPayoff = calc.slug === "credit-card-payoff";
   const isCarOwnership = calc.slug === "car-ownership-cost";
+  const isCaffeineIntake = calc.slug === "caffeine-intake-half-life-calculator";
+  const isStepsCalories = calc.slug === "steps-to-calories-distance-calculator";
+  const isFileTransfer = calc.slug === "file-download-upload-time-calculator";
+  const isPrint3d = calc.slug === "3d-printing-filament-electricity-cost-calculator";
   const isExpansionEnhanced =
     isCreatorEarnings ||
     isAiTokenCost ||
@@ -366,7 +394,11 @@ export default function CalculatorPage({
     isRentVsBuy ||
     isDti ||
     isCardPayoff ||
-    isCarOwnership;
+    isCarOwnership ||
+    isCaffeineIntake ||
+    isStepsCalories ||
+    isFileTransfer ||
+    isPrint3d;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -440,7 +472,15 @@ export default function CalculatorPage({
                                                       ? exp4.cardPayoff.faqs
                                                       : isCarOwnership
                                                         ? exp4.carOwnership.faqs
-                                                        : guide.faqs;
+                                                        : isCaffeineIntake
+                                                          ? exp6.caffeineIntake.faqs
+                                                          : isStepsCalories
+                                                            ? exp6.stepsCalories.faqs
+                                                            : isFileTransfer
+                                                              ? exp7.fileTransfer.faqs
+                                                              : isPrint3d
+                                                                ? exp7.print3d.faqs
+                                                                : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -501,14 +541,22 @@ export default function CalculatorPage({
                                                             ? exp4.cardPayoff.heading
                                                             : isCarOwnership
                                                               ? exp4.carOwnership.heading
-                                                              : localizedTitle,
+                                                              : isCaffeineIntake
+                                                                ? exp6.caffeineIntake.heading
+                                                                : isStepsCalories
+                                                                  ? exp6.stepsCalories.heading
+                                                                  : isFileTransfer
+                                                                    ? exp7.fileTransfer.heading
+                                                                    : isPrint3d
+                                                                      ? exp7.print3d.heading
+                                                                      : localizedTitle,
         url: pageUrl,
         applicationCategory:
           isCreatorEarnings || isPaymentFees
             ? "BusinessApplication"
             : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff
               ? "FinanceApplication"
-              : isCarOwnership
+              : isCarOwnership || isFileTransfer || isPrint3d
                 ? "UtilitiesApplication"
                 : isAiTokenCost
                   ? "DeveloperApplication"
@@ -594,7 +642,15 @@ export default function CalculatorPage({
                                                             ? exp4.cardPayoff.seoDescription
                                                             : isCarOwnership
                                                               ? exp4.carOwnership.seoDescription
-                                                              : localizedDescription,
+                                                              : isCaffeineIntake
+                                                                ? exp6.caffeineIntake.seoDescription
+                                                                : isStepsCalories
+                                                                  ? exp6.stepsCalories.seoDescription
+                                                                  : isFileTransfer
+                                                                    ? exp7.fileTransfer.seoDescription
+                                                                    : isPrint3d
+                                                                      ? exp7.print3d.seoDescription
+                                                                      : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -832,7 +888,15 @@ export default function CalculatorPage({
                             ? exp3.dti.badge
                             : isCardPayoff
                               ? exp4.cardPayoff.badge
-                              : exp4.carOwnership.badge}
+                              : isCarOwnership
+                                ? exp4.carOwnership.badge
+                                : isCaffeineIntake
+                                  ? exp6.caffeineIntake.badge
+                                  : isStepsCalories
+                                    ? exp6.stepsCalories.badge
+                                    : isFileTransfer
+                                      ? exp7.fileTransfer.badge
+                                      : exp7.print3d.badge}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -850,7 +914,15 @@ export default function CalculatorPage({
                           ? exp3.dti.heading
                           : isCardPayoff
                             ? exp4.cardPayoff.heading
-                            : exp4.carOwnership.heading}
+                            : isCarOwnership
+                              ? exp4.carOwnership.heading
+                              : isCaffeineIntake
+                                ? exp6.caffeineIntake.heading
+                                : isStepsCalories
+                                  ? exp6.stepsCalories.heading
+                                  : isFileTransfer
+                                    ? exp7.fileTransfer.heading
+                                    : exp7.print3d.heading}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isCreatorEarnings
@@ -867,7 +939,15 @@ export default function CalculatorPage({
                           ? exp3.dti.subtitle
                           : isCardPayoff
                             ? exp4.cardPayoff.subtitle
-                            : exp4.carOwnership.subtitle}
+                            : isCarOwnership
+                              ? exp4.carOwnership.subtitle
+                              : isCaffeineIntake
+                                ? exp6.caffeineIntake.subtitle
+                                : isStepsCalories
+                                  ? exp6.stepsCalories.subtitle
+                                  : isFileTransfer
+                                    ? exp7.fileTransfer.subtitle
+                                    : exp7.print3d.subtitle}
             </p>
           </header>
         )}
@@ -1016,6 +1096,78 @@ export default function CalculatorPage({
             <FaqAccordion
               heading={exp4.carOwnership.faqTitle}
               items={exp4.carOwnership.faqs}
+            />
+          </>
+        )}
+
+        {isCaffeineIntake && (
+          <>
+            <CaffeineIntakeHalfLifeEnhanced locale={locale} />
+            <HowToUse
+              heading={exp6.caffeineIntake.howToTitle}
+              steps={exp6.caffeineIntake.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp6.caffeineIntake.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp6.caffeineIntake.faqTitle}
+              items={exp6.caffeineIntake.faqs}
+            />
+          </>
+        )}
+
+        {isStepsCalories && (
+          <>
+            <StepsToCaloriesEnhanced locale={locale} />
+            <HowToUse
+              heading={exp6.stepsCalories.howToTitle}
+              steps={exp6.stepsCalories.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp6.stepsCalories.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp6.stepsCalories.faqTitle}
+              items={exp6.stepsCalories.faqs}
+            />
+          </>
+        )}
+
+        {isFileTransfer && (
+          <>
+            <FileTransferTimeEnhanced locale={locale} />
+            <HowToUse
+              heading={exp7.fileTransfer.howToTitle}
+              steps={exp7.fileTransfer.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp7.fileTransfer.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp7.fileTransfer.faqTitle}
+              items={exp7.fileTransfer.faqs}
+            />
+          </>
+        )}
+
+        {isPrint3d && (
+          <>
+            <Print3dCostEnhanced locale={locale} />
+            <HowToUse
+              heading={exp7.print3d.howToTitle}
+              steps={exp7.print3d.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={exp7.print3d.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={exp7.print3d.faqTitle}
+              items={exp7.print3d.faqs}
             />
           </>
         )}

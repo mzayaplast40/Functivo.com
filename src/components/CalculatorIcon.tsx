@@ -545,6 +545,42 @@ function renderGlyph(slug: string, category: CategoryId) {
         </>
       );
 
+    case "caffeine-intake-half-life-calculator":
+      return (
+        <>
+          <path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5V9z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M16 10h2a2.5 2.5 0 010 5h-2M8 5.5c0 1.2 1 1.2 1 2.4M12 5.5c0 1.2 1 1.2 1 2.4" />
+        </>
+      );
+
+    case "steps-to-calories-distance-calculator":
+      return (
+        <>
+          <ellipse cx="8.5" cy="9" rx="2.5" ry="3.8" fill="currentColor" fillOpacity="0.16" />
+          <ellipse cx="15.5" cy="14" rx="2.5" ry="3.8" fill="currentColor" fillOpacity="0.16" />
+          <circle cx="8.5" cy="15.5" r="1.4" />
+          <circle cx="15.5" cy="8.5" r="1.4" />
+        </>
+      );
+
+    case "file-download-upload-time-calculator":
+      return (
+        <>
+          <path d="M8 4v11M8 15l-3.5-3.5M8 15l3.5-3.5" />
+          <path d="M16 20V9M16 9l-3.5 3.5M16 9l3.5 3.5" />
+          <path d="M4 19h16" strokeOpacity="0.45" />
+        </>
+      );
+
+    case "3d-printing-filament-electricity-cost-calculator":
+      return (
+        <>
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+          <path d="M9 1.5h6" strokeOpacity="0.6" />
+        </>
+      );
+
     case "llm-vram-estimator":
       return (
         <>
