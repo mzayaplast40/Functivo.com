@@ -1,5 +1,5 @@
 import { type CalculatorDefinition, fmt, num } from "@/lib/calc-suites/types";
-import { getExpansionPhase7Bundle } from "@/i18n/expansion/phase7";
+import { getCalcSuiteLabels } from "@/i18n/calc-suite-labels";
 import {
   calculateFileTransfer,
   formatDurationDHMS,
@@ -103,7 +103,7 @@ export const EXPANSION_PHASE7_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale) => {
-      const c = getExpansionPhase7Bundle(locale).fileTransfer;
+      const c = getCalcSuiteLabels(locale).fileTransfer;
       const unit: FileSizeUnit =
         v.fileSizeUnit === "B" || v.fileSizeUnit === "KB" || v.fileSizeUnit === "MB" || v.fileSizeUnit === "TB"
           ? v.fileSizeUnit
@@ -194,7 +194,7 @@ export const EXPANSION_PHASE7_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale) => {
-      const c = getExpansionPhase7Bundle(locale).print3d;
+      const c = getCalcSuiteLabels(locale).print3d;
       const res = calculatePrint3dCost({
         currency: "USD" as SupportedCurrencyCode,
         material: "pla" as FilamentMaterialId,

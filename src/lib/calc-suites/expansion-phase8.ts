@@ -1,5 +1,5 @@
 import { type CalculatorDefinition, fmt, num } from "@/lib/calc-suites/types";
-import { getExpansionPhase8Bundle } from "@/i18n/expansion/phase8";
+import { getCalcSuiteLabels } from "@/i18n/calc-suite-labels";
 import { calculateBtuAcSizing } from "@/lib/expansion/btuAcMath";
 import { calculateBatteryBank, formatRuntimeDHM } from "@/lib/expansion/batteryBankMath";
 import type { ClimateZoneLevel, GlazingType, InsulationLevel, SunExposureLevel } from "@/lib/expansion/btuAcConfig";
@@ -98,7 +98,7 @@ export const EXPANSION_PHASE8_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale) => {
-      const c = getExpansionPhase8Bundle(locale).btuAc;
+      const c = getCalcSuiteLabels(locale).btuAc;
       const ins: InsulationLevel = v.insulation === "poor" || v.insulation === "good" ? v.insulation : "average";
       const sun: SunExposureLevel = v.sunExposure === "shaded" || v.sunExposure === "sunny" ? v.sunExposure : "average";
       const clim: ClimateZoneLevel = v.climateZone === "mild" || v.climateZone === "hot" ? v.climateZone : "moderate";
@@ -197,7 +197,7 @@ export const EXPANSION_PHASE8_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale) => {
-      const c = getExpansionPhase8Bundle(locale).batteryBank;
+      const c = getCalcSuiteLabels(locale).batteryBank;
       const chem: BatteryChemistryId =
         v.chemistry === "liIon" || v.chemistry === "agm" || v.chemistry === "gel" || v.chemistry === "flooded"
           ? v.chemistry

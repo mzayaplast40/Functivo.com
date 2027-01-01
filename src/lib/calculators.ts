@@ -86,6 +86,10 @@ import { TOP_DEMAND_BATCH15_CALCULATORS } from "@/lib/calc-suites/top-demand-bat
 import { TOP_DEMAND_BATCH16_CALCULATORS } from "@/lib/calc-suites/top-demand-batch16";
 import { TOP_DEMAND_BATCH17_CALCULATORS } from "@/lib/calc-suites/top-demand-batch17";
 import { TOP_DEMAND_BATCH18_CALCULATORS } from "@/lib/calc-suites/top-demand-batch18";
+import { FIRE_FLAGSHIP_CALCULATORS } from "@/lib/calc-suites/fire-flagship";
+import { LOAN_FLAGSHIP_CALCULATORS } from "@/lib/calc-suites/loan-flagship";
+import { TDEE_FLAGSHIP_CALCULATORS } from "@/lib/calc-suites/tdee-flagship";
+import { ECOMMERCE_FLAGSHIP_CALCULATORS } from "@/lib/calc-suites/ecommerce-flagship";
 
 export {
   ALL_CATEGORIES,
@@ -1639,6 +1643,10 @@ const COMBINED_CALCULATORS: CalculatorDefinition[] = [
   ...EXPANSION_PHASE8_CALCULATORS,
   ...EXPANSION_PHASE9_CALCULATORS,
   ...EXPANSION_PHASE10_CALCULATORS,
+  ...FIRE_FLAGSHIP_CALCULATORS,
+  ...LOAN_FLAGSHIP_CALCULATORS,
+  ...TDEE_FLAGSHIP_CALCULATORS,
+  ...ECOMMERCE_FLAGSHIP_CALCULATORS,
 ];
 
 const _seenSlugs = new Set<string>();

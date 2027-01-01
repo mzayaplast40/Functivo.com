@@ -1,5 +1,5 @@
 import { type CalculatorDefinition, num } from "@/lib/calc-suites/types";
-import { getExpansionPhase9Bundle } from "@/i18n/expansion/phase9";
+import { getCalcSuiteLabels } from "@/i18n/calc-suite-labels";
 import { formatMoney, DEFAULT_AMENITY_PREMIUMS } from "@/lib/expansion/roommateSplitConfig";
 import { calculateRoommateSplit } from "@/lib/expansion/roommateSplitMath";
 import { calculatePetOwnership, createPetProfileFromTemplate } from "@/lib/expansion/petCostMath";
@@ -52,7 +52,7 @@ export const EXPANSION_PHASE9_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale, _fx, preferredCurrency) => {
-      const c = getExpansionPhase9Bundle(locale).roommateSplit;
+      const c = getCalcSuiteLabels(locale).roommateSplit;
       const currency = preferredCurrency || "USD";
       const totalRent = Math.max(1, num(v.totalRent, 3000));
       const utilTotal = Math.max(0, num(v.utilitiesTotal, 300));
@@ -150,7 +150,7 @@ export const EXPANSION_PHASE9_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale, _fx, preferredCurrency) => {
-      const c = getExpansionPhase9Bundle(locale).petCost;
+      const c = getCalcSuiteLabels(locale).petCost;
       const currency = preferredCurrency || "USD";
       const validTypes: PetTypeId[] = ["dog", "cat", "rabbit", "bird", "fish", "smallMammal", "reptile", "custom"];
       const petType: PetTypeId = validTypes.includes(v.petType as PetTypeId) ? (v.petType as PetTypeId) : "dog";

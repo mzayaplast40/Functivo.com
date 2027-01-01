@@ -1,13 +1,6 @@
 import type { LocaleCode } from "@/i18n/translations";
-import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
-import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
-import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
-import { getExpansionPhase4Bundle } from "@/i18n/expansion/phase4";
-import { getExpansionPhase6Bundle } from "@/i18n/expansion/phase6";
-import { getExpansionPhase7Bundle } from "@/i18n/expansion/phase7";
-import { getExpansionPhase8Bundle } from "@/i18n/expansion/phase8";
-import { getExpansionPhase9Bundle } from "@/i18n/expansion/phase9";
-import { getExpansionPhase10Bundle } from "@/i18n/expansion/phase10";
+import { getFlagshipShowcaseCopy } from "@/i18n/flagship-showcase";
+import { EXPANSION_COPY_META } from "@/i18n/expansion-copy-meta";
 import { IT_CALCS_A } from "@/i18n/it-calcs-a";
 import { IT_CALCS_B } from "@/i18n/it-calcs-b";
 import { IT_CALCS_C } from "@/i18n/it-calcs-c";
@@ -1570,31 +1563,10 @@ export function getLocalizedCalcName(
   fallback: string,
   nameAr?: string
 ): string {
-  if (slug === "creator-earnings-calculator") return getExpansionPhase1Bundle(locale).creatorEarnings.navName;
-  if (slug === "ai-token-cost") return getExpansionPhase1Bundle(locale).aiTokenCost.navName;
-  if (slug === "api-rate-limit-capacity") return getExpansionPhase1Bundle(locale).apiRateLimit.navName;
-  if (slug === "freelance-rate") return getExpansionPhase2Bundle(locale).freelanceRate.navName;
-  if (slug === "payment-processing-fee") return getExpansionPhase2Bundle(locale).paymentFees.navName;
-  if (slug === "invoice-late-fee-calculator") return getExpansionPhase2Bundle(locale).invoiceLateFee.navName;
-  if (slug === "chargeback-dispute-ratio") return getExpansionPhase2Bundle(locale).chargebackRatio.navName;
-  if (slug === "rent-vs-buy") return getExpansionPhase3Bundle(locale).rentVsBuy.navName;
-  if (slug === "debt-to-income") return getExpansionPhase3Bundle(locale).dti.navName;
-  if (slug === "net-worth-calculator") return getExpansionPhase3Bundle(locale).netWorth.navName;
-  if (slug === "student-loan-payoff") return getExpansionPhase3Bundle(locale).studentLoanPayoff.navName;
-  if (slug === "credit-card-payoff") return getExpansionPhase4Bundle(locale).cardPayoff.navName;
-  if (slug === "car-ownership-cost") return getExpansionPhase4Bundle(locale).carOwnership.navName;
-  if (slug === "loan-comparison-calculator") return getExpansionPhase4Bundle(locale).loanComparison.navName;
-  if (slug === "road-trip-cost-split") return getExpansionPhase4Bundle(locale).roadTripCostSplit.navName;
-  if (slug === "caffeine-intake-half-life-calculator") return getExpansionPhase6Bundle(locale).caffeineIntake.navName;
-  if (slug === "steps-to-calories-distance-calculator") return getExpansionPhase6Bundle(locale).stepsCalories.navName;
-  if (slug === "file-download-upload-time-calculator") return getExpansionPhase7Bundle(locale).fileTransfer.navName;
-  if (slug === "3d-printing-filament-electricity-cost-calculator") return getExpansionPhase7Bundle(locale).print3d.navName;
-  if (slug === "btu-room-air-conditioner-sizing-calculator") return getExpansionPhase8Bundle(locale).btuAc.navName;
-  if (slug === "battery-bank-capacity-backup-runtime-calculator") return getExpansionPhase8Bundle(locale).batteryBank.navName;
-  if (slug === "roommate-rent-utility-split-calculator") return getExpansionPhase9Bundle(locale).roommateSplit.navName;
-  if (slug === "pet-ownership-monthly-lifetime-cost-calculator") return getExpansionPhase9Bundle(locale).petCost.navName;
-  if (slug === "group-trip-expense-debt-settler-calculator") return getExpansionPhase10Bundle(locale).tripSettler.navName;
-  if (slug === "personal-carbon-footprint-offset-calculator") return getExpansionPhase10Bundle(locale).carbonFootprint.navName;
+  if (slug === "fire-monte-carlo-simulator") return getFlagshipShowcaseCopy(locale).fireTitle;
+  if (slug === "enterprise-loan-amortization-apr-simulator") return getFlagshipShowcaseCopy(locale).loanTitle;
+  if (slug === "precision-tdee-recomp-simulator") return getFlagshipShowcaseCopy(locale).tdeeTitle;
+  if (EXPANSION_COPY_META[locale]?.[slug]?.[0]) return EXPANSION_COPY_META[locale][slug][0];
   if (locale === "it" && IT_CALCS_ALL[slug]?.[0]) return IT_CALCS_ALL[slug][0];
   if (locale === "bn" && BN_CALCS_ALL[slug]?.[0]) return BN_CALCS_ALL[slug][0];
   if (locale === "id" && ID_CALCS_ALL[slug]?.[0]) return ID_CALCS_ALL[slug][0];
@@ -1661,31 +1633,10 @@ export function getLocalizedCalcDescription(
   fallback: string,
   descriptionAr?: string
 ): string {
-  if (slug === "creator-earnings-calculator") return getExpansionPhase1Bundle(locale).creatorEarnings.shortDesc;
-  if (slug === "ai-token-cost") return getExpansionPhase1Bundle(locale).aiTokenCost.shortDesc;
-  if (slug === "api-rate-limit-capacity") return getExpansionPhase1Bundle(locale).apiRateLimit.shortDesc;
-  if (slug === "freelance-rate") return getExpansionPhase2Bundle(locale).freelanceRate.shortDesc;
-  if (slug === "payment-processing-fee") return getExpansionPhase2Bundle(locale).paymentFees.shortDesc;
-  if (slug === "invoice-late-fee-calculator") return getExpansionPhase2Bundle(locale).invoiceLateFee.shortDesc;
-  if (slug === "chargeback-dispute-ratio") return getExpansionPhase2Bundle(locale).chargebackRatio.shortDesc;
-  if (slug === "rent-vs-buy") return getExpansionPhase3Bundle(locale).rentVsBuy.shortDesc;
-  if (slug === "debt-to-income") return getExpansionPhase3Bundle(locale).dti.shortDesc;
-  if (slug === "net-worth-calculator") return getExpansionPhase3Bundle(locale).netWorth.shortDesc;
-  if (slug === "student-loan-payoff") return getExpansionPhase3Bundle(locale).studentLoanPayoff.shortDesc;
-  if (slug === "credit-card-payoff") return getExpansionPhase4Bundle(locale).cardPayoff.shortDesc;
-  if (slug === "car-ownership-cost") return getExpansionPhase4Bundle(locale).carOwnership.shortDesc;
-  if (slug === "loan-comparison-calculator") return getExpansionPhase4Bundle(locale).loanComparison.shortDesc;
-  if (slug === "road-trip-cost-split") return getExpansionPhase4Bundle(locale).roadTripCostSplit.shortDesc;
-  if (slug === "caffeine-intake-half-life-calculator") return getExpansionPhase6Bundle(locale).caffeineIntake.shortDesc;
-  if (slug === "steps-to-calories-distance-calculator") return getExpansionPhase6Bundle(locale).stepsCalories.shortDesc;
-  if (slug === "file-download-upload-time-calculator") return getExpansionPhase7Bundle(locale).fileTransfer.shortDesc;
-  if (slug === "3d-printing-filament-electricity-cost-calculator") return getExpansionPhase7Bundle(locale).print3d.shortDesc;
-  if (slug === "btu-room-air-conditioner-sizing-calculator") return getExpansionPhase8Bundle(locale).btuAc.shortDesc;
-  if (slug === "battery-bank-capacity-backup-runtime-calculator") return getExpansionPhase8Bundle(locale).batteryBank.shortDesc;
-  if (slug === "roommate-rent-utility-split-calculator") return getExpansionPhase9Bundle(locale).roommateSplit.shortDesc;
-  if (slug === "pet-ownership-monthly-lifetime-cost-calculator") return getExpansionPhase9Bundle(locale).petCost.shortDesc;
-  if (slug === "group-trip-expense-debt-settler-calculator") return getExpansionPhase10Bundle(locale).tripSettler.shortDesc;
-  if (slug === "personal-carbon-footprint-offset-calculator") return getExpansionPhase10Bundle(locale).carbonFootprint.shortDesc;
+  if (slug === "fire-monte-carlo-simulator") return getFlagshipShowcaseCopy(locale).fireDesc;
+  if (slug === "enterprise-loan-amortization-apr-simulator") return getFlagshipShowcaseCopy(locale).loanDesc;
+  if (slug === "precision-tdee-recomp-simulator") return getFlagshipShowcaseCopy(locale).tdeeDesc;
+  if (EXPANSION_COPY_META[locale]?.[slug]?.[1]) return EXPANSION_COPY_META[locale][slug][1];
   if (locale === "it" && IT_CALCS_ALL[slug]?.[1]) return IT_CALCS_ALL[slug][1];
   if (locale === "bn" && BN_CALCS_ALL[slug]?.[1]) return BN_CALCS_ALL[slug][1];
   if (locale === "id" && ID_CALCS_ALL[slug]?.[1]) return ID_CALCS_ALL[slug][1];

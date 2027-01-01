@@ -8,14 +8,11 @@ import { getLocalizedThemeLabel } from "@/i18n/calculator-copy";
 import { GlobeSelector } from "@/components/GlobeSelector";
 import { FunctivoLogo } from "@/components/FunctivoLogo";
 import { PWAInstallButton } from "@/components/PWAInstallButton";
+import { GlobalLoanReminderBannerHost } from "@/components/GlobalLoanReminderBannerHost";
 import { OPEN_GLOBAL_SEARCH_EVENT } from "@/lib/search-events";
-import { getViralBundle } from "@/i18n/viral";
-import { getViralPhase10Bundle } from "@/i18n/viral/phase10";
-import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
-import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
-import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
-import { getExpansionPhase4Bundle } from "@/i18n/expansion/phase4";
+import { getHeaderNavLabels } from "@/i18n/nav-labels";
 import { getViralDisplayMeta } from "@/lib/viral/viralTitleHelper";
+import { renderRtlBidi } from "@/lib/bidi";
 import {
   LIVE_VIRAL_CALCULATORS,
   VIRAL_NAV_GROUP_ORDER,
@@ -101,32 +98,18 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
     window.dispatchEvent(new CustomEvent<boolean>(THEME_CHANGE_EVENT, { detail: next }));
   };
 
-  const viralNavLabel = getViralBundle(locale).section.navLabel;
-  const navPhase10 = getViralPhase10Bundle(locale).nav;
-  const exp1 = getExpansionPhase1Bundle(locale);
-  const exp2 = getExpansionPhase2Bundle(locale);
-  const exp3 = getExpansionPhase3Bundle(locale);
-  const exp4 = getExpansionPhase4Bundle(locale);
+  const navLabels = getHeaderNavLabels(locale);
+  const viralNavLabel = navLabels.viralNavLabel;
+  const navPhase10 = navLabels;
+  const exp1 = { exploreNewHeading: navLabels.exploreNewHeading };
   const viralHref = `/${locale}/top-viral-daily-calculators`;
   const featuredNewLinks = useMemo(
-    () => [
-      { href: `/${locale}/calculators/creator-earnings-calculator`, label: exp1.creatorEarnings.navName },
-      { href: `/${locale}/calculators/ai-token-cost`, label: exp1.aiTokenCost.navName },
-      { href: `/${locale}/calculators/api-rate-limit-capacity`, label: exp1.apiRateLimit.navName },
-      { href: `/${locale}/calculators/freelance-rate`, label: exp2.freelanceRate.navName },
-      { href: `/${locale}/calculators/payment-processing-fee`, label: exp2.paymentFees.navName },
-      { href: `/${locale}/calculators/invoice-late-fee-calculator`, label: exp2.invoiceLateFee.navName },
-      { href: `/${locale}/calculators/chargeback-dispute-ratio`, label: exp2.chargebackRatio.navName },
-      { href: `/${locale}/calculators/rent-vs-buy`, label: exp3.rentVsBuy.navName },
-      { href: `/${locale}/calculators/debt-to-income`, label: exp3.dti.navName },
-      { href: `/${locale}/calculators/net-worth-calculator`, label: exp3.netWorth.navName },
-      { href: `/${locale}/calculators/student-loan-payoff`, label: exp3.studentLoanPayoff.navName },
-      { href: `/${locale}/calculators/credit-card-payoff`, label: exp4.cardPayoff.navName },
-      { href: `/${locale}/calculators/car-ownership-cost`, label: exp4.carOwnership.navName },
-      { href: `/${locale}/calculators/loan-comparison-calculator`, label: exp4.loanComparison.navName },
-      { href: `/${locale}/calculators/road-trip-cost-split`, label: exp4.roadTripCostSplit.navName },
-    ],
-    [locale, exp1, exp2, exp3, exp4]
+    () =>
+      Object.entries(navLabels.featuredLabels).map(([slug, label]) => ({
+        href: `/${locale}/calculators/${slug}`,
+        label,
+      })),
+    [locale, navLabels.featuredLabels]
   );
 
   const groupedViral = useMemo(() => {
@@ -154,6 +137,7 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
   const dir = LOCALES[locale].dir;
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-[#08111a]/95">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5">
         <Link
@@ -253,7 +237,7 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
                                       onClick={() => setMegaOpen(false)}
                                       className="block rounded-lg px-2 py-1.5 text-xs font-medium leading-snug text-slate-700 transition-colors hover:bg-slate-100 hover:text-amber-700 dark:text-slate-200 dark:hover:bg-[#112130] dark:hover:text-amber-300"
                                     >
-                                      {entryMeta.title}
+                                      {renderRtlBidi(entryMeta.title)}
                                     </Link>
                                   </li>
                                 ))}
@@ -274,7 +258,7 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
                               onClick={() => setMegaOpen(false)}
                               className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-500/20 dark:border-amber-400/35 dark:text-amber-200"
                             >
-                              {lnk.label}
+                              {renderRtlBidi(lnk.label)}
                             </Link>
                           ))}
                         </div>
@@ -469,7 +453,7 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
                                 onClick={() => setMobileOpen(false)}
                                 className="block rounded-lg px-2 py-1.5 text-xs text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-[#112130]"
                               >
-                                {entryMeta.title}
+                                {renderRtlBidi(entryMeta.title)}
                               </Link>
                             ))}
                           </div>
@@ -486,7 +470,7 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
                               onClick={() => setMobileOpen(false)}
                               className="block rounded-lg px-2 py-1.5 text-xs font-semibold text-amber-800 hover:bg-white dark:text-amber-300 dark:hover:bg-[#112130]"
                             >
-                              {lnk.label}
+                              {renderRtlBidi(lnk.label)}
                             </Link>
                           ))}
                         </div>
@@ -527,5 +511,7 @@ export function SiteHeader({ locale, dict, onOpenSearch }: SiteHeaderProps) {
         </nav>
       )}
     </header>
+    <GlobalLoanReminderBannerHost locale={locale} />
+    </>
   );
 }

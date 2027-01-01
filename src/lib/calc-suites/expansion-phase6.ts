@@ -1,5 +1,5 @@
 import { type CalculatorDefinition, fmt, num } from "@/lib/calc-suites/types";
-import { getExpansionPhase6Bundle } from "@/i18n/expansion/phase6";
+import { getCalcSuiteLabels } from "@/i18n/calc-suite-labels";
 import {
   DEFAULT_ABSORPTION_LAG_HOURS,
   DEFAULT_HALF_LIFE_HOURS,
@@ -66,7 +66,7 @@ export const EXPANSION_PHASE6_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale) => {
-      const c = getExpansionPhase6Bundle(locale).caffeineIntake;
+      const c = getCalcSuiteLabels(locale).caffeineIntake;
       const toClock = (h: number) => {
         const clamped = ((Math.round(h * 60) % 1440) + 1440) % 1440;
         return `${String(Math.floor(clamped / 60)).padStart(2, "0")}:${String(clamped % 60).padStart(2, "0")}`;
@@ -174,7 +174,7 @@ export const EXPANSION_PHASE6_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale) => {
-      const c = getExpansionPhase6Bundle(locale).stepsCalories;
+      const c = getCalcSuiteLabels(locale).stepsCalories;
       const paceVal = v.pace === "slow" || v.pace === "brisk" ? v.pace : "average";
       const inclineVal = v.incline === "lightHill" ? "lightHill" : "flat";
       const res = calculateStepsCalories({

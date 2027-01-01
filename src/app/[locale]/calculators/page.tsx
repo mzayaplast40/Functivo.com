@@ -18,7 +18,7 @@ export async function generateMetadata({
   });
 }
 
-import { ALL_CATEGORIES, type CategoryId } from "@/lib/calculators";
+import { ALL_CATEGORIES, type CategoryId } from "@/lib/calc-suites/types";
 
 export default function LocaleCalculatorsPage({
   params,

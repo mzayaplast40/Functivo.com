@@ -43,6 +43,10 @@ const MODERN_2027_CALC_SLUGS = new Set([
   "currency-converter",
   "solar-pv-sizing",
   "travel-budget",
+  "fire-monte-carlo-simulator",
+  "enterprise-loan-amortization-apr-simulator",
+  "precision-tdee-recomp-simulator",
+  "ecommerce-unit-economics-roas-simulator",
 ]);
 
 const MODERN_2026_CALC_SLUGS = new Set([

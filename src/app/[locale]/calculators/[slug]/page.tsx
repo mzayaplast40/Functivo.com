@@ -17,19 +17,10 @@ import { buildCalcGuideContent } from "@/i18n/calc-guide-ui";
 import { getPwaUiStrings } from "@/i18n/pwa-ui";
 import { getPhase3UiStrings } from "@/i18n/phase3-ui";
 import { getCalcMethodology, getSchemaApplicationCategory } from "@/lib/methodology";
+import type { LocaleCode } from "@/i18n/translations";
 import { LOCALES, resolveLocale, TRANSLATIONS } from "@/i18n/translations";
 import type { ReactNode } from "react";
 import { buildPageMetadata, getPublicOrigin, safeJsonLd } from "@/lib/seo";
-import { getViralBundle } from "@/i18n/viral";
-import { getViralPhase2Bundle } from "@/i18n/viral/phase2";
-import { getViralPhase3Bundle } from "@/i18n/viral/phase3";
-import { getViralPhase4Bundle } from "@/i18n/viral/phase4";
-import { getViralPhase5Bundle } from "@/i18n/viral/phase5";
-import { getViralPhase6Bundle } from "@/i18n/viral/phase6";
-import { getViralPhase7Bundle } from "@/i18n/viral/phase7";
-import { getViralPhase8Bundle } from "@/i18n/viral/phase8";
-import { getViralPhase9Bundle } from "@/i18n/viral/phase9";
-import { getViralPhase10Bundle } from "@/i18n/viral/phase10";
 import { INDEXABLE_COUNTDOWN_PRESETS } from "@/lib/viral/countdownMath";
 import { INDEXABLE_TIMEZONE_PAIR_PRESETS } from "@/lib/viral/timezoneCities";
 import { INDEXABLE_ELECTRICITY_PRESETS } from "@/lib/viral/electricityConfig";
@@ -38,84 +29,319 @@ import { INDEXABLE_PASSWORD_PRESETS } from "@/lib/viral/passwordMath";
 import { INDEXABLE_PROFIT_PRESETS } from "@/lib/viral/profitMarginConfig";
 import { INDEXABLE_ASPECT_PRESETS } from "@/lib/viral/aspectRatioConfig";
 import { VIRAL_ENHANCED_TARGET_SLUGS } from "@/lib/viralDailyCalculators";
-import { AgeBirthdayEnhanced } from "@/components/viral/AgeBirthdayEnhanced";
-import { PercentageDiscountEnhanced } from "@/components/viral/PercentageDiscountEnhanced";
-import { TipBillSplitterEnhanced } from "@/components/viral/TipBillSplitterEnhanced";
-import { SalaryHourlyEnhanced } from "@/components/viral/SalaryHourlyEnhanced";
-import { SleepCycleEnhanced } from "@/components/viral/SleepCycleEnhanced";
-import { WaterIntakeEnhanced } from "@/components/viral/WaterIntakeEnhanced";
-import { PregnancyDueDateEnhanced } from "@/components/viral/PregnancyDueDateEnhanced";
-import { OvulationFertilityEnhanced } from "@/components/viral/OvulationFertilityEnhanced";
-import { DateDiffBusinessEnhanced } from "@/components/viral/DateDiffBusinessEnhanced";
-import { EventCountdownEnhanced } from "@/components/viral/EventCountdownEnhanced";
-import { GpaWeightedGradeEnhanced } from "@/components/viral/GpaWeightedGradeEnhanced";
-import { ReadingTimeWpmEnhanced } from "@/components/viral/ReadingTimeWpmEnhanced";
-import { TimeZoneMeetingEnhanced } from "@/components/viral/TimeZoneMeetingEnhanced";
-import { FuelCostTripEnhanced } from "@/components/viral/FuelCostTripEnhanced";
-import { ElectricityCostEnhanced } from "@/components/viral/ElectricityCostEnhanced";
-import { AreaPaintTileEnhanced } from "@/components/viral/AreaPaintTileEnhanced";
-import { PasswordStrengthGeneratorEnhanced } from "@/components/viral/PasswordStrengthGeneratorEnhanced";
-import { ProfitMarginEnhanced } from "@/components/viral/ProfitMarginEnhanced";
-import { AspectRatioEnhanced } from "@/components/viral/AspectRatioEnhanced";
+import {
+  AgeBirthdayEnhanced,
+  PercentageDiscountEnhanced,
+  TipBillSplitterEnhanced,
+  SalaryHourlyEnhanced,
+  SleepCycleEnhanced,
+  WaterIntakeEnhanced,
+  PregnancyDueDateEnhanced,
+  OvulationFertilityEnhanced,
+  DateDiffBusinessEnhanced,
+  EventCountdownEnhanced,
+  GpaWeightedGradeEnhanced,
+  ReadingTimeWpmEnhanced,
+  TimeZoneMeetingEnhanced,
+  FuelCostTripEnhanced,
+  ElectricityCostEnhanced,
+  AreaPaintTileEnhanced,
+  PasswordStrengthGeneratorEnhanced,
+  ProfitMarginEnhanced,
+  AspectRatioEnhanced,
+  CreatorEarningsEnhanced,
+  AiTokenLlmCostEnhanced,
+  FreelanceRateEnhanced,
+  PaymentFeesEnhanced,
+  RentVsBuyEnhanced,
+  DtiCalculatorEnhanced,
+  CardPayoffEnhanced,
+  CarTcoEnhanced,
+  CaffeineIntakeHalfLifeEnhanced,
+  StepsToCaloriesEnhanced,
+  FileTransferTimeEnhanced,
+  Print3dCostEnhanced,
+  BtuAcSizingEnhanced,
+  BatteryBankEnhanced,
+  RoommateSplitEnhanced,
+  PetCostEnhanced,
+  TripSettlerEnhanced,
+  CarbonFootprintEnhanced,
+  BmiScreeningEnhanced,
+  VatWorkbenchEnhanced,
+  LoanEmiEnhanced,
+  SavingsGoalEnhanced,
+  Retirement401kEnhanced,
+  InflationEnhanced,
+  ProfitLossEnhanced,
+  UnitConverterEnhanced,
+  ScientificCalculatorEnhanced,
+  StatisticsAnalyzerEnhanced,
+  ConcreteSlabEnhanced,
+  EvChargingCostEnhanced,
+  EmergencyFundPlannerEnhanced,
+  NetWorthEnhanced,
+  HighYieldSavingsEnhanced,
+  RoiCagrEnhanced,
+  CurrencyConverterEnhanced,
+  SolarPvEnhanced,
+  TravelBudgetEnhanced,
+} from "@/components/EnhancedCalculatorLoader";
 import { RelatedDailyCalculators } from "@/components/viral/RelatedDailyCalculators";
 import { HowToUse } from "@/components/viral/HowToUse";
 import { FaqAccordion } from "@/components/viral/FaqAccordion";
-import { getExpansionPhase1Bundle } from "@/i18n/expansion/phase1";
-import { getExpansionPhase2Bundle } from "@/i18n/expansion/phase2";
-import { getExpansionPhase3Bundle } from "@/i18n/expansion/phase3";
-import { getExpansionPhase4Bundle } from "@/i18n/expansion/phase4";
-import { CreatorEarningsEnhanced } from "@/components/expansion/CreatorEarningsEnhanced";
-import { AiTokenLlmCostEnhanced } from "@/components/expansion/AiTokenLlmCostEnhanced";
-import { FreelanceRateEnhanced } from "@/components/expansion/FreelanceRateEnhanced";
-import { PaymentFeesEnhanced } from "@/components/expansion/PaymentFeesEnhanced";
-import { RentVsBuyEnhanced } from "@/components/expansion/RentVsBuyEnhanced";
-import { DtiCalculatorEnhanced } from "@/components/expansion/DtiCalculatorEnhanced";
-import { CardPayoffEnhanced } from "@/components/expansion/CardPayoffEnhanced";
-import { CarTcoEnhanced } from "@/components/expansion/CarTcoEnhanced";
-import { getExpansionPhase6Bundle } from "@/i18n/expansion/phase6";
-import { CaffeineIntakeHalfLifeEnhanced } from "@/components/expansion/CaffeineIntakeHalfLifeEnhanced";
-import { StepsToCaloriesEnhanced } from "@/components/expansion/StepsToCaloriesEnhanced";
-import { getExpansionPhase7Bundle } from "@/i18n/expansion/phase7";
-import { FileTransferTimeEnhanced } from "@/components/expansion/FileTransferTimeEnhanced";
-import { Print3dCostEnhanced } from "@/components/expansion/Print3dCostEnhanced";
-import { getExpansionPhase8Bundle } from "@/i18n/expansion/phase8";
-import { BtuAcSizingEnhanced } from "@/components/expansion/BtuAcSizingEnhanced";
-import { BatteryBankEnhanced } from "@/components/expansion/BatteryBankEnhanced";
-import { getExpansionPhase9Bundle } from "@/i18n/expansion/phase9";
-import { RoommateSplitEnhanced } from "@/components/expansion/RoommateSplitEnhanced";
-import { PetCostEnhanced } from "@/components/expansion/PetCostEnhanced";
-import { getExpansionPhase10Bundle } from "@/i18n/expansion/phase10";
-import { TripSettlerEnhanced } from "@/components/expansion/TripSettlerEnhanced";
-import { CarbonFootprintEnhanced } from "@/components/expansion/CarbonFootprintEnhanced";
-import { getModernPhase1Bundle } from "@/i18n/expansion/modern1";
-import { BmiScreeningEnhanced } from "@/components/expansion/BmiScreeningEnhanced";
-import { VatWorkbenchEnhanced } from "@/components/expansion/VatWorkbenchEnhanced";
-import { getModernPhase2Bundle } from "@/i18n/expansion/modern2";
-import { LoanEmiEnhanced } from "@/components/expansion/LoanEmiEnhanced";
-import { SavingsGoalEnhanced } from "@/components/expansion/SavingsGoalEnhanced";
-import { getModernPhase3Bundle } from "@/i18n/expansion/modern3";
-import { Retirement401kEnhanced } from "@/components/expansion/Retirement401kEnhanced";
-import { InflationEnhanced } from "@/components/expansion/InflationEnhanced";
-import { getModernPhase4Bundle } from "@/i18n/expansion/modern4";
-import { ProfitLossEnhanced } from "@/components/expansion/ProfitLossEnhanced";
-import { UnitConverterEnhanced } from "@/components/expansion/UnitConverterEnhanced";
-import { getModernPhase5Bundle } from "@/i18n/expansion/modern5";
-import { ScientificCalculatorEnhanced } from "@/components/expansion/ScientificCalculatorEnhanced";
-import { StatisticsAnalyzerEnhanced } from "@/components/expansion/StatisticsAnalyzerEnhanced";
-import { getModernPhase6Bundle } from "@/i18n/expansion/modern6";
-import { ConcreteSlabEnhanced } from "@/components/expansion/ConcreteSlabEnhanced";
-import { EvChargingCostEnhanced } from "@/components/expansion/EvChargingCostEnhanced";
-import { getModernPhase7Bundle } from "@/i18n/expansion/modern7";
-import { EmergencyFundPlannerEnhanced } from "@/components/expansion/EmergencyFundPlannerEnhanced";
-import { getModernPhase8Bundle } from "@/i18n/expansion/modern8";
-import { NetWorthEnhanced } from "@/components/expansion/NetWorthEnhanced";
-import { HighYieldSavingsEnhanced } from "@/components/expansion/HighYieldSavingsEnhanced";
-import { getModernPhase9Bundle } from "@/i18n/expansion/modern9";
-import RoiCagrEnhanced from "@/components/expansion/RoiCagrEnhanced";
-import CurrencyConverterEnhanced from "@/components/expansion/CurrencyConverterEnhanced";
-import { getModernPhase10Bundle } from "@/i18n/expansion/modern10";
-import { SolarPvEnhanced } from "@/components/expansion/SolarPvEnhanced";
-import { TravelBudgetEnhanced } from "@/components/expansion/TravelBudgetEnhanced";
+
+async function getSlugSeoMeta(
+  slug: string,
+  locale: LocaleCode
+): Promise<{ title: string; description: string } | null> {
+  switch (slug) {
+    case "age-date-diff": {
+      const b = (await import("@/i18n/viral")).getViralBundle(locale).age;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "discount-price-calculator":
+    case "percentage-ratio": {
+      const b = (await import("@/i18n/viral")).getViralBundle(locale).percent;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "bill-splitter": {
+      const b = (await import("@/i18n/viral/phase2")).getViralPhase2Bundle(locale).tip;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "salary-hourly-converter": {
+      const b = (await import("@/i18n/viral/phase2")).getViralPhase2Bundle(locale).salary;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "sleep-cycle-calculator": {
+      const b = (await import("@/i18n/viral/phase3")).getViralPhase3Bundle(locale).sleep;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "daily-water-intake": {
+      const b = (await import("@/i18n/viral/phase3")).getViralPhase3Bundle(locale).water;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "pregnancy-due-date": {
+      const b = (await import("@/i18n/viral/phase4")).getViralPhase4Bundle(locale).pregnancy;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "ovulation-fertile-window": {
+      const b = (await import("@/i18n/viral/phase4")).getViralPhase4Bundle(locale).ovulation;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "business-days": {
+      const b = (await import("@/i18n/viral/phase5")).getViralPhase5Bundle(locale).datediff;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "countdown-to-event": {
+      const b = (await import("@/i18n/viral/phase5")).getViralPhase5Bundle(locale).countdown;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "gpa-calculator": {
+      const b = (await import("@/i18n/viral/phase6")).getViralPhase6Bundle(locale).gpa;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "reading-speed-time": {
+      const b = (await import("@/i18n/viral/phase6")).getViralPhase6Bundle(locale).reading;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "timezone-converter": {
+      const b = (await import("@/i18n/viral/phase7")).getViralPhase7Bundle(locale).timezone;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "fuel-efficiency": {
+      const b = (await import("@/i18n/viral/phase7")).getViralPhase7Bundle(locale).fuel;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "electricity-cost": {
+      const b = (await import("@/i18n/viral/phase8")).getViralPhase8Bundle(locale).electricity;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "paint-coverage":
+    case "tile-flooring": {
+      const b = (await import("@/i18n/viral/phase8")).getViralPhase8Bundle(locale).area;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "password-entropy": {
+      const b = (await import("@/i18n/viral/phase9")).getViralPhase9Bundle(locale).password;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "margin-breakeven": {
+      const b = (await import("@/i18n/viral/phase10")).getViralPhase10Bundle(locale).profit;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "aspect-ratio": {
+      const b = (await import("@/i18n/viral/phase10")).getViralPhase10Bundle(locale).aspect;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "creator-earnings-calculator": {
+      const b = (await import("@/i18n/expansion/phase1")).getExpansionPhase1Bundle(locale).creatorEarnings;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "ai-token-cost": {
+      const b = (await import("@/i18n/expansion/phase1")).getExpansionPhase1Bundle(locale).aiTokenCost;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "freelance-rate": {
+      const b = (await import("@/i18n/expansion/phase2")).getExpansionPhase2Bundle(locale).freelanceRate;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "payment-processing-fee": {
+      const b = (await import("@/i18n/expansion/phase2")).getExpansionPhase2Bundle(locale).paymentFees;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "rent-vs-buy": {
+      const b = (await import("@/i18n/expansion/phase3")).getExpansionPhase3Bundle(locale).rentVsBuy;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "debt-to-income": {
+      const b = (await import("@/i18n/expansion/phase3")).getExpansionPhase3Bundle(locale).dti;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "credit-card-payoff": {
+      const b = (await import("@/i18n/expansion/phase4")).getExpansionPhase4Bundle(locale).cardPayoff;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "car-ownership-cost": {
+      const b = (await import("@/i18n/expansion/phase4")).getExpansionPhase4Bundle(locale).carOwnership;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "caffeine-intake-half-life-calculator": {
+      const b = (await import("@/i18n/expansion/phase6")).getExpansionPhase6Bundle(locale).caffeineIntake;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "steps-to-calories-distance-calculator": {
+      const b = (await import("@/i18n/expansion/phase6")).getExpansionPhase6Bundle(locale).stepsCalories;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "file-download-upload-time-calculator": {
+      const b = (await import("@/i18n/expansion/phase7")).getExpansionPhase7Bundle(locale).fileTransfer;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "3d-printing-filament-electricity-cost-calculator": {
+      const b = (await import("@/i18n/expansion/phase7")).getExpansionPhase7Bundle(locale).print3d;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "btu-room-air-conditioner-sizing-calculator": {
+      const b = (await import("@/i18n/expansion/phase8")).getExpansionPhase8Bundle(locale).btuAc;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "battery-bank-capacity-backup-runtime-calculator": {
+      const b = (await import("@/i18n/expansion/phase8")).getExpansionPhase8Bundle(locale).batteryBank;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "roommate-rent-utility-split-calculator": {
+      const b = (await import("@/i18n/expansion/phase9")).getExpansionPhase9Bundle(locale).roommateSplit;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "pet-ownership-monthly-lifetime-cost-calculator": {
+      const b = (await import("@/i18n/expansion/phase9")).getExpansionPhase9Bundle(locale).petCost;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "group-trip-expense-debt-settler-calculator": {
+      const b = (await import("@/i18n/expansion/phase10")).getExpansionPhase10Bundle(locale).tripSettler;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "personal-carbon-footprint-offset-calculator": {
+      const b = (await import("@/i18n/expansion/phase10")).getExpansionPhase10Bundle(locale).carbonFootprint;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "bmi-body-fat": {
+      const b = (await import("@/i18n/expansion/modern1")).getModernPhase1Bundle(locale).bmi;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "global-vat-gst": {
+      const b = (await import("@/i18n/expansion/modern1")).getModernPhase1Bundle(locale).vat;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "personal-loan-apr": {
+      const b = (await import("@/i18n/expansion/modern2")).getModernPhase2Bundle(locale).loan;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "savings-goal-calculator": {
+      const b = (await import("@/i18n/expansion/modern2")).getModernPhase2Bundle(locale).savings;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "retirement-fire": {
+      const b = (await import("@/i18n/expansion/modern3")).getModernPhase3Bundle(locale).retirement;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "purchasing-power-inflation": {
+      const b = (await import("@/i18n/expansion/modern3")).getModernPhase3Bundle(locale).inflation;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "marketplace-seller-profit": {
+      const b = (await import("@/i18n/expansion/modern4")).getModernPhase4Bundle(locale).profitLoss;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "unit-converter": {
+      const b = (await import("@/i18n/expansion/modern4")).getModernPhase4Bundle(locale).unitConverter;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "scientific-functions": {
+      const b = (await import("@/i18n/expansion/modern5")).getModernPhase5Bundle(locale).scientific;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "statistics-normal": {
+      const b = (await import("@/i18n/expansion/modern5")).getModernPhase5Bundle(locale).statistics;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "concrete-slab": {
+      const b = (await import("@/i18n/expansion/modern6")).getModernPhase6Bundle(locale).concreteSlab;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "ev-charging-cost-time": {
+      const b = (await import("@/i18n/expansion/modern6")).getModernPhase6Bundle(locale).evCharging;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "emergency-fund": {
+      const b = (await import("@/i18n/expansion/modern7")).getModernPhase7Bundle(locale).emergencyFund;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "net-worth-calculator": {
+      const b = (await import("@/i18n/expansion/modern8")).getModernPhase8Bundle(locale).netWorth;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "high-yield-savings-calculator": {
+      const b = (await import("@/i18n/expansion/modern8")).getModernPhase8Bundle(locale).highYieldSavings;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "roi-cagr": {
+      const b = (await import("@/i18n/expansion/modern9")).getModernPhase9Bundle(locale).roiCagr;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "currency-converter": {
+      const b = (await import("@/i18n/expansion/modern9")).getModernPhase9Bundle(locale).currencyConverter;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "solar-pv-sizing": {
+      const b = (await import("@/i18n/expansion/modern10")).getModernPhase10Bundle(locale).solarPv;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "travel-budget": {
+      const b = (await import("@/i18n/expansion/modern10")).getModernPhase10Bundle(locale).travelBudget;
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "fire-monte-carlo-simulator": {
+      const b = (await import("@/fire/i18n")).getFireBundle(locale);
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "enterprise-loan-amortization-apr-simulator": {
+      const b = (await import("@/loan/i18n")).getLoanBundle(locale);
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "precision-tdee-recomp-simulator": {
+      const b = (await import("@/tdee/i18n")).getTdeeBundle(locale);
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    case "ecommerce-unit-economics-roas-simulator": {
+      const b = (await import("@/ecommerce/i18n")).getEcommerceBundle(locale);
+      return { title: b.seoTitle, description: b.seoDescription };
+    }
+    default:
+      return null;
+  }
+}
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -180,244 +406,13 @@ export async function generateMetadata({
   const calc = getCalculatorBySlug(params.slug);
   if (!calc) return { title: "Calculator Not Found" };
 
-  const viral = getViralBundle(locale);
-  const viralP2 = getViralPhase2Bundle(locale);
-  const viralP3 = getViralPhase3Bundle(locale);
-  const viralP4 = getViralPhase4Bundle(locale);
-  const viralP5 = getViralPhase5Bundle(locale);
-  const viralP6 = getViralPhase6Bundle(locale);
-  const viralP7 = getViralPhase7Bundle(locale);
-  const viralP8 = getViralPhase8Bundle(locale);
-  const viralP9 = getViralPhase9Bundle(locale);
-  const viralP10 = getViralPhase10Bundle(locale);
+  const slugMeta = await getSlugSeoMeta(calc.slug, locale);
   const title =
-    calc.slug === "age-date-diff"
-      ? viral.age.seoTitle
-      : calc.slug === "discount-price-calculator" || calc.slug === "percentage-ratio"
-        ? viral.percent.seoTitle
-        : calc.slug === "bill-splitter"
-          ? viralP2.tip.seoTitle
-          : calc.slug === "salary-hourly-converter"
-            ? viralP2.salary.seoTitle
-            : calc.slug === "sleep-cycle-calculator"
-              ? viralP3.sleep.seoTitle
-              : calc.slug === "daily-water-intake"
-                ? viralP3.water.seoTitle
-                : calc.slug === "pregnancy-due-date"
-                  ? viralP4.pregnancy.seoTitle
-                  : calc.slug === "ovulation-fertile-window"
-                    ? viralP4.ovulation.seoTitle
-                    : calc.slug === "business-days"
-                      ? viralP5.datediff.seoTitle
-                      : calc.slug === "countdown-to-event"
-                        ? viralP5.countdown.seoTitle
-                        : calc.slug === "gpa-calculator"
-                          ? viralP6.gpa.seoTitle
-                          : calc.slug === "reading-speed-time"
-                            ? viralP6.reading.seoTitle
-                            : calc.slug === "timezone-converter"
-                              ? viralP7.timezone.seoTitle
-                              : calc.slug === "fuel-efficiency"
-                                ? viralP7.fuel.seoTitle
-                                : calc.slug === "electricity-cost"
-                                  ? viralP8.electricity.seoTitle
-                                  : calc.slug === "paint-coverage" || calc.slug === "tile-flooring"
-                                    ? viralP8.area.seoTitle
-                                    : calc.slug === "password-entropy"
-                                      ? viralP9.password.seoTitle
-                                      : calc.slug === "margin-breakeven"
-                                        ? viralP10.profit.seoTitle
-                                        : calc.slug === "aspect-ratio"
-                                          ? viralP10.aspect.seoTitle
-                                          : calc.slug === "creator-earnings-calculator"
-                                            ? getExpansionPhase1Bundle(locale).creatorEarnings.seoTitle
-                                            : calc.slug === "ai-token-cost"
-                                              ? getExpansionPhase1Bundle(locale).aiTokenCost.seoTitle
-                                              : calc.slug === "freelance-rate"
-                                                ? getExpansionPhase2Bundle(locale).freelanceRate.seoTitle
-                                                : calc.slug === "payment-processing-fee"
-                                                  ? getExpansionPhase2Bundle(locale).paymentFees.seoTitle
-                                                  : calc.slug === "rent-vs-buy"
-                                                    ? getExpansionPhase3Bundle(locale).rentVsBuy.seoTitle
-                                                  : calc.slug === "debt-to-income"
-                                                    ? getExpansionPhase3Bundle(locale).dti.seoTitle
-                                                    : calc.slug === "credit-card-payoff"
-                                                      ? getExpansionPhase4Bundle(locale).cardPayoff.seoTitle
-                                                      : calc.slug === "car-ownership-cost"
-                                                        ? getExpansionPhase4Bundle(locale).carOwnership.seoTitle
-                                                        : calc.slug === "caffeine-intake-half-life-calculator"
-                                                          ? getExpansionPhase6Bundle(locale).caffeineIntake.seoTitle
-                                                          : calc.slug === "steps-to-calories-distance-calculator"
-                                                            ? getExpansionPhase6Bundle(locale).stepsCalories.seoTitle
-                                                            : calc.slug === "file-download-upload-time-calculator"
-                                                              ? getExpansionPhase7Bundle(locale).fileTransfer.seoTitle
-                                                              : calc.slug === "3d-printing-filament-electricity-cost-calculator"
-                                                                ? getExpansionPhase7Bundle(locale).print3d.seoTitle
-                                                                : calc.slug === "btu-room-air-conditioner-sizing-calculator"
-                                                                  ? getExpansionPhase8Bundle(locale).btuAc.seoTitle
-                                                                  : calc.slug === "battery-bank-capacity-backup-runtime-calculator"
-                                                                    ? getExpansionPhase8Bundle(locale).batteryBank.seoTitle
-                                                                    : calc.slug === "roommate-rent-utility-split-calculator"
-                                                                      ? getExpansionPhase9Bundle(locale).roommateSplit.seoTitle
-                                                                      : calc.slug === "pet-ownership-monthly-lifetime-cost-calculator"
-                                                                        ? getExpansionPhase9Bundle(locale).petCost.seoTitle
-                                                                        : calc.slug === "group-trip-expense-debt-settler-calculator"
-                                                                          ? getExpansionPhase10Bundle(locale).tripSettler.seoTitle
-                                                                          : calc.slug === "personal-carbon-footprint-offset-calculator"
-                                                                            ? getExpansionPhase10Bundle(locale).carbonFootprint.seoTitle
-                                                                            : calc.slug === "bmi-body-fat"
-                                                                              ? getModernPhase1Bundle(locale).bmi.seoTitle
-                                                                              : calc.slug === "global-vat-gst"
-                                                                                ? getModernPhase1Bundle(locale).vat.seoTitle
-                                                                                : calc.slug === "personal-loan-apr"
-                                                                                  ? getModernPhase2Bundle(locale).loan.seoTitle
-                                                                                  : calc.slug === "savings-goal-calculator"
-                                                                                    ? getModernPhase2Bundle(locale).savings.seoTitle
-                                                                                    : calc.slug === "retirement-fire"
-                                                                                      ? getModernPhase3Bundle(locale).retirement.seoTitle
-                                                                                      : calc.slug === "purchasing-power-inflation"
-                                                                                        ? getModernPhase3Bundle(locale).inflation.seoTitle
-                                                                                        : calc.slug === "marketplace-seller-profit"
-                                                                                          ? getModernPhase4Bundle(locale).profitLoss.seoTitle
-                                                                                          : calc.slug === "unit-converter"
-                                                                                            ? getModernPhase4Bundle(locale).unitConverter.seoTitle
-                                                                                            : calc.slug === "scientific-functions"
-                                                                                              ? getModernPhase5Bundle(locale).scientific.seoTitle
-                                                                                              : calc.slug === "statistics-normal"
-                                                                                                ? getModernPhase5Bundle(locale).statistics.seoTitle
-                                                                                                : calc.slug === "concrete-slab"
-                                                                                                  ? getModernPhase6Bundle(locale).concreteSlab.seoTitle
-                                                                                                  : calc.slug === "ev-charging-cost-time"
-                                                                                                    ? getModernPhase6Bundle(locale).evCharging.seoTitle
-                                                                                                    : calc.slug === "emergency-fund"
-                                                                                                      ? getModernPhase7Bundle(locale).emergencyFund.seoTitle
-                                                                                                      : calc.slug === "net-worth-calculator"
-                                                                                                        ? getModernPhase8Bundle(locale).netWorth.seoTitle
-                                                                                                        : calc.slug === "high-yield-savings-calculator"
-                                                                                                          ? getModernPhase8Bundle(locale).highYieldSavings.seoTitle
-                                                                                                          : calc.slug === "roi-cagr"
-                                                                                                            ? getModernPhase9Bundle(locale).roiCagr.seoTitle
-                                                                                                            : calc.slug === "currency-converter"
-                                                                                                              ? getModernPhase9Bundle(locale).currencyConverter.seoTitle
-                                                                                                              : calc.slug === "solar-pv-sizing"
-                                                                                                                ? getModernPhase10Bundle(locale).solarPv.seoTitle
-                                                                                                                : calc.slug === "travel-budget"
-                                                                                                                  ? getModernPhase10Bundle(locale).travelBudget.seoTitle
-                                                                                                                  : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+    slugMeta?.title ?? getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
-    calc.slug === "age-date-diff"
-      ? viral.age.seoDescription
-      : calc.slug === "discount-price-calculator" || calc.slug === "percentage-ratio"
-        ? viral.percent.seoDescription
-        : calc.slug === "bill-splitter"
-          ? viralP2.tip.seoDescription
-          : calc.slug === "salary-hourly-converter"
-            ? viralP2.salary.seoDescription
-            : calc.slug === "sleep-cycle-calculator"
-              ? viralP3.sleep.seoDescription
-              : calc.slug === "daily-water-intake"
-                ? viralP3.water.seoDescription
-                : calc.slug === "pregnancy-due-date"
-                  ? viralP4.pregnancy.seoDescription
-                  : calc.slug === "ovulation-fertile-window"
-                    ? viralP4.ovulation.seoDescription
-                    : calc.slug === "business-days"
-                      ? viralP5.datediff.seoDescription
-                      : calc.slug === "countdown-to-event"
-                        ? viralP5.countdown.seoDescription
-                        : calc.slug === "gpa-calculator"
-                          ? viralP6.gpa.seoDescription
-                          : calc.slug === "reading-speed-time"
-                            ? viralP6.reading.seoDescription
-                            : calc.slug === "timezone-converter"
-                              ? viralP7.timezone.seoDescription
-                              : calc.slug === "fuel-efficiency"
-                                ? viralP7.fuel.seoDescription
-                                : calc.slug === "electricity-cost"
-                                  ? viralP8.electricity.seoDescription
-                                  : calc.slug === "paint-coverage" || calc.slug === "tile-flooring"
-                                    ? viralP8.area.seoDescription
-                                    : calc.slug === "password-entropy"
-                                      ? viralP9.password.seoDescription
-                                      : calc.slug === "margin-breakeven"
-                                        ? viralP10.profit.seoDescription
-                                        : calc.slug === "aspect-ratio"
-                                          ? viralP10.aspect.seoDescription
-                                          : calc.slug === "creator-earnings-calculator"
-                                            ? getExpansionPhase1Bundle(locale).creatorEarnings.seoDescription
-                                            : calc.slug === "ai-token-cost"
-                                              ? getExpansionPhase1Bundle(locale).aiTokenCost.seoDescription
-                                              : calc.slug === "freelance-rate"
-                                                ? getExpansionPhase2Bundle(locale).freelanceRate.seoDescription
-                                                : calc.slug === "payment-processing-fee"
-                                                  ? getExpansionPhase2Bundle(locale).paymentFees.seoDescription
-                                                  : calc.slug === "rent-vs-buy"
-                                                    ? getExpansionPhase3Bundle(locale).rentVsBuy.seoDescription
-                                                    : calc.slug === "debt-to-income"
-                                                      ? getExpansionPhase3Bundle(locale).dti.seoDescription
-                                                      : calc.slug === "credit-card-payoff"
-                                                        ? getExpansionPhase4Bundle(locale).cardPayoff.seoDescription
-                                                        : calc.slug === "car-ownership-cost"
-                                                          ? getExpansionPhase4Bundle(locale).carOwnership.seoDescription
-                                                          : calc.slug === "caffeine-intake-half-life-calculator"
-                                                            ? getExpansionPhase6Bundle(locale).caffeineIntake.seoDescription
-                                                            : calc.slug === "steps-to-calories-distance-calculator"
-                                                              ? getExpansionPhase6Bundle(locale).stepsCalories.seoDescription
-                                                              : calc.slug === "file-download-upload-time-calculator"
-                                                                ? getExpansionPhase7Bundle(locale).fileTransfer.seoDescription
-                                                                : calc.slug === "3d-printing-filament-electricity-cost-calculator"
-                                                                  ? getExpansionPhase7Bundle(locale).print3d.seoDescription
-                                                                  : calc.slug === "btu-room-air-conditioner-sizing-calculator"
-                                                                    ? getExpansionPhase8Bundle(locale).btuAc.seoDescription
-                                                                    : calc.slug === "battery-bank-capacity-backup-runtime-calculator"
-                                                                      ? getExpansionPhase8Bundle(locale).batteryBank.seoDescription
-                                                                      : calc.slug === "roommate-rent-utility-split-calculator"
-                                                                        ? getExpansionPhase9Bundle(locale).roommateSplit.seoDescription
-                                                                        : calc.slug === "pet-ownership-monthly-lifetime-cost-calculator"
-                                                                          ? getExpansionPhase9Bundle(locale).petCost.seoDescription
-                                                                          : calc.slug === "group-trip-expense-debt-settler-calculator"
-                                                                            ? getExpansionPhase10Bundle(locale).tripSettler.seoDescription
-                                                                            : calc.slug === "personal-carbon-footprint-offset-calculator"
-                                                                              ? getExpansionPhase10Bundle(locale).carbonFootprint.seoDescription
-                                                                              : calc.slug === "bmi-body-fat"
-                                                                                ? getModernPhase1Bundle(locale).bmi.seoDescription
-                                                                                : calc.slug === "global-vat-gst"
-                                                                                  ? getModernPhase1Bundle(locale).vat.seoDescription
-                                                                                  : calc.slug === "personal-loan-apr"
-                                                                                    ? getModernPhase2Bundle(locale).loan.seoDescription
-                                                                                    : calc.slug === "savings-goal-calculator"
-                                                                                      ? getModernPhase2Bundle(locale).savings.seoDescription
-                                                                                      : calc.slug === "retirement-fire"
-                                                                                        ? getModernPhase3Bundle(locale).retirement.seoDescription
-                                                                                        : calc.slug === "purchasing-power-inflation"
-                                                                                          ? getModernPhase3Bundle(locale).inflation.seoDescription
-                                                                                          : calc.slug === "marketplace-seller-profit"
-                                                                                            ? getModernPhase4Bundle(locale).profitLoss.seoDescription
-                                                                                            : calc.slug === "unit-converter"
-                                                                                              ? getModernPhase4Bundle(locale).unitConverter.seoDescription
-                                                                                              : calc.slug === "scientific-functions"
-                                                                                                ? getModernPhase5Bundle(locale).scientific.seoDescription
-                                                                                                : calc.slug === "statistics-normal"
-                                                                                                  ? getModernPhase5Bundle(locale).statistics.seoDescription
-                                                                                                  : calc.slug === "concrete-slab"
-                                                                                                    ? getModernPhase6Bundle(locale).concreteSlab.seoDescription
-                                                                                                    : calc.slug === "ev-charging-cost-time"
-                                                                                                      ? getModernPhase6Bundle(locale).evCharging.seoDescription
-                                                                                                      : calc.slug === "emergency-fund"
-                                                                                                        ? getModernPhase7Bundle(locale).emergencyFund.seoDescription
-                                                                                                        : calc.slug === "net-worth-calculator"
-                                                                                                          ? getModernPhase8Bundle(locale).netWorth.seoDescription
-                                                                                                          : calc.slug === "high-yield-savings-calculator"
-                                                                                                            ? getModernPhase8Bundle(locale).highYieldSavings.seoDescription
-                                                                                                            : calc.slug === "roi-cagr"
-                                                                                                              ? getModernPhase9Bundle(locale).roiCagr.seoDescription
-                                                                                                              : calc.slug === "currency-converter"
-                                                                                                                ? getModernPhase9Bundle(locale).currencyConverter.seoDescription
-                                                                                                                : calc.slug === "solar-pv-sizing"
-                                                                                                                  ? getModernPhase10Bundle(locale).solarPv.seoDescription
-                                                                                                                  : calc.slug === "travel-budget"
-                                                                                                                    ? getModernPhase10Bundle(locale).travelBudget.seoDescription
-                                                                                                                    : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+    slugMeta?.description ??
+    getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+
   return buildPageMetadata({
     title,
     description,
@@ -426,7 +421,7 @@ export async function generateMetadata({
   });
 }
 
-export default function CalculatorPage({
+export default async function CalculatorPage({
   params,
   searchParams,
 }: {
@@ -475,16 +470,6 @@ export default function CalculatorPage({
   const methodology = getCalcMethodology(calc.slug, calc.category, locale);
   const schemaCategory = getSchemaApplicationCategory(calc.category);
 
-  const viralBundle = getViralBundle(locale);
-  const viralPhase2 = getViralPhase2Bundle(locale);
-  const viralPhase3 = getViralPhase3Bundle(locale);
-  const viralPhase4 = getViralPhase4Bundle(locale);
-  const viralPhase5 = getViralPhase5Bundle(locale);
-  const viralPhase6 = getViralPhase6Bundle(locale);
-  const viralPhase7 = getViralPhase7Bundle(locale);
-  const viralPhase8 = getViralPhase8Bundle(locale);
-  const viralPhase9 = getViralPhase9Bundle(locale);
-  const viralPhase10 = getViralPhase10Bundle(locale);
   const isViralAge = calc.slug === "age-date-diff";
   const isViralPercent =
     calc.slug === "discount-price-calculator" || calc.slug === "percentage-ratio";
@@ -506,25 +491,6 @@ export default function CalculatorPage({
   const isViralPassword = calc.slug === "password-entropy";
   const isViralProfit = calc.slug === "margin-breakeven";
   const isViralAspect = calc.slug === "aspect-ratio";
-  const exp1 = getExpansionPhase1Bundle(locale);
-  const exp2 = getExpansionPhase2Bundle(locale);
-  const exp3 = getExpansionPhase3Bundle(locale);
-  const exp4 = getExpansionPhase4Bundle(locale);
-  const exp6 = getExpansionPhase6Bundle(locale);
-  const exp7 = getExpansionPhase7Bundle(locale);
-  const exp8 = getExpansionPhase8Bundle(locale);
-  const exp9 = getExpansionPhase9Bundle(locale);
-  const exp10 = getExpansionPhase10Bundle(locale);
-  const expM1 = getModernPhase1Bundle(locale);
-  const expM2 = getModernPhase2Bundle(locale);
-  const expM3 = getModernPhase3Bundle(locale);
-  const expM4 = getModernPhase4Bundle(locale);
-  const expM5 = getModernPhase5Bundle(locale);
-  const expM6 = getModernPhase6Bundle(locale);
-  const expM7 = getModernPhase7Bundle(locale);
-  const expM8 = getModernPhase8Bundle(locale);
-  const expM9 = getModernPhase9Bundle(locale);
-  const expM10 = getModernPhase10Bundle(locale);
   const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
   const isAiTokenCost = calc.slug === "ai-token-cost";
   const isFreelanceRate = calc.slug === "freelance-rate";
@@ -562,6 +528,10 @@ export default function CalculatorPage({
   const isCurrencyConverterUpgraded = calc.slug === "currency-converter";
   const isSolarPvUpgraded = calc.slug === "solar-pv-sizing";
   const isTravelBudgetUpgraded = calc.slug === "travel-budget";
+  const isFireFlagship = calc.slug === "fire-monte-carlo-simulator";
+  const isLoanFlagship = calc.slug === "enterprise-loan-amortization-apr-simulator";
+  const isTdeeFlagship = calc.slug === "precision-tdee-recomp-simulator";
+  const isEcommerceFlagship = calc.slug === "ecommerce-unit-economics-roas-simulator";
   const isExpansionEnhanced =
     isCreatorEarnings ||
     isAiTokenCost ||
@@ -599,7 +569,11 @@ export default function CalculatorPage({
     isRoiCagrUpgraded ||
     isCurrencyConverterUpgraded ||
     isSolarPvUpgraded ||
-    isTravelBudgetUpgraded;
+    isTravelBudgetUpgraded ||
+    isFireFlagship ||
+    isLoanFlagship ||
+    isTdeeFlagship ||
+    isEcommerceFlagship;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -619,6 +593,106 @@ export default function CalculatorPage({
     isViralPassword ||
     isViralProfit ||
     isViralAspect;
+
+  const viralBundle = (isViralAge || isViralPercent || isViralP23 || isExpansionEnhanced)
+    ? (await import("@/i18n/viral")).getViralBundle(locale)
+    : (null as unknown as Awaited<ReturnType<typeof import("@/i18n/viral")["getViralBundle"]>>);
+  const viralPhase2 = (isViralTip || isViralSalary)
+    ? (await import("@/i18n/viral/phase2")).getViralPhase2Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase2")["getViralPhase2Bundle"]>);
+  const viralPhase3 = (isViralSleep || isViralWater)
+    ? (await import("@/i18n/viral/phase3")).getViralPhase3Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase3")["getViralPhase3Bundle"]>);
+  const viralPhase4 = (isViralPregnancy || isViralOvulation)
+    ? (await import("@/i18n/viral/phase4")).getViralPhase4Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase4")["getViralPhase4Bundle"]>);
+  const viralPhase5 = (isViralDateDiff || isViralCountdown)
+    ? (await import("@/i18n/viral/phase5")).getViralPhase5Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase5")["getViralPhase5Bundle"]>);
+  const viralPhase6 = (isViralGpa || isViralReading)
+    ? (await import("@/i18n/viral/phase6")).getViralPhase6Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase6")["getViralPhase6Bundle"]>);
+  const viralPhase7 = (isViralTimezone || isViralFuel)
+    ? (await import("@/i18n/viral/phase7")).getViralPhase7Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase7")["getViralPhase7Bundle"]>);
+  const viralPhase8 = (isViralElectricity || isViralArea || isViralTile)
+    ? (await import("@/i18n/viral/phase8")).getViralPhase8Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase8")["getViralPhase8Bundle"]>);
+  const viralPhase9 = isViralPassword
+    ? (await import("@/i18n/viral/phase9")).getViralPhase9Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase9")["getViralPhase9Bundle"]>);
+  const viralPhase10 = (isViralProfit || isViralAspect)
+    ? (await import("@/i18n/viral/phase10")).getViralPhase10Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/viral/phase10")["getViralPhase10Bundle"]>);
+  const exp1 = (isCreatorEarnings || isAiTokenCost)
+    ? (await import("@/i18n/expansion/phase1")).getExpansionPhase1Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase1")["getExpansionPhase1Bundle"]>);
+  const exp2 = (isFreelanceRate || isPaymentFees)
+    ? (await import("@/i18n/expansion/phase2")).getExpansionPhase2Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase2")["getExpansionPhase2Bundle"]>);
+  const exp3 = (isRentVsBuy || isDti)
+    ? (await import("@/i18n/expansion/phase3")).getExpansionPhase3Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase3")["getExpansionPhase3Bundle"]>);
+  const exp4 = (isCardPayoff || isCarOwnership)
+    ? (await import("@/i18n/expansion/phase4")).getExpansionPhase4Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase4")["getExpansionPhase4Bundle"]>);
+  const exp6 = (isCaffeineIntake || isStepsCalories)
+    ? (await import("@/i18n/expansion/phase6")).getExpansionPhase6Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase6")["getExpansionPhase6Bundle"]>);
+  const exp7 = (isFileTransfer || isPrint3d)
+    ? (await import("@/i18n/expansion/phase7")).getExpansionPhase7Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase7")["getExpansionPhase7Bundle"]>);
+  const exp8 = (isBtuAc || isBatteryBank)
+    ? (await import("@/i18n/expansion/phase8")).getExpansionPhase8Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase8")["getExpansionPhase8Bundle"]>);
+  const exp9 = (isRoommateSplit || isPetCost)
+    ? (await import("@/i18n/expansion/phase9")).getExpansionPhase9Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase9")["getExpansionPhase9Bundle"]>);
+  const exp10 = (isTripSettler || isCarbonFootprint)
+    ? (await import("@/i18n/expansion/phase10")).getExpansionPhase10Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/phase10")["getExpansionPhase10Bundle"]>);
+  const expM1 = (isBmiUpgraded || isVatUpgraded)
+    ? (await import("@/i18n/expansion/modern1")).getModernPhase1Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern1")["getModernPhase1Bundle"]>);
+  const expM2 = (isLoanUpgraded || isSavingsUpgraded)
+    ? (await import("@/i18n/expansion/modern2")).getModernPhase2Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern2")["getModernPhase2Bundle"]>);
+  const expM3 = (isRetirementUpgraded || isInflationUpgraded)
+    ? (await import("@/i18n/expansion/modern3")).getModernPhase3Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern3")["getModernPhase3Bundle"]>);
+  const expM4 = (isProfitLossUpgraded || isUnitConverterUpgraded)
+    ? (await import("@/i18n/expansion/modern4")).getModernPhase4Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern4")["getModernPhase4Bundle"]>);
+  const expM5 = (isScientificUpgraded || isStatisticsUpgraded)
+    ? (await import("@/i18n/expansion/modern5")).getModernPhase5Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern5")["getModernPhase5Bundle"]>);
+  const expM6 = (isConcreteSlabUpgraded || isEvChargingUpgraded)
+    ? (await import("@/i18n/expansion/modern6")).getModernPhase6Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern6")["getModernPhase6Bundle"]>);
+  const expM7 = isEmergencyFundUpgraded
+    ? (await import("@/i18n/expansion/modern7")).getModernPhase7Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern7")["getModernPhase7Bundle"]>);
+  const expM8 = (isNetWorthUpgraded || isHighYieldSavingsUpgraded)
+    ? (await import("@/i18n/expansion/modern8")).getModernPhase8Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern8")["getModernPhase8Bundle"]>);
+  const expM9 = (isRoiCagrUpgraded || isCurrencyConverterUpgraded)
+    ? (await import("@/i18n/expansion/modern9")).getModernPhase9Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern9")["getModernPhase9Bundle"]>);
+  const expM10 = (isSolarPvUpgraded || isTravelBudgetUpgraded)
+    ? (await import("@/i18n/expansion/modern10")).getModernPhase10Bundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/i18n/expansion/modern10")["getModernPhase10Bundle"]>);
+  const fireFlagship = isFireFlagship
+    ? (await import("@/fire/i18n")).getFireBundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/fire/i18n")["getFireBundle"]>);
+  const loanFlagship = isLoanFlagship
+    ? (await import("@/loan/i18n")).getLoanBundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/loan/i18n")["getLoanBundle"]>);
+  const tdeeFlagship = isTdeeFlagship
+    ? (await import("@/tdee/i18n")).getTdeeBundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/tdee/i18n")["getTdeeBundle"]>);
+  const ecomFlagship = isEcommerceFlagship
+    ? (await import("@/ecommerce/i18n")).getEcommerceBundle(locale)
+    : (null as unknown as ReturnType<typeof import("@/ecommerce/i18n")["getEcommerceBundle"]>);
   const effectiveFaqs = isViralAge
     ? viralBundle.age.faqs
     : isViralPercent
@@ -731,13 +805,21 @@ export default function CalculatorPage({
                                                                                                                 ? expM10.solarPv.faqs
                                                                                                                 : isTravelBudgetUpgraded
                                                                                                                   ? expM10.travelBudget.faqs
-                                                                                                                  : guide.faqs;
+                                                                                                                  : isFireFlagship
+                                                                                                                    ? fireFlagship.faqs
+                                                                                                                    : isLoanFlagship
+                                                                                                                      ? loanFlagship.faqs
+                                                                                                                      : isTdeeFlagship
+                                                                                                                        ? tdeeFlagship.faqs
+                                                                                                                      : isEcommerceFlagship
+                                                                                                                        ? ecomFlagship.faqs
+                                                                                                                      : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded || isSolarPvUpgraded || isTravelBudgetUpgraded ? "WebApplication" : "SoftwareApplication",
+        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded || isSolarPvUpgraded || isTravelBudgetUpgraded || isFireFlagship || isLoanFlagship || isTdeeFlagship || isEcommerceFlagship ? "WebApplication" : "SoftwareApplication",
         name: isViralAge
           ? viralBundle.age.title
           : isViralPercent
@@ -850,15 +932,23 @@ export default function CalculatorPage({
                                                                                                                       ? expM10.solarPv.heading
                                                                                                                       : isTravelBudgetUpgraded
                                                                                                                         ? expM10.travelBudget.heading
-                                                                                                                        : localizedTitle,
+                                                                                                                        : isFireFlagship
+                                                                                                                          ? fireFlagship.heading
+                                                                                                                          : isLoanFlagship
+                                                                                                                            ? loanFlagship.heading
+                                                                                                                            : isTdeeFlagship
+                                                                                                                              ? tdeeFlagship.heading
+                                                                                                                            : isEcommerceFlagship
+                                                                                                                              ? ecomFlagship.heading
+                                                                                                                            : localizedTitle,
         url: pageUrl,
-        ...(isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded || isSolarPvUpgraded || isTravelBudgetUpgraded ? { dateModified: "2027-01-01" } : isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded ? { dateModified: "2026-12-31" } : {}),
+        ...(isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded || isSolarPvUpgraded || isTravelBudgetUpgraded || isFireFlagship || isLoanFlagship || isTdeeFlagship || isEcommerceFlagship ? { dateModified: "2027-01-01" } : isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded ? { dateModified: "2026-12-31" } : {}),
         applicationCategory:
-          isCreatorEarnings || isPaymentFees || isProfitLossUpgraded
+          isCreatorEarnings || isPaymentFees || isProfitLossUpgraded || isEcommerceFlagship
             ? "BusinessApplication"
-            : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded
+            : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded || isFireFlagship || isLoanFlagship
               ? "FinanceApplication"
-              : isBmiUpgraded
+              : isBmiUpgraded || isTdeeFlagship
                 ? "HealthApplication"
                 : isTravelBudgetUpgraded
                   ? "TravelApplication"
@@ -1006,7 +1096,15 @@ export default function CalculatorPage({
                                                                                                                       ? expM10.solarPv.seoDescription
                                                                                                                       : isTravelBudgetUpgraded
                                                                                                                         ? expM10.travelBudget.seoDescription
-                                                                                                                        : localizedDescription,
+                                                                                                                        : isFireFlagship
+                                                                                                                          ? fireFlagship.seoDescription
+                                                                                                                          : isLoanFlagship
+                                                                                                                            ? loanFlagship.seoDescription
+                                                                                                                            : isTdeeFlagship
+                                                                                                                              ? tdeeFlagship.seoDescription
+                                                                                                                            : isEcommerceFlagship
+                                                                                                                              ? ecomFlagship.seoDescription
+                                                                                                                            : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -1302,7 +1400,15 @@ export default function CalculatorPage({
                                                                                             ? expM10.solarPv.badge
                                                                                             : isTravelBudgetUpgraded
                                                                                               ? expM10.travelBudget.badge
-                                                                                              : exp10.carbonFootprint.badge}
+                                                                                              : isFireFlagship
+                                                                                                ? fireFlagship.badge
+                                                                                                : isLoanFlagship
+                                                                                                  ? loanFlagship.badge
+                                                                                                  : isTdeeFlagship
+                                                                                                    ? tdeeFlagship.badge
+                                                                                                  : isEcommerceFlagship
+                                                                                                    ? ecomFlagship.badge
+                                                                                                  : exp10.carbonFootprint.badge}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -1378,7 +1484,15 @@ export default function CalculatorPage({
                                                                                     ? expM10.solarPv.heading
                                                                                     : isTravelBudgetUpgraded
                                                                                       ? expM10.travelBudget.heading
-                                                                                      : exp10.carbonFootprint.heading}
+                                                                                      : isFireFlagship
+                                                                                        ? fireFlagship.heading
+                                                                                        : isLoanFlagship
+                                                                                          ? loanFlagship.heading
+                                                                                          : isTdeeFlagship
+                                                                                            ? tdeeFlagship.heading
+                                                                                          : isEcommerceFlagship
+                                                                                            ? ecomFlagship.heading
+                                                                                          : exp10.carbonFootprint.heading}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isCreatorEarnings
@@ -1453,7 +1567,15 @@ export default function CalculatorPage({
                                                                                     ? expM10.solarPv.subtitle
                                                                                     : isTravelBudgetUpgraded
                                                                                       ? expM10.travelBudget.subtitle
-                                                                                      : exp10.carbonFootprint.subtitle}
+                                                                                      : isFireFlagship
+                                                                                        ? fireFlagship.subtitle
+                                                                                        : isLoanFlagship
+                                                                                          ? loanFlagship.subtitle
+                                                                                          : isTdeeFlagship
+                                                                                            ? tdeeFlagship.subtitle
+                                                                                          : isEcommerceFlagship
+                                                                                            ? ecomFlagship.subtitle
+                                                                                          : exp10.carbonFootprint.subtitle}
             </p>
           </header>
         )}
@@ -2915,6 +3037,7 @@ export default function CalculatorPage({
         )}
 
         {/* Dynamic How-to-Use Guide */}
+        {!(isFireFlagship || isLoanFlagship || isTdeeFlagship || isEcommerceFlagship) && (
         <section className="fx-no-print space-y-5 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d1924]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 dark:border-slate-800">
             <h2 className="fx-bidi-text text-lg font-bold tracking-tight text-slate-900 dark:text-white">
@@ -2975,6 +3098,7 @@ export default function CalculatorPage({
             </div>
           </div>
         </section>
+        )}
 
         <AdSlot slotName="belowCalculator" format="horizontal" locale={locale} />
 

@@ -1,5 +1,5 @@
 import { type CalculatorDefinition, num } from "@/lib/calc-suites/types";
-import { getExpansionPhase10Bundle } from "@/i18n/expansion/phase10";
+import { getCalcSuiteLabels } from "@/i18n/calc-suite-labels";
 import { formatMoney } from "@/lib/expansion/tripSettlerConfig";
 import { calculateTripSettlement } from "@/lib/expansion/tripSettlerMath";
 import { calculateCarbonFootprint } from "@/lib/expansion/carbonFootprintMath";
@@ -51,7 +51,7 @@ export const EXPANSION_PHASE10_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale, _fx, preferredCurrency) => {
-      const c = getExpansionPhase10Bundle(locale).tripSettler;
+      const c = getCalcSuiteLabels(locale).tripSettler;
       const currency = preferredCurrency || "USD";
       const taxTipPct = Math.max(0, Math.min(100, num(v.taxTipPct, 0)));
       const res = calculateTripSettlement({
@@ -163,7 +163,7 @@ export const EXPANSION_PHASE10_CALCULATORS: CalculatorDefinition[] = [
       },
     ],
     compute: (v, locale, _fx, preferredCurrency) => {
-      const c = getExpansionPhase10Bundle(locale).carbonFootprint;
+      const c = getCalcSuiteLabels(locale).carbonFootprint;
       const currency = preferredCurrency || "USD";
       const validFuels: FuelTypeId[] = ["petrol", "diesel", "hybrid", "electric", "none"];
       const fuelType: FuelTypeId = validFuels.includes(v.fuelType as FuelTypeId) ? (v.fuelType as FuelTypeId) : "petrol";

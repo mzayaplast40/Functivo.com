@@ -8,6 +8,7 @@ import { HeroPrismBackdrop } from "@/components/HeroPrismBackdrop";
 import { NeumorphicSearchInput } from "@/components/NeumorphicSearchInput";
 import { CalculatorIcon } from "@/components/CalculatorIcon";
 import { DailyArcadeChallenge } from "@/components/DailyArcadeChallenge";
+import { FlagshipShowcase } from "@/components/FlagshipShowcase";
 import {
   ALL_CATEGORIES,
   GLOBAL_CALCULATORS,
@@ -255,6 +256,7 @@ export function FunctivoWorkspace({
       )}
 
       <main className="mx-auto max-w-7xl space-y-12 px-5 py-10">
+        {section === "home" && <FlagshipShowcase locale={locale} />}
         {(section === "home" || section === "calculators") && (
           <section className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
