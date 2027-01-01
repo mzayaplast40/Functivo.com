@@ -209,7 +209,7 @@ export function LiveLineChart({
         </div>
       </div>
 
-      <div className="relative" dir="ltr">
+      <div className="relative overflow-hidden" dir="ltr">
         {sampleCount === 0 ? (
           <div className="flex h-40 items-center justify-center text-xs text-slate-500 dark:text-slate-400">
             {emptyLabel}

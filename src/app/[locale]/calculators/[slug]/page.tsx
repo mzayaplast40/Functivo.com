@@ -113,6 +113,9 @@ import { HighYieldSavingsEnhanced } from "@/components/expansion/HighYieldSaving
 import { getModernPhase9Bundle } from "@/i18n/expansion/modern9";
 import RoiCagrEnhanced from "@/components/expansion/RoiCagrEnhanced";
 import CurrencyConverterEnhanced from "@/components/expansion/CurrencyConverterEnhanced";
+import { getModernPhase10Bundle } from "@/i18n/expansion/modern10";
+import { SolarPvEnhanced } from "@/components/expansion/SolarPvEnhanced";
+import { TravelBudgetEnhanced } from "@/components/expansion/TravelBudgetEnhanced";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -296,7 +299,11 @@ export async function generateMetadata({
                                                                                                             ? getModernPhase9Bundle(locale).roiCagr.seoTitle
                                                                                                             : calc.slug === "currency-converter"
                                                                                                               ? getModernPhase9Bundle(locale).currencyConverter.seoTitle
-                                                                                                              : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                                                                                                              : calc.slug === "solar-pv-sizing"
+                                                                                                                ? getModernPhase10Bundle(locale).solarPv.seoTitle
+                                                                                                                : calc.slug === "travel-budget"
+                                                                                                                  ? getModernPhase10Bundle(locale).travelBudget.seoTitle
+                                                                                                                  : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -406,7 +413,11 @@ export async function generateMetadata({
                                                                                                               ? getModernPhase9Bundle(locale).roiCagr.seoDescription
                                                                                                               : calc.slug === "currency-converter"
                                                                                                                 ? getModernPhase9Bundle(locale).currencyConverter.seoDescription
-                                                                                                                : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                                                                                                                : calc.slug === "solar-pv-sizing"
+                                                                                                                  ? getModernPhase10Bundle(locale).solarPv.seoDescription
+                                                                                                                  : calc.slug === "travel-budget"
+                                                                                                                    ? getModernPhase10Bundle(locale).travelBudget.seoDescription
+                                                                                                                    : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -513,6 +524,7 @@ export default function CalculatorPage({
   const expM7 = getModernPhase7Bundle(locale);
   const expM8 = getModernPhase8Bundle(locale);
   const expM9 = getModernPhase9Bundle(locale);
+  const expM10 = getModernPhase10Bundle(locale);
   const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
   const isAiTokenCost = calc.slug === "ai-token-cost";
   const isFreelanceRate = calc.slug === "freelance-rate";
@@ -548,6 +560,8 @@ export default function CalculatorPage({
   const isHighYieldSavingsUpgraded = calc.slug === "high-yield-savings-calculator";
   const isRoiCagrUpgraded = calc.slug === "roi-cagr";
   const isCurrencyConverterUpgraded = calc.slug === "currency-converter";
+  const isSolarPvUpgraded = calc.slug === "solar-pv-sizing";
+  const isTravelBudgetUpgraded = calc.slug === "travel-budget";
   const isExpansionEnhanced =
     isCreatorEarnings ||
     isAiTokenCost ||
@@ -583,7 +597,9 @@ export default function CalculatorPage({
     isNetWorthUpgraded ||
     isHighYieldSavingsUpgraded ||
     isRoiCagrUpgraded ||
-    isCurrencyConverterUpgraded;
+    isCurrencyConverterUpgraded ||
+    isSolarPvUpgraded ||
+    isTravelBudgetUpgraded;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -711,13 +727,17 @@ export default function CalculatorPage({
                                                                                                             ? expM9.roiCagr.faqs
                                                                                                             : isCurrencyConverterUpgraded
                                                                                                               ? expM9.currencyConverter.faqs
-                                                                                                              : guide.faqs;
+                                                                                                              : isSolarPvUpgraded
+                                                                                                                ? expM10.solarPv.faqs
+                                                                                                                : isTravelBudgetUpgraded
+                                                                                                                  ? expM10.travelBudget.faqs
+                                                                                                                  : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded ? "WebApplication" : "SoftwareApplication",
+        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded || isSolarPvUpgraded || isTravelBudgetUpgraded ? "WebApplication" : "SoftwareApplication",
         name: isViralAge
           ? viralBundle.age.title
           : isViralPercent
@@ -826,9 +846,13 @@ export default function CalculatorPage({
                                                                                                                   ? expM9.roiCagr.heading
                                                                                                                   : isCurrencyConverterUpgraded
                                                                                                                     ? expM9.currencyConverter.heading
-                                                                                                                    : localizedTitle,
+                                                                                                                    : isSolarPvUpgraded
+                                                                                                                      ? expM10.solarPv.heading
+                                                                                                                      : isTravelBudgetUpgraded
+                                                                                                                        ? expM10.travelBudget.heading
+                                                                                                                        : localizedTitle,
         url: pageUrl,
-        ...(isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded ? { dateModified: "2027-01-01" } : isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded ? { dateModified: "2026-12-31" } : {}),
+        ...(isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded || isSolarPvUpgraded || isTravelBudgetUpgraded ? { dateModified: "2027-01-01" } : isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded ? { dateModified: "2026-12-31" } : {}),
         applicationCategory:
           isCreatorEarnings || isPaymentFees || isProfitLossUpgraded
             ? "BusinessApplication"
@@ -836,8 +860,10 @@ export default function CalculatorPage({
               ? "FinanceApplication"
               : isBmiUpgraded
                 ? "HealthApplication"
-                : isCarOwnership || isFileTransfer || isPrint3d || isBtuAc || isBatteryBank || isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isUnitConverterUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded
-                  ? "UtilitiesApplication"
+                : isTravelBudgetUpgraded
+                  ? "TravelApplication"
+                  : isCarOwnership || isFileTransfer || isPrint3d || isBtuAc || isBatteryBank || isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isUnitConverterUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isSolarPvUpgraded
+                    ? "UtilitiesApplication"
                   : isAiTokenCost
                     ? "DeveloperApplication"
               : isViralPassword
@@ -976,7 +1002,11 @@ export default function CalculatorPage({
                                                                                                                   ? expM9.roiCagr.seoDescription
                                                                                                                   : isCurrencyConverterUpgraded
                                                                                                                     ? expM9.currencyConverter.seoDescription
-                                                                                                                    : localizedDescription,
+                                                                                                                    : isSolarPvUpgraded
+                                                                                                                      ? expM10.solarPv.seoDescription
+                                                                                                                      : isTravelBudgetUpgraded
+                                                                                                                        ? expM10.travelBudget.seoDescription
+                                                                                                                        : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -1268,7 +1298,11 @@ export default function CalculatorPage({
                                                                                         ? expM9.roiCagr.badge
                                                                                         : isCurrencyConverterUpgraded
                                                                                           ? expM9.currencyConverter.badge
-                                                                                          : exp10.carbonFootprint.badge}
+                                                                                          : isSolarPvUpgraded
+                                                                                            ? expM10.solarPv.badge
+                                                                                            : isTravelBudgetUpgraded
+                                                                                              ? expM10.travelBudget.badge
+                                                                                              : exp10.carbonFootprint.badge}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -1340,7 +1374,11 @@ export default function CalculatorPage({
                                                                                 ? expM9.roiCagr.heading
                                                                                 : isCurrencyConverterUpgraded
                                                                                   ? expM9.currencyConverter.heading
-                                                                                  : exp10.carbonFootprint.heading}
+                                                                                  : isSolarPvUpgraded
+                                                                                    ? expM10.solarPv.heading
+                                                                                    : isTravelBudgetUpgraded
+                                                                                      ? expM10.travelBudget.heading
+                                                                                      : exp10.carbonFootprint.heading}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isCreatorEarnings
@@ -1411,7 +1449,11 @@ export default function CalculatorPage({
                                                                                 ? expM9.roiCagr.subtitle
                                                                                 : isCurrencyConverterUpgraded
                                                                                   ? expM9.currencyConverter.subtitle
-                                                                                  : exp10.carbonFootprint.subtitle}
+                                                                                  : isSolarPvUpgraded
+                                                                                    ? expM10.solarPv.subtitle
+                                                                                    : isTravelBudgetUpgraded
+                                                                                      ? expM10.travelBudget.subtitle
+                                                                                      : exp10.carbonFootprint.subtitle}
             </p>
           </header>
         )}
@@ -2046,6 +2088,42 @@ export default function CalculatorPage({
             <FaqAccordion
               heading={expM9.currencyConverter.faqTitle}
               items={expM9.currencyConverter.faqs}
+            />
+          </>
+        )}
+
+        {isSolarPvUpgraded && (
+          <>
+            <SolarPvEnhanced locale={locale} />
+            <HowToUse
+              heading={expM10.solarPv.howToTitle}
+              steps={expM10.solarPv.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM10.solarPv.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM10.solarPv.faqTitle}
+              items={expM10.solarPv.faqs}
+            />
+          </>
+        )}
+
+        {isTravelBudgetUpgraded && (
+          <>
+            <TravelBudgetEnhanced locale={locale} />
+            <HowToUse
+              heading={expM10.travelBudget.howToTitle}
+              steps={expM10.travelBudget.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM10.travelBudget.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM10.travelBudget.faqTitle}
+              items={expM10.travelBudget.faqs}
             />
           </>
         )}

@@ -29,6 +29,36 @@ function buildAlternates(origin: string, pathWithoutLocale: string) {
   return { languages };
 }
 
+const MODERN_2027_CALC_SLUGS = new Set([
+  "marketplace-seller-profit",
+  "unit-converter",
+  "scientific-functions",
+  "statistics-normal",
+  "concrete-slab",
+  "ev-charging-cost-time",
+  "emergency-fund",
+  "net-worth-calculator",
+  "high-yield-savings-calculator",
+  "roi-cagr",
+  "currency-converter",
+  "solar-pv-sizing",
+  "travel-budget",
+]);
+
+const MODERN_2026_CALC_SLUGS = new Set([
+  "bmi-body-fat",
+  "global-vat-gst",
+  "personal-loan-apr",
+  "savings-goal-calculator",
+  "retirement-fire",
+  "purchasing-power-inflation",
+]);
+
+const MODERN_2027_GAME_SLUGS = new Set(["iq-test"]);
+
+const LASTMOD_2027 = new Date("2027-01-01T00:00:00.000Z");
+const LASTMOD_2026 = new Date("2026-12-31T00:00:00.000Z");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getPublicOrigin() || "https://functivo.app";
   const now = new Date();
@@ -39,11 +69,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: string,
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
     priority: number,
-    alternates: ReturnType<typeof buildAlternates>
+    alternates: ReturnType<typeof buildAlternates>,
+    lastModified: Date = now
   ) => {
     if (seenUrls.has(url)) return;
     seenUrls.add(url);
-    entries.push({ url, lastModified: now, changeFrequency, priority, alternates });
+    entries.push({ url, lastModified, changeFrequency, priority, alternates });
   };
 
   const coreSections: Array<{
@@ -95,6 +126,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const calcItems = GLOBAL_CALCULATORS.map((calc) => ({
     path: `/calculators/${calc.slug}`,
+    lastModified: MODERN_2027_CALC_SLUGS.has(calc.slug)
+      ? LASTMOD_2027
+      : MODERN_2026_CALC_SLUGS.has(calc.slug)
+        ? LASTMOD_2026
+        : now,
     alternates: buildAlternates(origin, `/calculators/${calc.slug}`),
     examples: calc.examples.map((ex) => ({
       path: `/calculators/${calc.slug}/examples/${ex.slug}`,
@@ -104,6 +140,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const gameItems = ARCADE_CATALOG.map((game) => ({
     path: `/games/${game.slug}`,
+    lastModified: MODERN_2027_GAME_SLUGS.has(game.slug) ? LASTMOD_2027 : now,
     alternates: buildAlternates(origin, `/games/${game.slug}`),
   }));
 
@@ -122,14 +159,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
 
     for (const calc of calcItems) {
-      pushEntry(`${origin}/${locale}${calc.path}`, "weekly", 0.9, calc.alternates);
+      pushEntry(`${origin}/${locale}${calc.path}`, "weekly", 0.9, calc.alternates, calc.lastModified);
       for (const ex of calc.examples) {
-        pushEntry(`${origin}/${locale}${ex.path}`, "monthly", 0.7, ex.alternates);
+        pushEntry(`${origin}/${locale}${ex.path}`, "monthly", 0.7, ex.alternates, calc.lastModified);
       }
     }
 
     for (const game of gameItems) {
-      pushEntry(`${origin}/${locale}${game.path}`, "weekly", 0.7, game.alternates);
+      pushEntry(`${origin}/${locale}${game.path}`, "weekly", 0.7, game.alternates, game.lastModified);
     }
 
     for (const puzzle of puzzleItems) {

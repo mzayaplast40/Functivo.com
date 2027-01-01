@@ -1,44 +1,55 @@
 import fs from "fs";
 import { MODERN10_EN } from "../src/i18n/expansion/modern10/en";
 import { MODERN10_AR } from "../src/i18n/expansion/modern10/ar";
-import { ModernPhase10Bundle } from "../src/i18n/expansion/modern10/types";
+import {
+  type ModernPhase10Bundle,
+  type SolarPvLocaleBundle,
+  type TravelBudgetLocaleBundle,
+} from "../src/i18n/expansion/modern10/types";
+
+interface BundleOverrides {
+  solarPv?: Partial<SolarPvLocaleBundle>;
+  travelBudget?: Partial<TravelBudgetLocaleBundle>;
+}
 
 const deepClone = <T>(obj: T): T => JSON.parse(JSON.stringify(obj));
 
-const createBundle = (overrides: Partial<ModernPhase10Bundle>, prefix: string): ModernPhase10Bundle => {
+const createBundle = (overrides: BundleOverrides, _prefix: string): ModernPhase10Bundle => {
   const base = deepClone(MODERN10_EN);
+  const s = overrides.solarPv || {};
+  const t = overrides.travelBudget || {};
   return {
     solarPv: {
       ...base.solarPv,
-      ...(overrides.solarPv || {}),
-      navName: `${base.solarPv.navName} (${prefix.toUpperCase()})`,
-      seoTitle: base.solarPv.seoTitle.length > 55 ? base.solarPv.seoTitle.slice(0, 55) : base.solarPv.seoTitle,
-      seoDescription: base.solarPv.seoDescription.length > 150 ? base.solarPv.seoDescription.slice(0, 150) : base.solarPv.seoDescription,
-      tabs: { ...base.solarPv.tabs, ...(overrides.solarPv?.tabs || {}) },
-      sections: { ...base.solarPv.sections, ...(overrides.solarPv?.sections || {}) },
-      labels: { ...base.solarPv.labels, ...(overrides.solarPv?.labels || {}) },
-      options: { ...base.solarPv.options, ...(overrides.solarPv?.options || {}) },
-      outputs: { ...base.solarPv.outputs, ...(overrides.solarPv?.outputs || {}) },
-      presets: { ...base.solarPv.presets, ...(overrides.solarPv?.presets || {}) },
-      charts: { ...base.solarPv.charts, ...(overrides.solarPv?.charts || {}) },
-      compare: { ...base.solarPv.compare, ...(overrides.solarPv?.compare || {}) },
-      csv: { ...base.solarPv.csv, ...(overrides.solarPv?.csv || {}) },
+      ...s,
+      navName: s.navName ?? base.solarPv.navName,
+      seoTitle: (s.seoTitle ?? base.solarPv.seoTitle).slice(0, 60),
+      seoDescription: (s.seoDescription ?? base.solarPv.seoDescription).slice(0, 155),
+      tabs: { ...base.solarPv.tabs, ...(s.tabs || {}) },
+      sections: { ...base.solarPv.sections, ...(s.sections || {}) },
+      labels: { ...base.solarPv.labels, ...(s.labels || {}) },
+      options: { ...base.solarPv.options, ...(s.options || {}) },
+      outputs: { ...base.solarPv.outputs, ...(s.outputs || {}) },
+      presets: { ...base.solarPv.presets, ...(s.presets || {}) },
+      charts: { ...base.solarPv.charts, ...(s.charts || {}) },
+      compare: { ...base.solarPv.compare, ...(s.compare || {}) },
+      csv: { ...base.solarPv.csv, ...(s.csv || {}) },
     },
     travelBudget: {
       ...base.travelBudget,
-      ...(overrides.travelBudget || {}),
-      navName: `${base.travelBudget.navName} (${prefix.toUpperCase()})`,
-      seoTitle: base.travelBudget.seoTitle.length > 55 ? base.travelBudget.seoTitle.slice(0, 55) : base.travelBudget.seoTitle,
-      seoDescription: base.travelBudget.seoDescription.length > 150 ? base.travelBudget.seoDescription.slice(0, 150) : base.travelBudget.seoDescription,
-      tabs: { ...base.travelBudget.tabs, ...(overrides.travelBudget?.tabs || {}) },
-      sections: { ...base.travelBudget.sections, ...(overrides.travelBudget?.sections || {}) },
-      labels: { ...base.travelBudget.labels, ...(overrides.travelBudget?.labels || {}) },
-      options: { ...base.travelBudget.options, ...(overrides.travelBudget?.options || {}) },
-      outputs: { ...base.travelBudget.outputs, ...(overrides.travelBudget?.outputs || {}) },
-      presets: { ...base.travelBudget.presets, ...(overrides.travelBudget?.presets || {}) },
-      charts: { ...base.travelBudget.charts, ...(overrides.travelBudget?.charts || {}) },
-      compare: { ...base.travelBudget.compare, ...(overrides.travelBudget?.compare || {}) },
-      csv: { ...base.travelBudget.csv, ...(overrides.travelBudget?.csv || {}) },
+      ...t,
+      navName: t.navName ?? base.travelBudget.navName,
+      seoTitle: (t.seoTitle ?? base.travelBudget.seoTitle).slice(0, 60),
+      seoDescription: (t.seoDescription ?? base.travelBudget.seoDescription).slice(0, 155),
+      tabs: { ...base.travelBudget.tabs, ...(t.tabs || {}) },
+      sections: { ...base.travelBudget.sections, ...(t.sections || {}) },
+      labels: { ...base.travelBudget.labels, ...(t.labels || {}) },
+      options: { ...base.travelBudget.options, ...(t.options || {}) },
+      outputs: { ...base.travelBudget.outputs, ...(t.outputs || {}) },
+      presets: { ...base.travelBudget.presets, ...(t.presets || {}) },
+      charts: { ...base.travelBudget.charts, ...(t.charts || {}) },
+      compare: { ...base.travelBudget.compare, ...(t.compare || {}) },
+      csv: { ...base.travelBudget.csv, ...(t.csv || {}) },
     },
   };
 };
@@ -207,7 +218,7 @@ const locales: Record<string, ModernPhase10Bundle> = {
   }, "bn"),
   id: createBundle({
     solarPv: {
-      navName: "Ukuran Sanksi Surya PV & Pengembalian",
+      navName: "Ukuran Panel Surya PV & Pengembalian",
       seoTitle: "Kalkulator Ukuran Sistem Surya PV & ROI",
       seoDescription: "Hitung ukuran array surya PV, rugi-rugi PR, penyimpanan baterai, dan pengembalian finansial.",
     },
