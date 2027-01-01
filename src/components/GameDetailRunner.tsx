@@ -26,6 +26,7 @@ import {
   GameTableTennis,
 } from "@/components/ExtraArcadeGames";
 import type { LocaleCode, UIDictionary } from "@/i18n/translations";
+import { IqEstimatorEnhanced } from "@/components/expansion/IqEstimatorEnhanced";
 import { CountingBasketGame } from "@/components/math-games/CountingBasketGame";
 import { SequencePathGame } from "@/components/math-games/SequencePathGame";
 import { SkipCountingHopperGame } from "@/components/math-games/SkipCountingHopperGame";
@@ -246,7 +247,7 @@ export function GameDetailRunner({
     case "wordle":
       return <GameWordle labels={{ reset: dict.games.reset }} />;
     case "iq-test":
-      return <GameIqQuiz labels={{ score: dict.games.score, reset: dict.games.reset }} />;
+      return <IqEstimatorEnhanced locale={locale} />;
     case "chess":
       return <GameChess labels={{ reset: dict.games.reset }} />;
     case "soccer-penalty":

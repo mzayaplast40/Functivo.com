@@ -23,6 +23,10 @@ import { getMathGameStage12Guide } from "@/i18n/math-games-stage12-guides";
 import { MATH_GAMES_STAGE1_UI } from "@/i18n/math-games-stage1-copy";
 import { LOCALES, resolveLocale, TRANSLATIONS } from "@/i18n/translations";
 import { buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import { getModernPhase7Bundle } from "@/i18n/expansion/modern7";
+import { getViralBundle } from "@/i18n/viral";
+import { HowToUse } from "@/components/viral/HowToUse";
+import { FaqAccordion } from "@/components/viral/FaqAccordion";
 
 export async function generateMetadata({
   params,
@@ -34,9 +38,12 @@ export async function generateMetadata({
   if (!rawGame) return { title: "Game Not Found" };
   const game = getLocalizedGame(rawGame, locale);
 
+  const isIqUpgraded = game.slug === "iq-test";
+  const iqCopy = isIqUpgraded ? getModernPhase7Bundle(locale).iqEstimator : null;
+
   return buildPageMetadata({
-    title: `${game.title} — ${TRANSLATIONS[locale].games.title}`,
-    description: game.description,
+    title: iqCopy ? iqCopy.seoTitle : `${game.title} — ${TRANSLATIONS[locale].games.title}`,
+    description: iqCopy ? iqCopy.seoDescription : game.description,
     locale,
     pathWithoutLocale: `/games/${game.slug}`,
     ogImage: game.socialImage,
@@ -69,29 +76,56 @@ export default function GameDetailPage({
 
   const dict = TRANSLATIONS[locale];
   const meta = LOCALES[locale];
+  const isIqUpgraded = game.slug === "iq-test";
+  const iqCopy = isIqUpgraded ? getModernPhase7Bundle(locale).iqEstimator : null;
+  const viralShared = isIqUpgraded ? getViralBundle(locale).shared : null;
 
   const graph: Record<string, unknown>[] = [
-    {
-      "@type": "VideoGame",
-      name: game.title,
-      genre: game.category,
-      description: game.description,
-      inLanguage: locale,
-      playMode: "SinglePlayer",
-      applicationCategory: rawGame.isMathGame ? "EducationalGame" : "Game",
-      educationalUse: rawGame.isMathGame ? "Interactive Math Practice" : undefined,
-    },
+    iqCopy
+      ? {
+          "@type": "WebApplication",
+          name: iqCopy.heading,
+          description: iqCopy.seoDescription,
+          dateModified: "2027-01-01",
+          applicationCategory: "EducationalApplication",
+          applicationSubCategory: dict.categories.education,
+          operatingSystem: "All",
+          browserRequirements: "Requires JavaScript",
+          isAccessibleForFree: true,
+          inLanguage: locale,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }
+      : {
+          "@type": "VideoGame",
+          name: game.title,
+          genre: game.category,
+          description: game.description,
+          inLanguage: locale,
+          playMode: "SinglePlayer",
+          applicationCategory: rawGame.isMathGame ? "EducationalGame" : "Game",
+          educationalUse: rawGame.isMathGame ? "Interactive Math Practice" : undefined,
+        },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Functivo", item: `/${locale}` },
         { "@type": "ListItem", position: 2, name: dict.games.title, item: `/${locale}/games` },
-        { "@type": "ListItem", position: 3, name: game.title },
+        { "@type": "ListItem", position: 3, name: iqCopy ? iqCopy.navName : game.title },
       ],
     },
   ];
 
-  if (guide && guide.faqs.length > 0) {
+  if (iqCopy) {
+    graph.push({
+      "@type": "FAQPage",
+      inLanguage: locale,
+      mainEntity: iqCopy.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
+      })),
+    });
+  } else if (guide && guide.faqs.length > 0) {
     graph.push({
       "@type": "FAQPage",
       mainEntity: guide.faqs.map((faq) => ({
@@ -139,15 +173,23 @@ export default function GameDetailPage({
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
-            <div className="text-xs text-slate-500 dark:text-slate-400">{game.category}</div>
-            <h1 className="text-3xl font-bold text-slate-950 dark:text-white">{game.title}</h1>
+            {iqCopy ? (
+              <div className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                <span>{iqCopy.badge}</span>
+              </div>
+            ) : (
+              <div className="text-xs text-slate-500 dark:text-slate-400">{game.category}</div>
+            )}
+            <h1 className="text-3xl font-bold text-slate-950 dark:text-white">
+              {iqCopy ? iqCopy.heading : game.title}
+            </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              {game.description}
+              {iqCopy ? iqCopy.subtitle : game.description}
             </p>
           </div>
           <SharePrintActions
-            title={game.title}
-            text={game.description}
+            title={iqCopy ? iqCopy.heading : game.title}
+            text={iqCopy ? iqCopy.subtitle : game.description}
             locale={locale}
             size="md"
           />
@@ -160,6 +202,20 @@ export default function GameDetailPage({
           dict={dict}
           locale={locale}
         />
+
+        {iqCopy && viralShared && (
+          <div className="space-y-8">
+            <HowToUse
+              heading={iqCopy.howToTitle}
+              steps={iqCopy.howToSteps}
+              exampleLabel={viralShared.exampleTitle}
+              exampleText={iqCopy.longSeoDesc}
+              formulaLabel={viralShared.formulaTitle}
+              formulaText="IQ = 100 + σ · z | SEM = σ · √(1 − rxx) | 95% CI = IQ ± 1.96 × SEM"
+            />
+            <FaqAccordion heading={iqCopy.faqTitle} items={iqCopy.faqs} />
+          </div>
+        )}
 
         {guide && (
           <div className="space-y-8 border-t border-slate-200 pt-8 dark:border-slate-800">

@@ -105,6 +105,14 @@ import { StatisticsAnalyzerEnhanced } from "@/components/expansion/StatisticsAna
 import { getModernPhase6Bundle } from "@/i18n/expansion/modern6";
 import { ConcreteSlabEnhanced } from "@/components/expansion/ConcreteSlabEnhanced";
 import { EvChargingCostEnhanced } from "@/components/expansion/EvChargingCostEnhanced";
+import { getModernPhase7Bundle } from "@/i18n/expansion/modern7";
+import { EmergencyFundPlannerEnhanced } from "@/components/expansion/EmergencyFundPlannerEnhanced";
+import { getModernPhase8Bundle } from "@/i18n/expansion/modern8";
+import { NetWorthEnhanced } from "@/components/expansion/NetWorthEnhanced";
+import { HighYieldSavingsEnhanced } from "@/components/expansion/HighYieldSavingsEnhanced";
+import { getModernPhase9Bundle } from "@/i18n/expansion/modern9";
+import RoiCagrEnhanced from "@/components/expansion/RoiCagrEnhanced";
+import CurrencyConverterEnhanced from "@/components/expansion/CurrencyConverterEnhanced";
 
 const LATIN_SEGMENT_RE =
   /([A-Za-z][A-Za-z0-9]*(?:[\s.+\-*/×÷^=:%&|/]+[A-Za-z0-9]+)*)/g;
@@ -278,7 +286,17 @@ export async function generateMetadata({
                                                                                                   ? getModernPhase6Bundle(locale).concreteSlab.seoTitle
                                                                                                   : calc.slug === "ev-charging-cost-time"
                                                                                                     ? getModernPhase6Bundle(locale).evCharging.seoTitle
-                                                                                                    : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
+                                                                                                    : calc.slug === "emergency-fund"
+                                                                                                      ? getModernPhase7Bundle(locale).emergencyFund.seoTitle
+                                                                                                      : calc.slug === "net-worth-calculator"
+                                                                                                        ? getModernPhase8Bundle(locale).netWorth.seoTitle
+                                                                                                        : calc.slug === "high-yield-savings-calculator"
+                                                                                                          ? getModernPhase8Bundle(locale).highYieldSavings.seoTitle
+                                                                                                          : calc.slug === "roi-cagr"
+                                                                                                            ? getModernPhase9Bundle(locale).roiCagr.seoTitle
+                                                                                                            : calc.slug === "currency-converter"
+                                                                                                              ? getModernPhase9Bundle(locale).currencyConverter.seoTitle
+                                                                                                              : getLocalizedCalcName(calc.slug, locale, calc.name, calc.nameAr);
   const description =
     calc.slug === "age-date-diff"
       ? viral.age.seoDescription
@@ -378,7 +396,17 @@ export async function generateMetadata({
                                                                                                     ? getModernPhase6Bundle(locale).concreteSlab.seoDescription
                                                                                                     : calc.slug === "ev-charging-cost-time"
                                                                                                       ? getModernPhase6Bundle(locale).evCharging.seoDescription
-                                                                                                      : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
+                                                                                                      : calc.slug === "emergency-fund"
+                                                                                                        ? getModernPhase7Bundle(locale).emergencyFund.seoDescription
+                                                                                                        : calc.slug === "net-worth-calculator"
+                                                                                                          ? getModernPhase8Bundle(locale).netWorth.seoDescription
+                                                                                                          : calc.slug === "high-yield-savings-calculator"
+                                                                                                            ? getModernPhase8Bundle(locale).highYieldSavings.seoDescription
+                                                                                                            : calc.slug === "roi-cagr"
+                                                                                                              ? getModernPhase9Bundle(locale).roiCagr.seoDescription
+                                                                                                              : calc.slug === "currency-converter"
+                                                                                                                ? getModernPhase9Bundle(locale).currencyConverter.seoDescription
+                                                                                                                : getLocalizedCalcDescription(calc.slug, locale, calc.description, calc.descriptionAr);
   return buildPageMetadata({
     title,
     description,
@@ -482,6 +510,9 @@ export default function CalculatorPage({
   const expM4 = getModernPhase4Bundle(locale);
   const expM5 = getModernPhase5Bundle(locale);
   const expM6 = getModernPhase6Bundle(locale);
+  const expM7 = getModernPhase7Bundle(locale);
+  const expM8 = getModernPhase8Bundle(locale);
+  const expM9 = getModernPhase9Bundle(locale);
   const isCreatorEarnings = calc.slug === "creator-earnings-calculator";
   const isAiTokenCost = calc.slug === "ai-token-cost";
   const isFreelanceRate = calc.slug === "freelance-rate";
@@ -512,6 +543,11 @@ export default function CalculatorPage({
   const isStatisticsUpgraded = calc.slug === "statistics-normal";
   const isConcreteSlabUpgraded = calc.slug === "concrete-slab";
   const isEvChargingUpgraded = calc.slug === "ev-charging-cost-time";
+  const isEmergencyFundUpgraded = calc.slug === "emergency-fund";
+  const isNetWorthUpgraded = calc.slug === "net-worth-calculator";
+  const isHighYieldSavingsUpgraded = calc.slug === "high-yield-savings-calculator";
+  const isRoiCagrUpgraded = calc.slug === "roi-cagr";
+  const isCurrencyConverterUpgraded = calc.slug === "currency-converter";
   const isExpansionEnhanced =
     isCreatorEarnings ||
     isAiTokenCost ||
@@ -542,7 +578,12 @@ export default function CalculatorPage({
     isScientificUpgraded ||
     isStatisticsUpgraded ||
     isConcreteSlabUpgraded ||
-    isEvChargingUpgraded;
+    isEvChargingUpgraded ||
+    isEmergencyFundUpgraded ||
+    isNetWorthUpgraded ||
+    isHighYieldSavingsUpgraded ||
+    isRoiCagrUpgraded ||
+    isCurrencyConverterUpgraded;
   const isViralP23 =
     isViralTip ||
     isViralSalary ||
@@ -660,13 +701,23 @@ export default function CalculatorPage({
                                                                                                   ? expM6.concreteSlab.faqs
                                                                                                   : isEvChargingUpgraded
                                                                                                     ? expM6.evCharging.faqs
-                                                                                                    : guide.faqs;
+                                                                                                    : isEmergencyFundUpgraded
+                                                                                                      ? expM7.emergencyFund.faqs
+                                                                                                      : isNetWorthUpgraded
+                                                                                                        ? expM8.netWorth.faqs
+                                                                                                        : isHighYieldSavingsUpgraded
+                                                                                                          ? expM8.highYieldSavings.faqs
+                                                                                                          : isRoiCagrUpgraded
+                                                                                                            ? expM9.roiCagr.faqs
+                                                                                                            : isCurrencyConverterUpgraded
+                                                                                                              ? expM9.currencyConverter.faqs
+                                                                                                              : guide.faqs;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded ? "WebApplication" : "SoftwareApplication",
+        "@type": isRoommateSplit || isPetCost || isTripSettler || isCarbonFootprint || isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded ? "WebApplication" : "SoftwareApplication",
         name: isViralAge
           ? viralBundle.age.title
           : isViralPercent
@@ -765,13 +816,23 @@ export default function CalculatorPage({
                                                                                                         ? expM6.concreteSlab.heading
                                                                                                         : isEvChargingUpgraded
                                                                                                           ? expM6.evCharging.heading
-                                                                                                          : localizedTitle,
+                                                                                                          : isEmergencyFundUpgraded
+                                                                                                            ? expM7.emergencyFund.heading
+                                                                                                            : isNetWorthUpgraded
+                                                                                                              ? expM8.netWorth.heading
+                                                                                                              : isHighYieldSavingsUpgraded
+                                                                                                                ? expM8.highYieldSavings.heading
+                                                                                                                : isRoiCagrUpgraded
+                                                                                                                  ? expM9.roiCagr.heading
+                                                                                                                  : isCurrencyConverterUpgraded
+                                                                                                                    ? expM9.currencyConverter.heading
+                                                                                                                    : localizedTitle,
         url: pageUrl,
-        ...(isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded ? { dateModified: "2027-01-01" } : isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded ? { dateModified: "2026-12-31" } : {}),
+        ...(isProfitLossUpgraded || isUnitConverterUpgraded || isScientificUpgraded || isStatisticsUpgraded || isConcreteSlabUpgraded || isEvChargingUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded ? { dateModified: "2027-01-01" } : isBmiUpgraded || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded ? { dateModified: "2026-12-31" } : {}),
         applicationCategory:
           isCreatorEarnings || isPaymentFees || isProfitLossUpgraded
             ? "BusinessApplication"
-            : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded
+            : isFreelanceRate || isRentVsBuy || isDti || isCardPayoff || isVatUpgraded || isLoanUpgraded || isSavingsUpgraded || isRetirementUpgraded || isInflationUpgraded || isEmergencyFundUpgraded || isNetWorthUpgraded || isHighYieldSavingsUpgraded || isRoiCagrUpgraded || isCurrencyConverterUpgraded
               ? "FinanceApplication"
               : isBmiUpgraded
                 ? "HealthApplication"
@@ -905,7 +966,17 @@ export default function CalculatorPage({
                                                                                                         ? expM6.concreteSlab.seoDescription
                                                                                                         : isEvChargingUpgraded
                                                                                                           ? expM6.evCharging.seoDescription
-                                                                                                          : localizedDescription,
+                                                                                                          : isEmergencyFundUpgraded
+                                                                                                            ? expM7.emergencyFund.seoDescription
+                                                                                                            : isNetWorthUpgraded
+                                                                                                              ? expM8.netWorth.seoDescription
+                                                                                                              : isHighYieldSavingsUpgraded
+                                                                                                                ? expM8.highYieldSavings.seoDescription
+                                                                                                                : isRoiCagrUpgraded
+                                                                                                                  ? expM9.roiCagr.seoDescription
+                                                                                                                  : isCurrencyConverterUpgraded
+                                                                                                                    ? expM9.currencyConverter.seoDescription
+                                                                                                                    : localizedDescription,
         featureList: [
           calc.formula,
           guide.stepsTitle,
@@ -1187,7 +1258,17 @@ export default function CalculatorPage({
                                                                               ? expM6.concreteSlab.badge
                                                                               : isEvChargingUpgraded
                                                                                 ? expM6.evCharging.badge
-                                                                                : exp10.carbonFootprint.badge}
+                                                                                : isEmergencyFundUpgraded
+                                                                                  ? expM7.emergencyFund.badge
+                                                                                  : isNetWorthUpgraded
+                                                                                    ? expM8.netWorth.badge
+                                                                                    : isHighYieldSavingsUpgraded
+                                                                                      ? expM8.highYieldSavings.badge
+                                                                                      : isRoiCagrUpgraded
+                                                                                        ? expM9.roiCagr.badge
+                                                                                        : isCurrencyConverterUpgraded
+                                                                                          ? expM9.currencyConverter.badge
+                                                                                          : exp10.carbonFootprint.badge}
               </span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -1249,7 +1330,17 @@ export default function CalculatorPage({
                                                                       ? expM6.concreteSlab.heading
                                                                       : isEvChargingUpgraded
                                                                         ? expM6.evCharging.heading
-                                                                        : exp10.carbonFootprint.heading}
+                                                                        : isEmergencyFundUpgraded
+                                                                          ? expM7.emergencyFund.heading
+                                                                          : isNetWorthUpgraded
+                                                                            ? expM8.netWorth.heading
+                                                                            : isHighYieldSavingsUpgraded
+                                                                              ? expM8.highYieldSavings.heading
+                                                                              : isRoiCagrUpgraded
+                                                                                ? expM9.roiCagr.heading
+                                                                                : isCurrencyConverterUpgraded
+                                                                                  ? expM9.currencyConverter.heading
+                                                                                  : exp10.carbonFootprint.heading}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isCreatorEarnings
@@ -1310,7 +1401,17 @@ export default function CalculatorPage({
                                                                       ? expM6.concreteSlab.subtitle
                                                                       : isEvChargingUpgraded
                                                                         ? expM6.evCharging.subtitle
-                                                                        : exp10.carbonFootprint.subtitle}
+                                                                        : isEmergencyFundUpgraded
+                                                                          ? expM7.emergencyFund.subtitle
+                                                                          : isNetWorthUpgraded
+                                                                            ? expM8.netWorth.subtitle
+                                                                            : isHighYieldSavingsUpgraded
+                                                                              ? expM8.highYieldSavings.subtitle
+                                                                              : isRoiCagrUpgraded
+                                                                                ? expM9.roiCagr.subtitle
+                                                                                : isCurrencyConverterUpgraded
+                                                                                  ? expM9.currencyConverter.subtitle
+                                                                                  : exp10.carbonFootprint.subtitle}
             </p>
           </header>
         )}
@@ -1855,6 +1956,96 @@ export default function CalculatorPage({
             <FaqAccordion
               heading={expM6.evCharging.faqTitle}
               items={expM6.evCharging.faqs}
+            />
+          </>
+        )}
+
+        {isEmergencyFundUpgraded && (
+          <>
+            <EmergencyFundPlannerEnhanced locale={locale} />
+            <HowToUse
+              heading={expM7.emergencyFund.howToTitle}
+              steps={expM7.emergencyFund.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM7.emergencyFund.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM7.emergencyFund.faqTitle}
+              items={expM7.emergencyFund.faqs}
+            />
+          </>
+        )}
+
+        {isNetWorthUpgraded && (
+          <>
+            <NetWorthEnhanced locale={locale} />
+            <HowToUse
+              heading={expM8.netWorth.howToTitle}
+              steps={expM8.netWorth.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM8.netWorth.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM8.netWorth.faqTitle}
+              items={expM8.netWorth.faqs}
+            />
+          </>
+        )}
+
+        {isHighYieldSavingsUpgraded && (
+          <>
+            <HighYieldSavingsEnhanced locale={locale} />
+            <HowToUse
+              heading={expM8.highYieldSavings.howToTitle}
+              steps={expM8.highYieldSavings.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM8.highYieldSavings.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM8.highYieldSavings.faqTitle}
+              items={expM8.highYieldSavings.faqs}
+            />
+          </>
+        )}
+
+        {isRoiCagrUpgraded && (
+          <>
+            <RoiCagrEnhanced locale={locale} />
+            <HowToUse
+              heading={expM9.roiCagr.howToTitle}
+              steps={expM9.roiCagr.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM9.roiCagr.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM9.roiCagr.faqTitle}
+              items={expM9.roiCagr.faqs}
+            />
+          </>
+        )}
+
+        {isCurrencyConverterUpgraded && (
+          <>
+            <CurrencyConverterEnhanced locale={locale} />
+            <HowToUse
+              heading={expM9.currencyConverter.howToTitle}
+              steps={expM9.currencyConverter.howToSteps}
+              exampleLabel={viralBundle.shared.exampleTitle}
+              exampleText={expM9.currencyConverter.longSeoDesc}
+              formulaLabel={viralBundle.shared.formulaTitle}
+              formulaText={calc.formula}
+            />
+            <FaqAccordion
+              heading={expM9.currencyConverter.faqTitle}
+              items={expM9.currencyConverter.faqs}
             />
           </>
         )}
